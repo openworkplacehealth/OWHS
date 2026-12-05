@@ -21,8 +21,8 @@ if POLICY not in ("noindex", "index"):
 ROBOTS = '<meta name="robots" content="noindex, nofollow">' if POLICY == "noindex" else '<meta name="robots" content="index, follow">'
 MARK = ('<!-- mark --><p class="tm" style="margin-top:12px;font-size:13px;color:var(--muted,#5c646c)"><a href="/check/">Check a file</a> · <a href="/status.html">Is it maintained?</a> · <a href="/status.html#follow">Follow</a> · '
         '<a href="/feed.xml">Feed</a> · <a href="/cite.html">How to cite</a> · <a href="/using-owhs.html">Who uses OWHS</a> · <a href="/governance.html#maintainers">Who maintains this</a></p>'
-        '<p class="tm" style="margin-top:6px;font-size:13px;color:var(--muted,#5c646c)">OWHS\u2122 is a trade mark of '
-        'All Toogether Ltd (UK application pending). For licences and third-party wording, see the <a href="/legal.html">legal page</a>.</p>'
+        '<p class="tm" style="margin-top:6px;font-size:13px;color:var(--muted,#5c646c)">OWHS\u00ae is a registered trade mark of '
+        'All Toogether Ltd (UK00004439888). For licences and third-party wording, see the <a href="/legal.html">legal page</a>.</p>'
         '<p class="tm" style="margin-top:6px;font-size:13px;color:var(--muted,#5c646c)">No cookies, no advertising, no marketing. '
         'Visits are counted without identifying anyone. <a href="/privacy.html">Privacy</a> · <a href="/legal.html">Legal</a></p><!-- /mark -->')
 # The browser checker (site/check/) carries no visit counting at all: its Content-Security-Policy lets it fetch only from the
