@@ -34,7 +34,7 @@ The proposal asks how to handle outputs that describe a person other than the re
 
 The UK government has named five things it wants measured the same way everywhere (work ability, absence, sustained return, retention and disability participation) and has not published a definition for any of them. The proposal writes one down for each, names and spells out the minimum group size rule, and proposes two new record types: dated commitments recorded as events, and a common group-level return from an EAP, occupational health provider or insurer to an employer. Input is particularly useful on the provider return, on the disability measure, and on the minimum group size rule and the rules against working out a withheld figure. The definitions are proposals, and none of them is endorsed by any government department, by BSI or by anyone else.
 
-[Read RFC 0003](https://github.com/openworkplacehealth/OWHS/blob/main/rfcs/0003-uk-measures-profile.md) · [Join the discussion, #ISSUE_NUMBER_TBC](https://github.com/openworkplacehealth/OWHS/issues/ISSUE_NUMBER_TBC)
+[Read RFC 0003](https://github.com/openworkplacehealth/OWHS/blob/main/rfcs/0003-uk-measures-profile.md) · Comment by email to hello@openworkplacehealth.org. A public comment thread will be linked here when it opens.
 
 <h3 id="score-comparability">What should a normalised score communicate?</h3>
 

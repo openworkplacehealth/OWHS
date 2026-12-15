@@ -83,6 +83,10 @@ jobs:
         run: python tools/check_proposal_allowlist.py --self-test
       - name: document pages are rendered from docs/ and their local links resolve
         run: python tools/build_doc_page.py --check
+      - name: no unfilled placeholder (ISSUE_NUMBER or _TBC) anywhere under site/, docs/ or rfcs/
+        run: python tools/check_placeholders.py
+      - name: placeholder check behaves as documented
+        run: python tools/check_placeholders.py --self-test
       - name: the nine remaining entity types (schemas, fixtures and named rules through the real validator)
         run: python tools/check_remaining_entities.py --self-test
       - name: the entity map drawings and the pages they are spliced into match fresh generation

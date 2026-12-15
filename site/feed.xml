@@ -4,8 +4,24 @@
   <link rel="self" type="application/atom+xml" href="https://openworkplacehealth.org/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
   <id>https://openworkplacehealth.org/feed.xml</id>
-  <updated>2026-12-17T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <author><name>Open Workplace Health Standard</name></author>
+  <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-registry-record-pages-notes-and-grade-meaning</id>
+    <title>Registry Page generator (v0.9.0 unchanged): Record pages: working notes removed, grade meaning added.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Record pages: working notes removed, grade meaning added.&lt;/strong&gt; Removed: the working notes at the foot of each record page. They were drafting notes, and on two records they contradicted the licence shown above them. The notes remain in the dataset download. Corrected: the rater note on How to read these records described review passes as independent checks; none was independent. Added: a line under the grades on every record saying what a grade means. No grade and no record data changed.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-site-credibility-corrections</id>
+    <title>Site: Corrections to how the site describes its own evidence.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Corrections to how the site describes its own evidence.&lt;/strong&gt; Corrected: the record pages now say what a grade means, which is confidence in the evidence for working adults and not the size of the result. Corrected: &quot;Absent&quot; is now described as nothing found in a web search that was not systematic. Corrected: one sentence on How it works and one on the entity map said an employer never sees anything about an individual; both now point to the short list of fields an employer may see, which the standard sets out. Corrected: the methods page called an earlier review pass &quot;external review&quot;. Removed: the claim that every grade is conservative. Changed: the RFC 0003 page now gives an email address for comments in place of a broken link. Changed: governance now describes what the decision log holds and links to it. Corrected: the pre-publication review passes are now described as checks by an AI system, with one human rater deciding what to change. Earlier wording did not make that clear. Added: a note on the admission page saying the same about the review of the admission rule.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-17-site-new-home-page</id>
     <title>Site: A new home page.</title>

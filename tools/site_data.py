@@ -22,7 +22,7 @@ ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 LICENCE_ANSWER = {
     "open": "an open licence, so commercial and non-commercial use are allowed without permission or fee",
     "free-no-permission": "free to use with no permission needed, but not under a formal open licence",
-    "free-non-commercial": "free for research or non-commercial use only; employer or vendor use needs the steward's permission and may be charged",
+    "free-non-commercial": "free for research and non-commercial use; an employer or vendor needs the steward's permission, and the steward sets the terms",
     "free-with-registration": "free only after registration or application with the steward",
     "fee-bearing": "a paid licence is required for employer or vendor workplace use",
     "no-formal-licence": "no steward or instrument-level licence exists",

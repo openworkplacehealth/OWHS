@@ -7,6 +7,20 @@ behind it, the entry says so plainly rather than describing the fix as an improv
 Registry grade corrections are not here. They have their own numbered log at
 `site/instrument-registry/corrections.html`, and grades remain frozen.
 
+## 18 December 2026
+
+### Corrected: the README called OWHS independent and every grade conservative
+
+The README's opening line called OWHS "an independent, open proposal"; it now says "an open proposal". Its description of the instrument registry ended "every claim cited, every grade conservative"; the
+claim about the grades is removed, as it is on the site. Nothing in the specification, schemas, code lists or examples
+changed.
+
+### Changed: RFC 0003 comments by email until its thread opens
+
+RFC 0003 and the RFC index linked to a placeholder issue that does not exist. Both now say to comment by email to
+hello@openworkplacehealth.org, and that a public comment thread will be linked when it opens. A CI step,
+`tools/check_placeholders.py`, now fails if `ISSUE_NUMBER` or `_TBC` appears anywhere under `site/`, `docs/` or `rfcs/`.
+
 ## 25 November 2026
 
 ### Opened: RFC 0003 for comment

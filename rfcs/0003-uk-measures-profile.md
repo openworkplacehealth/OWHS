@@ -4,7 +4,7 @@
 |---|---|
 | Status | Open for comment |
 | Comment window | 30 November 2026 to 8 January 2027 |
-| Comment thread | [issue #ISSUE_NUMBER_TBC](https://github.com/openworkplacehealth/OWHS/issues/ISSUE_NUMBER_TBC) |
+| Comment thread | By email to hello@openworkplacehealth.org. A public comment thread will be linked here when it opens. |
 | Affects | A new profile `owhs-uk-measures` 0.1.0 over the v0.2 `AggregateReport`; a new named rule `owhs-mgs` 0.1.0; two proposed new record types, `CommitmentEvent` and `ProviderReturn`; five new code lists |
 | Breaking | No. Nothing in the core is changed, renamed or withdrawn. The profile only narrows `AggregateReport`; the record types and code lists are additions |
 | Drafted | 15 November 2026, by the steward |
@@ -199,4 +199,4 @@ GOV.UK material is Crown copyright, quoted under the Open Government Licence v3.
 
 ## Comments
 
-Open a comment on [this RFC's issue](https://github.com/openworkplacehealth/OWHS/issues/ISSUE_NUMBER_TBC), or email hello@openworkplacehealth.org. Comments arriving after the window closes are still read; the window is the period before a decision is recorded. Please declare any financial or professional interest in a product, provider, instrument or organisation your comment touches.
+Comment by email to hello@openworkplacehealth.org. A public comment thread will be linked here when it opens. Comments arriving after the window closes are still read; the window is the period before a decision is recorded. Please declare any financial or professional interest in a product, provider, instrument or organisation your comment touches.
