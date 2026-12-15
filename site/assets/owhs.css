@@ -375,6 +375,10 @@ td.g-unassessed { background: var(--hatch); color: var(--muted); }
 .filter > input:checked + label { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 700; }
 .filter > input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
 .matrixwrap { padding: 0; }
+/* On wide screens the evidence matrix takes more than the text column, centred on it, so its nine columns fit without scrolling. */
+@media (min-width: 1100px) {
+  .matrixwrap { --mw: max(100%, min(1060px, 100vw - 64px)); width: var(--mw); max-width: none; margin-left: calc((100% - var(--mw)) / 2); }
+}
 table.matrix { font-size: 0.8125rem; }
 table.matrix th { background: var(--paper); font-family: var(--font-display); font-size: 0.8125rem; color: var(--ink); border-bottom: var(--edge); }
 table.matrix td { font-family: var(--font-body); font-size: 0.8125rem; border-bottom: 2px solid var(--wash); }
@@ -474,6 +478,8 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, a:focus-visi
 .verdict .chip.c-high, .verdict .chip.c-mod, .verdict .chip.c-low, .verdict .chip.c-vlow, .si .chip.c-high, .si .chip.c-mod, .si .chip.c-low, .si .chip.c-vlow,
 .grade.g-high, .grade.g-mod, .grade.g-low, .grade.g-vlow { border-color: transparent; }
 table.tr td, table.ref td, .rubric td { overflow-wrap: break-word; }
+/* A schema address may break anywhere, so it no longer sets the width of its column and the description beside it gets the room. */
+table.ref td.id { overflow-wrap: anywhere; }
 .figs .fig { background: none; border: 0; border-radius: 0; overflow: visible; }
 @media (max-width: 759.98px) {
   .site-foot-col ul, footer .site-foot-col ul { display: flex; flex-wrap: wrap; gap: 0 20px; }

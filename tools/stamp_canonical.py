@@ -29,7 +29,7 @@ FOOT_COLUMNS = [
                                   ("/codelists/", "Code lists"), ("/check/", "Check a file")]),
     ("evidence", "The evidence", [("/instrument-registry/", "Evidence library"), ("/question-bank/", "Question bank"), ("/methods.html", "How we grade"),
                                   ("/science.html", "How to read the evidence")]),
-    ("project", "The project", [("/governance.html", "Governance"), ("/review.html", "Open review"), ("/status.html", "Is it maintained?"),
+    ("project", "The project", [("/governance.html", "Governance"), ("/governance.html#maintainers", "Who maintains this"), ("/review.html", "Open review"), ("/status.html", "Is it maintained?"),
                                 ("/cite.html", "How to cite"), ("/status.html#follow", "Follow"), ("/feed.xml", "Feed"), ("/legal.html", "Legal"),
                                 ("/privacy.html", "Privacy")]),
 ]
@@ -54,11 +54,11 @@ ANALYTICS = ('<!-- analytics --><script>' + '!function(t,e){var o,n,p,r;e.__SV||
              "disable_session_recording:true,capture_heatmaps:false,capture_performance:false,capture_dead_clicks:false,rageclick:false,disable_surveys:true});"
              '</script><!-- /analytics -->')
 
-# Small-screen fit shared by every page, because each page carries its own inline stylesheet. At phone width the navigation rows sit close
-# together (they were five tall rows) and any table that is wider than the screen scrolls inside itself instead of widening the page, and long unbroken strings (addresses, identifiers, inline code) wrap;
-# the registry matrix already has its own scroll container and is left alone.
-MOBILE = ('<!-- mobile --><style>@media (max-width:640px){.nav-links{column-gap:16px;row-gap:2px;font-size:14.5px;line-height:1.4}'
-          '.nav-links a{padding:5px 0}.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}'
+# Small-screen fit shared by every page, because each page carries its own inline stylesheet. At phone width the section links sit close
+# together and any table that is wider than the screen scrolls inside itself instead of widening the page, and long unbroken strings (addresses, identifiers, inline code) wrap;
+# the registry matrix already has its own scroll container and is left alone. (The main menu is the managed header, styled by /assets/owhs.css.)
+MOBILE = ('<!-- mobile --><style>@media (max-width:640px){'
+          '.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}'
           'table:not(.matrix){display:block;max-width:100%;overflow-x:auto}'
           'p,li,dd,a,:not(pre)>code{overflow-wrap:anywhere}td p,td li,td a,td code,th a{overflow-wrap:normal}}</style><!-- /mobile -->')
 
@@ -80,6 +80,10 @@ FONTS_SELF_ONLY = {"check/index.html"}
 def head_theme(t, rel):
     """One managed block of font and stylesheet links, before the phone fit (or the structured data, or the counting script, or </head>)."""
     t = re.sub(r"<!-- theme -->.*?<!-- /theme -->\n?", "", t, count=1, flags=re.S)
+    # The generators' own font link (Inter and IBM Plex Mono) and its preconnect go: the theme block loads the only families used, and
+    # carries its own preconnect.
+    t = re.sub(r'<link\b[^>]*href="https://fonts\.googleapis\.com/css2\?family=Inter[^"]*"[^>]*>\n?', "", t)
+    t = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com"(?: crossorigin)?>\n?', "", t)
     block = THEME_SELF_ONLY if rel in FONTS_SELF_ONLY else THEME
     for anchor in ("<!-- mobile -->", "<!-- jsonld -->", "<!-- analytics -->", "</head>"):
         if anchor in t:
