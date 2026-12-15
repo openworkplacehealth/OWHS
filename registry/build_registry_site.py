@@ -139,7 +139,9 @@ def neutral_voice(t):
     t = re.sub(r"\bI (?=[a-z])", "the maintainers ", t)
     t = t.replace("the maintainers was ", "the maintainers were ")
     t = t.replace("The maintainers was ", "The maintainers were ")
-    t = t.replace(" this session", " in the latest review pass")
+    t = t.replace(" this session", " when this record was researched")   # the research, not the later AI checks
+    # record_notes are not rendered, so a page never points at them
+    t = t.replace(" (see record_notes)", "").replace("subgrades and record_notes", "subgrades")
     return t
 
 def esc(s):
@@ -587,7 +589,7 @@ def freeze_banner():
 
 # What a grade means, shown under the grade chips on every record: the rubric's own definition (section 2), in plain words.
 GRADE_MEANING = ("A grade says how much confidence the published evidence gives that the property holds for working adults. "
-                 "It does not describe the size of the result. A measure can show strong figures and still be graded Low when "
+                 "It does not describe the size of the result. A measure can show strong figures and still get a lower grade when "
                  "the studies are few or were not done with people at work.")
 
 def verdict_box(rec):
@@ -617,7 +619,7 @@ def verdict_box(rec):
     if high: parts.append(f'The published evidence is strongest for {join_list(high)}')
     if mod: parts.append(('moderate' if high else 'The published evidence is moderate') + f' for {join_list(mod)}')
     if low or vlow:
-        parts.append(('thin' if (high or mod) else 'The published evidence is thin') + f' for {join_list(low + vlow)}')
+        parts.append(('limited' if (high or mod) else 'The published evidence is limited') + f' for {join_list(low + vlow)}')
     p2 = "; ".join(parts) + "." if parts else "No property of this record has yet been graded on located evidence."
     if absent_pg:
         p2 += f' No published evidence was located for {join_list(absent_pg)}: none was found in a web search that was not systematic, so if you need {"that property" if len(absent_pg) == 1 else "those properties"} evidenced, this instrument does not yet carry {"it" if len(absent_pg) == 1 else "them"}.'
@@ -859,7 +861,7 @@ RATER_NOTE_WORDING = [("the second independent check", "the second review pass")
 DATASET_CHANGELOG_WORDING = [("external-review reconciliation", "review-pass reconciliation"),
                             (" per schema rule 7", ""), (" per schema v0.2 rule 4", "")]
 VERIFICATION_WORDING = [("performed at ingest by the maintaining thread", "performed at ingest by the maintainers")]
-REVIEWER_NOTE = ("The reviewer named in C-0005 to C-0009 was an AI system, Claude Science, run by the project in September 2026. "
+REVIEWER_NOTE = ("The checks behind C-0005 to C-0009, and the reviewer they mention, were an AI system, Claude Science, run by the project in September 2026. "
                  "It checked the dataset against the grading rules. It read no cited papers in the first check and only abstracts in "
                  "the other four. The project's one human rater decided what to change. No person outside the project has reviewed the grades.")
 
@@ -916,7 +918,7 @@ def build_how():
 <h2>The grade scale</h2>
 <p>Each property carries one of <span class="grade g-high">High</span> <span class="grade g-mod">Moderate</span>
 <span class="grade g-low">Low</span> <span class="grade g-vlow">Very low</span>, or one of two non-grades:
-<span class="grade g-absent">Absent</span>, meaning none was found in a web search that was not systematic, which is reported as a finding about
+<span class="grade g-absent">Absent</span>, meaning no published evidence was found in a web search that was not systematic, which is reported as a finding about
 the literature; and <span class="grade g-na">Not applicable</span>, meaning the property is a category error for the
 instrument's type (a single item has no internal consistency to report). The two non-grades are deliberately distinct:
 absence is information, not-applicable is taxonomy, and a registry that lets them blur misleads exactly the reader it
@@ -1170,8 +1172,6 @@ process, by a human.</p>
 
 def build_admission():
     text = ADMISSION_MD.read_text(encoding="utf-8")
-    # The reviewer was an AI system. The dated source stays as published; the page says who it was.
-    text = reworded(text, [("drafted with external review", "drafted with a review by an AI system, Claude Science")], "ADMISSION source")
     text = re.sub(r"^# .*\n", "", text, count=1)          # page supplies the h1
     text = re.sub(r"\n---\n\n\*Maintained under.*$", "\n", text, flags=re.S)   # page footer carries this
     text = text.replace("set out in the grading rubric.", "set out in the [grading rubric](rubric.html).")
@@ -1186,6 +1186,7 @@ def build_admission():
     body = f"""
 <h1>How an instrument enters this registry</h1>
 <div class="callout"><b>Clarification, 7 September 2026.</b> The stage-one description below has been corrected. The initial set does not establish which instruments UK employers and vendors most often field or support a field-wide conclusion about measurement evidence. The <a href="ADMISSION-v1.1.md">dated policy source</a> is retained as published. Admission criteria, grading order and the independent-rater condition are unchanged.</div>
+<div class="callout"><b>Clarification, 18 December 2026.</b> This rule says it was drafted with external review. The reviewer was an AI system, Claude Science, run by the project. No person outside the project reviewed it.</div>
 <p class="lede">Who may propose an instrument, what a proposal must contain, what the registry checks before a record exists,
 and what happens to proposals it declines. Grading is a separate step under the <a href="rubric.html">rubric</a>; nothing here
 assigns a grade.</p>
