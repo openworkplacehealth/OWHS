@@ -131,6 +131,10 @@ jobs:
         run: python tools/build_home_latest.py --check
       - name: Latest strip generator behaves as documented
         run: python tools/build_home_latest.py --self-test
+      - name: the chart on the home page is a fresh count of the current registry dataset
+        run: python tools/build_home_evidence.py --check
+      - name: home chart generator behaves as documented
+        run: python tools/build_home_evidence.py --self-test
       - name: the cite page, CITATION.cff and .zenodo.json are a fresh build from one source
         run: python tools/build_cite.py --check
       - name: citation generator behaves as documented (no DOI claimed, creators as the repository names them)
