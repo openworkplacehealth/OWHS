@@ -35,7 +35,15 @@ def fingerprint(text):
     desc = re.search(r'<meta name="description" content="([^"]*)"', text)
     i = text.find("<body")
     body = text[i:] if i >= 0 else text
-    for pat in (r"<!-- mark -->.*?<!-- /mark -->", r"<!-- analytics -->.*?<!-- /analytics -->", r"<!-- jsonld -->.*?<!-- /jsonld -->", r"const IDX=\[.*?\];\n"):
+    # The shared shell is not a page's content: the managed header, the managed footer lines, the counting script, the structured
+    # data, the shared head links and the search index constant. A page without the managed header (as every page was before the
+    # stamp tool wrote one) drops only its first <header>, the one the managed header replaces; any later <header> still counts.
+    if "<!-- header -->" in body:
+        body = re.sub(r"<!-- header -->.*?<!-- /header -->", "", body, flags=re.S)
+    else:
+        body = re.sub(r"<header\b[^>]*>.*?</header>", "", body, count=1, flags=re.S)
+    for pat in (r"<!-- theme -->.*?<!-- /theme -->", r"<!-- mark -->.*?<!-- /mark -->", r"<!-- analytics -->.*?<!-- /analytics -->",
+                r"<!-- jsonld -->.*?<!-- /jsonld -->", r"const IDX=\[.*?\];\n"):
         body = re.sub(pat, "", body, flags=re.S)
     blob = "\n".join([title.group(1) if title else "", desc.group(1) if desc else "", body])
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
@@ -152,6 +160,12 @@ def self_test():
         t("structured data and other head blocks do not move a date", not problems(site, led) or [p for p in problems(site, led)] == [])
         (site / "index.html").write_text((site / "index.html").read_text().replace("</body>", "<!-- mark -->new footer line<!-- /mark --></body>"), encoding="utf-8")
         t("the managed footer line does not move a date", not problems(site, led), str(problems(site, led)))
+        (site / "index.html").write_text((site / "index.html").read_text().replace("<body>", "<body><!-- header --><header class=\"site-head\">menu</header><!-- /header -->"), encoding="utf-8")
+        t("the managed header does not move a date", not problems(site, led), str(problems(site, led)))
+        (site / "index.html").write_text(re.sub(r"<!-- header -->.*?<!-- /header -->", "<header><nav>old menu</nav></header>", (site / "index.html").read_text()), encoding="utf-8")
+        t("a page's own header, which the managed header replaces, does not move a date", not problems(site, led), str(problems(site, led)))
+        t("a later <header> in a page's content still counts", fingerprint("<body><header>a</header>x<header>b</header></body>") != fingerprint("<body><header>a</header>x<header>c</header></body>")
+          and fingerprint("<body><!-- header --><header>m</header><!-- /header -->x<header>b</header></body>") != fingerprint("<body><!-- header --><header>m</header><!-- /header -->x<header>c</header></body>"))
         page("index.html", "home", extra="")
         (site / "index.html").write_text((site / "index.html").read_text().replace("<title>T</title>", "<title>New title</title>"), encoding="utf-8")
         t("a changed title is a changed page", any("index.html" in p for p in problems(site, led)))
@@ -169,7 +183,7 @@ def self_test():
             pass
     if fails:
         print("self-test FAILED:\n  " + "\n  ".join(fails)); sys.exit(1)
-    print("self-test ok: 14 cases (listing, dating, unchanged pages keep their date, managed blocks ignored, stale and tampered files fail)")
+    print("self-test ok: 17 cases (listing, dating, unchanged pages keep their date, managed blocks ignored, stale and tampered files fail)")
 
 
 if __name__ == "__main__":

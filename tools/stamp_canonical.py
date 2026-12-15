@@ -7,7 +7,10 @@ rebuild after the lift cannot quietly put noindex back. Also places the one mana
 and licence, and the no-cookies line) as the last element of every page footer, and the one managed visit-counting
 script before </head>, so every generator shares them. Also adds the Atom feed links (tools/build_feeds.py) to every page head, and one line of project links (status, follow, feed, how to cite, who uses OWHS, who maintains this) to the managed footer lines. Also places the one managed structured-data block (schema.org JSON-LD, built
 by tools/jsonld.py from repository data only) before the visit-counting script. The pages in NO_COUNTING get no counting script and a
-footer line that says so. Idempotent. Run before any deploy."""
+footer line that says so. Also places the shared look: one managed <!-- theme --> block in every head (the two font families and
+/assets/owhs.css; on the browser checker the stylesheet alone), one managed <!-- header --> block in place of each page's <header> (the
+wordmark and the five-link menu, with /assets/menu.js for the phone Menu button), and the managed footer as three labelled columns of
+links above the trade mark and no-cookies lines. Idempotent. Run before any deploy."""
 import os, re, sys, pathlib
 BASE = "https://openworkplacehealth.org/"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -19,12 +22,27 @@ POLICY = (ROOT / "robots-policy.txt").read_text(encoding="utf-8").strip().lower(
 if POLICY not in ("noindex", "index"):
     sys.exit(f"robots-policy.txt must say noindex or index, not {POLICY!r}")
 ROBOTS = '<meta name="robots" content="noindex, nofollow">' if POLICY == "noindex" else '<meta name="robots" content="index, follow">'
-MARK = ('<!-- mark --><p class="tm" style="margin-top:12px;font-size:13px;color:var(--muted,#5c646c)"><a href="/check/">Check a file</a> · <a href="/status.html">Is it maintained?</a> · <a href="/status.html#follow">Follow</a> · '
-        '<a href="/feed.xml">Feed</a> · <a href="/cite.html">How to cite</a> · <a href="/using-owhs.html">Who uses OWHS</a> · <a href="/governance.html#maintainers">Who maintains this</a></p>'
-        '<p class="tm" style="margin-top:6px;font-size:13px;color:var(--muted,#5c646c)">OWHS\u00ae is a registered trade mark of '
+# The managed footer: three labelled columns of links to every section, then the trade mark line and the no-cookies line. Each page's own
+# footer text stays above it. Styled by site/assets/owhs.css, so it carries no inline style.
+FOOT_COLUMNS = [
+    ("standard", "The standard", [("/how-it-works.html", "How it works"), ("/standard.html", "Inside the standard"), ("/schemas/", "Schemas"),
+                                  ("/codelists/", "Code lists"), ("/check/", "Check a file")]),
+    ("evidence", "The evidence", [("/instrument-registry/", "Evidence library"), ("/question-bank/", "Question bank"), ("/methods.html", "How we grade"),
+                                  ("/science.html", "How to read the evidence")]),
+    ("project", "The project", [("/changelog.html", "What's new"), ("/why.html", "The case for a standard"), ("/governance.html", "Governance"), ("/governance.html#maintainers", "Who maintains this"), ("/review.html", "Open review"), ("/status.html", "Is it maintained?"),
+                                ("/cite.html", "How to cite"), ("/status.html#follow", "Follow"), ("/feed.xml", "Feed"), ("/legal.html", "Legal"),
+                                ("/privacy.html", "Privacy")]),
+]
+FOOT_NAV = '<div class="site-foot-cols">' + "".join(
+    f'<nav class="site-foot-col" aria-labelledby="site-foot-{key}"><p class="site-foot-head" id="site-foot-{key}">{label}</p><ul>'
+    + "".join(f'<li><a href="{href}">{text}</a></li>' for href, text in links) + '</ul></nav>'
+    for key, label, links in FOOT_COLUMNS) + '</div>'
+MARK = ('<!-- mark --><div class="site-foot">' + FOOT_NAV +
+        '<p class="tm site-foot-contact">Contact: <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a></p>'
+        '<p class="tm">OWHS\u00ae is a registered trade mark of '
         'All Toogether Ltd (UK00004439888). For licences and third-party wording, see the <a href="/legal.html">legal page</a>.</p>'
-        '<p class="tm" style="margin-top:6px;font-size:13px;color:var(--muted,#5c646c)">No cookies, no advertising, no marketing. '
-        'Visits are counted without identifying anyone. <a href="/privacy.html">Privacy</a> · <a href="/legal.html">Legal</a></p><!-- /mark -->')
+        '<p class="tm">No cookies, no advertising, no marketing. '
+        'Visits are counted without identifying anyone. <a href="/privacy.html">Privacy</a> · <a href="/legal.html">Legal</a></p></div><!-- /mark -->')
 # The browser checker (site/check/) carries no visit counting at all: its Content-Security-Policy lets it fetch only from the
 # site itself, so a visitor can confirm that nothing about the file they check, or their visit, goes anywhere else.
 NO_COUNTING = {"check/index.html"}
@@ -37,11 +55,11 @@ ANALYTICS = ('<!-- analytics --><script>' + '!function(t,e){var o,n,p,r;e.__SV||
              "disable_session_recording:true,capture_heatmaps:false,capture_performance:false,capture_dead_clicks:false,rageclick:false,disable_surveys:true});"
              '</script><!-- /analytics -->')
 
-# Small-screen fit shared by every page, because each page carries its own inline stylesheet. At phone width the navigation rows sit close
-# together (they were five tall rows) and any table that is wider than the screen scrolls inside itself instead of widening the page, and long unbroken strings (addresses, identifiers, inline code) wrap;
-# the registry matrix already has its own scroll container and is left alone.
-MOBILE = ('<!-- mobile --><style>@media (max-width:640px){.nav-links{column-gap:16px;row-gap:2px;font-size:14.5px;line-height:1.4}'
-          '.nav-links a{padding:5px 0}.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}'
+# Small-screen fit shared by every page, because each page carries its own inline stylesheet. At phone width the section links sit close
+# together and any table that is wider than the screen scrolls inside itself instead of widening the page, and long unbroken strings (addresses, identifiers, inline code) wrap;
+# the registry matrix already has its own scroll container and is left alone. (The main menu is the managed header, styled by /assets/owhs.css.)
+MOBILE = ('<!-- mobile --><style>@media (max-width:640px){'
+          '.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}'
           'table:not(.matrix){display:block;max-width:100%;overflow-x:auto}'
           'p,li,dd,a,:not(pre)>code{overflow-wrap:anywhere}td p,td li,td a,td code,th a{overflow-wrap:normal}}</style><!-- /mobile -->')
 
@@ -50,6 +68,67 @@ def head_mobile(t):
     if "<!-- analytics -->" in t:
         return t.replace("<!-- analytics -->", MOBILE + "\n<!-- analytics -->", 1)
     return t.replace("</head>", MOBILE + "\n</head>", 1)
+
+# The one shared look: the two Google font families and the shared stylesheet, placed after each page's own <style> so the stylesheet's
+# rules win at equal specificity. The browser checker's Content-Security-Policy allows fonts from its own origin only, so it gets the
+# stylesheet link alone and falls back to system fonts.
+FONTS = "https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400;1,700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap"
+THEME = ('<!-- theme -->\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+         f'<link rel="stylesheet" href="{FONTS}">\n<link rel="stylesheet" href="/assets/owhs.css">\n<!-- /theme -->')
+THEME_SELF_ONLY = '<!-- theme -->\n<link rel="stylesheet" href="/assets/owhs.css">\n<!-- /theme -->'
+FONTS_SELF_ONLY = {"check/index.html"}
+
+def head_theme(t, rel):
+    """One managed block of font and stylesheet links, before the phone fit (or the structured data, or the counting script, or </head>)."""
+    t = re.sub(r"<!-- theme -->.*?<!-- /theme -->\n?", "", t, count=1, flags=re.S)
+    # The generators' own font link (Inter and IBM Plex Mono) and its preconnect go: the theme block loads the only families used, and
+    # carries its own preconnect.
+    t = re.sub(r'<link\b[^>]*href="https://fonts\.googleapis\.com/css2\?family=Inter[^"]*"[^>]*>\n?', "", t)
+    t = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com"(?: crossorigin)?>\n?', "", t)
+    block = THEME_SELF_ONLY if rel in FONTS_SELF_ONLY else THEME
+    for anchor in ("<!-- mobile -->", "<!-- jsonld -->", "<!-- analytics -->", "</head>"):
+        if anchor in t:
+            return t.replace(anchor, block + "\n" + anchor, 1)
+    return t
+
+# The one managed header: the wordmark (never an <h1>, which tools/jsonld.py reads) and six links, the current one marked (a link that
+# ends in "/" is a section, current on every page under it). On narrow screens the links fold behind a Menu button that /assets/menu.js
+# shows and works; with scripts off the button stays hidden and the links simply show.
+NAV = [("/how-it-works.html", "What it is"), ("/standard.html", "The standard"), ("/instrument-registry/", "Evidence library"),
+       ("/question-bank/", "Question bank"), ("/contribute.html", "Take part"), ("/search.html", "Search")]
+ACTION = "/contribute.html"
+
+def nav_current(href, here):
+    """aria-current for a menu link: "page" on the page itself (a section's index page included), "true" elsewhere in its section."""
+    if href == here or (href.endswith("/") and here == href + "index.html"):
+        return "page"
+    if href.endswith("/") and here.startswith(href):
+        return "true"
+    return None
+LOGO = ('<svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">'
+        '<path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/>'
+        '<path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>')
+
+def header_block(rel):
+    here = "/" + rel
+    items = []
+    for href, label in NAV:
+        cls = ' class="site-nav-action"' if href == ACTION else ""
+        state = nav_current(href, here)
+        cur = f' aria-current="{state}"' if state else ""
+        items.append(f'<li><a{cls} href="{href}"{cur}>{label}</a></li>')
+    return ('<!-- header --><header class="site-head"><div class="site-head-row">'
+            f'<a class="site-mark" href="/"><span class="site-mark-word">{LOGO}OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a>'
+            '<button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>'
+            '<nav class="site-nav" id="site-nav" aria-label="Main"><ul>' + "".join(items) + '</ul></nav>'
+            '</div></header><script src="/assets/menu.js" defer></script><!-- /header -->')
+
+def body_header(t, rel):
+    """Replace the page's one <header> (or the managed block from an earlier run) with the managed header."""
+    block = header_block(rel)
+    if "<!-- header -->" in t:
+        return re.sub(r"<!-- header -->.*?<!-- /header -->", lambda m: block, t, count=1, flags=re.S)
+    return re.sub(r"<header\b[^>]*>.*?</header>", lambda m: block, t, count=1, flags=re.S)
 
 def head_jsonld(t, rel):
     """One managed structured-data block before </head> (before the visit-counting script when that is present); rebuilt on every run."""
@@ -85,7 +164,8 @@ n = 0
 for p in sorted(SITE.rglob("*.html")):
     rel = p.relative_to(SITE).as_posix()
     if rel == "404.html":
-        orig = p.read_text(encoding="utf-8"); t2 = head_analytics(footer_mark(orig))   # always noindex, never canonical; footer line + counting only
+        orig = p.read_text(encoding="utf-8")   # always noindex, never canonical; shared look, header, footer lines and counting only
+        t2 = head_theme(head_analytics(footer_mark(body_header(orig, rel))), rel)
         if t2 != orig:
             p.write_text(t2, encoding="utf-8"); n += 1
         continue
@@ -122,7 +202,7 @@ for p in sorted(SITE.rglob("*.html")):
     else:
         t2 = t2.replace(tag, tag + "\n" + block, 1)
     counting = rel not in NO_COUNTING
-    t2 = head_jsonld(head_mobile(head_analytics(footer_mark(t2, counting), counting)), rel)
+    t2 = head_theme(head_jsonld(head_mobile(head_analytics(footer_mark(body_header(t2, rel), counting), counting)), rel), rel)
     if t2 != orig:
         p.write_text(t2, encoding="utf-8"); n += 1
 print(f"canonical stamped or refreshed on {n} pages; robots policy {POLICY} applied")
