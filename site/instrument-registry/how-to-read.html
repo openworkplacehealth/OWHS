@@ -140,6 +140,7 @@ footer.owhs p{max-width:800px}
 .banklink{background:var(--accent-soft);border-radius:6px;padding:10px 14px;font-size:14px;max-width:780px;margin:12px 0}
 @media (max-width:640px){ body{font-size:15.5px} .wrap{padding:0 16px 24px} }
 </style>
+<script src="/assets/evidence.js" defer></script>
 <!-- theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,22 +158,23 @@ footer.owhs p{max-width:800px}
 
 <h1>How to read this registry</h1>
 <p class="lede">Every convention in the registry exists to stop a reader over-trusting a number. This page is the method.</p>
+<nav class="toc onpage" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#the-grade-scale">The grade scale</a></li><li><a href="#evidence-states-what-the-registry-did-not-what-the-literature-says">Evidence states: what the registry did, not what the literature says</a></li><li><a href="#raters">Who graded this, and the freeze</a></li><li><a href="#the-four-status-tokens">The four status tokens</a></li><li><a href="#indirectness-who-the-grade-is-for">Indirectness: who the grade is for</a></li><li><a href="#relations-between-records">Relations between records</a></li><li><a href="#evidence-form-provenance">Evidence-form provenance</a></li><li><a href="#criterion-validity-is-two-properties-never-one">Criterion validity is two properties, never one</a></li><li><a href="#organisational-outcomes">Criterion validity against organisational outcomes</a></li><li><a href="#test-retest-is-structured-not-prose">Test-retest is structured, not prose</a></li><li><a href="#licence-currency">Licence currency</a></li><li><a href="#licence-classes">Licence classes</a></li><li><a href="#the-corrections-policy-errata-and-right-of-reply">The corrections policy, errata and right of reply</a></li><li><a href="#what-the-automation-does-and-does-not-do">What the automation does and does not do</a></li><li><a href="#what-this-registry-is-not">What this registry is not</a></li></ol></nav>
 <p class="purpose"><b>The instrument registry is the open synthesis of the published evidence on instruments used to measure workplace health and wellbeing.</b> For every instrument it records what it measures, how well, in which populations and languages, and on what licence terms, drawn from the literature and existing systematic reviews, every claim cited. It is maintained, machine-readable and free to use, so that nobody choosing, building, licensing or reviewing a workplace measure has to reassemble the field's evidence themselves.</p>
 <p><b>Synthesis, not systematic review.</b> A synthesis here means reading across the published studies and reviews and stating what they show, including where they disagree. The registry does not run its own meta-analyses and its searches are not conducted to systematic-review standard. Where a COSMIN review exists for an instrument, the registry cites and summarises it; where none exists, the registry says so and grades what is there. The search venues and strings the sweep runs are published, so the coverage can be checked and improved by anyone.</p>
 
-<h2>The grade scale</h2>
+<h2 id="the-grade-scale">The grade scale</h2>
 <p>Each property carries one of <span class="grade g-high">High</span> <span class="grade g-mod">Moderate</span>
 <span class="grade g-low">Low</span> <span class="grade g-vlow">Very low</span>, or one of two non-grades:
 <span class="grade g-absent">Absent</span>, meaning no published evidence was found in a web search that was not systematic, which is reported as a finding about
 the literature; and <span class="grade g-na">Not applicable</span>, meaning the property is a category error for the
 instrument's type (a single item has no internal consistency to report). The two non-grades are deliberately distinct:
 absence is information, not-applicable is taxonomy, and a registry that lets them blur misleads exactly the reader it
-exists to protect. Every ungraded cell also names its absence type: <b>population-general</b> (searched, nothing found in any
-population) or <b>category-error</b> (the property does not apply to the construct, for example a criterion reference standard for a
+exists to protect. Every ungraded cell also names its absence type: <b id="term-population-general">population-general</b> (searched, nothing found in any
+population) or <b id="term-category-error">category-error</b> (the property does not apply to the construct, for example a criterion reference standard for a
 construct that has none, or measurement invariance of a single item). Evidence that exists only in other populations is never
 recorded as Absent: it is graded and flagged indirect. Ungraded cells carry no indirectness flag: there is no grade for the flag to qualify.</p>
 
-<h2>Evidence states: what the registry did, not what the literature says</h2>
+<h2 id="evidence-states-what-the-registry-did-not-what-the-literature-says">Evidence states: what the registry did, not what the literature says</h2>
 <p>Every cell also records the registry's own work on it. <b>assessed</b>: searched and graded. <b>assessed_absent</b>: searched,
 and graded Absent. Absent means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed. <b>not_assessed</b>: not yet searched, which
 says nothing about the literature; new instruments enter the watchlist in this state until a rater grades them. <b>not_applicable</b>:
@@ -185,20 +187,20 @@ The full method is the <a href="rubric.html">grading rubric</a>.</p>
 psychometricians or measurement researchers with no financial interest in the instruments they would grade (instrument authors
 are welcome as reviewers of their own records, never as raters of them). Write to hello@openworkplacehealth.org.</p>
 
-<h2>The four status tokens</h2>
+<h2 id="the-four-status-tokens">The four status tokens</h2>
 <p>The grade says how strong the evidence is; the status says what kind of literature produced it:
-<span class="stat st-well">well-established</span> a mature, replicated evidence base;
-<span class="stat st-contested">contested</span> credible published disagreement (this badge is displayed prominently on
+<span class="stat st-well" id="term-well-established">well-established</span> a mature, replicated evidence base;
+<span class="stat st-contested" id="term-contested">contested</span> credible published disagreement (this badge is displayed prominently on
 record pages, never buried);
-<span class="stat st-thin">thin</span> few studies, small samples, or narrow settings;
-<span class="stat st-untested">untested</span> the specific claim has not been directly examined.
+<span class="stat st-thin" id="term-thin">thin</span> few studies, small samples, or narrow settings;
+<span class="stat st-untested" id="term-untested">untested</span> the specific claim has not been directly examined.
 Moderate-and-contested and Moderate-and-thin are different situations that previously shared a word; here they never do.</p>
 
-<h2>Indirectness: who the grade is for</h2>
+<h2 id="indirectness-who-the-grade-is-for">Indirectness: who the grade is for</h2>
 <p>Grades are for a working-adult audience, not bibliometric totals. Every grade carries a three-value indirectness flag with its reason:
-<span class="ind ind-direct">direct</span> evidence earned on samples of working adults, in any country and any language;
-<span class="ind ind-general">general</span> evidence earned on adult general-population samples that include working adults
-without isolating them; <span class="ind ind-indirect">indirect</span> evidence earned in clinical, student, adolescent,
+<span class="ind ind-direct" id="term-direct">direct</span> evidence earned on samples of working adults, in any country and any language;
+<span class="ind ind-general" id="term-general">general</span> evidence earned on adult general-population samples that include working adults
+without isolating them; <span class="ind ind-indirect" id="term-indirect">indirect</span> evidence earned in clinical, student, adolescent,
 older-adult or otherwise non-working samples. The flag and the grade are separate facts: a grade never moves because a flag moved.
 The flag bites only where the property is sensitive to who was sampled (convergent validity, both criterion validities, responsiveness,
 populations and languages): there a High grade needs direct or general evidence, and indirect evidence caps the grade at Moderate.
@@ -217,7 +219,7 @@ cut-off, prevalence or reference value; a cell that cannot show them is Moderate
 with their intervals and sample sizes, are in the findings on each cell. A record-level deployment context caveat, where present, states once anything that cuts across every
 property (for example a clinical-origin instrument deployed in a workplace) and is shown at the top of the evidence section.</p>
 
-<h2>Relations between records</h2>
+<h2 id="relations-between-records">Relations between records</h2>
 <p>Where a published study links two records, the link is recorded as data and shown on both record pages: an item to its
 parent set, a single item or short form to the full instrument it was derived from, a single item to a multi-item instrument
 it has been shown to screen for (with reported sensitivity and specificity against the longer instrument's threshold), a
@@ -226,12 +228,12 @@ and a composite survey to an instrument it fields verbatim. Every relation cites
 is a fact about the literature, never a recommendation: the registry does not say which form an implementer should use, and
 it never states a threshold for action. The single-item measures are gathered on <a href="single-items.html">their own page</a>.</p>
 
-<h2>Evidence-form provenance</h2>
-<p>Every grade names what the evidence was earned on: <b>canonical</b> (the fielded instrument, as versioned),
-<b>derivative</b> (a named reworded or short form), <b>parent</b> (a longer parent form), or <b>mixed</b>. Borrowed evidence
+<h2 id="evidence-form-provenance">Evidence-form provenance</h2>
+<p>Every grade names what the evidence was earned on: <b id="term-canonical">canonical</b> (the fielded instrument, as versioned),
+<b id="term-derivative">derivative</b> (a named reworded or short form), <b id="term-parent">parent</b> (a longer parent form), or <b id="term-mixed">mixed</b>. Borrowed evidence
 can no longer be silently read as evidence for the fielded instrument.</p>
 
-<h2>Criterion validity is two properties, never one</h2>
+<h2 id="criterion-validity-is-two-properties-never-one">Criterion validity is two properties, never one</h2>
 <p>Validity against a diagnostic or health reference standard and validity against organisational outcomes (absence,
 turnover, performance) diverge so sharply across this registry that a merged grade actively misleads, in exactly the
 direction that harms a workplace reader. They are graded separately everywhere, by schema rule.</p>
@@ -255,35 +257,35 @@ evidence was earned in named populations and settings, which every finding state
 registry publishes no ordering of instruments on this or any other property. It says nothing about whether measuring
 something changes it: evidence about interventions is a different literature, and this registry does not cover it.</p>
 
-<h2>Test-retest is structured, not prose</h2>
+<h2 id="test-retest-is-structured-not-prose">Test-retest is structured, not prose</h2>
 <p>Retest findings are recorded as structured entries (coefficient, coefficient type, interval, sample, population), so
 bundled ICCs and internal-consistency contamination cannot pass as stability evidence. In the current set of 27 instruments, test-retest reliability has 0 High grades and 11 Absent cells.</p>
 
-<h2>Licence currency</h2>
+<h2 id="licence-currency">Licence currency</h2>
 <p>Licence status is verified against the steward's current distribution terms, with the verification date shown on every
 record. Founding papers and review literature are never acceptable licence sources; that rule was learned publicly
 (correction C-0001) and is now schema law. Where a steward's terms could not yet be verified, the record says so plainly
 and displays no settled status.</p>
 
-<h2>Licence classes</h2>
+<h2 id="licence-classes">Licence classes</h2>
 <p>Each record carries a licence class for one audience, an employer or a vendor acting for one:
 <b>open</b>: An open licence that permits commercial and non-commercial use without permission or fee (Open Government Licence, CC BY, Apache and equivalents); <b>free-no-permission</b>: The steward states the instrument is free to use and requires no permission, but publishes no formal open licence; <b>free-non-commercial</b>: Free for research or non-commercial use; employer or vendor deployment needs the steward's permission, and the steward sets the terms; <b>free-with-registration</b>: Free for the registry's audience but only after registration or application with the steward; <b>fee-bearing</b>: A paid licence is required for the registry's audience (employer or vendor workplace use), whatever the terms for other users; <b>no-formal-licence</b>: No steward and no instrument-level licence exist (typically a generic single item published in a journal article); <b>unverified</b>: The steward's current terms could not be read at the last verification; no class is asserted. The registry records the class, the steward's
 source page and an archived copy of it, never a price.</p>
 
-<h2>The corrections policy, errata and right of reply</h2>
+<h2 id="the-corrections-policy-errata-and-right-of-reply">The corrections policy, errata and right of reply</h2>
 <p>Disputed or wrong statements in published records are checked and fixed publicly: every correction carries the old
 value, the new value, and the source that settled it, on the <a href="corrections.html">corrections page</a>. A registry
 that corrected itself silently would be indistinguishable from one that was never wrong; the log is the difference.
 An instrument's steward, developer or copyright holder has a right of reply: a written response is published beside the
 record, dated and unedited, with the registry's reply.</p>
 
-<h2>What the automation does and does not do</h2>
+<h2 id="what-the-automation-does-and-does-not-do">What the automation does and does not do</h2>
 <p>AI systems assist the rater with retrieval, screening, extraction and drafting, and run the monthly sweeps. They do not
 assign grades, statuses, evidence forms or indirectness flags, and nothing they produce reaches the dataset except through
 a change a human reviews and merges. What the automation may do, and where it has failed, is on the
 <a href="../automation.html">automation page</a>.</p>
 
-<h2>What this registry is not</h2>
+<h2 id="what-this-registry-is-not">What this registry is not</h2>
 <p>It is not part of the normative OWHS specification, it does not recommend instruments, it does not advise what to
 measure, and it never reproduces instrument item text. It grades evidence about instruments, never evidence about
 interventions. It describes the published evidence so that whoever chooses can choose with their eyes open. How an

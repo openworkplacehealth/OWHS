@@ -7,6 +7,14 @@
   <updated>2026-12-18T00:00:00Z</updated>
   <author><name>Open Workplace Health Standard</name></author>
   <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-registry-new-record-page-layout</id>
+    <title>Registry Page generator (v0.9.0 unchanged): New page layout for every record.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;New page layout for every record.&lt;/strong&gt; The record pages have a new layout. No grade, citation or record data changed.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-registry-record-pages-notes-and-grade-meaning</id>
     <title>Registry Page generator (v0.9.0 unchanged): Record pages: working notes removed, grade meaning added.</title>
     <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>

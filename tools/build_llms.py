@@ -212,7 +212,7 @@ def self_test():
     t("no placeholder survives", "{{" not in idx)
     t("every record has an entry in the index", all(f"/instrument-registry/{r['instrument_id']}.html :" in idx for r in d["records"]))
     t("the index keeps the status statement", "All grades were assigned by one rater employed by the steward" in idx)
-    t("the full file carries the single-rater statement for every record", full.count("Every grade in this registry was assigned by one rater") >= len([r for r in d["records"]]) - 4)
+    t("the full file carries the single-rater statement for every record", full.count("Graded by one person, with AI used for searching, drafting and checking.") >= len([r for r in d["records"]]) - 4)
     withheld = [i for i in q["items"] if not (i.get("render") and i.get("wording"))]
     t("wording of an item the bank does not render never appears", all(i.get("wording") is None or i["wording"] not in full for i in withheld if i.get("wording")),
       "a withheld item's wording is present")

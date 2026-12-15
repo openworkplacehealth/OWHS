@@ -140,6 +140,7 @@ footer.owhs p{max-width:800px}
 .banklink{background:var(--accent-soft);border-radius:6px;padding:10px 14px;font-size:14px;max-width:780px;margin:12px 0}
 @media (max-width:640px){ body{font-size:15.5px} .wrap{padding:0 16px 24px} }
 </style>
+<script src="/assets/evidence.js" defer></script>
 <!-- theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -157,6 +158,7 @@ footer.owhs p{max-width:800px}
 
 <h1>Downloads</h1>
 <p class="lede">The registry is published as a canonical JSON dataset, a grade-matrix CSV, and a printable PDF.</p>
+<nav class="toc onpage" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#previous-versions">Previous versions</a></li><li><a href="#how-to-cite">How to cite</a></li><li><a href="#licensing">Licensing</a></li></ol></nav>
 <ul>
 <li><a href="instrument-evidence-base-v0.9.0.json">instrument-evidence-base-v0.9.0.json</a>: the canonical dataset
 (31 records at schema v0.7: full findings, grades with evidence state, rubric version and review flags, provenance, licence classes with archived steward pages, citations, corrections, errata, right of reply).</li>
@@ -168,15 +170,15 @@ grade matrix, generated from the dataset at each build, with the criterion split
 </ul>
 <p>Relations between records (item-of, short-form-of, screens-for, corresponds-with, embeds) are in the dataset as <code>relations</code> on each
 record, forward only, each with the study it rests on; the <a href="single-items.html">single-item measures page</a> renders them.</p>
-<h2>Previous versions</h2>
+<h2 id="previous-versions">Previous versions</h2>
 <p>Earlier dataset files stay at their URLs so that citations resolve: <a href="instrument-evidence-base-v0.8.0.json">instrument-evidence-base-v0.8.0.json</a>, <a href="instrument-evidence-base-v0.7.0.json">instrument-evidence-base-v0.7.0.json</a>, <a href="instrument-evidence-base-v0.6.0.json">instrument-evidence-base-v0.6.0.json</a>, <a href="instrument-evidence-base-v0.5.0.json">instrument-evidence-base-v0.5.0.json</a>, <a href="instrument-evidence-base-v0.4.0.json">instrument-evidence-base-v0.4.0.json</a>, <a href="instrument-evidence-base-v0.3.0.json">instrument-evidence-base-v0.3.0.json</a>, <a href="instrument-evidence-base-v0.2.json">instrument-evidence-base-v0.2.json</a>, <a href="instrument-evidence-base-v0.2.2.json">instrument-evidence-base-v0.2.2.json</a>, <a href="instrument-evidence-base-v0.2.1.json">instrument-evidence-base-v0.2.1.json</a>, <a href="instrument-evidence-base-v0.1.json">instrument-evidence-base-v0.1.json</a>.
 What changed between versions is on the <a href="corrections.html">corrections page</a> under dataset changes.</p>
-<h2>How to cite</h2>
+<h2 id="how-to-cite">How to cite</h2>
 <div class="callout">Open Workplace Health Standard, Instrument Registry, dataset v0.9.0 (2026-09-03).
 Available at openworkplacehealth.org. Grades are editorial assessments of published evidence for a working-adult
 audience; see the methodology page for the grading conventions.</div>
 <p>Fuller citation text for the registry, the specification and the question bank, with BibTeX, is on the <a href="../cite.html">how to cite page</a>.</p>
-<h2>Licensing</h2>
+<h2 id="licensing">Licensing</h2>
 <p>Registry text is licensed <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the dataset structure is
 licensed <a target="_blank" rel="noopener" href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Instrument item text is never reproduced in
 this registry; each instrument's own licence status is recorded on its page, verified against the steward's current terms
