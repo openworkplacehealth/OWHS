@@ -65,6 +65,8 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: auto;
 }
+/* A long bare address in running text wraps instead of pushing the page sideways (the spec's references list). */
+main p, main li, main dd { overflow-wrap: break-word; }
 h1, h2, h3, h4, h5 { font-family: var(--font-display); color: var(--ink); text-wrap: balance; }
 h1 { font-size: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem); font-weight: 800; line-height: 1.02; letter-spacing: -0.03em; }
 h2 { font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
@@ -265,6 +267,8 @@ th, td { border: 0; border-bottom: 2px solid var(--wash); padding: 10px 12px; te
 th { font-family: var(--font-display); font-weight: 700; color: var(--ink); background: transparent; border-bottom: var(--edge); }
 table th:first-child, table td:first-child { padding-left: 0; }
 td:first-child { font-family: inherit; color: var(--ink); }
+/* Between phone and desktop, a bare table of six or more columns scrolls in its own box, as every bare table already does on phones. */
+@media (max-width: 1000px) { table:not(.matrix):has(th:nth-child(6)) { display: block; max-width: 100%; overflow-x: auto; } }
 .tblwrap, .trwrap, .matrixwrap { background: var(--paper); border: var(--edge); border-radius: var(--r-m); overflow-x: auto; padding: 4px 16px 8px; max-width: 100%; }
 .tblwrap table th:first-child, .tblwrap table td:first-child, .trwrap table th:first-child, .trwrap table td:first-child { padding-left: 0; }
 
