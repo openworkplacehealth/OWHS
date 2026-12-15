@@ -59,8 +59,8 @@ FROZEN_PHRASE = f"frozen {FROZEN}" if FROZEN.startswith("from") else f"frozen si
 # Purpose statement. Rendered on the index, the how-to-read page and the README.
 PURPOSE = ("<b>The instrument registry is the open synthesis of the published evidence on instruments used to measure "
            "workplace health and wellbeing.</b> For every instrument it records what it measures, how well, in which populations "
-           "and languages, and on what licence terms, drawn from the literature and existing systematic reviews, every claim cited, "
-           "every grade conservative. It is maintained, machine-readable and free to use, so that nobody choosing, building, "
+           "and languages, and on what licence terms, drawn from the literature and existing systematic reviews, every claim cited. "
+           "It is maintained, machine-readable and free to use, so that nobody choosing, building, "
            "licensing or reviewing a workplace measure has to reassemble the field's evidence themselves.")
 SYNTHESIS_EDGE = ("<b>Synthesis, not systematic review.</b> A synthesis here means reading across the published studies and reviews "
                   "and stating what they show, including where they disagree. The registry does not run its own meta-analyses and its "
@@ -134,7 +134,7 @@ def neutral_voice(t):
     word so author initials ('Schonfeld I.'), 'Part I:', 'I-squared' and
     title-case quotes ('How Am I Doing?') are never touched.
     """
-    t = re.sub(r"([.;:] )I (?=[a-z])", r"\1The maintainers ", t)
+    t = re.sub(r"([.:] )I (?=[a-z])", r"\1The maintainers ", t)   # after a semicolon or comma the rule below gives lower case
     t = re.sub(r"^I (?=[a-z])", "The maintainers ", t)
     t = re.sub(r"\bI (?=[a-z])", "the maintainers ", t)
     t = t.replace("the maintainers was ", "the maintainers were ")
@@ -174,7 +174,7 @@ def grade_chip(prop):
     if prop.get("evidence_state") == "not_assessed" or g is None:
         return '<span class="grade g-unassessed">Not yet assessed</span>'
     label = {"Not-applicable": "Not applicable (category difference)",
-             "Absent": "Absent (" + ABSENCE_SHORT.get(prop.get("absence_type"), "searched; none found in the sweep to date") + ")"}.get(g, g)
+             "Absent": "Absent (" + ABSENCE_SHORT.get(prop.get("absence_type"), "none found in a web search that was not systematic") + ")"}.get(g, g)
     return f'<span class="grade {cls}">{esc(label)}</span>'
 
 def status_chip(st):
@@ -187,9 +187,9 @@ def ef_chip(ef):
 
 # Absence types (schema 0.6 R4, unchanged at 0.7): every Absent or Not-applicable cell says why nothing is graded. Two values from 0.6:
 # evidence that exists only in other populations is graded indirect, never recorded as Absent.
-ABSENCE_SHORT = {"population-general": "searched; none found in the sweep to date",
+ABSENCE_SHORT = {"population-general": "none found in a web search that was not systematic",
                  "category-error": "the property does not apply to this construct"}
-ABSENCE_LONG = {"population-general": "Absent: searched for, none found in the sweep to date, a finding about the literature",
+ABSENCE_LONG = {"population-general": "Absent: none found in a web search that was not systematic",
                 "category-error": "Absent: the property does not apply to this construct"}
 
 def ind_head(ind):
@@ -386,6 +386,16 @@ def page(title, body, desc="", here=""):
 </body></html>
 """
 
+def drafting_cleanup(text):
+    """Presentation-level removal of research-log references from licence and findings prose on record pages. The rule
+    numbers point at research prompts that are not published, so the pages drop them; the dataset stays verbatim."""
+    t = str(text)
+    t = re.sub(r"Per schema rule 7, (\w)", lambda m: m.group(1).upper(), t)
+    t = t.replace(" under rule 7", "")
+    t = t.replace(" (schema v0.2 rule 4)", "")
+    t = t.replace(" from the founder's session", "")
+    return t
+
 def licence_display(text):
     """Presentation-level cleanup of licence prose for public pages.
 
@@ -395,7 +405,7 @@ def licence_display(text):
     neutral registry voice and drops the inline history (the corrections and
     verifications log is the public home for history).
     """
-    t = str(text)
+    t = drafting_cleanup(text)
     t = re.sub(r"\s*\[Previously:.*?\]", "", t, flags=re.S)
     t = t.replace("I was unable to reach a primary steward licence page this session.",
                   "a primary steward licence page could not be reached at the last verification attempt.")
@@ -427,7 +437,7 @@ def licence_block(rec):
     ident = rec["identity"]
     lic = licence_display(ident.get("licence_status", ""))
     date = ident.get("licence_verified_date")
-    src = ident.get("licence_source", "")
+    src = drafting_cleanup(ident.get("licence_source", ""))
     unverified = str(lic).lower().startswith(("not verified", "not yet verified", "not yet confirmed")) or ident.get("licence_class") == "unverified"
     if unverified:
         # the bold label already states the position; drop a duplicate leading sentence
@@ -481,7 +491,7 @@ def prop_block(rec, key, label):
     else:
         f = p.get("findings")
         if isinstance(f, str) and f:
-            body += f'<p class="findings">{md(f)}</p>'
+            body += f'<p class="findings">{md(drafting_cleanup(f))}</p>'
         if p.get("summary"):
             body += f'<p class="findings">{md(p["summary"])}</p>'
     if p.get("subgrades"):
@@ -575,6 +585,11 @@ def freeze_banner():
             f'who are not employees of the steward have joined. Until then, automated sweeps add citations and flag cells for review; corrections of fact '
             f'are made in public; no grade changes. <a href="how-to-read.html#raters">Why, and how to volunteer</a>.</div>')
 
+# What a grade means, shown under the grade chips on every record: the rubric's own definition (section 2), in plain words.
+GRADE_MEANING = ("A grade says how much confidence the published evidence gives that the property holds for working adults. "
+                 "It does not describe the size of the result. A measure can show strong figures and still be graded Low when "
+                 "the studies are few or were not done with people at work.")
+
 def verdict_box(rec):
     """Plain-English summary generated from the record's own grades and licence class. No hand prose."""
     ident = rec["identity"]
@@ -602,10 +617,10 @@ def verdict_box(rec):
     if high: parts.append(f'The published evidence is strongest for {join_list(high)}')
     if mod: parts.append(('moderate' if high else 'The published evidence is moderate') + f' for {join_list(mod)}')
     if low or vlow:
-        parts.append(('weak' if (high or mod) else 'The published evidence is weak') + f' for {join_list(low + vlow)}')
+        parts.append(('thin' if (high or mod) else 'The published evidence is thin') + f' for {join_list(low + vlow)}')
     p2 = "; ".join(parts) + "." if parts else "No property of this record has yet been graded on located evidence."
     if absent_pg:
-        p2 += f' No published evidence was located for {join_list(absent_pg)}: the registry searched and found none in the sweep to date, so if you need {"that property" if len(absent_pg) == 1 else "those properties"} evidenced, this instrument does not yet carry {"it" if len(absent_pg) == 1 else "them"}.'
+        p2 += f' No published evidence was located for {join_list(absent_pg)}: none was found in a web search that was not systematic, so if you need {"that property" if len(absent_pg) == 1 else "those properties"} evidenced, this instrument does not yet carry {"it" if len(absent_pg) == 1 else "them"}.'
     if absent_ce:
         p2 += f' {join_list(absent_ce)[0].upper() + join_list(absent_ce)[1:]} {"does" if len(absent_ce) == 1 else "do"} not apply to this construct: no reference standard exists for it, so nothing is graded and nothing is missing.'
     if contested:
@@ -628,6 +643,7 @@ def verdict_box(rec):
     if cls:
         chips += f'<span class="chip c-lic">Licence: {esc(cls)}</span>'
     return (f'<div class="verdict"><h2>In plain English</h2>{p0}<p>{p1}</p><p>{p2}</p><div class="facts">{chips}</div>'
+            f'<p class="caveat-line">{GRADE_MEANING}</p>'
             '<p class="caveat-line">Grades summarise the published evidence for this instrument on its own terms; they are not comparable '
             'across instruments, and this page makes no recommendation. Whether an instrument fits your workforce is a judgement this '
             'registry informs but cannot make. Full evidence, with citations, below. This summary is generated from the record\'s data, '
@@ -741,8 +757,7 @@ def record_page(rec):
                 txt += f' <a href="{esc(link)}">{esc(link)}</a>'
             lis += f"<li>{txt}</li>"
         body.append(f'<h2>References ({len(cits)})</h2><ol class="refs">{lis}</ol>')
-    if rec.get("record_notes"):
-        body.append(f'<h2>Record notes</h2><p class="findings">{md(rec["record_notes"])}</p>')
+    # record_notes are drafting notes from the research passes; they stay in the dataset download and are not rendered here.
     body.append(related_block(rec))
     (SITE / f"{rid}.html").write_text(
         page(sd.record_title(rec), "\n".join(body), sd.record_description(rec, on_watchlist=_on_watchlist(rec))),
@@ -780,7 +795,7 @@ wellbeing measures. A grade describes the published evidence for a property, nev
 instrument for a general employee survey.</p>
 <p class="legend"><b>Reading the cells.</b> Grades run High / Moderate / Low / Very low, assigned under
 <a href="rubric.html">rubric v{esc(D.get("rubric", {}).get("version", ""))}</a>.
-<b>Absent</b> means the property was searched for and no published evidence was found in the sweep to date: a finding about the literature, not a blank.
+<b>Absent</b> means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed.
 <b>not assessed</b> (hatched) would mean the registry has not yet searched: a gap in our work, not a finding; no cell is in that state in this version.
 <b>n/a</b> means the property is a category error for that instrument type (for example internal consistency of a single
 item): a category difference, never a gap. Suffix <b>*</b> marks a contested evidence base; <b>~</b> marks a thin one;
@@ -833,7 +848,65 @@ cross-link. Corrections to any published record are logged publicly on the
         f"Graded psychometric evidence and the recorded employer or vendor licence position for {len(GRADED)} instruments used to measure workplace health and wellbeing, with provenance, citations and a public corrections log.",
         here="index"), encoding="utf-8")
 
+# Render-time wording corrections. The v0.9.0 dataset is a published release and stays verbatim (the JSON download is
+# byte-identical to it); these change only how its text reads on the pages. Every pass described in the dataset was a
+# review pass carried out by an AI system, Claude Science, with the one human rater deciding what to change; none was
+# independent or external (RUBRIC-v1.6.md, "On the word check").
+# Each replacement must find its text, so a change to the dataset's wording refuses the build rather than rendering it uncorrected.
+RATER_NOTE_WORDING = [("the second independent check", "the second review pass"), ("the third independent check", "the third review pass"),
+                      ("the fourth independent check", "the fourth review pass"), ("the fifth independent check", "the fifth review pass"),
+                      ("the independent check", "the first review pass")]
+DATASET_CHANGELOG_WORDING = [("external-review reconciliation", "review-pass reconciliation"),
+                            (" per schema rule 7", ""), (" per schema v0.2 rule 4", "")]
+VERIFICATION_WORDING = [("performed at ingest by the maintaining thread", "performed at ingest by the maintainers")]
+REVIEWER_NOTE = ("The reviewer named in C-0005 to C-0009 was an AI system, Claude Science, run by the project in September 2026. "
+                 "It checked the dataset against the grading rules. It read no cited papers in the first check and only abstracts in "
+                 "the other four. The project's one human rater decided what to change. No person outside the project has reviewed the grades.")
+
+def reworded(text, pairs, what):
+    t = str(text)
+    for old, new in pairs:
+        if t.count(old) != 1:
+            raise SystemExit(f"{what}: {old!r} not found exactly once; the render-time wording no longer matches the dataset and must be re-reviewed")
+        t = t.replace(old, new)
+    return t
+
+def rater_note_display(note):
+    """The dataset's rater_disclosure.note, with the five review passes called review passes, not independent checks."""
+    t = reworded(note, RATER_NOTE_WORDING, "rater_disclosure.note")
+    last = "is listed in the correction's note."   # the sentence listing the passes ends the note's account of C-0009
+    if not t.rstrip().endswith(last):
+        raise SystemExit("rater_disclosure.note no longer ends with the C-0009 sentence; the added sentence must be re-placed")
+    return t.rstrip() + " Those passes were carried out by an AI system, Claude Science, and not by a second person."
+
+LICENCE_CLASS_WORDING = [("requires the steward's permission and may be charged", "needs the steward's permission, and the steward sets the terms")]
+
+def licence_class_display(text):
+    """A licence class definition from the dataset; the free-non-commercial class no longer says 'may be charged'."""
+    t = str(text)
+    for old, new in LICENCE_CLASS_WORDING:
+        t = t.replace(old, new)
+    return t
+
+def verification_note(v):
+    """A verification note, with the research-log name for the maintainers replaced; each phrase must sit in exactly one note."""
+    notes = [x.get("note", "") for x in D.get("verifications", [])]
+    for old, _ in VERIFICATION_WORDING:
+        if sum(n.count(old) for n in notes) != 1:
+            raise SystemExit(f"verifications: {old!r} not found exactly once; the render-time wording must be re-reviewed")
+    t = v.get("note", "")
+    for old, new in VERIFICATION_WORDING:
+        t = t.replace(old, new)
+    return t
+
+def source_display(source):
+    """A correction or verification source, with each unpublished review file marked as such."""
+    return "; ".join(s + " (not published)" if s.startswith("external-review/") else s for s in str(source).split("; "))
+
 def build_how():
+    for old, _ in LICENCE_CLASS_WORDING:
+        if sum(v.count(old) for v in LIC_CLASSES.values()) != 1:
+            raise SystemExit(f"licence_classes: {old!r} not found exactly once; the render-time wording must be re-reviewed")
     body = f"""
 <h1>How to read this registry</h1>
 <p class="lede">Every convention in the registry exists to stop a reader over-trusting a number. This page is the method.</p>
@@ -843,7 +916,7 @@ def build_how():
 <h2>The grade scale</h2>
 <p>Each property carries one of <span class="grade g-high">High</span> <span class="grade g-mod">Moderate</span>
 <span class="grade g-low">Low</span> <span class="grade g-vlow">Very low</span>, or one of two non-grades:
-<span class="grade g-absent">Absent</span>, meaning no published evidence was located, which is reported as a finding about
+<span class="grade g-absent">Absent</span>, meaning none was found in a web search that was not systematic, which is reported as a finding about
 the literature; and <span class="grade g-na">Not applicable</span>, meaning the property is a category error for the
 instrument's type (a single item has no internal consistency to report). The two non-grades are deliberately distinct:
 absence is information, not-applicable is taxonomy, and a registry that lets them blur misleads exactly the reader it
@@ -854,14 +927,14 @@ recorded as Absent: it is graded and flagged indirect. Ungraded cells carry no i
 
 <h2>Evidence states: what the registry did, not what the literature says</h2>
 <p>Every cell also records the registry's own work on it. <b>assessed</b>: searched and graded. <b>assessed_absent</b>: searched,
-nothing found in the sweep to date, published as a finding with the search basis. <b>not_assessed</b>: not yet searched, which
+and graded Absent. Absent means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed. <b>not_assessed</b>: not yet searched, which
 says nothing about the literature; new instruments enter the watchlist in this state until a rater grades them. <b>not_applicable</b>:
 category error. Each cell also carries the rubric version it was graded under, the date its literature was last searched, the
 date a human last confirmed the grade, and a review-due flag set whenever a sweep adds a citation after that confirmation.
 The full method is the <a href="rubric.html">grading rubric</a>.</p>
 
 <h2 id="raters">Who graded this, and the freeze</h2>
-<p>{esc(RATER.get("note", ""))} Unfreeze condition: {esc(RATER.get("unfreeze_condition", ""))} The registry is looking for those raters:
+<p>{esc(rater_note_display(RATER.get("note", "")))} Unfreeze condition: {esc(RATER.get("unfreeze_condition", ""))} The registry is looking for those raters:
 psychometricians or measurement researchers with no financial interest in the instruments they would grade (instrument authors
 are welcome as reviewers of their own records, never as raters of them). Write to hello@openworkplacehealth.org.</p>
 
@@ -947,7 +1020,7 @@ and displays no settled status.</p>
 
 <h2>Licence classes</h2>
 <p>Each record carries a licence class for one audience, an employer or a vendor acting for one:
-{"; ".join(f"<b>{esc(k)}</b>: {esc(v)}" for k, v in LIC_CLASSES.items())}. The registry records the class, the steward's
+{"; ".join(f"<b>{esc(k)}</b>: {esc(licence_class_display(v).rstrip('.'))}" for k, v in LIC_CLASSES.items())}. The registry records the class, the steward's
 source page and an archived copy of it, never a price.</p>
 
 <h2>The corrections policy, errata and right of reply</h2>
@@ -1097,6 +1170,8 @@ process, by a human.</p>
 
 def build_admission():
     text = ADMISSION_MD.read_text(encoding="utf-8")
+    # The reviewer was an AI system. The dated source stays as published; the page says who it was.
+    text = reworded(text, [("drafted with external review", "drafted with a review by an AI system, Claude Science")], "ADMISSION source")
     text = re.sub(r"^# .*\n", "", text, count=1)          # page supplies the h1
     text = re.sub(r"\n---\n\n\*Maintained under.*$", "\n", text, flags=re.S)   # page footer carries this
     text = text.replace("set out in the grading rubric.", "set out in the [grading rubric](rubric.html).")
@@ -1145,18 +1220,25 @@ def build_corrections():
 <p class="findings">{md(c.get("description", ""))}</p>
 <p class="findings"><b>Was:</b> {md(c.get("old_value", ""))}</p>
 <p class="findings"><b>Now:</b> {md(c.get("new_value", ""))}</p>
-{f'<p class="meta">Source: {md(c.get("source",""))}</p>' if c.get("source") else ""}
+{f'<p class="meta">Source: {md(source_display(c.get("source","")))}</p>' if c.get("source") else ""}
 </div>""")
     ver = []
     for v in D.get("verifications", []):
         ver.append(f"""<div class="prop">
 <h3>{esc(v.get("id"))} &middot; <a href="{esc(v.get("record"))}.html">{esc(BY_ID.get(v.get("record"), {}).get("display_name", v.get("record")))}</a> <span class="meta">{esc(v.get("date",""))}</span></h3>
-<p class="findings">{md(v.get("note", ""))} Field: <code style="font-family:var(--mono);font-size:12px">{esc(v.get("field",""))}</code></p>
-{f'<p class="meta">Source: {md(v.get("source",""))}</p>' if v.get("source") else ""}
+<p class="findings">{md(verification_note(v))} Field: <code style="font-family:var(--mono);font-size:12px">{esc(v.get("field",""))}</code></p>
+{f'<p class="meta">Source: {md(source_display(v.get("source","")))}</p>' if v.get("source") else ""}
 </div>""")
     chg = []
+    changes = [c.get("change", "") for c in D.get("changelog", [])]
+    for old, _ in DATASET_CHANGELOG_WORDING:   # each phrase sits in exactly one entry of the dataset changelog
+        if sum(t.count(old) for t in changes) != 1:
+            raise SystemExit(f"dataset changelog: {old!r} not found exactly once; the render-time wording no longer matches the dataset and must be re-reviewed")
     for c in reversed(D.get("changelog", [])):
-        chg.append(f'<div class="prop"><div class="prophead"><h3>Dataset {esc(c.get("version"))}</h3><span class="meta">{timed(esc(c.get("date")))}</span></div><p class="findings">{md(c.get("change",""))}</p></div>')
+        change = c.get("change", "")
+        for old, new in DATASET_CHANGELOG_WORDING:
+            change = change.replace(old, new)
+        chg.append(f'<div class="prop"><div class="prophead"><h3>Dataset {esc(c.get("version"))}</h3><span class="meta">{timed(esc(c.get("date")))}</span></div><p class="findings">{md(change)}</p></div>')
     errata = D.get("errata") or []
     err = "".join(f'<div class="prop"><div class="prophead"><h3>{esc(e.get("id"))}</h3><span class="meta">{timed(esc(e.get("date","")))}</span></div><p class="findings">{md(e.get("description",""))}</p></div>' for e in errata) \
           or '<p class="findings">No errata have been published for this dataset version. An erratum is a statement of an error in a published version that could have misled a reader, filed here on discovery and linked from the correction that fixes it.</p>'
@@ -1171,6 +1253,7 @@ that settled it. This page is trust infrastructure: the registry expects to be w
 public, newest first.</p>
 <div class="callout"><b>To submit a correction:</b> <a href="https://github.com/openworkplacehealth/OWHS/issues/new?template=4-registry-correction.yml">open a registry correction issue</a> or <a href="mailto:hello@openworkplacehealth.org">email hello@openworkplacehealth.org</a>. Identify the record, field, evidence and any financial or professional interest. Corrections of factual error take priority over other registry work. Grades and statuses remain frozen under the <a href="how-to-read.html#raters">published review policy</a>. Reporting a problem does not itself change a published grade, status or licence class.</div>
 <h2 id="corrections">Corrections</h2>
+<p class="findings">{REVIEWER_NOTE}</p>
 {''.join(entries)}
 <h2 id="errata">Errata</h2>
 {err}
@@ -1234,7 +1317,7 @@ def build_pdf():
                             title="OWHS Instrument Registry")
     story = [Paragraph("OWHS Instrument Registry", h1),
              Paragraph(f"Dataset v{D['version']}, reviewed {REVIEW_DATE}. A resource maintained under the Open Workplace Health "
-                       "Standard, distinct from the normative specification. Absent = searched, none found in the sweep to date (a finding); "
+                       "Standard, distinct from the normative specification. Absent = none found in a web search that was not systematic; "
                        "n/a = category difference for the instrument type. * contested, ~ thin. Grades assigned by a single "
                        f"rater employed by the steward under rubric v{D.get('rubric', {}).get('version', '')}; {FROZEN_PHRASE} "
                        "until independent raters join.", small),

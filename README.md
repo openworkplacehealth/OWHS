@@ -7,7 +7,7 @@ An open data standard for workplace health: sickness absence, return to work, oc
 > "Currently, sickness absence is tracked inconsistently, and return-to-work outcomes are rarely measured."
 > UK Government, Keep Britain Working programme, announcing the Workplace Health Intelligence Unit, July 2026
 
-OWHS is an independent, open proposal for what standardised workplace-health data should look like at the level of an employer's records: anchored to the definitions the UK already trusts (ONS, HSE Management Standards, the statutory fit note, SSP), implementable by the smallest employer, and versioned so that when official definitions arrive they slot in rather than start over.
+OWHS is an open proposal for what standardised workplace-health data should look like at the level of an employer's records: anchored to the definitions the UK already trusts (ONS, HSE Management Standards, the statutory fit note, SSP), implementable by the smallest employer, and versioned so that when official definitions arrive they slot in rather than start over.
 
 ## What's here
 
@@ -51,7 +51,7 @@ Specification text and documentation: **CC-BY 4.0**. Schemas, code lists, exampl
 
 ## The instrument registry, and its current limit
 
-The instrument registry is the open synthesis of the published evidence on instruments used to measure workplace health and wellbeing. For every instrument it records what it measures, how well, in which populations and languages, and on what licence terms, drawn from the literature and existing systematic reviews, every claim cited, every grade conservative. It is maintained, machine-readable and free to use, so that nobody choosing, building, licensing or reviewing a workplace measure has to reassemble the field's evidence themselves.
+The instrument registry is the open synthesis of the published evidence on instruments used to measure workplace health and wellbeing. For every instrument it records what it measures, how well, in which populations and languages, and on what licence terms, drawn from the literature and existing systematic reviews, every claim cited. It is maintained, machine-readable and free to use, so that nobody choosing, building, licensing or reviewing a workplace measure has to reassemble the field's evidence themselves.
 
 It grades 27 instruments, stage one of the field, across eight psychometric evidence properties in the matrix, with a ninth (populations, languages and norms) on each record, licence class verified against archived steward pages, and single-item measures linked in the data to the multi-item instruments they have been validated against. All grades were assigned by one rater employed by the steward, under the rules published as rubric v1.6 (`site/instrument-registry/RUBRIC-v1.6.md`; indirectness is defined by population type, never by country; a High grade needs two cited studies with a sample size and a statistic of the property graded). Grades and statuses are frozen from first publication until two named psychometric raters who are not steward employees have joined. AI assists retrieval, screening, extraction and drafting; it never assigns a grade, and nothing it produces reaches the dataset except through a pull request a human merges.
 
