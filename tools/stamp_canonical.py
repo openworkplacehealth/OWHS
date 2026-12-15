@@ -29,7 +29,7 @@ FOOT_COLUMNS = [
                                   ("/codelists/", "Code lists"), ("/check/", "Check a file")]),
     ("evidence", "The evidence", [("/instrument-registry/", "Evidence library"), ("/question-bank/", "Question bank"), ("/methods.html", "How we grade"),
                                   ("/science.html", "How to read the evidence")]),
-    ("project", "The project", [("/governance.html", "Governance"), ("/governance.html#maintainers", "Who maintains this"), ("/review.html", "Open review"), ("/status.html", "Is it maintained?"),
+    ("project", "The project", [("/changelog.html", "What's new"), ("/why.html", "The case for a standard"), ("/governance.html", "Governance"), ("/governance.html#maintainers", "Who maintains this"), ("/review.html", "Open review"), ("/status.html", "Is it maintained?"),
                                 ("/cite.html", "How to cite"), ("/status.html#follow", "Follow"), ("/feed.xml", "Feed"), ("/legal.html", "Legal"),
                                 ("/privacy.html", "Privacy")]),
 ]
@@ -38,6 +38,7 @@ FOOT_NAV = '<div class="site-foot-cols">' + "".join(
     + "".join(f'<li><a href="{href}">{text}</a></li>' for href, text in links) + '</ul></nav>'
     for key, label, links in FOOT_COLUMNS) + '</div>'
 MARK = ('<!-- mark --><div class="site-foot">' + FOOT_NAV +
+        '<p class="tm site-foot-contact">Contact: <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a></p>'
         '<p class="tm">OWHS\u00ae is a registered trade mark of '
         'All Toogether Ltd (UK00004439888). For licences and third-party wording, see the <a href="/legal.html">legal page</a>.</p>'
         '<p class="tm">No cookies, no advertising, no marketing. '
@@ -90,11 +91,20 @@ def head_theme(t, rel):
             return t.replace(anchor, block + "\n" + anchor, 1)
     return t
 
-# The one managed header: the wordmark (never an <h1>, which tools/jsonld.py reads) and five links, the current one marked. On a phone the
-# links fold behind a Menu button that /assets/menu.js shows and works; with scripts off the button stays hidden and the links simply show.
-NAV = [("/why.html", "What it is"), ("/using-owhs.html", "Use it"), ("/contribute.html", "Take part"), ("/changelog.html", "What's new"),
-       ("/search.html", "Search")]
+# The one managed header: the wordmark (never an <h1>, which tools/jsonld.py reads) and six links, the current one marked (a link that
+# ends in "/" is a section, current on every page under it). On narrow screens the links fold behind a Menu button that /assets/menu.js
+# shows and works; with scripts off the button stays hidden and the links simply show.
+NAV = [("/how-it-works.html", "What it is"), ("/standard.html", "The standard"), ("/instrument-registry/", "Evidence library"),
+       ("/question-bank/", "Question bank"), ("/contribute.html", "Take part"), ("/search.html", "Search")]
 ACTION = "/contribute.html"
+
+def nav_current(href, here):
+    """aria-current for a menu link: "page" on the page itself (a section's index page included), "true" elsewhere in its section."""
+    if href == here or (href.endswith("/") and here == href + "index.html"):
+        return "page"
+    if href.endswith("/") and here.startswith(href):
+        return "true"
+    return None
 LOGO = ('<svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false">'
         '<path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/>'
         '<path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>')
@@ -104,7 +114,8 @@ def header_block(rel):
     items = []
     for href, label in NAV:
         cls = ' class="site-nav-action"' if href == ACTION else ""
-        cur = ' aria-current="page"' if href == here else ""
+        state = nav_current(href, here)
+        cur = f' aria-current="{state}"' if state else ""
         items.append(f'<li><a{cls} href="{href}"{cur}>{label}</a></li>')
     return ('<!-- header --><header class="site-head"><div class="site-head-row">'
             f'<a class="site-mark" href="/"><span class="site-mark-word">{LOGO}OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a>'

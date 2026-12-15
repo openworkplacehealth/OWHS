@@ -19,8 +19,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_reference_pages as brp
 
 SITE_ROOT = Path(os.environ.get("OWHS_SITE_DIR", ROOT / "site"))
-NAV = [("why.html", "What it is"), ("using-owhs.html", "Use it"), ("contribute.html", "Take part"), ("changelog.html", "What's new"),
-       ("search.html", "Search")]
+NAV = [("how-it-works.html", "What it is"), ("standard.html", "The standard"), ("instrument-registry/", "Evidence library"),
+       ("question-bank/", "Question bank"), ("contribute.html", "Take part"), ("search.html", "Search")]
 
 EXTRA_CSS = """
 .job{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:12px 0;max-width:780px}

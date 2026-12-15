@@ -128,10 +128,10 @@ a.site-mark:hover { color: var(--ink); }
   color: var(--ink); text-decoration: none; overflow-wrap: normal; white-space: nowrap;
 }
 .site-nav a:hover { background: var(--wash); color: var(--ink); }
-.site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.site-nav a[aria-current="page"], .site-nav a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .site-nav a.site-nav-action { background: var(--action); color: var(--ink); border: var(--edge); border-radius: var(--r-s); padding: 7px 18px; margin: 0 6px; }
 .site-nav a.site-nav-action:hover { background: var(--action); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.site-nav a.site-nav-action[aria-current="page"] { text-decoration-color: var(--ink); }
+.site-nav a.site-nav-action[aria-current="page"], .site-nav a.site-nav-action[aria-current="true"] { text-decoration-color: var(--ink); }
 .site-menu-btn {
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 18px; margin: 0;
   border: var(--edge); border-radius: var(--r-s); background: var(--paper); color: var(--ink);
@@ -140,12 +140,15 @@ a.site-mark:hover { color: var(--ink); }
 .site-menu-btn:hover { background: var(--wash); color: var(--ink); border-color: var(--ink); }
 .site-menu-btn[hidden] { display: none; }
 
-@media (min-width: 900px) {
+/* The full name beside the wordmark needs room the six links also need, so it shows only on wide screens. */
+@media (min-width: 1240px) {
   .site-mark-full { display: block; }
+}
+@media (min-width: 1024px) {
   .site-head-row { flex-wrap: nowrap; }
   .site-menu-btn, .site-menu-btn:not([hidden]) { display: none; }
 }
-@media (max-width: 899.98px) {
+@media (max-width: 1023.98px) {
   :root { --head-h: 64px; }
   .site-mark-word { font-size: 1.5rem; }
   /* Scripts off: the links show under the wordmark, and the header scrolls away so it does not take the screen */
@@ -193,6 +196,8 @@ footer .mark .dot, .mark .dot { width: 14px; height: 14px; border-radius: 50%; b
 .site-foot-col li, footer .site-foot-col li { margin: 0; padding: 0; }
 .site-foot-col a { display: inline-block; padding: 5px 0; font-weight: 700; color: var(--ink); overflow-wrap: normal; }
 .site-foot .tm, footer .site-foot p.tm { font-size: 0.9375rem; color: var(--muted); margin: 0 0 6px; }
+.site-foot .site-foot-contact, footer .site-foot p.site-foot-contact { font-size: 1rem; color: var(--ink); margin: 0 0 14px; }
+.site-foot-contact a { font-weight: 700; color: var(--ink); }
 @media (max-width: 759.98px) {
   .site-foot-cols { grid-template-columns: 1fr; gap: 22px; }
 }
@@ -428,6 +433,15 @@ button.tab[aria-selected="true"] { background: var(--ink); color: var(--paper); 
 button.tab .count { font-family: var(--font-body); color: var(--muted); }
 button.tab[aria-selected="true"] .count { color: var(--paper); }
 button.tab:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* On a phone the changelog tables stack: each entry's version and date sit as one quiet line above its text, so no column is cut off. */
+@media (max-width: 640px) {
+  section.panel[role="tabpanel"] table, section.panel[role="tabpanel"] tbody, section.panel[role="tabpanel"] tr { display: block; width: auto; max-width: 100%; overflow: visible; }
+  section.panel[role="tabpanel"] tr:has(> th) { display: none; }
+  section.panel[role="tabpanel"] tr { padding: 14px 0; border-bottom: 2px solid var(--wash); }
+  section.panel[role="tabpanel"] td { display: block; padding: 0; border: 0; overflow-wrap: break-word; }
+  section.panel[role="tabpanel"] td:not(:last-child) { display: inline; font-size: 0.875rem; color: var(--muted); margin-right: 10px; }
+  section.panel[role="tabpanel"] td:last-child { margin-top: 4px; }
+}
 
 /* ---------- Search (its input carries inline styles) ---------- */
 #q { border: var(--edge) !important; border-radius: var(--r-s) !important; background: var(--paper); color: var(--ink); font-family: var(--font-body) !important; }
