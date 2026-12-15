@@ -690,6 +690,9 @@ a.go:hover { text-underline-offset: 8px; }
 .evrec .prop-grade { grid-column: 2; grid-row: 1; }
 .evrec .prop-grade .g { min-width: 6.5rem; justify-content: center; }
 .evrec .prop-sum { grid-column: 1 / -1; font-size: 1.0625rem; max-width: 72ch; }
+.evrec .row-note { grid-column: 1 / -1; font-size: 0.9375rem; max-width: 72ch; margin: 0; }
+.evrec .row-note.rd b { color: var(--ink); }
+.evrec .row-note.rd::before { content: "\25CF" / ""; color: var(--amber); margin-right: 6px; font-size: 0.8125rem; }
 .evrec .cites { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: 0.9375rem; }
 .evrec .cites-label { font-weight: 700; color: var(--muted); }
 .evrec .cites ul { list-style: none; margin: 0; padding: 0; display: contents; }
@@ -790,6 +793,9 @@ a.go:hover { text-underline-offset: 8px; }
 .evlib .key-grades { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .evlib .key-grades li { margin: 0; }
 .evlib .key-grades .g { min-width: 6.25rem; justify-content: center; }
+.evlib .key-grades .key-mark { align-self: center; font-size: 1rem; color: var(--ink); margin-left: 10px; }
+.evlib .key-grades .key-mark .mk { font-weight: 700; margin-right: 2px; }
+.evlib .key-grades .key-mark .due { font-size: 0.875rem; }
 .evlib .key-line { font-size: 1rem; color: var(--muted); max-width: none; }
 .evlib details.how { background: none; border: 0; border-radius: 0; font-size: 1rem; }
 .evlib .how > summary {
@@ -892,10 +898,14 @@ details.history > summary { cursor: pointer; font-size: 1.25rem; min-height: 36p
 .evrec .licok > * + *, .evrec .licbad > * + * { margin-top: 10px; }
 .evrec .qb-list { align-items: center; }
 .evrec .sec > .prop { margin-top: 30px; }
-/* Phone, index only: the registry's own links scroll sideways in one line, so the grid starts within the first screen */
+/* The registry's own links line up with the page below them: the record pages' wider column, and the grid's wider still */
+.subnav.reg-subnav .wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+body:has(.wrap.wide) .reg-subnav .wrap { max-width: 1200px; margin: 0 auto; }
+body:has(.wrap.wide > .evlib) .reg-subnav .wrap { max-width: 1360px; }
+/* Phone, every registry page: the registry's own links scroll sideways in one line, so the page starts within the first screen */
 @media (max-width: 699.98px) {
-  body:has(.evlib) .subnav .wrap { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding-top: 4px; padding-bottom: 4px; }
-  body:has(.evlib) .subnav a { display: inline-block; padding: 8px 0; }
+  .reg-subnav .wrap { flex-wrap: nowrap; overflow-x: auto; white-space: nowrap; padding-top: 4px; padding-bottom: 4px; }
+  .reg-subnav a { display: inline-block; padding: 8px 0; }
   body:has(.evlib) article { padding-top: 20px; }
   .evlib .stamp { font-size: 0.9375rem; margin-bottom: 10px; }
   .evlib .key { padding-top: 12px; gap: 8px; }

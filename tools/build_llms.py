@@ -64,11 +64,14 @@ def parents_and_watchlist(d):
 def instrument_lines(d):
     out = []
     for r in d["records"]:
-        answer, when = sd.licence_clause(r["identity"])
+        answer, when = sd.licence_answer(r)   # a held record (sd.LICENCE_HOLD) gets no answer and no date
         s = sd.short_name(r)
         name = r["display_name"]
         label = name if (s == name or r.get("parent_id")) else f"{s} ({name})"
-        lic = f"employer or vendor licence: {answer}" if answer else "no licence class recorded"
+        if sd.on_hold(r):
+            lic = f"employer or vendor licence: {sd.HOLD_LABEL.lower()}. {sd.HOLD_LINE.rstrip('.')}"
+        else:
+            lic = f"employer or vendor licence: {answer}" if answer else "no licence class recorded"
         par = next((x for x in d["records"] if x["instrument_id"] == r.get("parent_id")), None)
         tail = (f"An item record; graded evidence is held on {par['display_name']}." if par else "Single-rater graded evidence, with citations.")
         out.append(f"- {BASE}instrument-registry/{r['instrument_id']}.html : {label}. {sd.sentence_case(lic)}. {when} {tail}".replace(" .", ".").replace("  ", " "))
@@ -111,9 +114,12 @@ def registry_section(d):
         rid = r["instrument_id"]
         page = (SITE / "instrument-registry" / f"{rid}.html").read_text(encoding="utf-8")
         out += [f"## {r['display_name']}", f"URL: {BASE}instrument-registry/{rid}.html", f"Record type: {r['instrument_type']}", ""]
-        answer, when = sd.licence_clause(r["identity"])
+        answer, when = sd.licence_answer(r)
         cls = r["identity"].get("licence_class")
-        out.append(f"Licence class for employer or vendor use: {cls or 'none recorded'}. {sd.sentence_case(answer) + '.' if answer else ''} {when}".strip())
+        if sd.on_hold(r):   # no class and no answer until the terms are confirmed; the page keeps the detail recorded so far
+            out.append(f"Licence for employer or vendor use: {sd.HOLD_LABEL.lower()}. {sd.HOLD_LINE}")
+        else:
+            out.append(f"Licence class for employer or vendor use: {cls or 'none recorded'}. {sd.sentence_case(answer) + '.' if answer else ''} {when}".strip())
         verdict = block(page, "verdict")
         if verdict:
             out += ["", text_of(re.sub(r'<div class="facts">.*?</div>', "", verdict, flags=re.S))]   # the chips repeat the list of grades printed below
@@ -212,7 +218,7 @@ def self_test():
     t("no placeholder survives", "{{" not in idx)
     t("every record has an entry in the index", all(f"/instrument-registry/{r['instrument_id']}.html :" in idx for r in d["records"]))
     t("the index keeps the status statement", "All grades were assigned by one rater employed by the steward" in idx)
-    t("the full file carries the single-rater statement for every record", full.count("Graded by one person, with AI used for searching, drafting and checking.") >= len([r for r in d["records"]]) - 4)
+    t("the full file carries the single-rater statement for every record", full.count("Graded by one person, who works for the project's steward, with AI used for searching, drafting and checking.") >= len([r for r in d["records"]]) - 4)
     withheld = [i for i in q["items"] if not (i.get("render") and i.get("wording"))]
     t("wording of an item the bank does not render never appears", all(i.get("wording") is None or i["wording"] not in full for i in withheld if i.get("wording")),
       "a withheld item's wording is present")
