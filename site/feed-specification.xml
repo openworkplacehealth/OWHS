@@ -4,8 +4,16 @@
   <link rel="self" type="application/atom+xml" href="https://openworkplacehealth.org/feed-specification.xml"/>
   <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
   <id>https://openworkplacehealth.org/feed-specification.xml</id>
-  <updated>2026-09-07T00:00:00Z</updated>
+  <updated>2026-12-18T00:00:00Z</updated>
   <author><name>Open Workplace Health Standard</name></author>
+  <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-spec-entity-map-caption</id>
+    <title>Specification 0.2: The entity map caption.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;The entity map caption.&lt;/strong&gt; The caption under the entity map said grey boxes were the shared definitions. The redrawn map has no grey boxes; the caption now describes the boxes as they are drawn. No rule, field, schema or code list changed.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-09-07-specification-comparability-claim-withdrawn</id>
     <title>Specification 0.2: Honesty pass item 5 no longer says a richer employer taxonomy would buy resolution at the cost of ...</title>

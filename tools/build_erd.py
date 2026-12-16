@@ -14,10 +14,14 @@
    story as a numbered list. That list is the page's real content: /assets/erd.js reads it and draws the interactive map, the
    panel and the stepper from it; with scripts off the list and the story are what shows.
 
-The joins come from spec/erd.mmd. Each relationship there is either on the map, with a plain verb from VERBS, or named in LEFT_OUT
-with the reason it is left out. --check fails on a relationship that is neither (so a new line in erd.mmd fails until it is placed
-or left out by name), on a join that has no route in /assets/erd.js, on a route or position there for a join or record that does
-not exist, and on a field link whose heading is not on the specification page.
+The joins come from spec/erd.mmd, plus a short table of joins read from a schema field (SCHEMA_JOINS). Each relationship in
+erd.mmd is either on the map, with a plain verb from VERBS, or named in LEFT_OUT with the reason it is left out. Every line after
+erDiagram that is not blank or a %% comment must read as a relationship, or the build fails and names the line. --check fails on a
+relationship that is neither placed nor left out (so a new line in erd.mmd fails until it is placed or left out by name), on a
+schema join whose field is no longer in schemas/v0.2/, on a join that has no route in /assets/erd.js, on a route or position there
+for a join or record that does not exist, on a record with no field heading on the specification page unless NO_FIELDS names it,
+and on the static drawing: every line drawn in layout() must stand for relationships in erd.mmd, and every relationship in erd.mmd
+must be drawn or named in NOT_DRAWN with the reason.
 
   python tools/build_erd.py              write every output (a second run makes no change)
   python tools/build_erd.py --check      regenerate in memory and fail on any difference, on a missing or duplicated marker pair,
@@ -35,6 +39,7 @@ SITE = os.environ.get("OWHS_SITE_DIR", os.path.join(ROOT, "site"))    # overrida
 MMD = os.environ.get("OWHS_ERD_MMD", os.path.join(ROOT, "spec", "erd.mmd"))
 SPEC_PAGE = "spec/index.html"        # the current specification page, under SITE; the field links point into it
 SCRIPT = "assets/erd.js"             # the interactive map, under SITE; it holds the layout (positions and routes), never words
+SCHEMAS = os.environ.get("OWHS_SCHEMA_DIR", os.path.join(ROOT, "schemas", "v0.2"))   # the record schemas the schema joins are read from
 
 # ---------------------------------------------------------------------------------------------------------------------------
 # The record types, the plain verbs and the story: the one data table for the map page (words from the approved copy)
@@ -79,35 +84,62 @@ VERBS = {
     "maps": "covers topic",          # Crosswalk.constructCode names a health topic, as WellbeingObservation.constructCode does
     "produced_under": "measured under", "aggregated_into": "added up into", "scoped_to": "describes", "references": "refers to",
 }
-# erd.mmd writes these from the record that is pointed at; the map draws every join from the record that holds the reference.
+# erd.mmd writes subject_of from the person to the record about them; the map turns it round, so it reads "is about" from the
+# record to the person. Every other join keeps the direction erd.mmd gives it.
 FLIP = {"subject_of"}
+
+# Joins that erd.mmd does not draw but a schema field records: (record, field path in its schema, the record it names, plain verb).
+# --check fails if the field is no longer in schemas/v0.2/. erd.mmd itself is not changed here.
+SCHEMA_JOINS = [
+    ("AggregateReport", "benchmarkRef.benchmarkId", "BenchmarkRelease", "compared with"),   # checker rule G07 resolves it
+]
 
 # Relationships in spec/erd.mmd that the map leaves out, each with the reason. Keyed as erd.mmd writes them.
 LEFT_OUT = {
     ("OHEpisode", "informs", "ReturnToWorkOutcome"): "no field in either schema refers to the other",
     ("ReasonableAdjustment", "enacted_in", "ReturnToWorkOutcome"): "no field in either schema refers to the other",
-    ("BenchmarkRelease", "composed_from", "AggregateReport"): "no field in either schema refers to the other",
+    ("BenchmarkRelease", "composed_from", "AggregateReport"): ("the release does not list the reports it was made from; the map "
+                                                              "draws the report's own reference to the release instead"),
     ("RiskAssessment", "reserved", "ConstructDomain"): "a reserved name with no fields yet",
     ("WorkplaceIncident", "reserved", "WorkerPseudonym"): "a reserved name with no fields yet",
 }
+# The left-out links the page names in words under the map (PAGE["left_out"]); each must still be in LEFT_OUT.
+NAMED_UNDER_MAP = [("OHEpisode", "informs", "ReturnToWorkOutcome"), ("ReasonableAdjustment", "enacted_in", "ReturnToWorkOutcome")]
+
+# Relationships in spec/erd.mmd that the static drawing does not draw, each with the reason. It draws them all today.
+NOT_DRAWN = {}
+
+# Records with no field table on the specification page, and why; any other record without one fails --check by name.
+NO_FIELDS = {
+    "ConstructDomain": "a shared code list, given in the code lists section, not a record with a field table",
+    "WorkplaceIncident": "a reserved name with no fields yet",
+    "RiskAssessment": "a reserved name with no fields yet",
+}
+# The shared code lists among the records; the title line counts them apart from the records.
+CODE_LISTS = {"ConstructDomain"}
 
 # Follow one absence through: the records each step lights, the step's first sentence, and the rest.
 STORY = [
     ("Organisation OrgUnit", "The employer and Sam's team are already on record.", ""),
     ("WorkerPseudonym AbsenceEpisode", "Sam goes off sick with a bad back.",
      "A sickness absence is recorded against a code that stands in for Sam. Sam's name is not in it."),
-    ("OHEpisode", "Sam is referred to occupational health.", "The case is recorded, and it ends with a fitness-for-work opinion."),
-    ("ReasonableAdjustment", "Occupational health recommends a later start time.", "An adjustment is recorded."),
-    ("ReturnToWorkOutcome", "Sam comes back on a phased return.", "The return to work is recorded."),
+    ("WorkerPseudonym OHEpisode", "Sam is referred to occupational health.", "The case is recorded, and it ends with a fitness-for-work opinion."),
+    ("OHEpisode ReasonableAdjustment", "Occupational health recommends a later start time.", "An adjustment is recorded."),
+    ("AbsenceEpisode ReturnToWorkOutcome", "Sam comes back on a phased return.", "The return to work is recorded."),
     ("AggregateReport OrgUnit", "At the end of the quarter the team's absences are added up.",
      "That makes a group report. If fewer than five people are in the group, the figure is withheld."),
-    ("BenchmarkRelease", "The report can be set beside figures from other employers.", ""),
+    ("AggregateReport BenchmarkRelease", "The report can be set beside figures from other employers.", ""),
 ]
 
 PAGE = {
     "crumb": "The entity map",       # the page's name in its <title> and its structured-data breadcrumb
     "title": "What OWHS records, and how it joins up",
-    "line": "{n} kinds of record. Tap one to see what it is and what it connects to.",
+    # {n} is counted from RECORDS: everything but the shared code lists and the reserved names; the rest of the words are checked
+    # against the data too (one code list, two reserved names), so they stay true
+    "line": "{n} kinds of record, a shared list of health topics and two names held for later. Pick one to see what it is and what it connects to.",
+    "left_out": ("The specification also says that an occupational health case informs the return to work, and that an adjustment is "
+                 "put into practice through it. No field records either link yet, so the map does not draw them."),
+    "joined_from": "Joined from:",
     "story_title": "Follow one absence through",
     "story_line": "Sam is made up. The steps are what the standard records.",
     "list_title": "Every record type, as a list",
@@ -145,28 +177,30 @@ LOOKS = {
             "shared":   dict(fill=OLD["WASH"],        stroke="#b9c0c6",         dash="",    name=OLD["INK"],   sub=OLD["MUTED"], sw=1.2),
             "reserved": dict(fill="none",             stroke=OLD["RESERVED"],   dash="5 4", name=OLD["MUTED"], sub=OLD["MUTED"], sw=1.2),
         }),
-    # the current drawing: aubergine lines and words, lavender and wash fills, rounder boxes; the site's faces first, then
-    # faces every system has, so a plain <img> still reads
+    # the current drawing: aubergine lines and words; the box kinds told apart by shape and edge as well as fill, as on the map
+    # page (square-cornered organisation boxes, round-ended lavender person boxes, filled outputs, shared lists with a thick left
+    # edge, dashed reserved names). No subtitles: the names alone, large enough to read at the size the standard page shows them;
+    # the map page carries the detail. The site's faces first, then faces every system has, so a plain <img> still reads.
     "current": dict(
-        W=196, rx=10,
+        W=184, GAP=76, rx=10, subtitles=False, name_dy=27, label_size="10.5", junctions=True,
         mono="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace",
         sans="'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, 'Segoe UI', system-ui, sans-serif",
-        name_weight="700", name_size="10.5",
+        name_weight="700", name_size="11.5",
         ref=f'stroke="{BRAND["INK"]}" stroke-width="1.4"', agg=f'stroke="{BRAND["INK"]}" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"',
         res=f'stroke="{BRAND["MUTED"]}" stroke-width="1.3" stroke-dasharray="5 4"',
         arrow_ref=BRAND["INK"], arrow_agg=BRAND["INK"],
         word_ref=BRAND["MUTED"], word_agg=BRAND["INK"], word_res=BRAND["MUTED"], paper=BRAND["PAPER"],
         box={
-            "org":      dict(fill=BRAND["PAPER"],  stroke=BRAND["INK"],   dash="",    name=BRAND["INK"],   sub=BRAND["MUTED"], sw=1.5),
-            "person":   dict(fill=BRAND["GROUND"], stroke=BRAND["INK"],   dash="",    name=BRAND["INK"],   sub=BRAND["MUTED"], sw=1.5),
-            "output":   dict(fill=BRAND["INK"],    stroke=BRAND["INK"],   dash="",    name=BRAND["PAPER"], sub=BRAND["WASH"],  sw=1.5),
-            "shared":   dict(fill=BRAND["WASH"],   stroke=BRAND["INK"],   dash="",    name=BRAND["INK"],   sub=BRAND["MUTED"], sw=1.5),
-            "reserved": dict(fill="none",          stroke=BRAND["MUTED"], dash="5 4", name=BRAND["MUTED"], sub=BRAND["MUTED"], sw=1.3),
+            "org":      dict(fill=BRAND["PAPER"], stroke=BRAND["INK"],   dash="",    name=BRAND["INK"],   sub=BRAND["MUTED"], sw=1.5, rx=3),
+            "person":   dict(fill=BRAND["WASH"],  stroke=BRAND["INK"],   dash="",    name=BRAND["INK"],   sub=BRAND["MUTED"], sw=2.5, rx=23),
+            "output":   dict(fill=BRAND["INK"],   stroke=BRAND["INK"],   dash="",    name=BRAND["PAPER"], sub=BRAND["WASH"],  sw=1.5, rx=3),
+            "shared":   dict(fill=BRAND["PAPER"], stroke=BRAND["INK"],   dash="",    name=BRAND["INK"],   sub=BRAND["MUTED"], sw=1.5, rx=8, bar=9),
+            "reserved": dict(fill="none",         stroke=BRAND["MUTED"], dash="5 4", name=BRAND["MUTED"], sub=BRAND["MUTED"], sw=1.3),
         }),
 }
 
 H = 46                               # box height
-GAP = 68                             # column gap, wide enough for a short verb on the line
+GAP = 68                             # column gap of the v0.1 drawing, wide enough for a short verb on the line
 ROWS = [40, 140, 240, 340, 440]      # top edges
 VIEW_H = 540
 RING_L = 8                           # the left margin line (Organisation reports DisabilityParticipation)
@@ -214,8 +248,10 @@ def curve(p0, p1):
     return f"M {x0} {y0} C {x0} {(y0 + y1) / 2:.0f} {x1} {(y0 + y1) / 2:.0f} {x1} {y1}"
 
 
-def layout(W):
-    """The grid for a box width W: box geometry, every edge (path, kind, arrow, label, label anchor, text-anchor, rotated) and the view width."""
+def layout(W, GAP=GAP):
+    """The grid for a box width W and column gap GAP: box geometry, every edge (path, kind, arrow, label, label anchor, text-anchor,
+    rotated, the erd.mmd relationships the line stands for), the junctions where crossing lines join, and the view width.
+    A line that is part of a bus stands for every relationship that travels along it."""
     COLS = [20 + i * (W + GAP) for i in range(4)]      # left edges
     RING_R1 = COLS[3] + W + 16                         # inner right margin line (AggregateReport references MeasurementContext)
     RING_R2 = COLS[3] + W + 32                         # outer right margin line (BenefitEntitlement tagged with ConstructDomain)
@@ -231,85 +267,108 @@ def layout(W):
     BUS2 = COLS[2] + W + GAP // 2                        # the aggregation bus, left of the report
     LANE_TOP, LANE_PROV, LANE_SCOPE, LANE_AGG = 8, 20, 100, 126
     LANE_SUBJ, LANE_MEAS, LANE_RES, LANE_TAG = 313, 412, 508, 522
-    E = []
+    E, J = [], []
 
-    def edge(path, kind="ref", arrow=True, label=None, at=None, anchor="middle", rotate=False):
-        E.append((path, kind, arrow, label, at, anchor, rotate))
+    def edge(path, kind="ref", arrow=True, label=None, at=None, anchor="middle", rotate=False, rel=()):
+        E.append((path, kind, arrow, label, at, anchor, rotate, tuple(rel)))
 
     def word(label, at, anchor="middle", kind="ref"):
-        E.append((None, kind, False, label, at, anchor, False))
+        E.append((None, kind, False, label, at, anchor, False, ()))
 
+    WP, SUBJ = "WorkerPseudonym", "subject_of"
     # Identity
-    edge(pts((R["Organisation"]["r"], 63), (R["OrgUnit"]["l"], 63)), label="has", at=(GX[0], 57))
+    edge(pts((R["Organisation"]["r"], 63), (R["OrgUnit"]["l"], 63)), label="has", at=(GX[0], 57),
+         rel=[("Organisation", "has", "OrgUnit")])
     edge(pts((C["Organisation"], R["Organisation"]["b"]), (C["Organisation"], R["WorkerPseudonym"]["t"])),
-         label="scopes", at=(C["Organisation"] + 7, 118), anchor="start")
+         label="scopes", at=(C["Organisation"] + 7, 118), anchor="start", rel=[("Organisation", "scopes", WP)])
     edge(curve((R["OrgUnit"]["l"] + 22, R["OrgUnit"]["b"]), (R["WorkerPseudonym"]["r"] - 14, R["WorkerPseudonym"]["t"])),
-         label="groups", at=(R["OrgUnit"]["l"] + 6, 118), anchor="start")
+         label="groups", at=(R["OrgUnit"]["l"] + 6, 118), anchor="start", rel=[("OrgUnit", "groups", WP)])
     edge(pts((R["Organisation"]["l"], 63), (RING_L, 63), (RING_L, 363), (R["DisabilityParticipation"]["l"], 363)),
-         label="reports", at=(RING_L + 6, 226), anchor="start")
+         label="reports", at=(RING_L + 6, 226), anchor="start", rel=[("Organisation", "reports", "DisabilityParticipation")])
     edge(pts((C["Organisation"], R["Organisation"]["t"]), (C["Organisation"], LANE_PROV), (C["BenefitEntitlement"], LANE_PROV),
-             (C["BenefitEntitlement"], R["BenefitEntitlement"]["t"])), label="provides", at=(C["OrgUnit"], LANE_PROV - 5))
-    edge(pts((R["BenefitEntitlement"]["r"], 63), (R["BenefitUtilisation"]["l"], 63)), label="used via", at=(GX[2], 57))
+             (C["BenefitEntitlement"], R["BenefitEntitlement"]["t"])), label="provides", at=(C["OrgUnit"], LANE_PROV - 5),
+         rel=[("Organisation", "provides", "BenefitEntitlement")])
+    edge(pts((R["BenefitEntitlement"]["r"], 63), (R["BenefitUtilisation"]["l"], 63)), label="used via", at=(GX[2], 57),
+         rel=[("BenefitEntitlement", "used_via", "BenefitUtilisation")])
 
     # The subject-of bus: one line from the pseudonym, five records hang off it
-    edge(pts((R["WorkerPseudonym"]["r"], 163), (BUS1, 163), (BUS1, 363), (R["InstrumentAdministration"]["l"], 363)))
-    edge(pts((BUS1, 163), (R["AbsenceEpisode"]["l"], 163)))
-    edge(pts((BUS1, 263), (R["OHEpisode"]["l"], 263)))
-    edge(pts((BUS1, LANE_SUBJ), (C["ReasonableAdjustment"], LANE_SUBJ), (C["ReasonableAdjustment"], R["ReasonableAdjustment"]["b"])))
-    edge(pts((C["ReasonableAdjustment"], LANE_SUBJ), (C["ReasonableAdjustment"], R["WellbeingObservation"]["t"])))
+    edge(pts((R["WorkerPseudonym"]["r"], 163), (BUS1, 163), (BUS1, 363), (R["InstrumentAdministration"]["l"], 363)),
+         rel=[(WP, SUBJ, n) for n in ("AbsenceEpisode", "OHEpisode", "ReasonableAdjustment", "WellbeingObservation", "InstrumentAdministration")])
+    edge(pts((BUS1, 163), (R["AbsenceEpisode"]["l"], 163)), rel=[(WP, SUBJ, "AbsenceEpisode")])
+    edge(pts((BUS1, 263), (R["OHEpisode"]["l"], 263)), rel=[(WP, SUBJ, "OHEpisode")])
+    edge(pts((BUS1, LANE_SUBJ), (C["ReasonableAdjustment"], LANE_SUBJ), (C["ReasonableAdjustment"], R["ReasonableAdjustment"]["b"])),
+         rel=[(WP, SUBJ, "ReasonableAdjustment"), (WP, SUBJ, "WellbeingObservation")])
+    edge(pts((C["ReasonableAdjustment"], LANE_SUBJ), (C["ReasonableAdjustment"], R["WellbeingObservation"]["t"])),
+         rel=[(WP, SUBJ, "WellbeingObservation")])
     word("subject of", (BUS1 + 6, 236), "start")
 
     # Absence, adjustment, OH
-    edge(pts((R["AbsenceEpisode"]["r"], 163), (R["ReturnToWorkOutcome"]["l"], 163)), label="resolved by", at=(GX[1], 157))
-    edge(pts((R["OHEpisode"]["r"], 263), (R["ReasonableAdjustment"]["l"], 263)), label="recommends", at=(GX[1], 257))
+    edge(pts((R["AbsenceEpisode"]["r"], 163), (R["ReturnToWorkOutcome"]["l"], 163)), label="resolved by", at=(GX[1], 157),
+         rel=[("AbsenceEpisode", "resolved_by", "ReturnToWorkOutcome")])
+    edge(pts((R["OHEpisode"]["r"], 263), (R["ReasonableAdjustment"]["l"], 263)), label="recommends", at=(GX[1], 257),
+         rel=[("OHEpisode", "recommends", "ReasonableAdjustment")])
     edge(curve((R["OHEpisode"]["r"] - 18, R["OHEpisode"]["t"]), (R["ReturnToWorkOutcome"]["l"] + 20, R["ReturnToWorkOutcome"]["b"])),
-         label="informs", at=(R["OHEpisode"]["r"] - 10, 216), anchor="start")
+         label="informs", at=(R["OHEpisode"]["r"] - 10, 216), anchor="start", rel=[("OHEpisode", "informs", "ReturnToWorkOutcome")])
     edge(pts((R["ReasonableAdjustment"]["r"] - 35, R["ReasonableAdjustment"]["t"]), (R["ReasonableAdjustment"]["r"] - 35, R["ReturnToWorkOutcome"]["b"])),
-         label="enacted in", at=(R["ReasonableAdjustment"]["r"] - 29, 216), anchor="start")
+         label="enacted in", at=(R["ReasonableAdjustment"]["r"] - 29, 216), anchor="start",
+         rel=[("ReasonableAdjustment", "enacted_in", "ReturnToWorkOutcome")])
 
-    # Measurement: both records measure the shared domain and sit under a context
+    # Measurement: both records measure the shared domain and sit under a context. The two lines cross and join (a dot marks the
+    # junction in the current drawing), so each stands for all four relationships.
+    MEAS = [("WellbeingObservation", "measures", "ConstructDomain"), ("InstrumentAdministration", "scores", "ConstructDomain"),
+            ("InstrumentAdministration", "produced_under", "MeasurementContext"), ("WellbeingObservation", "produced_under", "MeasurementContext")]
     edge(pts((C["InstrumentAdministration"], R["InstrumentAdministration"]["b"]), (C["InstrumentAdministration"], LANE_MEAS),
-             (C["MeasurementContext"], LANE_MEAS), (C["MeasurementContext"], R["MeasurementContext"]["t"])))
-    edge(pts((C["WellbeingObservation"], R["WellbeingObservation"]["b"]), (C["WellbeingObservation"], R["ConstructDomain"]["t"])))
+             (C["MeasurementContext"], LANE_MEAS), (C["MeasurementContext"], R["MeasurementContext"]["t"])), rel=MEAS)
+    edge(pts((C["WellbeingObservation"], R["WellbeingObservation"]["b"]), (C["WellbeingObservation"], R["ConstructDomain"]["t"])), rel=MEAS)
+    J.append((C["WellbeingObservation"], LANE_MEAS))
     word("measures, scores", (C["WellbeingObservation"] + 6, LANE_MEAS + 16), "start")
     word("produced under", (C["MeasurementContext"] - 6, LANE_MEAS + 16), "end")
 
     # Benefits tag the same domain vocabulary (the outer ring)
     edge(pts((C["BenefitEntitlement"] + 60, R["BenefitEntitlement"]["t"]), (C["BenefitEntitlement"] + 60, LANE_TOP), (RING_R2, LANE_TOP),
              (RING_R2, LANE_TAG), (C["ConstructDomain"] + 35, LANE_TAG), (C["ConstructDomain"] + 35, R["ConstructDomain"]["b"])),
-         label="tagged with", at=(RING_R2 + 10, 300), rotate=True)
+         label="tagged with", at=(RING_R2 + 10, 300), rotate=True, rel=[("BenefitEntitlement", "tagged_with", "ConstructDomain")])
 
     # Aggregation flow into the report (dotted), then the benchmark
+    AGG = "aggregated_into"
     edge(pts((C["AbsenceEpisode"], R["AbsenceEpisode"]["t"]), (C["AbsenceEpisode"], LANE_AGG), (BUS2, LANE_AGG), (BUS2, 263),
-             (R["AggregateReport"]["l"], 263)), kind="agg")
-    edge(pts((R["ReturnToWorkOutcome"]["r"], 163), (BUS2, 163)), kind="agg", arrow=False)
-    edge(pts((R["WellbeingObservation"]["r"], 363), (BUS2, 363), (BUS2, 263)), kind="agg", arrow=False)
+             (R["AggregateReport"]["l"], 263)), kind="agg",
+         rel=[(n, AGG, "AggregateReport") for n in ("AbsenceEpisode", "ReturnToWorkOutcome", "WellbeingObservation")])
+    edge(pts((R["ReturnToWorkOutcome"]["r"], 163), (BUS2, 163)), kind="agg", arrow=False, rel=[("ReturnToWorkOutcome", AGG, "AggregateReport")])
+    edge(pts((R["WellbeingObservation"]["r"], 363), (BUS2, 363), (BUS2, 263)), kind="agg", arrow=False,
+         rel=[("WellbeingObservation", AGG, "AggregateReport")])
     edge(pts((C["BenefitUtilisation"], R["BenefitUtilisation"]["b"]), (C["BenefitUtilisation"], R["AggregateReport"]["t"])),
-         kind="agg", label="aggregated into", at=(C["BenefitUtilisation"] + 6, 166), anchor="start")
+         kind="agg", label="aggregated into", at=(C["BenefitUtilisation"] + 6, 166), anchor="start",
+         rel=[("BenefitUtilisation", AGG, "AggregateReport")])
     word("aggregated into", (BUS2 - 6, 236), "end", kind="agg")
     edge(pts((C["BenchmarkRelease"], R["BenchmarkRelease"]["t"]), (C["BenchmarkRelease"], R["AggregateReport"]["b"])),
-         label="composed from", at=(C["BenchmarkRelease"] + 6, 318), anchor="start")
+         label="composed from", at=(C["BenchmarkRelease"] + 6, 318), anchor="start",
+         rel=[("BenchmarkRelease", "composed_from", "AggregateReport")])
     edge(pts((R["AggregateReport"]["l"] + 24, R["AggregateReport"]["t"]), (R["AggregateReport"]["l"] + 24, LANE_SCOPE),
-             (C["OrgUnit"] + 35, LANE_SCOPE), (C["OrgUnit"] + 35, R["OrgUnit"]["b"])), label="scoped to", at=(GX[1] + 30, LANE_SCOPE - 5))
+             (C["OrgUnit"] + 35, LANE_SCOPE), (C["OrgUnit"] + 35, R["OrgUnit"]["b"])), label="scoped to", at=(GX[1] + 30, LANE_SCOPE - 5),
+         rel=[("AggregateReport", "scoped_to", "OrgUnit")])
     edge(pts((R["AggregateReport"]["r"], 275), (RING_R1, 275), (RING_R1, 463), (R["MeasurementContext"]["r"], 463)),
-         label="references", at=(RING_R1 + 9, 380), rotate=True)
+         label="references", at=(RING_R1 + 9, 380), rotate=True, rel=[("AggregateReport", "references", "MeasurementContext")])
 
     # Shared definitions
-    edge(pts((R["Crosswalk"]["r"], 463), (R["ConstructDomain"]["l"], 463)), label="maps", at=(GX[1], 457))
+    edge(pts((R["Crosswalk"]["r"], 463), (R["ConstructDomain"]["l"], 463)), label="maps", at=(GX[1], 457),
+         rel=[("Crosswalk", "maps", "ConstructDomain")])
 
     # Reserved names, dashed and unarrowed
     edge(pts((C["WorkplaceIncident"], R["WorkplaceIncident"]["t"]), (C["WorkplaceIncident"], R["WorkerPseudonym"]["b"])), kind="reserved",
-         arrow=False, label="reserved", at=(C["WorkplaceIncident"] + 7, 216), anchor="start")
+         arrow=False, label="reserved", at=(C["WorkplaceIncident"] + 7, 216), anchor="start",
+         rel=[("WorkplaceIncident", "reserved", WP)])
     edge(pts((C["RiskAssessment"], R["RiskAssessment"]["b"]), (C["RiskAssessment"], LANE_RES), (C["ConstructDomain"], LANE_RES),
              (C["ConstructDomain"], R["ConstructDomain"]["b"])), kind="reserved", arrow=False,
-         label="reserved", at=(C["Crosswalk"], LANE_RES - 5))
-    return R, E, RING_R2 + 24
+         label="reserved", at=(C["Crosswalk"], LANE_RES - 5), rel=[("RiskAssessment", "reserved", "ConstructDomain")])
+    return R, E, J, RING_R2 + 24
 
 
 def svg(version="current"):
     labels, look = LABELS[version], LOOKS[version]
     W = look["W"]
-    G, EDGES, VIEW_W = layout(W)
+    G, EDGES, JUNCTIONS, VIEW_W = layout(W, look.get("GAP", GAP))
+    label_size = look.get("label_size", "9.5")
     o = []
     o.append(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {VIEW_W} {VIEW_H}" role="img" '
              f'aria-labelledby="erd-title erd-desc" font-family="{look["sans"]}">')
@@ -327,7 +386,7 @@ def svg(version="current"):
              '</defs>')
     o.append(f'<rect x="0" y="0" width="{VIEW_W}" height="{VIEW_H}" fill="{look["paper"]}"/>')
     # paths first, then every label, then the boxes, so nothing is drawn over a word
-    for path, kind, arrow, label, at, anchor, rotate in EDGES:
+    for path, kind, arrow, label, at, anchor, rotate, _ in EDGES:
         if not path:
             continue
         if kind == "agg":
@@ -340,14 +399,18 @@ def svg(version="current"):
             attrs = look["ref"]
             mk = ' marker-end="url(#erd-ar)"' if arrow else ""
         o.append(f'<path d="{path}" fill="none" {attrs} stroke-linejoin="round"{mk}/>')
-    for path, kind, arrow, label, at, anchor, rotate in EDGES:
+    if look.get("junctions"):
+        for x, y in JUNCTIONS:
+            o.append(f'<circle cx="{x}" cy="{y}" r="3.5" fill="{look["arrow_ref"]}"/>')
+    for path, kind, arrow, label, at, anchor, rotate, _ in EDGES:
         if not label:
             continue
         x, y = at
         colour = look["word_res"] if kind == "reserved" else (look["word_agg"] if kind == "agg" else look["word_ref"])
         tr = f' transform="rotate(-90 {x} {y})"' if rotate else ""
-        o.append(f'<text x="{x}" y="{y}"{tr} font-family="{look["mono"]}" font-size="9.5" fill="{colour}" text-anchor="{anchor}" '
+        o.append(f'<text x="{x}" y="{y}"{tr} font-family="{look["mono"]}" font-size="{label_size}" fill="{colour}" text-anchor="{anchor}" '
                  f'paint-order="stroke" stroke="{look["paper"]}" stroke-width="4" stroke-linejoin="round">{label}</text>')
+    with_sub = look.get("subtitles", True)
     for name, c, r, cls, sub in BOXES:
         if cls == "reserved":
             sub = labels["reserved"]
@@ -356,11 +419,20 @@ def svg(version="current"):
         s = look["box"][cls]
         b = G[name]
         dash = f' stroke-dasharray="{s["dash"]}"' if s["dash"] else ""
-        o.append(f'<g><rect x="{b["x"]}" y="{b["y"]}" width="{W}" height="{H}" rx="{look["rx"]}" fill="{s["fill"]}" '
+        rx = s.get("rx", look["rx"])
+        o.append(f'<g><rect x="{b["x"]}" y="{b["y"]}" width="{W}" height="{H}" rx="{rx}" fill="{s["fill"]}" '
                  f'stroke="{s["stroke"]}" stroke-width="{s["sw"]}"{dash}/>')
-        o.append(f'<text x="{b["cx"]}" y="{b["y"] + 20}" text-anchor="middle" font-family="{look["mono"]}" font-size="{look["name_size"]}" '
-                 f'font-weight="{look["name_weight"]}" fill="{s["name"]}">{name}</text>')
-        o.append(f'<text x="{b["cx"]}" y="{b["y"] + 35}" text-anchor="middle" font-size="9.5" fill="{s["sub"]}">{sub}</text></g>')
+        cx = b["cx"]
+        if s.get("bar"):
+            # a shared list: a thick left edge, as on the map page, so it is told apart by shape and not by colour alone
+            x0, y0, bw = b["x"], b["y"], s["bar"]
+            o.append(f'<path d="M {x0 + bw} {y0} H {x0 + rx} A {rx} {rx} 0 0 0 {x0} {y0 + rx} V {y0 + H - rx} '
+                     f'A {rx} {rx} 0 0 0 {x0 + rx} {y0 + H} H {x0 + bw} Z" fill="{s["stroke"]}"/>')
+            cx += bw // 2
+        o.append(f'<text x="{cx}" y="{b["y"] + look.get("name_dy", 20)}" text-anchor="middle" font-family="{look["mono"]}" font-size="{look["name_size"]}" '
+                 f'font-weight="{look["name_weight"]}" fill="{s["name"]}">{name}</text>' + ("" if with_sub else "</g>"))
+        if with_sub:
+            o.append(f'<text x="{b["cx"]}" y="{b["y"] + 35}" text-anchor="middle" font-size="9.5" fill="{s["sub"]}">{sub}</text></g>')
     o.append("</svg>")
     return "\n".join(o)
 
@@ -369,21 +441,55 @@ def svg(version="current"):
 # The joins, checked against spec/erd.mmd, the field links and the map script
 # ---------------------------------------------------------------------------------------------------------------------------
 
+# One relationship line: two names, a cardinality (with or without spaces round it) and a label, quoted or not.
+# Cardinalities: left end |o || }o }| , then -- or .. , then right end o| || o{ |{ ; or the arrow ..> this file uses for flows.
+REL_LINE = re.compile(r'^\s*(\w+)\s*((?:[|}][|o](?:--|\.\.)[|o][|{])|\.\.>|-->)\s*(\w+)\s*:\s*(?:"([^"]+)"|(\w+))\s*$')
+
+
 def mmd_relations(path=None):
-    """(from, label, to) for every relationship line in erd.mmd, in file order."""
-    rels = []
-    for line in open(path or MMD, encoding="utf-8"):
-        m = re.match(r'\s*(\w+)\s+\S+\s+(\w+)\s*:\s*"([^"]+)"\s*$', line)
-        if m:
-            rels.append((m.group(1), m.group(3), m.group(2)))
-    return rels
+    """(from, label, to) for every relationship in erd.mmd, in file order, and a problem for every line after erDiagram that is
+    not blank, not a %% comment and does not read as a relationship (so no line is ever skipped silently)."""
+    rels, problems, started = [], [], False
+    for i, line in enumerate(open(path or MMD, encoding="utf-8"), 1):
+        s = line.strip()
+        if not s or s.startswith("%%"):
+            continue
+        if not started:
+            if s == "erDiagram":
+                started = True
+            else:
+                problems.append(f"erd.mmd line {i} comes before erDiagram: {s!r}")
+            continue
+        m = REL_LINE.match(line)
+        if not m:
+            problems.append(f"erd.mmd line {i} is not a relationship the map can read: {s!r}")
+            continue
+        rels.append((m.group(1), m.group(4) or m.group(5), m.group(3)))
+    if not started:
+        problems.append("erd.mmd has no erDiagram line")
+    return rels, problems
+
+
+def schema_field(record, path):
+    """True if the field path (dotted, through object properties) is in the record's schema in schemas/v0.2/."""
+    import json
+    f = os.path.join(SCHEMAS, record + ".json")
+    if not os.path.exists(f):
+        return False
+    node = json.load(open(f, encoding="utf-8"))
+    for part in path.split("."):
+        node = (node.get("properties") or {}).get(part)
+        if not isinstance(node, dict):
+            return False
+    return True
 
 
 def joins():
-    """(from, verb, to) for every join on the map, in erd.mmd order, and the problems found matching erd.mmd to this file."""
+    """(from, verb, to) for every join on the map, in erd.mmd order then the schema joins, and the problems found matching
+    erd.mmd and the schemas to this file."""
     names = {r[0] for r in RECORDS}
-    rels = mmd_relations()
-    out, problems = [], []
+    rels, problems = mmd_relations()
+    out = []
     for a, label, b in rels:
         for n in (a, b):
             if n not in names:
@@ -399,10 +505,61 @@ def joins():
             problems.append(f"erd.mmd joins {src} to {dst} twice; the map draws one line per pair")
             continue
         out.append((src, VERBS[label], dst))
+    for src, field, dst, verb in SCHEMA_JOINS:
+        if not schema_field(src, field):
+            problems.append(f"SCHEMA_JOINS joins {src} to {dst} through {src}.{field}, which is no longer in {os.path.relpath(SCHEMAS, ROOT)}/{src}.json")
+            continue
+        if any(j[0] == src and j[2] == dst for j in out):
+            problems.append(f"SCHEMA_JOINS joins {src} to {dst}, which erd.mmd already joins; the map draws one line per pair")
+            continue
+        out.append((src, verb, dst))
     for key in LEFT_OUT:
         if key not in rels:
             problems.append(f"LEFT_OUT names \"{' '.join(key)}\", which erd.mmd does not have")
+    for key in NAMED_UNDER_MAP:
+        if key not in LEFT_OUT:
+            problems.append(f"the words under the map name \"{' '.join(key)}\" as not drawn, but it is not in LEFT_OUT")
     return out, problems
+
+
+def drawing_problems():
+    """Every line in the static drawing stands for relationships erd.mmd has, and every relationship in erd.mmd is drawn or in NOT_DRAWN."""
+    rels, _ = mmd_relations()
+    look = LOOKS["current"]
+    _, E, _, _ = layout(look["W"], look["GAP"])
+    problems, drawn = [], set()
+    for path, kind, arrow, label, at, anchor, rotate, rel in E:
+        if not path:
+            continue
+        if not rel:
+            problems.append(f"a line in the static drawing ({label or 'unlabelled'}, from {path.split(' L ')[0]}) stands for no relationship")
+        for r in rel:
+            drawn.add(r)
+            if r not in rels:
+                problems.append(f"the static drawing draws \"{' '.join(r)}\", which erd.mmd does not have")
+    for r in rels:
+        if r not in drawn and r not in NOT_DRAWN:
+            problems.append(f"erd.mmd relationship \"{' '.join(r)}\" is not drawn in the static drawing: draw it in layout(), or name it in NOT_DRAWN with the reason")
+    for r in NOT_DRAWN:
+        if r not in rels:
+            problems.append(f"NOT_DRAWN names \"{' '.join(r)}\", which erd.mmd does not have")
+        elif r in drawn:
+            problems.append(f"NOT_DRAWN names \"{' '.join(r)}\", which the static drawing does draw")
+    return problems
+
+
+def title_counts():
+    """The number of record types for the title line, and a problem if the line's other words no longer match the data."""
+    n = sum(1 for r in RECORDS if r[1] != "reserved" and r[0] not in CODE_LISTS)
+    problems = []
+    if len(CODE_LISTS) != 1 or [r[0] for r in RECORDS if r[0] in CODE_LISTS] != ["ConstructDomain"]:
+        problems.append("the title line says there is one shared list of health topics; CODE_LISTS or RECORDS no longer say so")
+    if sum(1 for r in RECORDS if r[1] == "reserved") != 2:
+        problems.append("the title line says there are two names held for later; RECORDS no longer has two reserved names")
+    schemas = len([f for f in os.listdir(SCHEMAS) if f.endswith(".json")]) if os.path.isdir(SCHEMAS) else -1
+    if schemas != n:
+        problems.append(f"the title line counts {n} kinds of record, but {os.path.relpath(SCHEMAS, ROOT)} has {schemas} record schemas")
+    return n, problems
 
 
 def field_ids():
@@ -419,6 +576,13 @@ def field_ids():
         name = re.sub(r"<[^>]+>", "", inner).strip()
         tech = name.split(" (")[0].strip()
         found[tech] = hid
+    missing = [r[0] for r in RECORDS if r[0] not in found and r[0] not in NO_FIELDS]
+    if missing:
+        raise SystemExit(f"PROBLEM {SPEC_PAGE}: no field table heading for {', '.join(missing)} in section 4; the \"See the fields\" "
+                         f"link would have nowhere to go (name the record in NO_FIELDS with the reason if it has no field table)")
+    stale = [n for n in NO_FIELDS if n in found]
+    if stale:
+        raise SystemExit(f"PROBLEM {SPEC_PAGE}: NO_FIELDS names {', '.join(stale)}, which now has a field table heading; give it its link")
     return {r[0]: found[r[0]] for r in RECORDS if r[0] in found}
 
 
@@ -455,9 +619,8 @@ def join_problems(js=None, fields=None):
         problems.append(f"{n} is joined to something but has no position in POS in {SCRIPT}")
     for n in sorted(pos - joined):
         problems.append(f"{SCRIPT} places {n} in POS, but it has no joins; records with none sit in the strip under the map")
-    for n in [r[0] for r in RECORDS]:
-        if not any(n in s[0].split() for s in STORY):
-            continue
+    problems += drawing_problems()
+    problems += title_counts()[1]
     for ids, *_ in STORY:
         for n in ids.split():
             if n not in {r[0] for r in RECORDS}:
@@ -492,11 +655,12 @@ def page_content():
     o.append(f'<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="index.html">Home</a></li>'
              f'<li><span aria-current="page">{t(PAGE["crumb"])}</span></li></ol></nav>')
     o.append(f'<h1 id="page-title">{t(PAGE["title"])}</h1>')
-    o.append(f'<p class="title-line">{t(PAGE["line"].format(n=len(RECORDS)))}</p>')
+    o.append(f'<p class="title-line">{t(PAGE["line"].format(n=title_counts()[0]))}</p>')
     o.append('</div></section>')
     o.append('<!-- The map, the panel and the phone view are drawn here by /assets/erd.js from the list below. -->')
     o.append('<div class="wrap" id="map-slot"></div>')
-    o.append(f'<div class="wrap"><p class="erd-visibility">{t(PAGE["visibility"])}</p></div>')
+    o.append(f'<div class="wrap"><p class="erd-left-out">{t(PAGE["left_out"])}</p>')
+    o.append(f'<p class="erd-visibility">{t(PAGE["visibility"])}</p></div>')
     o.append('<section class="sec" id="story-sec" aria-labelledby="story-title"><div class="wrap">')
     o.append(f'<div class="sec-head"><h2 id="story-title">{t(PAGE["story_title"])}</h2><p>{t(PAGE["story_line"])}</p></div>')
     o.append('<ol class="story" id="story">')
@@ -524,6 +688,14 @@ def page_content():
                 for verb, b in out:
                     body.append(f'<li><a href="#rec-{b}" data-to="{b}" data-verb="{a(verb)}">{t(verb)} → {t(plain[b])}</a></li>')
                 body.append('</ul>')
+            inn = [(v, x) for x, v, b in J if b == tech]
+            if inn:
+                # the joins that end here, so the list reads both ways without the script (on a phone the panel shows them)
+                body.append(f'<div class="in-joins"><p class="joins-label">{t(PAGE["joined_from"])}</p>')
+                body.append('<ul class="joins joins-in">')
+                for verb, x in inn:
+                    body.append(f'<li><a href="#rec-{x}" data-to="{x}">{t(verb)} ← {t(plain[x])}</a></li>')
+                body.append('</ul></div>')
             if tech in fields:
                 body.append(f'<p class="fields"><a class="go" href="{SPEC_PAGE}#{a(fields[tech])}">{t(PAGE["fields"].format(name=lc(name)))}</a></p>')
             o.append("\n".join(body) + "</div>")
@@ -581,16 +753,21 @@ def check():
         print("PROBLEM " + "; ".join(problems) + "; run python tools/build_erd.py")
         return 1
     J, _ = joins()
+    rels, _ = mmd_relations()
     print(f"up to date: {', '.join(OUTPUTS.values())}, the drawing on {FIGURE_PAGE} and the record list on {MAP_PAGE} match fresh generation; "
-          f"{len(RECORDS)} record types, {len(J)} joins on the map, {len(LEFT_OUT)} relationships of erd.mmd left out by name, "
-          f"every join routed in {SCRIPT}, {len(field_ids())} field links resolved, one marker pair per page")
+          f"{len(RECORDS)} record types, every line of erd.mmd read ({len(rels)} relationships), {len(J)} joins on the map "
+          f"({len(SCHEMA_JOINS)} from a schema field, checked in {os.path.relpath(SCHEMAS, ROOT)}), {len(LEFT_OUT)} relationships of erd.mmd "
+          f"left out by name, every join routed in {SCRIPT}, every relationship drawn in the static drawing ({len(NOT_DRAWN)} left out by name) "
+          f"and every line there in erd.mmd, {len(field_ids())} field links resolved ({len(NO_FIELDS)} records without a field table named), "
+          f"one marker pair per page")
     return 0
 
 
 def self_test():
     """The marker contract, and the join checks, against temporary copies: reversed, missing and duplicated markers are refused with the
-    copy unchanged; a good copy regenerates and checks; a new relationship in erd.mmd, a join with no route and a missing field heading
-    each fail --check by name."""
+    copy unchanged; a good copy regenerates and checks; a new relationship in erd.mmd (quoted, unquoted or with no spaces round its
+    cardinality), a line that does not read, a join with no route, a drawing line or relationship that does not match erd.mmd, a schema
+    join whose field has gone and a missing field heading each fail --check by name."""
     import hashlib
     import shutil
     import subprocess
@@ -611,7 +788,9 @@ def self_test():
             shutil.copy(os.path.join(real_site, name), os.path.join(site, name))
         mmd = os.path.join(tmp, "erd.mmd")
         shutil.copy(MMD, mmd)
-        env = dict(os.environ, OWHS_SITE_DIR=site, OWHS_ERD_MMD=mmd)
+        schemas = os.path.join(tmp, "schemas")
+        shutil.copytree(SCHEMAS, schemas)
+        env = dict(os.environ, OWHS_SITE_DIR=site, OWHS_ERD_MMD=mmd, OWHS_SCHEMA_DIR=schemas)
         good = open(os.path.join(site, MAP_PAGE), encoding="utf-8").read()
         variants = {
             "reversed markers": good.replace(MARK_OPEN, "\x00").replace(MARK_CLOSE, MARK_OPEN).replace("\x00", MARK_CLOSE),
@@ -646,11 +825,35 @@ def self_test():
                    "OHEpisode to AbsenceEpisode has no route")
         open(mmd, "w", encoding="utf-8").write(original.replace('    OHEpisode ||--o| ReturnToWorkOutcome : "informs"\n', ""))
         fails_with("a left-out relationship that erd.mmd no longer has fails --check by name", "LEFT_OUT names")
+        # the parser reads every line: an unquoted label and a cardinality with no spaces round it still reach the join check,
+        # and a line it cannot read fails by its line number
+        open(mmd, "w", encoding="utf-8").write(original + '    OHEpisode ||--o| AbsenceEpisode : linked_to\n')
+        fails_with("an unquoted label is read as a relationship and fails the join check by name", 'OHEpisode linked_to AbsenceEpisode')
+        open(mmd, "w", encoding="utf-8").write(original + '    OHEpisode||--o|AbsenceEpisode : "linked_to"\n')
+        fails_with("a relationship with no spaces round its cardinality is read and fails the join check by name", 'OHEpisode linked_to AbsenceEpisode')
+        n_lines = original.count("\n")
+        open(mmd, "w", encoding="utf-8").write(original + '    OHEpisode -- AbsenceEpisode\n')
+        fails_with("a line that does not read as a relationship fails --check, naming the line", f"erd.mmd line {n_lines + 1} is not a relationship")
+        # the static drawing is held to erd.mmd both ways
+        open(mmd, "w", encoding="utf-8").write(original.replace('    Crosswalk }o--|| ConstructDomain : "maps"\n', ""))
+        fails_with("a line in the static drawing for a relationship erd.mmd no longer has fails --check by name",
+                   'the static drawing draws "Crosswalk maps ConstructDomain"')
+        open(mmd, "w", encoding="utf-8").write(original + '    OHEpisode ||--o| AbsenceEpisode : "recommends"\n')
+        fails_with("a relationship in erd.mmd that the static drawing does not draw fails --check by name",
+                   '"OHEpisode recommends AbsenceEpisode" is not drawn in the static drawing')
         open(mmd, "w", encoding="utf-8").write(original)
+        # a join taken from a schema field fails when the field goes
+        ar = os.path.join(schemas, "AggregateReport.json")
+        ar_text = open(ar, encoding="utf-8").read()
+        open(ar, "w", encoding="utf-8").write(ar_text.replace('"benchmarkId"', '"benchmarkIdentifier"'))
+        fails_with("a schema join whose field is no longer in the schema fails --check by name", "AggregateReport.benchmarkRef.benchmarkId")
+        open(ar, "w", encoding="utf-8").write(ar_text)
         spec = os.path.join(site, SPEC_PAGE)
         spec_text = open(spec, encoding="utf-8").read()
         open(spec, "w", encoding="utf-8").write(spec_text.replace('<h3 id="ohepisode">OHEpisode</h3>', '<h3 id="oh-episode">OHEpisode</h3>'))
         fails_with("a field heading whose id moves on the specification page fails --check (the page differs)", "erd.html differs")
+        open(spec, "w", encoding="utf-8").write(spec_text.replace('<h3 id="ohepisode">OHEpisode</h3>', '<p>OHEpisode</p>'))
+        fails_with("a record whose field heading is missing fails --check by name", "no field table heading for OHEpisode")
         open(spec, "w", encoding="utf-8").write(spec_text)
         r = subprocess.run([sys.executable, "-B", me, "--check"], capture_output=True, text=True, env=env)
         ok_line(r.returncode == 0, "restoring the sources passes --check again", r.stdout + r.stderr)

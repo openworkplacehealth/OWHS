@@ -82,8 +82,8 @@ HONESTY_6 = ("6. **Closed core objects.** Rejecting undeclared properties preven
 HONESTY_5 = ("5. **Mapping to the ONS reason categories.** The v0.2 code list maps to the ten substantive categories and separate non-disclosure response in the ONS 2025 workbook; the former six-code list is archived. The categories describe reported reasons, not clinical diagnoses. This alignment supports consistent labels, but does not establish comparability between employer episode records and weighted population-survey estimates. Other, non-disclosure and missing data remain distinct. A richer employer taxonomy needs an explicit, reviewed mapping rather than an assumed equivalent rate.")
 RESERVED_NOTE = "Reserved, no fields in v0.1 or v0.2"
 FIGURE_CAPTION = ("*Figure, the OWHS entity map as drawn for v0.1. Version 0.2 adds no entity and removes none; the field-level references are in the section 4 tables. "
-                  "White boxes are organisation-level entities; tinted boxes are individual-level records held against the pseudonym; filled boxes are the outputs that leave; "
-                  "grey boxes are shared definitions; dashed outlines are reserved names.*")
+                  "White square-cornered boxes are organisation-level entities; lavender boxes with round ends are individual-level records held against the pseudonym; "
+                  "filled boxes are the outputs that leave; boxes with a thick left edge are shared definitions; dashed outlines are reserved names.*")
 # statements true of v0.1 that the carried text must not make about v0.2
 NEVER_CARRIED = ("not yet implemented by the three schemas", "additionalProperties:false` everywhere", "Worked JSON Schemas", "only three", "Reserved, no fields in v0.1 |")
 

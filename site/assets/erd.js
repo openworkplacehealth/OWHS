@@ -31,7 +31,8 @@
     order.push(id);
   });
   order.forEach(function (id) {
-    R[id].li.querySelectorAll('.joins a').forEach(function (a) {
+    /* each join is read once, from the record it starts at; the "Joined from" lists repeat them the other way round */
+    R[id].li.querySelectorAll('.joins:not(.joins-in) a').forEach(function (a) {
       var e = { from: id, to: a.getAttribute('data-to'), verb: a.getAttribute('data-verb') };
       e.key = e.from + '>' + e.to;
       e.hid = e.verb === 'is about';            /* drawn only when one of its ends is picked */
@@ -44,20 +45,23 @@
 
   /* 2. Layout of the drawing (positions and routes only; no words) */
   var W = 214, H = 84, X = [0, 262, 540, 830];
-  var Y = [52, 252, 382, 508];
+  var Y = [52, 252, 382, 508, 634];
+  /* The comparison set sits under the group report it is compared with, so the survey and the single question move down a row */
   var POS = {
     Organisation: [0, 0], OrgUnit: [1, 0], BenefitUtilisation: [2, 0], BenefitEntitlement: [3, 0],
     DisabilityParticipation: [0, 1], WorkerPseudonym: [1, 1], AggregateReport: [2, 1], MeasurementContext: [3, 1],
-    OHEpisode: [0, 2], AbsenceEpisode: [1, 2], InstrumentAdministration: [2, 2], ConstructDomain: [3, 2],
-    ReasonableAdjustment: [0, 3], ReturnToWorkOutcome: [1, 3], WellbeingObservation: [2, 3], Crosswalk: [3, 3]
+    OHEpisode: [0, 2], AbsenceEpisode: [1, 2], BenchmarkRelease: [2, 2], ConstructDomain: [3, 2],
+    ReasonableAdjustment: [0, 3], ReturnToWorkOutcome: [1, 3], InstrumentAdministration: [2, 3], Crosswalk: [3, 3],
+    WellbeingObservation: [2, 4]
   };
-  loose.forEach(function (id, i) { POS[id] = [i, 4]; });     /* the strip, for arrow keys */
+  loose.forEach(function (id, i) { POS[id] = [i, 5]; });     /* the strip, for arrow keys */
   function bx(id) { return X[POS[id][0]]; }
   function by(id) { return Y[POS[id][1]]; }
-  var b0 = Y[0] + H, b1 = Y[1] + H, b2 = Y[2] + H, b3 = Y[3] + H;
+  var b0 = Y[0] + H, b1 = Y[1] + H, b2 = Y[2] + H, b3 = Y[3] + H, b4 = Y[4] + H;
   var rA = X[0] + W, rB = X[1] + W, rC = X[2] + W, rD = X[3] + W;
   var mid = 107;
-  var xg = 238, xw = rB + 18, xa = rB + 44, xm = rC + 38, xr = rD + 14;   /* lanes in the gutters */
+  /* lanes in the gutters; "covers" and the two "is about" lines into the person keep separate lanes so they never read as one */
+  var xg = 230, xi = 249, xw = rB + 18, xa = rB + 44, xm = rC + 38, xr = rD + 14;
   var ROUTES = {
     'Organisation>OrgUnit': [[rA, Y[0] + 38], [X[1], Y[0] + 38]],
     'Organisation>WorkerPseudonym': [[rA, Y[0] + 62], [xg, Y[0] + 62], [xg, Y[1] + 26], [X[1], Y[1] + 26]],
@@ -71,20 +75,21 @@
     'AggregateReport>MeasurementContext': [[rC, Y[1] + 28], [X[3], Y[1] + 28]],
     'AbsenceEpisode>ReturnToWorkOutcome': [[X[1] + mid, b2], [X[1] + mid, Y[3]]],
     'OHEpisode>ReasonableAdjustment': [[mid, b2], [mid, Y[3]]],
+    'AggregateReport>BenchmarkRelease': [[X[2] + 60, b1], [X[2] + 60, Y[2]]],
     'AbsenceEpisode>AggregateReport': [[rB, Y[2] + 30], [xa, Y[2] + 30], [xa, Y[1] + 56], [X[2], Y[1] + 56]],
     'ReturnToWorkOutcome>AggregateReport': [[rB, Y[3] + 30], [xa, Y[3] + 30], [xa, Y[1] + 56], [X[2], Y[1] + 56]],
-    'WellbeingObservation>AggregateReport': [[X[2], Y[3] + 16], [xa, Y[3] + 16], [xa, Y[1] + 56], [X[2], Y[1] + 56]],
-    'InstrumentAdministration>MeasurementContext': [[rC, Y[2] + 20], [xm, Y[2] + 20], [xm, Y[1] + 70], [X[3], Y[1] + 70]],
-    'WellbeingObservation>MeasurementContext': [[rC, Y[3] + 30], [xm, Y[3] + 30], [xm, Y[1] + 70], [X[3], Y[1] + 70]],
-    'InstrumentAdministration>ConstructDomain': [[rC, Y[2] + 56], [X[3], Y[2] + 56]],
-    'WellbeingObservation>ConstructDomain': [[rC, Y[3] + 30], [xm, Y[3] + 30], [xm, Y[2] + 56], [X[3], Y[2] + 56]],
+    'WellbeingObservation>AggregateReport': [[X[2], Y[4] + 16], [xa, Y[4] + 16], [xa, Y[1] + 56], [X[2], Y[1] + 56]],
+    'InstrumentAdministration>MeasurementContext': [[rC, Y[3] + 30], [xm, Y[3] + 30], [xm, Y[1] + 70], [X[3], Y[1] + 70]],
+    'WellbeingObservation>MeasurementContext': [[rC, Y[4] + 30], [xm, Y[4] + 30], [xm, Y[1] + 70], [X[3], Y[1] + 70]],
+    'InstrumentAdministration>ConstructDomain': [[rC, Y[3] + 30], [xm, Y[3] + 30], [xm, Y[2] + 56], [X[3], Y[2] + 56]],
+    'WellbeingObservation>ConstructDomain': [[rC, Y[4] + 30], [xm, Y[4] + 30], [xm, Y[2] + 56], [X[3], Y[2] + 56]],
     'Crosswalk>ConstructDomain': [[X[3] + 107, Y[3]], [X[3] + 107, b2]],
     /* "is about": hidden at rest */
     'AbsenceEpisode>WorkerPseudonym': [[X[1] + mid, Y[2]], [X[1] + mid, b1]],
-    'OHEpisode>WorkerPseudonym': [[rA, Y[2] + 24], [xg, Y[2] + 24], [xg, Y[1] + 58], [X[1], Y[1] + 58]],
-    'ReasonableAdjustment>WorkerPseudonym': [[rA, Y[3] + 42], [xg, Y[3] + 42], [xg, Y[1] + 58], [X[1], Y[1] + 58]],
-    'InstrumentAdministration>WorkerPseudonym': [[X[2], Y[2] + 64], [xw, Y[2] + 64], [xw, Y[1] + 60], [rB, Y[1] + 60]],
-    'WellbeingObservation>WorkerPseudonym': [[X[2], Y[3] + 62], [xw, Y[3] + 62], [xw, Y[1] + 60], [rB, Y[1] + 60]]
+    'OHEpisode>WorkerPseudonym': [[rA, Y[2] + 24], [xi, Y[2] + 24], [xi, Y[1] + 58], [X[1], Y[1] + 58]],
+    'ReasonableAdjustment>WorkerPseudonym': [[rA, Y[3] + 42], [xi, Y[3] + 42], [xi, Y[1] + 58], [X[1], Y[1] + 58]],
+    'InstrumentAdministration>WorkerPseudonym': [[X[2], Y[3] + 64], [xw, Y[3] + 64], [xw, Y[1] + 60], [rB, Y[1] + 60]],
+    'WellbeingObservation>WorkerPseudonym': [[X[2], Y[4] + 62], [xw, Y[4] + 62], [xw, Y[1] + 60], [rB, Y[1] + 60]]
   };
   /* Verb labels: which lines they belong to, and where they sit */
   var LABELS = [
@@ -98,15 +103,16 @@
     { e: ['BenefitUtilisation>AggregateReport'], x: X[2] + 204, y: b0 + 46, a: 'start' },
     { e: ['BenefitEntitlement>ConstructDomain'], x: xr - 8, y: b1 + 30, a: 'end' },
     { e: ['AggregateReport>MeasurementContext'], x: (rC + X[3]) / 2, y: Y[1] + 20, a: 'middle' },
+    { e: ['AggregateReport>BenchmarkRelease'], x: X[2] + 68, y: b1 + 28, a: 'start' },
     { e: ['InstrumentAdministration>MeasurementContext', 'WellbeingObservation>MeasurementContext'], x: xm + 8, y: b1 + 30, a: 'start' },
     { e: ['InstrumentAdministration>ConstructDomain', 'WellbeingObservation>ConstructDomain'], x: xm + 8, y: b2 + 28, a: 'start' },
     { e: ['Crosswalk>ConstructDomain'], x: X[3] + 115, y: b2 + 28, a: 'start' },
-    { e: ['AbsenceEpisode>AggregateReport', 'ReturnToWorkOutcome>AggregateReport', 'WellbeingObservation>AggregateReport'], x: xa + 8, y: b1 + 30, a: 'start' },
+    { e: ['AbsenceEpisode>AggregateReport', 'ReturnToWorkOutcome>AggregateReport', 'WellbeingObservation>AggregateReport'], x: xa + 8, y: b2 + 28, a: 'start' },
     { e: ['OHEpisode>ReasonableAdjustment'], x: mid + 8, y: b2 + 28, a: 'start' },
     { e: ['AbsenceEpisode>ReturnToWorkOutcome'], x: X[1] + mid + 8, y: b2 + 28, a: 'start' },
     { e: ['AbsenceEpisode>WorkerPseudonym'], x: X[1] + mid + 8, y: b1 + 30, a: 'start' },
-    { e: ['OHEpisode>WorkerPseudonym', 'ReasonableAdjustment>WorkerPseudonym'], x: xg - 8, y: b1 + 30, a: 'end' },
-    { e: ['InstrumentAdministration>WorkerPseudonym', 'WellbeingObservation>WorkerPseudonym'], x: xw - 8, y: b2 + 28, a: 'end' }
+    { e: ['OHEpisode>WorkerPseudonym', 'ReasonableAdjustment>WorkerPseudonym'], x: xi - 8, y: b1 + 30, a: 'end' },
+    { e: ['InstrumentAdministration>WorkerPseudonym', 'WellbeingObservation>WorkerPseudonym'], x: xw - 8, y: b3 + 28, a: 'end' }
   ];
   /* Each group's name sits at the top left of its first box; long names take two lines */
   var GROUPS = [
@@ -115,7 +121,7 @@
     { g: 'out', first: 'AggregateReport', lines: 1 },
     { g: 'shared', first: 'MeasurementContext', lines: 1 }
   ];
-  var PAD = 12, VBX = -14, VBW = xr + 8 - VBX, VBH = b3 + 14;
+  var PAD = 12, VBX = -14, VBW = xr + 8 - VBX, VBH = b4 + 14;
 
   /* 3. Build the figure */
   var fig = document.createElement('div');
@@ -245,7 +251,7 @@
     strip.className = 'strip';
     strip.setAttribute('role', 'group');
     strip.setAttribute('aria-labelledby', 'strip-head');
-    var sh = document.createElement('p'); sh.className = 'strip-head'; sh.id = 'strip-head'; sh.textContent = 'Not joined to anything yet';
+    var sh = document.createElement('p'); sh.className = 'strip-head'; sh.id = 'strip-head'; sh.textContent = 'Names held for later';
     var ul = document.createElement('ul'); ul.className = 'strip-boxes';
     ul.style.gridTemplateColumns = 'repeat(' + loose.length + ', minmax(0, 1fr))';
     strip.appendChild(sh); strip.appendChild(ul);
@@ -337,14 +343,16 @@
   }
   function renderPanel() {
     panel.textContent = '';
+    panel.classList.remove('no-from');
     if (!sel) {
       var p = document.createElement('p'); p.className = 'p-hint';
       var st = document.createElement('strong'); st.textContent = 'Pick a record.';
-      p.appendChild(st); p.appendChild(document.createTextNode(' Tap any box to see what it is and what it joins to.'));
+      p.appendChild(st); p.appendChild(document.createTextNode(' Pick any box to see what it is and what it joins to.'));
       panel.appendChild(p);
       return;
     }
     var r = R[sel];
+    panel.classList.toggle('no-from', !r.inn.length);   /* in a phone card the panel holds only the joins in, so with none it is not shown */
     var cols = document.createElement('div'); cols.className = 'p-cols';
     var main = document.createElement('div'); main.className = 'p-main';
     var h = document.createElement('h3'); h.className = 'dup'; h.textContent = r.name; main.appendChild(h);
@@ -477,14 +485,17 @@
   });
   function renderStep() {
     steps.forEach(function (li, i) { li.classList.toggle('cur', i === step); });
-    count.textContent = 'Step ' + (step + 1) + ' of ' + steps.length;
+    /* the count shows only while the map is showing a step, so the page never says "Step 1 of 7" with nothing lit */
+    count.textContent = stepOn ? 'Step ' + (step + 1) + ' of ' + steps.length : '';
     ctl.querySelector('[data-step="-1"]').disabled = step === 0;
     ctl.querySelector('[data-step="1"]').disabled = step === steps.length - 1;
   }
   ctl.addEventListener('click', function (ev) {
     var b = ev.target.closest('[data-step]');
     if (!b || b.disabled) return;
-    step = Math.max(0, Math.min(steps.length - 1, step + parseInt(b.getAttribute('data-step'), 10)));
+    var d = parseInt(b.getAttribute('data-step'), 10);
+    if (!stepOn && step === 0) d = 0;            /* the first Next lights step 1 rather than skipping past it */
+    step = Math.max(0, Math.min(steps.length - 1, step + d));
     sel = null; setHash(null); renderPanel(); placePanel();
     stepOn = true;
     renderStep();

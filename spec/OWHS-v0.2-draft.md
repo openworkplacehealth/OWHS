@@ -140,7 +140,7 @@ The Mermaid source is [`erd.mmd`](erd.mmd) (renders natively in GitHub/Markdown)
 
 ![OWHS entity-relationship diagram, drawn for v0.1 and unchanged in v0.2](../site/owhs-erd-current.svg)
 
-*Figure, the OWHS entity map as drawn for v0.1. Version 0.2 adds no entity and removes none; the field-level references are in the section 4 tables. White boxes are organisation-level entities; tinted boxes are individual-level records held against the pseudonym; filled boxes are the outputs that leave; grey boxes are shared definitions; dashed outlines are reserved names.*
+*Figure, the OWHS entity map as drawn for v0.1. Version 0.2 adds no entity and removes none; the field-level references are in the section 4 tables. White square-cornered boxes are organisation-level entities; lavender boxes with round ends are individual-level records held against the pseudonym; filled boxes are the outputs that leave; boxes with a thick left edge are shared definitions; dashed outlines are reserved names.*
 
 ## 3. The privacy profile (normative)
 

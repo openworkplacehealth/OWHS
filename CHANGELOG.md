@@ -9,6 +9,11 @@ Registry grade corrections are not here. They have their own numbered log at
 
 ## 18 December 2026
 
+### Corrected: the entity map caption described grey boxes
+
+The caption under the entity map in the specification said grey boxes were the shared definitions. The redrawn map
+has no grey boxes. The caption now describes the boxes as they are drawn. No rule, field, schema or code list changed.
+
 ### Corrected: the README called OWHS independent and every grade conservative
 
 The README's opening line called OWHS "an independent, open proposal"; it now says "an open proposal". Its description of the instrument registry ended "every claim cited, every grade conservative"; the
