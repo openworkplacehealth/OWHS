@@ -10,9 +10,9 @@
 <div class="qcards">
 <div class="card qcard now">
 <h3 id="uk-measures">How should the government's five measures be worked out?</h3>
-<p>The government wants five things measured the same way everywhere: work ability, absence, sustained return to work, retention and disability participation. We couldn't find full definitions, so we've written a set for people to pick apart.</p>
+<p>The government wants five things measured the same way everywhere: work ability, absence, sustained return to work, retention and disability participation. It hasn't published full definitions, so we've written a set for people to pick apart.</p>
 <p>We'd most like views on the disability measure, on how small a group can be before its figures are hidden, and on what a provider such as an employee assistance programme should report to an employer.</p>
-<p>These are our proposals. Nobody in government or at BSI has endorsed them.</p>
+<p>These are our proposals. Nobody has endorsed them, including the government and BSI.</p>
 <p><strong>Comments close on 8 January 2027.</strong></p>
 <p class="qact"><a class="btn primary" href="mailto:hello@openworkplacehealth.org?subject=RFC%200003">Email a comment</a> <a href="https://github.com/openworkplacehealth/OWHS/blob/main/rfcs/0003-uk-measures-profile.md">Read the proposal (RFC 0003)</a></p>
 </div>
@@ -31,6 +31,7 @@
 <div class="card qcard">
 <h3 id="identifiable-subjects">What if a team's answers are really about one person?</h3>
 <p>When a team rates its manager, the result is about the manager, however many people answered. What should protect that person? We've suggested a rule, but nobody has shown that it works. Views from people who know data protection or employment law would help.</p>
+<p>This has to be settled before the standard can include any topic that points to one person.</p>
 <p class="qlinks"><a href="https://github.com/openworkplacehealth/OWHS/blob/main/rfcs/0002-subject-identifying-constructs.md">Read the proposal (RFC 0002)</a><span aria-hidden="true"> · </span><a href="https://github.com/openworkplacehealth/OWHS/issues/25">Join the discussion</a></p>
 </div>
 </div>
@@ -73,6 +74,8 @@
 <li>Never send real staff or patient records. Make up an example.</li>
 <li>Tell us about any financial or professional interest.</li>
 <li>Anything on GitHub is public under your account name. If a problem could put someone at risk, <a href="mailto:hello@openworkplacehealth.org?subject=Private%20privacy%20or%20safeguarding%20concern">email us</a> first.</li>
+<li>No GitHub account? <a href="mailto:hello@openworkplacehealth.org">Email us</a>, and say whether we may name you.</li>
+<li>We don't promise how quickly we'll reply.</li>
 </ul>
 <p id="corrections"><a href="https://github.com/openworkplacehealth/OWHS/issues/new?template=4-registry-correction.yml">Report a mistake in a record</a><span aria-hidden="true"> · </span><a href="https://github.com/openworkplacehealth/OWHS/issues/new?template=2-schema-codelist-definition-suggestion.yml">Report a problem in the standard</a><span aria-hidden="true"> · </span><a href="https://github.com/openworkplacehealth/OWHS/issues/new?template=3-implementation-mapping-report.yml">Tell us how a try-out went</a><span aria-hidden="true"> · </span><a href="instrument-registry/corrections.html">Corrections already made</a></p>
 </section>

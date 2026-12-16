@@ -107,8 +107,8 @@ def body(doc):
 <section>
 <h2 id="meaning">What being listed means</h2>
 <ul>
-  <li>You say which part you use. We publish what you say, with any interest you declare.</li>
-  <li>It isn't a certificate, and nobody has tested the claim.</li>
+  <li>You say which part you use, and whether you have any financial or professional interest in it. We publish both.</li>
+  <li>It isn't a certificate, and we haven't tested the claim.</li>
   <li>It doesn't mean OWHS endorses you, or that you endorse OWHS.</li>
 </ul>
 </section>
@@ -156,7 +156,7 @@ def self_test():
     t("the committed register is valid and empty", not problems(doc) and doc["organisations"] == [], problems(doc))
     page = body(doc)
     t("an empty register says so in the lede and lists nothing", "Nobody is on the list yet." in page and "looking for the first organisations" in page and "Listed organisations" not in page)
-    t("the page says what listing is not", "isn't a certificate" in page and "nobody has tested the claim" in page and "doesn't mean OWHS endorses you" in page and "We publish what you say" in page)
+    t("the page says what listing is not", "isn't a certificate" in page and "we haven't tested the claim" in page and "doesn't mean OWHS endorses you" in page and "We publish both." in page)
     t("the page names both ways to be added", FORM in page and f"mailto:{EMAIL}" in page)
     t("the issue form named on the page exists with the interest declaration the other forms carry", "Declaration of interest" in (ROOT / ".github" / "ISSUE_TEMPLATE" / "6-add-my-organisation.yml").read_text(encoding="utf-8"))
     ok = {"name": "Example Ltd", "url": "https://example.org/", "uses": [USES[0]], "what": "Maps absence exports.", "declared_interest": "None.", "listed_on": "2026-12-01", "request": GITHUB + "/issues/1"}

@@ -144,12 +144,20 @@ footer.owhs p{max-width:800px}
 .steps-plain li{margin:8px 0}
 .actions-plain{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 8px}
 .actions-plain .small{font-size:15px}
-.entry{border:var(--edge);border-radius:var(--r-m);background:var(--paper);padding:16px 20px;margin:14px 0;max-width:880px}
+.entry{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:18px 0;margin:0;max-width:880px}
 .entry h3{margin:0 0 6px}
 .entry .prophead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.entry .prophead h3{margin:0}
 .entry .plain{margin:6px 0 0;font-size:16px}
-.entry details{margin-top:12px;padding:10px 14px}
-.entry details summary{cursor:pointer;font-size:16px;min-height:24px}
+.entry details{margin-top:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.entry details summary{cursor:pointer;font-family:var(--font-body);font-size:16px;font-weight:700;min-height:24px}
+.entry .prop{border:0;border-radius:0;background:none;box-shadow:none;padding:4px 0 0;margin:0}
+.entry .prop .findings{margin:8px 0}
+.dl-list li{margin:8px 0;font-size:16px}
+.small-print{font-size:15px;color:var(--muted)}
+details.policy{margin:14px 0;padding:12px 16px;max-width:880px}
+details.policy summary{cursor:pointer;font-size:16px}
+details.policy p{font-size:16px}
 .entry details .findings{font-size:16px}
 .entry details .meta{font-size:15px}
 .who{margin:18px 0}
@@ -158,7 +166,7 @@ footer.owhs p{max-width:800px}
 .dl-table td,.dl-table th,.dl-table td:first-child{font-size:16px}
 details.older{margin:12px 0;padding:12px 16px;max-width:880px}
 details.older summary{cursor:pointer;font-size:16px}
-@media print{.entry details::details-content,details.older::details-content{content-visibility:visible;display:block}}
+@media print{.entry details::details-content,details.older::details-content,details.policy::details-content{content-visibility:visible;display:block}}
 </style>
 <script src="/assets/evidence.js" defer></script>
 <!-- theme -->
@@ -173,26 +181,26 @@ details.older summary{cursor:pointer;font-size:16px}
 </head>
 <body>
 <!-- header --><a class="skip-link" href="#main">Skip to content</a><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/" aria-current="true">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
-<!-- main --><main id="main"><div class="subnav reg-subnav"><div class="wrap"><a href="index.html">Overview</a><a href="how-to-read.html">How to read this registry</a><a href="single-items.html">Single-item measures</a><a href="admission.html">How an instrument enters</a><a href="rubric.html">Grading rubric v1.6</a><a href="corrections.html">Corrections, errata and right of reply</a><a href="downloads.html" class="here">Downloads</a></div></div>
+<!-- main --><main id="main"><div class="subnav reg-subnav"><div class="wrap"><a href="index.html">Overview</a><a href="how-to-read.html">How to read a record</a><a href="single-items.html">Single questions</a><a href="admission.html">How one gets in</a><a href="rubric.html">Grading rules</a><a href="corrections.html">Corrections</a><a href="downloads.html" class="here">Downloads</a></div></div>
 <article><div class="wrap">
 
 <h1>Download the evidence library</h1>
 <p class="lede">Everything in the library is free to download and reuse.</p>
-<nav class="toc onpage" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#licensing">Using it</a></li><li><a href="#previous-versions">Older versions</a></li></ol></nav>
-<table class="dl-table">
-<thead><tr><th scope="col">What it is</th><th scope="col">File</th></tr></thead>
-<tbody>
-<tr><td><strong>Every grade in a spreadsheet</strong> (CSV): one row for each questionnaire</td><td><a href="instrument-evidence-matrix-full.csv">instrument-evidence-matrix-full.csv</a></td></tr>
-<tr><td><strong>A printable summary</strong> (PDF)</td><td><a href="instrument-registry.pdf">instrument-registry.pdf</a></td></tr>
-<tr><td><strong>The full data</strong> (JSON), for software: every finding, study, licence and correction. It also records how questionnaires are related, such as a short form and its long form.</td><td><a href="instrument-evidence-base-v0.9.0.json">instrument-evidence-base-v0.9.0.json</a></td></tr>
-<tr><td><strong>The grading rules</strong></td><td><a href="RUBRIC-v1.6.md">RUBRIC-v1.6.md</a></td></tr>
-<tr><td><strong>The rule for getting in</strong></td><td><a href="ADMISSION-v1.1.md">ADMISSION-v1.1.md</a></td></tr>
-</tbody>
-</table>
+<ul class="dl-list">
+<li><a href="instrument-evidence-matrix-full.csv">Every grade in a spreadsheet</a> (CSV): one row for each questionnaire</li>
+<li><a href="instrument-registry.pdf">A printable summary</a> (PDF)</li>
+<li><a href="instrument-evidence-base-v0.9.0.json">The full data</a> (JSON), for software: every finding, study, licence and correction. It also records how questionnaires are related, such as a short form and its long form.</li>
+<li><a href="RUBRIC-v1.6.md">The grading rules</a> (Markdown)</li>
+<li><a href="ADMISSION-v1.1.md">The rule for getting in</a> (Markdown)</li>
+</ul>
 <p>One person gave these grades, and no outside specialist has checked them yet. Don't use them to rank questionnaires.</p>
 <h2 id="licensing">Using it</h2>
 <p>Our words are <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the data structure is <a target="_blank" rel="noopener" href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. You can use both, including in something you sell, under their terms.</p>
 <p>The questionnaires themselves belong to their owners. Check each one's licence on its page.</p>
+<p class="small-print">Registry text is licensed <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the dataset structure is
+licensed <a target="_blank" rel="noopener" href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Instrument item text is never reproduced in
+this registry; each instrument's own licence status is recorded on its page, verified against the steward's current terms
+where possible.</p>
 <p id="how-to-cite"><a href="../cite.html">How to cite it</a></p>
 <h2 id="previous-versions">Older versions</h2>
 <details class="older"><summary>Earlier dataset files</summary>

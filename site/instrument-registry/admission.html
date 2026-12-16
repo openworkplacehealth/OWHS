@@ -144,12 +144,20 @@ footer.owhs p{max-width:800px}
 .steps-plain li{margin:8px 0}
 .actions-plain{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 8px}
 .actions-plain .small{font-size:15px}
-.entry{border:var(--edge);border-radius:var(--r-m);background:var(--paper);padding:16px 20px;margin:14px 0;max-width:880px}
+.entry{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:18px 0;margin:0;max-width:880px}
 .entry h3{margin:0 0 6px}
 .entry .prophead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.entry .prophead h3{margin:0}
 .entry .plain{margin:6px 0 0;font-size:16px}
-.entry details{margin-top:12px;padding:10px 14px}
-.entry details summary{cursor:pointer;font-size:16px;min-height:24px}
+.entry details{margin-top:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.entry details summary{cursor:pointer;font-family:var(--font-body);font-size:16px;font-weight:700;min-height:24px}
+.entry .prop{border:0;border-radius:0;background:none;box-shadow:none;padding:4px 0 0;margin:0}
+.entry .prop .findings{margin:8px 0}
+.dl-list li{margin:8px 0;font-size:16px}
+.small-print{font-size:15px;color:var(--muted)}
+details.policy{margin:14px 0;padding:12px 16px;max-width:880px}
+details.policy summary{cursor:pointer;font-size:16px}
+details.policy p{font-size:16px}
 .entry details .findings{font-size:16px}
 .entry details .meta{font-size:15px}
 .who{margin:18px 0}
@@ -158,7 +166,7 @@ footer.owhs p{max-width:800px}
 .dl-table td,.dl-table th,.dl-table td:first-child{font-size:16px}
 details.older{margin:12px 0;padding:12px 16px;max-width:880px}
 details.older summary{cursor:pointer;font-size:16px}
-@media print{.entry details::details-content,details.older::details-content{content-visibility:visible;display:block}}
+@media print{.entry details::details-content,details.older::details-content,details.policy::details-content{content-visibility:visible;display:block}}
 </style>
 <script src="/assets/evidence.js" defer></script>
 <!-- theme -->
@@ -173,7 +181,7 @@ details.older summary{cursor:pointer;font-size:16px}
 </head>
 <body>
 <!-- header --><a class="skip-link" href="#main">Skip to content</a><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/" aria-current="true">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
-<!-- main --><main id="main"><div class="subnav reg-subnav"><div class="wrap"><a href="index.html">Overview</a><a href="how-to-read.html">How to read this registry</a><a href="single-items.html">Single-item measures</a><a href="admission.html" class="here">How an instrument enters</a><a href="rubric.html">Grading rubric v1.6</a><a href="corrections.html">Corrections, errata and right of reply</a><a href="downloads.html">Downloads</a></div></div>
+<!-- main --><main id="main"><div class="subnav reg-subnav"><div class="wrap"><a href="index.html">Overview</a><a href="how-to-read.html">How to read a record</a><a href="single-items.html">Single questions</a><a href="admission.html" class="here">How one gets in</a><a href="rubric.html">Grading rules</a><a href="corrections.html">Corrections</a><a href="downloads.html">Downloads</a></div></div>
 <article><div class="wrap">
 
 <h1>How a questionnaire gets into the library</h1>
@@ -183,8 +191,9 @@ details.older summary{cursor:pointer;font-size:16px}
 <li>You fill in a <a target="_blank" rel="noopener" href="https://github.com/openworkplacehealth/OWHS/issues/new?template=5-registry-instrument-proposal.yml">public form</a>. Give the questionnaire's name, what it measures, two published studies that tested it on people of working age, its licence and any interest you have in it.</li>
 <li>We check that the studies are real and tested what you say, and that we can tell what the licence is. We don't judge quality at this point.</li>
 <li>It goes on a waiting list with nothing graded.</li>
-<li>Someone grades it. Today's grades are frozen until two outside specialists join.</li>
+<li>It isn't graded until two outside specialists have joined and its turn comes.</li>
 </ol>
+<p>Two other ways in: a questionnaire whose questions are in our question bank gets a record automatically, and the monthly search can put one forward for the same checks.</p>
 <p>If we say no, we publish the reason. Questionnaires that Alltoogether's products use are graded last in their group.</p>
 <h2 id="the-full-rule">The full rule</h2>
 <nav class="toc onpage" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#stages">Stages</a></li><li><a href="#three-doors">Three doors</a></li><li><a href="#what-a-proposal-must-contain">What a proposal must contain</a></li><li><a href="#what-we-check-and-what-we-do-not">What we check, and what we do not</a></li><li><a href="#from-proposal-to-graded-record">From proposal to graded record</a></li><li><a href="#counting">Counting</a></li><li><a href="#capacity">Capacity</a></li><li><a href="#proposals-we-decline">Proposals we decline</a></li><li><a href="#conflict-of-interest">Conflict of interest</a></li><li><a href="#what-the-registry-is-and-is-not-seeking">What the registry is, and is not, seeking</a></li></ol></nav>

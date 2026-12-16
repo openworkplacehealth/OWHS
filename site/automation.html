@@ -52,7 +52,7 @@ main table.may td{font-size:1rem}
     <ol>
       <li>On the 1st, a search looks for new papers in Europe PMC, OpenAlex and Crossref, three public indexes of research.</li>
       <li>It lists what it found in a public issue on GitHub.</li>
-      <li>A person reads the list and proposes any change in public.</li>
+      <li>A person then has to read the list and propose any change in public. <span data-claim="unread-latest:2026-11">We're behind on this.</span></li>
       <li>Accepted changes appear in <a href="changelog.html">what's new</a>.</li>
     </ol>
     <p>Other checks look for papers that have been corrected or withdrawn, and for changes to licences. <a href="status.html">See what has run</a></p>
@@ -75,9 +75,9 @@ main table.may td{font-size:1rem}
     <h2>What has gone wrong</h2>
     <ul>
       <li><strong>Earlier in 2026:</strong> an early version failed for a month and nobody noticed. There is now a separate check on the 3rd.</li>
-      <li><strong>September:</strong> the search tool couldn't reach the research indexes, so general web search was used. The proposal it led to wasn't in public. <a href="sweeps/2026-09.html">Report</a></li>
-      <li><strong>October:</strong> the first scheduled search ran into GitHub's six-hour limit and saved nothing. The warning went unread for weeks. Warnings now email a person. <a href="sweeps/2026-10.html">What happened</a></li>
-      <li><strong>November:</strong> the first try, on 1 November, stopped early because one index refused to give all its results. <span data-claim="cycle-complete:2026-11" data-date="2026-11-19">The second was completed on 19 November</span>. Nobody has read the papers it listed yet. <a href="sweeps/2026-11.html">Report</a></li>
+      <li><strong>September:</strong> the search tool couldn't reach the research indexes, so general web search was used. The proposal it led to was reviewed and merged, but not in public. <a href="sweeps/2026-09.html">Report</a></li>
+      <li><strong>October:</strong> the first scheduled search ran into GitHub's six-hour limit and saved nothing. It now saves what it has found before the limit. The warning went unread for weeks. Warnings now email a person. <a href="sweeps/2026-10.html">What happened</a></li>
+      <li><strong>November:</strong> the first try, on 1 November, stopped early because one index refused to give all its results. <span data-claim="cycle-complete:2026-11" data-date="2026-11-19">The second was completed on 19 November</span>. <span data-claim="unread:2026-11">Nobody has read the papers it listed yet.</span> <a href="sweeps/2026-11.html">Report</a></li>
     </ul>
   </section>
 
@@ -87,7 +87,7 @@ main table.may td{font-size:1rem}
       <li>Papers that aren't in those three indexes, or that use words we don't search for.</li>
       <li>Work in other languages, and manuals or reports that aren't public.</li>
       <li>Six licence pages that block automatic checks. A person has to read those.</li>
-      <li>Two cited studies that can't be checked for corrections in the usual place, because they are registered somewhere else.</li>
+      <li>Two cited sources that can't be checked for corrections in the usual place, because they are registered somewhere else.</li>
     </ul>
     <p>Finding nothing new doesn't mean there is nothing new.</p>
   </section>
@@ -96,6 +96,7 @@ main table.may td{font-size:1rem}
     <h2>What isn't built yet</h2>
     <ul>
       <li>A test of how many known papers the search finds.</li>
+      <li>A test that replays saved search results.</li>
       <li>Turning accepted findings into proposals, and updating the pages, without someone doing it by hand.</li>
       <li>A full search of older research every three months. It is too big for one run as things stand.</li>
     </ul>

@@ -27,7 +27,7 @@
 main.plain .qcard .when{font-size:.9375rem;color:var(--muted)}
 main.plain .qcard .live{font-size:.9375rem;color:var(--muted)}
 main.plain .qcard .live:empty{display:none}
-main.plain ul.reports{list-style:none;padding-left:0}
+@media (min-width:900px){main.plain .qcards.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 main.plain details.small-print{margin:28px 0 0;padding:14px 18px;max-width:760px}
 main.plain details.small-print summary{cursor:pointer;min-height:24px}
 main.plain details.small-print p{font-size:.9375rem;margin:10px 0 0}
@@ -46,17 +46,17 @@ main.plain details.small-print p{font-size:.9375rem;margin:10px 0 0}
 <!-- header --><a class="skip-link" href="#main">Skip to content</a><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
 <main id="main" class="plain"><div class="wrap">
 <h1>Is it maintained?</h1>
-<p class="lede">Four automatic checks run on a schedule. They find things for a person to read, and some of that reading is still to do. This page shows what has run and what was missed.</p>
+<p class="lede">Four automatic checks run on a schedule. They find things for a person to read. This page shows what has run, what was missed and what still needs reading.</p>
 
 <section>
 <h2 id="last-verified">The latest full month</h2>
-<p>The last month with a complete search on record is <strong>November 2026</strong>, finished on 19 November. <a href="sweeps/2026-11.html">Read the report</a></p>
+<p>The last month with a complete search on record is <strong>November 2026</strong>, covering papers up to 19 November. <a href="sweeps/2026-11.html">Read the report</a></p>
 <p>Nobody has read the papers it listed yet.</p>
 </section>
 
 <section>
 <h2 id="what-runs">What runs, and when</h2>
-<div class="qcards">
+<div class="qcards jobs">
 <div class="card qcard">
   <h3>New research</h3>
   <p class="when">Monthly, on the 1st</p>
@@ -74,7 +74,7 @@ main.plain details.small-print p{font-size:.9375rem;margin:10px 0 0}
   <p class="when">Monthly, on the 3rd</p>
   <p>Checks that the month&#x27;s search finished. If it didn&#x27;t, it raises a public issue.</p>
   <p class="live" data-wf="tripwire.yml"></p>
-  <p class="qlinks"><a href="https://github.com/openworkplacehealth/OWHS/actions/workflows/tripwire.yml">Run history on GitHub</a><span aria-hidden="true"> · </span><a href="https://github.com/openworkplacehealth/OWHS/issues?q=is%3Aissue+is%3Aopen+label%3Amaintenance">Open issues it raised</a></p>
+  <p class="qlinks"><a href="https://github.com/openworkplacehealth/OWHS/actions/workflows/tripwire.yml">Run history on GitHub</a><span aria-hidden="true"> · </span><a href="https://github.com/openworkplacehealth/OWHS/issues?q=is%3Aissue+is%3Aopen+%22No+verified+evidence+sweep+for%22+in%3Atitle">Open issues it raised</a></p>
 </div><div class="card qcard">
   <h3>Licences</h3>
   <p class="when">Weekly, on Mondays</p>
@@ -90,6 +90,7 @@ main.plain details.small-print p{font-size:.9375rem;margin:10px 0 0}
 <h2 id="missed">What was missed</h2>
 <ul><li><strong>October 2026.</strong> The search didn't finish. <a href="sweeps/2026-10.html">What happened</a><span aria-hidden="true"> · </span><a href="https://github.com/openworkplacehealth/OWHS/issues/63">The issue it raised</a></li></ul>
 <p>A missed month means we didn't search properly. It doesn't mean nothing was published.</p>
+<p>A missed month is listed here once its report is written.</p>
 </section>
 
 <section>
