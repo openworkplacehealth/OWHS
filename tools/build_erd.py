@@ -5,6 +5,9 @@
      site/owhs-erd-v0.1.svg       the archived v0.1 drawing, in the old house colours; it never changes
      site/owhs-erd-current.svg    the current drawing (the v0.2 specification page and the bundle), in the site's colours
    The current drawing is also spliced between <!-- erd --> ... <!-- /erd --> on site/standard.html, inside a link to the map page.
+   The record table on site/standard.html ("What it records") is spliced between <!-- erd-records --> ... <!-- /erd-records -->
+   from the same RECORDS and GROUPS (each record's technical name, the map's plain name under it, its field link where the map
+   gives one) and the page's own sentence per record in STANDARD_ROWS; --check fails if a record type has no row or two rows.
    Both versions keep the technical names and the same relationships on the same grid. The current one has wider boxes, because
    it also loads as a plain <img>, where the site's fonts are not available and the fallback faces are wider.
 
@@ -50,7 +53,7 @@ GROUPS = [
     ("person", "One person, without a name"),
     ("out", "What comes out"),
     ("shared", "Shared lists"),
-    ("reserved", "Reserved for later"),
+    ("reserved", "Names held for later"),
 ]
 
 # technical name, group, plain name, one or two sentences
@@ -129,6 +132,33 @@ STORY = [
     ("AggregateReport OrgUnit", "At the end of the quarter the team's absences are added up.",
      "That makes a group report. If fewer than five people are in the group, the figure is withheld."),
     ("AggregateReport BenchmarkRelease", "The report can be set beside figures from other employers.", ""),
+]
+
+# The record table on Inside the standard: one row per record type (the two reserved names share one), shown in the map's groups and
+# order with the map's plain name under the technical name. The sentences are that page's approved copy, checked against
+# schemas/v0.2/ (ReasonableAdjustment: adjustmentCategory, status, startDate and endDate; InstrumentAdministration: completionStatus;
+# AbsenceEpisode: clinicalCauseCode, optional and individual-never; ReturnToWorkOutcome: outcomeType adjusted; Crosswalk: whiuCode;
+# DisabilityParticipation: its schema does not authorise employer or benchmark release).
+STANDARD_HEAD = ("Record", "What it holds")
+STANDARD_ROWS = [
+    (("Organisation",), "The employer, with its Companies House number, industry code and size band."),
+    (("OrgUnit",), "A team or department. It is the smallest unit a group report can describe."),
+    (("BenefitEntitlement",), "The support on offer, both what the law requires and what the employer buys, and how people get to it."),
+    (("BenefitUtilisation",), "How many times a service was used in a period. Counts only, never who used it."),
+    (("DisabilityParticipation",), "A few counts for the whole employer, kept small until there is a national definition. They can't be published as a comparison yet."),
+    (("WorkerPseudonym",), "A code that stands in for a person, with broad bands such as age group. There is no field for a name, an email address or a date of birth."),
+    (("AbsenceEpisode",), "One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note. A medical code can be added by those licensed to use one. The employer never sees one person's."),
+    (("ReturnToWorkOutcome",), "What happened next: whether the person came back in full, on a phased return, with changes to the job or not at all, and whether the return lasted."),
+    (("OHEpisode",), "A referral to occupational health and the opinion given to the manager. There is no field for a diagnosis or clinical notes."),
+    (("ReasonableAdjustment",), "A change made so that someone can do their job, such as those the Equality Act asks for: what kind, where it has got to and the dates it runs."),
+    (("InstrumentAdministration",), "A questionnaire someone was given: which one, which version, whether they finished it and the score. The questions themselves are not copied in."),
+    (("WellbeingObservation",), "The answer to a single wellbeing question, and how the question was asked."),
+    (("AggregateReport",), "A figure for a group: how many people it covers, how many took part and what was held back."),
+    (("BenchmarkRelease",), "A set of figures to compare against, showing which kinds of employer went into it and how many."),
+    (("ConstructDomain",), "The shared list of health topics that surveys, questions and benefits all point to."),
+    (("MeasurementContext",), "What you need to know before comparing two scores: which system, how it was scored, over what period."),
+    (("Crosswalk",), "How OWHS terms line up with the HSE Management Standards and ISO 45003. It also keeps a place for definitions from the government's Workplace Health Intelligence Unit."),
+    (("RiskAssessment", "WorkplaceIncident"), "Names held for a later version. They have no fields yet."),
 ]
 
 PAGE = {
@@ -605,6 +635,24 @@ def script_layout():
     return routes, pos, problems
 
 
+def standard_row_problems(rows=None):
+    """Every record type has exactly one row in the table on Inside the standard, and a shared row holds records of one group."""
+    rows = STANDARD_ROWS if rows is None else rows
+    group = {r[0]: r[1] for r in RECORDS}
+    seen = [n for techs, _ in rows for n in techs]
+    problems = []
+    for n in group:
+        if seen.count(n) != 1:
+            problems.append(f"the record table on {FIGURE_PAGE} has {seen.count(n)} rows for {n}; give it exactly one in STANDARD_ROWS")
+    for n in seen:
+        if n not in group:
+            problems.append(f"STANDARD_ROWS names {n}, which is not a record type in RECORDS")
+    for techs, _ in rows:
+        if len({group.get(n) for n in techs}) != 1:
+            problems.append(f"STANDARD_ROWS puts {', '.join(techs)} in one row, but they are in different groups on the map")
+    return problems
+
+
 def join_problems(js=None, fields=None):
     J, problems = joins()
     routes, pos, p2 = script_layout()
@@ -621,6 +669,7 @@ def join_problems(js=None, fields=None):
         problems.append(f"{SCRIPT} places {n} in POS, but it has no joins; records with none sit in the strip under the map")
     problems += drawing_problems()
     problems += title_counts()[1]
+    problems += standard_row_problems()
     for ids, *_ in STORY:
         for n in ids.split():
             if n not in {r[0] for r in RECORDS}:
@@ -707,23 +756,51 @@ def page_content():
     return "\n".join(o)
 
 
+def standard_table():
+    """The record table on Inside the standard, in the map's groups and order."""
+    fields = field_ids()
+    plain = {r[0]: r[2] for r in RECORDS}
+    group = {r[0]: r[1] for r in RECORDS}
+    o = ['<table class="recs-table">',
+         f'<thead><tr><th scope="col">{t(STANDARD_HEAD[0])}</th><th scope="col">{t(STANDARD_HEAD[1])}</th></tr></thead>']
+    for key, gname in GROUPS:
+        rows = [r for r in STANDARD_ROWS if group[r[0][0]] == key]
+        if not rows:
+            continue
+        o.append(f'<tbody data-group="{key}">')
+        o.append(f'<tr class="grp"><th scope="rowgroup" colspan="2">{t(gname)}</th></tr>')
+        for techs, line in rows:
+            cell = []
+            for n in techs:
+                code = f"<code>{n}</code>"
+                if n in fields:
+                    code = f'<a href="{SPEC_PAGE}#{a(fields[n])}">{code}</a>'
+                cell.append(f'<span class="tech">{code}</span><span class="plain">{t(plain[n])}</span>')
+            o.append(f'<tr><th scope="row">{"".join(cell)}</th><td>{t(line)}</td></tr>')
+        o.append('</tbody>')
+    o.append('</table>')
+    return "\n".join(o)
+
+
 # ---------------------------------------------------------------------------------------------------------------------------
 # Writing and checking
 # ---------------------------------------------------------------------------------------------------------------------------
 
 MARK_OPEN, MARK_CLOSE = "<!-- erd -->", "<!-- /erd -->"
+ROWS_OPEN, ROWS_CLOSE = "<!-- erd-records -->", "<!-- /erd-records -->"     # the record table, on FIGURE_PAGE only
 
 
-def spliced(text, content, path):
+def spliced(text, content, path, mark_open=MARK_OPEN, mark_close=MARK_CLOSE):
     """The page text with the content between its one ordered marker pair; a missing, duplicated or reversed marker is refused, never chosen silently."""
-    opens, closes = text.count(MARK_OPEN), text.count(MARK_CLOSE)
+    word = mark_open[5:-4]
+    opens, closes = text.count(mark_open), text.count(mark_close)
     if opens != 1 or closes != 1:
-        raise SystemExit(f"PROBLEM {path}: expected one erd marker pair, found {opens} opening and {closes} closing markers")
-    if text.index(MARK_OPEN) > text.index(MARK_CLOSE):
-        raise SystemExit(f"PROBLEM {path}: the closing erd marker precedes the opening one; nothing was written")
-    new, n = re.subn(re.escape(MARK_OPEN) + r".*?" + re.escape(MARK_CLOSE), lambda m: MARK_OPEN + "\n" + content + "\n" + MARK_CLOSE, text, count=1, flags=re.S)
+        raise SystemExit(f"PROBLEM {path}: expected one {word} marker pair, found {opens} opening and {closes} closing markers")
+    if text.index(mark_open) > text.index(mark_close):
+        raise SystemExit(f"PROBLEM {path}: the closing {word} marker precedes the opening one; nothing was written")
+    new, n = re.subn(re.escape(mark_open) + r".*?" + re.escape(mark_close), lambda m: mark_open + "\n" + content + "\n" + mark_close, text, count=1, flags=re.S)
     if n != 1:
-        raise SystemExit(f"PROBLEM {path}: the erd marker pair did not match as one complete span; nothing was written")
+        raise SystemExit(f"PROBLEM {path}: the {word} marker pair did not match as one complete span; nothing was written")
     return new
 
 
@@ -737,7 +814,10 @@ def expected_outputs():
     for page, content in ((MAP_PAGE, page_content()),
                           (FIGURE_PAGE, '<a class="erd-open" href="erd.html">\n' + svg("current") + "\n</a>")):
         p = os.path.join(SITE, page)
-        out.append((p, spliced(open(p, encoding="utf-8").read(), content, p)))
+        text = spliced(open(p, encoding="utf-8").read(), content, p)
+        if page == FIGURE_PAGE:
+            text = spliced(text, standard_table(), p, ROWS_OPEN, ROWS_CLOSE)
+        out.append((p, text))
     return out
 
 
@@ -759,7 +839,7 @@ def check():
           f"({len(SCHEMA_JOINS)} from a schema field, checked in {os.path.relpath(SCHEMAS, ROOT)}), {len(LEFT_OUT)} relationships of erd.mmd "
           f"left out by name, every join routed in {SCRIPT}, every relationship drawn in the static drawing ({len(NOT_DRAWN)} left out by name) "
           f"and every line there in erd.mmd, {len(field_ids())} field links resolved ({len(NO_FIELDS)} records without a field table named), "
-          f"one marker pair per page")
+          f"one marker pair per page, and one row per record type in the record table on {FIGURE_PAGE}")
     return 0
 
 
@@ -807,6 +887,23 @@ def self_test():
                 ok_line(r.returncode != 0 and "PROBLEM" in (r.stdout + r.stderr) and before == after,
                         f"{label}: {mode} refuses by name and leaves the page unchanged", r.stdout + r.stderr)
         open(os.path.join(site, MAP_PAGE), "w", encoding="utf-8").write(good)
+        # the record table's own marker pair on the standard page is held to the same contract
+        std = os.path.join(site, FIGURE_PAGE)
+        std_good = open(std, encoding="utf-8").read()
+        for label, text in {"duplicated record-table marker": std_good.replace(ROWS_OPEN, ROWS_OPEN + "\n" + ROWS_OPEN, 1),
+                            "missing record-table closing marker": std_good.replace(ROWS_CLOSE, "", 1)}.items():
+            open(std, "w", encoding="utf-8").write(text)
+            before = hashlib.sha256(text.encode("utf-8")).hexdigest()
+            r = subprocess.run([sys.executable, "-B", me], capture_output=True, text=True, env=env)
+            after = hashlib.sha256(open(std, "rb").read()).hexdigest()
+            ok_line(r.returncode != 0 and "erd-records marker" in (r.stdout + r.stderr) and before == after,
+                    f"{label} on {FIGURE_PAGE}: the writer refuses by name and leaves the page unchanged", r.stdout + r.stderr)
+        open(std, "w", encoding="utf-8").write(std_good)
+        missing = [r for r in STANDARD_ROWS if r[0] != ("ReasonableAdjustment",)]
+        ok_line(any("ReasonableAdjustment" in p for p in standard_row_problems(missing)),
+                "a record type with no row in the record table on the standard page fails by name")
+        ok_line(any("different groups" in p for p in standard_row_problems(STANDARD_ROWS + [(("Organisation", "Crosswalk"), "x")])),
+                "a row that joins records from two groups fails by name")
         r = subprocess.run([sys.executable, "-B", me, "--check"], capture_output=True, text=True, env=env)
         ok_line(r.returncode == 0, "an unchanged copy passes --check", r.stdout + r.stderr)
         r = subprocess.run([sys.executable, "-B", me], capture_output=True, text=True, env=env)

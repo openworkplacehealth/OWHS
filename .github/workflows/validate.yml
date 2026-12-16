@@ -49,9 +49,9 @@ jobs:
         run: python tools/build_changelog.py --check
       - name: changelog build behaves as documented
         run: python tools/build_changelog.py --self-test
-      - name: the worked record on the standard page validates and its shown output is the validator's
+      - name: the seven changes in "Try to break it" on the standard page give the validator's own verdicts and lines, and the counts on that page and How it works match the repository
         run: python tools/check_site_examples.py
-      - name: site-example check behaves as documented
+      - name: site-example check behaves as documented (refuses a wrong verdict, a wrong checker line, a missing change and a count that no longer matches)
         run: python tools/check_site_examples.py --self-test
       - name: specification page is rendered from its markdown
         run: python tools/build_spec_page.py --check
@@ -89,7 +89,7 @@ jobs:
         run: python tools/check_placeholders.py --self-test
       - name: the nine remaining entity types (schemas, fixtures and named rules through the real validator)
         run: python tools/check_remaining_entities.py --self-test
-      - name: the entity map drawings, the map page's record list and the pages they are spliced into match fresh generation, and every join in spec/erd.mmd is on the map or left out by name
+      - name: the entity map drawings, the map page's record list, the record table on the standard page and the pages they are spliced into match fresh generation, and every join in spec/erd.mmd is on the map or left out by name
         run: python tools/build_erd.py --check
       - name: the entity map's marker contract refuses reversed, missing and duplicated markers, and its join checks catch a new link, a missing route and a moved field heading
         run: python tools/build_erd.py --self-test
