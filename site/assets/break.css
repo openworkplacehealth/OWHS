@@ -5,13 +5,17 @@
    an action that goes anywhere.
 
    Scripts off, and in print: the record, then the seven changes and their results as a numbered list.
-   Scripts on (html.brk-js): on a phone the choices, then the result, then the record, then the "Check a file" line; the result
-   is only as tall as its own words, so the record below it may move but the choices never do. From 900px the record on the left
+   Scripts on (html.brk-js): on a phone the record, then the choices, then the result, then the "Check a file" line; the record
+   keeps the height of its tallest state, so the choices never move, and the result is only as tall as its own words. From 900px the record on the left
    with the result straight under it, and the choices and the "Check a file" line on the right. The record shares one grid cell
    with every other state of itself, laid hidden, so it is always as tall as its tallest state; from 900px the result does too,
    so nothing on the page moves when the choice changes. */
 
 .brk .brk-body { margin-top: 22px; }
+/* The intro's last sentence: one for the tool, one for the list (scripts off, and print) */
+.brk .brk-on { display: none; }
+.brk-js .brk .brk-on { display: inline; }
+.brk-js .brk .brk-off { display: none; }
 
 /* The record */
 .brk pre.brk-rec {
@@ -52,7 +56,7 @@
 
 /* Scripts on */
 .brk-js .brk .brk-static { display: none; }
-.brk-js .brk .brk-body { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tool" "res" "rec" "more"; align-items: start; }
+.brk-js .brk .brk-body { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "rec" "tool" "res" "more"; align-items: start; }
 .brk-js .brk .brk-slot { display: contents; }
 .brk-js .brk .brk-choose { grid-area: tool; }
 .brk-js .brk .brk-outwrap { grid-area: res; min-width: 0; }
@@ -88,6 +92,9 @@
 .brk .brk-result[data-verdict="refused"] { background: var(--bad-soft); border-color: var(--bad); }
 .brk .brk-result[data-verdict="missed"] { background: var(--amber-soft); border-color: var(--amber); }
 .brk .brk-result .brk-word { display: block; font-size: 1.375rem; line-height: 1.2; margin-bottom: 6px; }
+/* "You changed": the changed line of the record, repeated in the result */
+.brk .brk-you .brk-says-h { margin-top: 10px; }
+.brk .brk-you pre.brk-line { margin-top: 4px; padding: 4px 12px; border-width: 2px; border-radius: 10px; }
 
 @media print {
   .brk-js .brk .brk-body { display: flex; flex-direction: column; align-items: stretch; }
@@ -96,6 +103,8 @@
   .brk-js .brk .brk-slot { order: 3; display: block; }
   .brk-js .brk .brk-choose, .brk-js .brk .brk-outwrap, .brk-js .brk .brk-recwrap > pre { display: none; }
   .brk-js .brk .brk-recwrap > pre.brk-base { display: block; visibility: visible; }
+  .brk-js .brk .brk-on { display: none; }
+  .brk-js .brk .brk-off { display: inline; }
   .brk-js .brk .brk-static { display: block; }
   .brk .brk-more { margin-top: 18px; }
   .brk .brk-list > li { break-inside: avoid; }

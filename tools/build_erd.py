@@ -136,26 +136,28 @@ STORY = [
 
 # The record table on Inside the standard: one row per record type (the two reserved names share one), shown in the map's groups and
 # order with the map's plain name under the technical name. The sentences are that page's approved copy, checked against
-# schemas/v0.2/ (ReasonableAdjustment: adjustmentCategory, status, startDate and endDate; InstrumentAdministration: completionStatus).
+# schemas/v0.2/ (ReasonableAdjustment: adjustmentCategory, status, startDate and endDate; InstrumentAdministration: completionStatus;
+# AbsenceEpisode: clinicalCauseCode, optional and individual-never; ReturnToWorkOutcome: outcomeType adjusted; Crosswalk: whiuCode;
+# DisabilityParticipation: its schema does not authorise employer or benchmark release).
 STANDARD_HEAD = ("Record", "What it holds")
 STANDARD_ROWS = [
     (("Organisation",), "The employer, with its Companies House number, industry code and size band."),
     (("OrgUnit",), "A team or department. It is the smallest unit a group report can describe."),
     (("BenefitEntitlement",), "The support on offer, both what the law requires and what the employer buys, and how people get to it."),
     (("BenefitUtilisation",), "How many times a service was used in a period. Counts only, never who used it."),
-    (("DisabilityParticipation",), "Kept very small until there is a national definition to follow."),
+    (("DisabilityParticipation",), "A few counts for the whole employer, kept small until there is a national definition. They can't be published as a comparison yet."),
     (("WorkerPseudonym",), "A code that stands in for a person, with broad bands such as age group. There is no field for a name, an email address or a date of birth."),
-    (("AbsenceEpisode",), "One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note."),
-    (("ReturnToWorkOutcome",), "What happened next: whether the person came back in full, on a phased return or not at all, and whether the return lasted."),
+    (("AbsenceEpisode",), "One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note. A medical code can be added by those licensed to use one. The employer never sees it."),
+    (("ReturnToWorkOutcome",), "What happened next: whether the person came back in full, on a phased return, with changes to the job or not at all, and whether the return lasted."),
     (("OHEpisode",), "A referral to occupational health and the opinion given to the manager. There is no field for a diagnosis or clinical notes."),
-    (("ReasonableAdjustment",), "A change made under the Equality Act: what kind, where it has got to and the dates it runs."),
+    (("ReasonableAdjustment",), "A change made so that someone can do their job, such as those the Equality Act asks for: what kind, where it has got to and the dates it runs."),
     (("InstrumentAdministration",), "A questionnaire someone was given: which one, which version, whether they finished it and the score. The questions themselves are not copied in."),
     (("WellbeingObservation",), "The answer to a single wellbeing question, and how the question was asked."),
     (("AggregateReport",), "A figure for a group: how many people it covers, how many took part and what was held back."),
     (("BenchmarkRelease",), "A set of figures to compare against, showing which kinds of employer went into it and how many."),
     (("ConstructDomain",), "The shared list of health topics that surveys, questions and benefits all point to."),
     (("MeasurementContext",), "What you need to know before comparing two scores: which system, how it was scored, over what period."),
-    (("Crosswalk",), "How OWHS terms line up with the HSE Management Standards and ISO 45003."),
+    (("Crosswalk",), "How OWHS terms line up with the HSE Management Standards and ISO 45003. It also keeps a place for definitions from the government's Workplace Health Intelligence Unit."),
     (("RiskAssessment", "WorkplaceIncident"), "Names held for a later version. They have no fields yet."),
 ]
 

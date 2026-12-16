@@ -31,6 +31,8 @@ main .wrap{max-width:1120px;margin:0 auto}
 .std-head h1{margin-bottom:12px}
 main section{padding-top:clamp(52px,6vw,80px)}
 main section#try{padding-top:clamp(26px,3vw,40px)}
+.map-note .on-narrow{display:none}
+main .vis-table code{white-space:nowrap;overflow-wrap:normal}
 main h2{margin:0 0 14px}
 main p{margin:14px 0}
 main h2 + p{margin-top:0}
@@ -54,7 +56,7 @@ main h2 + p{margin-top:0}
 .levels li::before{content:counter(lv);position:absolute;left:18px;top:13px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-family:var(--font-display);font-weight:800}
 .more-links{margin:6px 0 0 1.3em}
 .more-links li{margin:6px 0}
-@media (max-width:759.98px){main .fig:has(> a.erd-open) > p{display:none}main .fig:has(> a.erd-open) > .cap{border-bottom:0}}
+@media (max-width:759.98px){.map-note .on-wide{display:none}.map-note .on-narrow{display:inline}main .fig:has(> a.erd-open) > p{display:none}main .fig:has(> a.erd-open) > .cap{border-bottom:0}}
 @media (max-width:640px){
   main table.recs-table,main table.recs-table thead,main table.recs-table tbody,main table.recs-table tr,main table.recs-table th,main table.recs-table td,
   main table.vis-table,main table.vis-table thead,main table.vis-table tbody,main table.vis-table tr,main table.vis-table th,main table.vis-table td{display:block;width:auto;max-width:100%;overflow:visible}
@@ -94,7 +96,7 @@ main h2 + p{margin-top:0}
 
 <section class="brk" id="try" aria-labelledby="try-h">
   <h2 id="try-h">Try to break it</h2>
-  <p>This is one sickness absence, written the OWHS way. The person is made up. Pick a change and see what the checker says.</p>
+  <p>This is one sickness absence, written the OWHS way. The person is made up. <span class="brk-on">Pick a change and see what the checker says.</span><span class="brk-off">Below it are seven changes and what the checker says about each.</span></p>
   <!-- The record and the seven changes below are the tool's only source: /assets/break.js builds the choices and the result from
        them. Every checker line is the reference validator's own output, proven by tools/check_site_examples.py. -->
   <div class="brk-body" id="brk">
@@ -122,7 +124,7 @@ main h2 + p{margin-top:0}
         <li data-op="set" data-field="pseudonymId" data-value="&quot;EMP-004512&quot;">
           <p class="brk-change">Use their staff number instead of a code</p>
           <div class="brk-res" data-verdict="refused">
-            <p class="brk-verdict"><strong class="brk-word">Refused.</strong> <span class="brk-why">The code has to be a scrambled one that gives nothing away. A staff number can be looked up.</span></p>
+            <p class="brk-verdict"><strong class="brk-word">Refused.</strong> <span class="brk-why">A staff number isn't in the right form for a code. But the checker only sees the form. A staff number padded out to look like a code would pass, so the organisation has to scramble it properly.</span></p>
             <p class="brk-says-h">What the checker says</p>
             <p class="brk-says"><code>[pattern] pseudonymId: 'EMP-004512' does not match '^owhs:pseudo:[0-9a-f]{16,64}$'</code></p>
           </div>
@@ -138,7 +140,7 @@ main h2 + p{margin-top:0}
         <li data-op="remove" data-field="sourceProvenance">
           <p class="brk-change">Leave out where the record came from</p>
           <div class="brk-res" data-verdict="refused">
-            <p class="brk-verdict"><strong class="brk-word">Refused.</strong> <span class="brk-why">Every record has to say what kind of system it came from.</span></p>
+            <p class="brk-verdict"><strong class="brk-word">Refused.</strong> <span class="brk-why">An absence record has to say what kind of system it came from.</span></p>
             <p class="brk-says-h">What the checker says</p>
             <p class="brk-says"><code>[required] &lt;root&gt;: 'sourceProvenance' is a required property</code></p>
           </div>
@@ -177,15 +179,15 @@ main h2 + p{margin-top:0}
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#orgunit-new-in-v0.2"><code>OrgUnit</code></a></span><span class="plain">A team</span></th><td>A team or department. It is the smallest unit a group report can describe.</td></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#benefitentitlement-new-in-v0.2"><code>BenefitEntitlement</code></a></span><span class="plain">Support on offer</span></th><td>The support on offer, both what the law requires and what the employer buys, and how people get to it.</td></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#benefitutilisation-new-in-v0.2"><code>BenefitUtilisation</code></a></span><span class="plain">Support used</span></th><td>How many times a service was used in a period. Counts only, never who used it.</td></tr>
-<tr><th scope="row"><span class="tech"><a href="spec/index.html#disabilityparticipation-new-in-v0.2"><code>DisabilityParticipation</code></a></span><span class="plain">Disability figures</span></th><td>Kept very small until there is a national definition to follow.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#disabilityparticipation-new-in-v0.2"><code>DisabilityParticipation</code></a></span><span class="plain">Disability figures</span></th><td>A few counts for the whole employer, kept small until there is a national definition. They can't be published as a comparison yet.</td></tr>
 </tbody>
 <tbody data-group="person">
 <tr class="grp"><th scope="rowgroup" colspan="2">One person, without a name</th></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#workerpseudonym-new-in-v0.2"><code>WorkerPseudonym</code></a></span><span class="plain">A person, without a name</span></th><td>A code that stands in for a person, with broad bands such as age group. There is no field for a name, an email address or a date of birth.</td></tr>
-<tr><th scope="row"><span class="tech"><a href="spec/index.html#absenceepisode"><code>AbsenceEpisode</code></a></span><span class="plain">A sickness absence</span></th><td>One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note.</td></tr>
-<tr><th scope="row"><span class="tech"><a href="spec/index.html#returntoworkoutcome"><code>ReturnToWorkOutcome</code></a></span><span class="plain">The return to work</span></th><td>What happened next: whether the person came back in full, on a phased return or not at all, and whether the return lasted.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#absenceepisode"><code>AbsenceEpisode</code></a></span><span class="plain">A sickness absence</span></th><td>One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note. A medical code can be added by those licensed to use one. The employer never sees it.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#returntoworkoutcome"><code>ReturnToWorkOutcome</code></a></span><span class="plain">The return to work</span></th><td>What happened next: whether the person came back in full, on a phased return, with changes to the job or not at all, and whether the return lasted.</td></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#ohepisode"><code>OHEpisode</code></a></span><span class="plain">An occupational health case</span></th><td>A referral to occupational health and the opinion given to the manager. There is no field for a diagnosis or clinical notes.</td></tr>
-<tr><th scope="row"><span class="tech"><a href="spec/index.html#reasonableadjustment-new-in-v0.2"><code>ReasonableAdjustment</code></a></span><span class="plain">An adjustment</span></th><td>A change made under the Equality Act: what kind, where it has got to and the dates it runs.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#reasonableadjustment-new-in-v0.2"><code>ReasonableAdjustment</code></a></span><span class="plain">An adjustment</span></th><td>A change made so that someone can do their job, such as those the Equality Act asks for: what kind, where it has got to and the dates it runs.</td></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#instrumentadministration"><code>InstrumentAdministration</code></a></span><span class="plain">A survey taken</span></th><td>A questionnaire someone was given: which one, which version, whether they finished it and the score. The questions themselves are not copied in.</td></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#wellbeingobservation"><code>WellbeingObservation</code></a></span><span class="plain">A single question answered</span></th><td>The answer to a single wellbeing question, and how the question was asked.</td></tr>
 </tbody>
@@ -198,7 +200,7 @@ main h2 + p{margin-top:0}
 <tr class="grp"><th scope="rowgroup" colspan="2">Shared lists</th></tr>
 <tr><th scope="row"><span class="tech"><code>ConstructDomain</code></span><span class="plain">Health topics</span></th><td>The shared list of health topics that surveys, questions and benefits all point to.</td></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#measurementcontext"><code>MeasurementContext</code></a></span><span class="plain">How it was measured</span></th><td>What you need to know before comparing two scores: which system, how it was scored, over what period.</td></tr>
-<tr><th scope="row"><span class="tech"><a href="spec/index.html#crosswalk-new-in-v0.2"><code>Crosswalk</code></a></span><span class="plain">Links to other frameworks</span></th><td>How OWHS terms line up with the HSE Management Standards and ISO 45003.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#crosswalk-new-in-v0.2"><code>Crosswalk</code></a></span><span class="plain">Links to other frameworks</span></th><td>How OWHS terms line up with the HSE Management Standards and ISO 45003. It also keeps a place for definitions from the government's Workplace Health Intelligence Unit.</td></tr>
 </tbody>
 <tbody data-group="reserved">
 <tr class="grp"><th scope="rowgroup" colspan="2">Names held for later</th></tr>
@@ -323,18 +325,19 @@ main h2 + p{margin-top:0}
       <span><i class="d"></i>Shared lists</span>
       <span><i class="r"></i>Names held for later</span>
     </div>
-    <p>Solid lines are links between records. Dotted lines show records being added up into a group report. The drawing shows what joins to what. It doesn't show who is allowed to see a record: that is set field by field, in the table below.</p>
+    <p>Solid lines are links between records. Dotted lines show records being added up into a group report.</p>
   </figure>
+  <p class="map-note"><span class="on-wide">The drawing</span><span class="on-narrow">The map</span> shows what joins to what. It doesn't show who is allowed to see a record: that is set field by field, in the table below.</p>
 </section>
 
 <section id="who-sees-what" aria-labelledby="who-h">
   <h2 id="who-h">Who can see what</h2>
-  <p>Every field in the standard carries one of four labels.</p>
+  <p>Most fields carry one of four labels. A field without one isn't free to share: the rules for the whole record apply.</p>
   <table class="vis-table">
     <thead><tr><th scope="col">Label</th><th scope="col">What it means</th><th scope="col">For example</th></tr></thead>
     <tbody>
-      <tr><th scope="row"><code>open</code></th><td>Nothing personal. It can appear anywhere.</td><td><span class="ex-l">For example: </span>The employer's size band</td></tr>
-      <tr><th scope="row"><code>aggregate-only</code></th><td>An employer sees it only as a group figure, for five or more people, or ten for measures of severe distress.</td><td><span class="ex-l">For example: </span>The reason for an absence</td></tr>
+      <tr><th scope="row"><code>open</code></th><td>It can appear in any output. That doesn't make the record it belongs to public.</td><td><span class="ex-l">For example: </span>The employer's size band</td></tr>
+      <tr><th scope="row"><code>aggregate-only</code></th><td>An employer sees it only as a group figure, with at least five people counted in it, or ten for measures of severe distress.</td><td><span class="ex-l">For example: </span>The reason for an absence</td></tr>
       <tr><th scope="row"><code>individual-employer</code></th><td>An employer may hold it about one person, against a code, only with a separate legal basis. The specification lists every one.</td><td><span class="ex-l">For example: </span>The dates of an absence</td></tr>
       <tr><th scope="row"><code>individual-never</code></th><td>It never leaves the organisation that collected it, except as part of a group figure. Safeguarding signals are never reported, even for a large group.</td><td><span class="ex-l">For example: </span>A survey score</td></tr>
     </tbody>
@@ -343,13 +346,13 @@ main h2 + p{margin-top:0}
 
 <section id="levels" aria-labelledby="levels-h">
   <h2 id="levels-h">Three levels of check</h2>
-  <p>Software can say how far it goes.</p>
+  <p>Each level includes the one before. A system says which level it meets, and whoever receives its data says which level they need.</p>
   <ol class="levels" role="list">
     <li><strong>The format is right.</strong> Every field is known, nothing required is missing and the dates are in order.</li>
-    <li><strong>The terms are current.</strong> Every coded value is on the latest version of its list.</li>
+    <li><strong>The terms are current.</strong> Every coded value is on the version of its list that the standard names.</li>
     <li><strong>The privacy rules are followed.</strong> Small groups are held back, and nothing is shown to someone who shouldn't see it.</li>
   </ol>
-  <p>Level 3 takes more than a checker. Someone has to look at how the data is really held and shared.</p>
+  <p>The checker on this site covers level 1. Nothing here checks levels 2 or 3 yet, and level 3 also takes a person looking at how the data is really held and shared.</p>
 </section>
 
 <section id="read-more" aria-labelledby="more-h">
@@ -358,6 +361,8 @@ main h2 + p{margin-top:0}
     <li><a href="spec/">The full specification</a></li>
     <li><a href="schemas/">Schemas</a>, the formats a computer can check</li>
     <li><a href="codelists/">Code lists</a>, the agreed terms</li>
+    <li><a href="instrument-registry/">The evidence library</a></li>
+    <li><a href="question-bank/">The question bank</a></li>
     <li><a href="spec/index.html#the-honesty-pass-disputable-decisions-and-open-questions">The choices we think you should argue with</a></li>
     <li><a href="https://github.com/openworkplacehealth/OWHS">Suggest a change</a></li>
   </ul>
@@ -367,7 +372,7 @@ main h2 + p{margin-top:0}
 </div></main>
 
 <footer><div class="wrap">
-  <p>Run by <a href="https://www.alltoogether.com">Alltoogether</a>.</p>
+  <p>OWHS is an early, open draft. Its text is free to copy and change with credit (CC BY 4.0). It is run by Alltoogether, which sells products that may use it. <a href="governance.html">Who runs OWHS</a></p>
 <!-- mark --><div class="site-foot"><div class="site-foot-cols"><nav class="site-foot-col" aria-labelledby="site-foot-standard"><p class="site-foot-head" id="site-foot-standard">The standard</p><ul><li><a href="/how-it-works.html">How it works</a></li><li><a href="/standard.html">Inside the standard</a></li><li><a href="/schemas/">Schemas</a></li><li><a href="/codelists/">Code lists</a></li><li><a href="/check/">Check a file</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-evidence"><p class="site-foot-head" id="site-foot-evidence">The evidence</p><ul><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a href="/methods.html">How we grade</a></li><li><a href="/science.html">How to read the evidence</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-project"><p class="site-foot-head" id="site-foot-project">The project</p><ul><li><a href="/changelog.html">What's new</a></li><li><a href="/why.html">The case for a standard</a></li><li><a href="/governance.html">Governance</a></li><li><a href="/governance.html#maintainers">Who maintains this</a></li><li><a href="/review.html">Open review</a></li><li><a href="/status.html">Is it maintained?</a></li><li><a href="/cite.html">How to cite</a></li><li><a href="/status.html#follow">Follow</a></li><li><a href="/feed.xml">Feed</a></li><li><a href="/legal.html">Legal</a></li><li><a href="/privacy.html">Privacy</a></li></ul></nav></div><p class="tm site-foot-contact">Contact: <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a></p><p class="tm">OWHS® is a registered trade mark of All Toogether Ltd (UK00004439888). For licences and third-party wording, see the <a href="/legal.html">legal page</a>.</p><p class="tm">No cookies, no advertising, no marketing. Visits are counted without identifying anyone. <a href="/privacy.html">Privacy</a> · <a href="/legal.html">Legal</a></p></div><!-- /mark -->
 </div></footer>
 

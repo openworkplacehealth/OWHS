@@ -64,6 +64,7 @@ main .rules .rule{padding:14px 16px;font-size:1rem;line-height:1.5}
 .rule b{display:block;margin-bottom:4px}
 
 .steward{margin:44px 0 0}
+.dbs{margin:12px 0 0;font-size:.9375rem;color:var(--muted)}
 footer .site-foot:first-child{margin-top:0;padding-top:0;border-top:0}
 
 @media (max-width:900px){.band-grid{gap:16px}.band-grid>div:first-child{grid-template-columns:1fr}.three,.rules,.sees-cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:nth-child(2n){border-right:0}.stats .stat:nth-child(-n+2){border-bottom:2px solid var(--wash)}}
@@ -86,7 +87,7 @@ footer .site-foot:first-child{margin-top:0;padding-top:0;border-top:0}
 <div class="hero"><div class="wrap">
   <span class="status">Version 0.2, draft</span>
   <h1>How OWHS works</h1>
-  <p class="lede">OWHS is a free set of definitions for workplace health records in the UK. It says what to record, how to write it down and what an employer is allowed to see. This page follows one record from start to finish, then shows how the evidence behind it is kept up to date.</p>
+  <p class="lede">OWHS is a free set of definitions for workplace health records in the UK. It says what to record, how to write it down and what an employer should be shown. This page follows one record from start to finish, then shows how the evidence behind it is kept up to date.</p>
   <div class="stats">
     <div class="stat"><div class="v" data-count="record-types">16</div><div class="k">kinds of record, each with a format a computer can check</div></div>
     <div class="stat"><div class="v" data-count="code-lists">27</div><div class="k">lists of agreed terms, such as reasons for absence</div></div>
@@ -108,23 +109,23 @@ footer .site-foot:first-child{margin-top:0;padding-top:0;border-top:0}
         <div class="bd">
           <h3><a href="standard.html">One way to write down a workplace health record</a></h3>
           <p>It covers sickness absence, return to work, occupational health, wellbeing surveys and benefits. Where the UK already has a definition, such as the Office for National Statistics' reasons for absence, OWHS uses that one.</p>
-          <div class="lic">Text CC BY 4.0 · Schemas Apache 2.0</div>
+          <div class="lic">Free to copy and change, with credit</div>
         </div>
       </div>
       <div class="card">
         <div class="cap">Evidence library · v0.9.0</div>
         <div class="bd">
-          <h3><a href="instrument-registry/">What the research says about <span data-count="questionnaires">27</span> questionnaires</a></h3>
-          <p>Each one is graded on how well it has been tested, with the studies listed. It also says whether an employer can use it. For <span data-count="being-checked">12</span> of them that answer is still being checked. There is no ranking and no "best" one.</p>
-          <div class="lic">JSON · CSV · PDF</div>
+          <h3><a href="instrument-registry/">What the research says about workplace questionnaires</a></h3>
+          <p>A first set of <span data-count="questionnaires">27</span>, not every questionnaire in use. Each one is graded on how good the research on it is, with the studies listed. It also says whether an employer can use it. For <span data-count="being-checked">12</span> of them that answer is still being checked. There is no ranking and no "best" one.</p>
+          <div class="lic">Spreadsheet, PDF or data file</div>
         </div>
       </div>
       <div class="card">
         <div class="cap">Question bank · v0.2</div>
         <div class="bd">
           <h3><a href="question-bank/"><span data-count="survey-questions">85</span> survey questions, and who owns them</a></h3>
-          <p>Grouped by topic. The wording is shown for the <span data-count="shown-wording">46</span> questions where the owner's terms allow it. For the rest, the bank tells you where the question comes from.</p>
-          <div class="lic">JSON · CSV · PDF</div>
+          <p>Grouped by topic. The wording is shown for the <span data-count="shown-wording">46</span> questions where the owner's terms allow it and we have checked it against the original. For the rest, the bank tells you where the question comes from.</p>
+          <div class="lic">Spreadsheet, PDF or data file</div>
         </div>
       </div>
     </div>
@@ -133,14 +134,14 @@ footer .site-foot:first-child{margin-top:0;padding-top:0;border-top:0}
       <div class="sees-cols">
         <div>
           <h4>As group figures</h4>
-          <p>Only for groups of five or more people, or ten for measures of severe distress. Smaller groups are held back, and the report says so.</p>
+          <p>Only where at least five people are counted, or ten for measures of severe distress. Anything smaller is held back, and the report says so.</p>
         </div>
         <div>
           <h4>About one person</h4>
-          <p>A short list of fields, such as absence dates or an agreed adjustment, held against a code and only where the employer has a separate legal basis. Never anyone's survey answers.</p>
+          <p>A short list of details, such as absence dates or an agreed adjustment, kept under a code instead of a name, and only where the employer has a lawful reason to hold them. Never anyone's survey answers or scores.</p>
         </div>
       </div>
-      <p class="sees-under">The check can refuse a record that breaks the format. It can't tell you that holding the data is lawful. That stays with the organisation.</p>
+      <p class="sees-under">OWHS comes with a free checker. It refuses a record that breaks the format. It can't tell you that holding the data is lawful. That stays with the organisation.</p>
     </div>
   </div>
 </div></section>
@@ -174,7 +175,7 @@ footer .site-foot:first-child{margin-top:0;padding-top:0;border-top:0}
         </li>
         <li>
           <div class="box"><p class="t"><span class="n" aria-hidden="true">3</span>It takes a set shape</p>
-            <p>There are <span data-count="record-types">16</span> record types, such as an absence, a return to work or a completed survey.</p>
+            <p>There are <span data-count="record-types">16</span> kinds of record, such as an absence, a return to work or a completed survey.</p>
             <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
           <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
         </li>
@@ -187,19 +188,19 @@ footer .site-foot:first-child{margin-top:0;padding-top:0;border-top:0}
         </li>
         <li>
           <div class="box lead"><p class="t"><span class="n" aria-hidden="true">5</span>It becomes a group figure</p>
-            <p>Groups of five or more, or ten for severe distress. It shows how many people took part and says when a figure is held back.</p></div>
+            <p>At least five people, or ten for severe distress. It shows how many people took part and says when a figure is held back.</p></div>
         </li>
       </ol>
     </div>
     <div class="notes">
       <p class="fnote"><b>What the check can't do.</b> It can't spot a name typed inside a field that is allowed.</p>
-      <p class="fnote"><b>What an employer can hold about one person.</b> A short list of fields, such as absence dates, held against a code and only with a separate legal basis. An employer never sees one person's survey answers.</p>
+      <p class="fnote"><b>What an employer can hold about one person.</b> A short list of details, such as absence dates, kept under a code and only with a lawful reason. Never their survey answers or scores.</p>
     </div>
   </figure>
   <div class="rules">
     <div class="rule"><b>If you build software.</b> Start with one kind of record or one list of terms. Try it on an export you already produce and tell us where it didn't fit: that is as useful to us as one that worked. <a href="check/">Check a file</a> shows you what would be refused. It runs in your browser and your file isn't sent anywhere.</div>
     <div class="rule"><b>If you are an employer.</b> You get rates and counts for groups, with how many people took part, so you can judge how much weight a figure will bear. <a href="spec/#field-tables-entity-by-entity">The specification</a> lists what you may hold about one person.</div>
-    <div class="rule"><b>If you set national definitions.</b> OWHS keeps a place for official definitions. When yours are published, they can be added without starting again.</div>
+    <div class="rule"><b>If you set national definitions.</b> OWHS keeps a place for official UK definitions. When they are published, they can be added without starting again.</div>
   </div>
 </div></section>
 
@@ -215,20 +216,20 @@ footer .site-foot:first-child{margin-top:0;padding-top:0;border-top:0}
         <li>
           <div class="box"><p class="t"><span class="n" aria-hidden="true">1</span>Search</p>
             <p class="ftag">On a schedule</p>
-            <p>On the first of each month, Europe PMC and OpenAlex are searched for new papers. Crossref is used to check their references.</p>
+            <p>On the first of each month, two free databases of research papers are searched. A third is used to check the details.</p>
             <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
           <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
         </li>
         <li>
           <div class="box"><p class="t"><span class="n" aria-hidden="true">2</span>Sort</p>
-            <p class="ftag">By hand</p>
+            <p class="ftag">With AI help</p>
             <p>The papers found are read and sorted.</p>
             <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
           <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%"/></svg></span>
         </li>
         <li class="s3">
           <div class="box"><p class="t"><span class="n" aria-hidden="true">3</span>Propose</p>
-            <p class="ftag">By hand</p>
+            <p class="ftag">With AI help</p>
             <p>Any change is written up in public, where anyone can read it.</p>
             <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
           <p class="side entry"><b>Spotted a mistake?</b> <a href="instrument-registry/corrections.html">Report it</a> on any day. It doesn't wait for the monthly search.<svg class="c" aria-hidden="true" focusable="false"><line class="v dash" x1="50%" y1="0" x2="50%" y2="100%" marker-end="url(#flow-ahm)"/></svg></p>
@@ -253,14 +254,15 @@ footer .site-foot:first-child{margin-top:0;padding-top:0;border-top:0}
     </div>
     <p class="under">The search has had problems, and we publish them. <a href="automation.html">See what has run so far</a></p>
   </figure>
+  <p class="dbs">The databases are Europe PMC, OpenAlex and Crossref.</p>
   <div class="rules">
-    <div class="rule stated"><b>One person graded all of it.</b> The grades were given or confirmed by one person, who works for the organisation that runs OWHS. They are frozen until two outside specialists have joined. <a href="methods.html">How we grade</a></div>
+    <div class="rule stated"><b>One person is responsible for every grade.</b> They were given or confirmed by one person, who works for the organisation that runs OWHS. AI helped to find, read and check the studies. The grades are frozen until two outside specialists in questionnaires have joined. <a href="methods.html">How we grade</a></div>
     <div class="rule"><b>Every grade is dated.</b> Each one shows when the research was last searched and when the grade was last confirmed. The rules are published, so you can grade it yourself and disagree.</div>
     <div class="rule"><b>Mistakes are fixed in public.</b> Corrections are listed. People who wrote a questionnaire can reply, and their reply is published next to its record, unedited. If this project ever stopped, the licences let anyone carry it on.</div>
   </div>
 </div></section>
 
-<div class="wrap"><p class="steward">OWHS was created by <a href="https://www.linkedin.com/in/zak-fenton-a433624b/">Zak Fenton</a> and is run by Alltoogether, which sells products that may use it. If other organisations take it up, control will move to a group in which no single company decides. <a href="governance.html">How it is governed</a></p></div>
+<div class="wrap"><p class="steward">OWHS was created by <a href="https://www.linkedin.com/in/zak-fenton-a433624b/">Zak Fenton</a> and is run by Alltoogether, which sells products that may use it. If other organisations use it and keep contributing, control will move to a group that no single company controls, Alltoogether included. <a href="governance.html">How it is governed</a></p></div>
 </main>
 
 <footer><div class="wrap">

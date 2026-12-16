@@ -9,8 +9,10 @@
    this file adds the class brk-js to <html>, builds one set of real radio buttons from the list, and shows one result at a time in a
    polite live region. Every changed record is also laid, hidden, in the same grid cell as the one on show, and so is every result,
    so each box is as tall as its tallest state. break.css uses that to keep things still: on a computer nothing moves when the
-   choice changes; on a phone the result drops its reserved height, so only what is below it (the record) moves, never the choices.
-   The "Check a file" line moves in beside the choices. */
+   choice changes; on a phone the record comes first and keeps its height, so the choices below it never move, and the result
+   under them is only as tall as its own words. Each result also repeats the line of the record that was changed, under the words
+   "You changed", so on a phone it can be read without scrolling back up. Nothing here scrolls the page. The "Check a file" line
+   moves in beside the choices. */
 (function () {
   'use strict';
   var list = document.getElementById('brk-list');
@@ -37,7 +39,7 @@
   });
   if (!ok || !items.length) return;
 
-  /* 2. Show a change in a copy of the record */
+  /* 2. Show a change in a copy of the record, and the changed line again in the result */
   function tag(word) {
     var s = document.createElement('span');
     s.className = 'brk-tag';
@@ -75,6 +77,27 @@
     line.insertBefore(tag(MARK[it.op]), c);
   }
 
+  /* The result for one change: the page's own result, with the changed line of the record under "You changed" */
+  function result(it, changedRec) {
+    var r = it.res.cloneNode(true);
+    var line = changedRec.querySelector('.ln.is-added, .ln.is-changed, .ln.is-removed');
+    var says = r.querySelector('.brk-says-h');
+    if (line && says) {
+      var you = document.createElement('div');
+      you.className = 'brk-you';
+      var h = document.createElement('p');
+      h.className = 'brk-says-h';
+      h.textContent = 'You changed';
+      var pre = document.createElement('pre');
+      pre.className = 'brk-rec brk-line';
+      pre.appendChild(line.cloneNode(true));
+      you.appendChild(h);
+      you.appendChild(pre);
+      r.insertBefore(you, says);
+    }
+    return r;
+  }
+
   document.documentElement.classList.add('brk-js');
   var pristine = rec.cloneNode(true);
   pristine.removeAttribute('id');
@@ -91,6 +114,7 @@
     p.setAttribute('aria-hidden', 'true');
     apply(p, it);
     recWrap.appendChild(p);
+    it.shown = result(it, p);
   });
 
   /* 4. The choices: real radio buttons in a fieldset */
@@ -131,7 +155,7 @@
     s.className = 'brk-result brk-sizer';
     s.setAttribute('aria-hidden', 'true');
     s.setAttribute('data-verdict', it.res.getAttribute('data-verdict') || '');
-    s.appendChild(it.res.cloneNode(true));
+    s.appendChild(it.shown.cloneNode(true));
     outWrap.appendChild(s);
   });
 
@@ -143,7 +167,7 @@
     apply(rec, it);
     out.setAttribute('data-verdict', it.res.getAttribute('data-verdict') || '');
     clear(out);
-    out.appendChild(it.res.cloneNode(true));
+    out.appendChild(it.shown.cloneNode(true));
   }
 
   pick(0);                 /* filled before it is in the page, so nothing is announced on load */

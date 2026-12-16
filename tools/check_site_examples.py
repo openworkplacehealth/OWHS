@@ -12,14 +12,19 @@ Usage:
    compares: the word (Accepted or Refused) with the validator's exit code, and the line shown with the validator's output, line
    for line. There must be exactly seven changes; the first must leave the record as it is; the record as written and the change
    the page marks as wrongly accepted (data-verdict "missed") must both be accepted, the second because a name hidden in a
-   permitted value is the one thing the checker cannot catch.
+   permitted value is a mistake the checker can't catch. Only change 1 is plainly accepted and only the episodeId change is
+   "missed". Every change that sets or removes a field names a line of the record that carries that field as its data-key. The
+   label and the explanation of every change are pinned below (CHANGES_PINNED), so neither can be edited without the other and
+   without this file. The record is read from its lines without their // comments, so a // inside a value is kept as written.
+   Change 3 says a staff number padded out to look like a code would pass; PADDED is such a number, and it must be accepted.
 
 2. The counts. Every element on either page carrying data-count shows the figure the repository gives now: record-types (the
    record schemas in schemas/v0.2/), code-lists (codelists/_registry.json), questionnaires (top-level records in the current
    registry dataset), being-checked (those whose licence answer is held, tools/site_data.py LICENCE_HOLD, which must also be the
    number of rows the evidence library's own index page marks "Being checked"), survey-questions and shown-wording (the
    question bank's items, and those whose wording it shows). A figure may be written as a word ("Sixteen"). Each page must carry
-   the counts its copy uses, so removing a marker fails too.
+   the counts its copy uses, so removing a marker fails too, and every number in How it works' row of figures (.stats .v) must
+   carry a data-count.
 """
 import json
 import os
@@ -40,6 +45,26 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.dont_write_bytecode = True
 
 CHANGES = 7
+# (op, field, value as JSON or None, label, explanation, data-verdict) for each change, in order. Edit the page and this together.
+CHANGES_PINNED = [
+    ("none", None, None, "Nothing. Leave it as it is",
+     "Every field is one the standard knows, and the dates are in order.", "accepted"),
+    ("add", "name", '"Jane Smith"', "Add the person's name",
+     "There is no field for a name, so the whole record is turned away.", "refused"),
+    ("set", "pseudonymId", '"EMP-004512"', "Use their staff number instead of a code",
+     "A staff number isn't in the right form for a code. But the checker only sees the form. A staff number padded out to look "
+     "like a code would pass, so the organisation has to scramble it properly.", "refused"),
+    ("set", "reasonCode", '"bad back"', "Describe the reason in your own words",
+     "The reason has to come from the agreed list, so that figures from different employers can be compared.", "refused"),
+    ("remove", "sourceProvenance", None, "Leave out where the record came from",
+     "An absence record has to say what kind of system it came from.", "refused"),
+    ("set", "endDate", '"2026-02-27"', "Finish the absence before it starts",
+     "An absence can't end before it starts.", "refused"),
+    ("set", "episodeId", '"abs-jane-smith"', "Hide the name inside the record's own ID",
+     "The checker looks at the shape of a record, not at what the words mean. It can't spot a name typed into a field that is "
+     "allowed. The organisation holding the data has to make sure that never happens.", "missed"),
+]
+PADDED = "owhs:pseudo:0000000000004512"   # a staff number (4512) padded out to the code's form; change 3 says it would pass
 NEEDS = {"standard.html": {"record-types"},
          "how-it-works.html": {"record-types", "code-lists", "questionnaires", "being-checked", "survey-questions", "shown-wording"}}
 WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen",
@@ -53,9 +78,9 @@ class Reader(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.depth = 0
-        self.lines, self.items, self.counts = [], [], []
+        self.lines, self.keys, self.items, self.counts, self.stat_values = [], [], [], [], []
         self.open = []          # [kind, depth, buffer] for every element being captured
-        self.rec = self.lst = None
+        self.rec = self.lst = self.comment = self.stats = None
 
     def handle_starttag(self, tag, attrs):
         if tag in VOID:
@@ -67,12 +92,19 @@ class Reader(HTMLParser):
             self.rec = self.depth
         if self.rec and tag == "span" and "ln" in cls and not any(k == "line" for k, _, _ in self.open):
             self.open.append(["line", self.depth, []])
+            self.keys.append(a.get("data-key"))
+        if self.rec and tag == "span" and "c" in cls and self.comment is None:
+            self.comment = self.depth       # a // comment in the record: not part of the JSON
+        if "stats" in cls and self.stats is None:
+            self.stats = self.depth
+        if self.stats and "v" in cls:
+            self.stat_values.append("data-count" in a)
         if a.get("id") == "brk-list":
             self.lst = self.depth
         if self.lst and tag == "li" and self.depth == self.lst + 1:
-            self.items.append({"attrs": a, "change": "", "word": "", "says": "", "verdict": None})
+            self.items.append({"attrs": a, "change": "", "word": "", "why": "", "says": "", "verdict": None})
         if self.lst and self.items:
-            for kind in ("brk-change", "brk-word", "brk-says"):
+            for kind in ("brk-change", "brk-word", "brk-why", "brk-says"):
                 if kind in cls:
                     self.open.append([kind, self.depth, []])
             if "brk-res" in cls:
@@ -95,12 +127,18 @@ class Reader(HTMLParser):
             self.open.remove(entry)
         if self.rec == self.depth:
             self.rec = None
+        if self.comment == self.depth:
+            self.comment = None
+        if self.stats == self.depth:
+            self.stats = None
         if self.lst == self.depth:
             self.lst = None
         self.depth -= 1
 
     def handle_data(self, data):
-        for _, _, buf in self.open:
+        for kind, _, buf in self.open:
+            if kind == "line" and self.comment is not None:
+                continue
             buf.append(data)
 
 
@@ -145,15 +183,40 @@ def changed(record, attrs):
     raise ValueError(f"unknown change {op!r}")
 
 
-def tool_problems(page_text):
+def record_of(page):
+    """The record as JSON, from its lines with the // comments left out (a // inside a value stays)."""
+    return json.loads("\n".join(page.lines))
+
+
+def tool_problems(page_text, padded=PADDED):
     page = read(page_text)
     if not page.lines:
         return ["the page has no record to try (#brk-rec with its lines)"]
     try:
-        record = json.loads(re.sub(r"//[^\n]*", "", "\n".join(page.lines)))
+        record = record_of(page)
     except json.JSONDecodeError as e:
         return [f"the record on the page is not JSON: {e}"]
     found = []
+    keys = {k for k in page.keys if k}
+    for n, it in enumerate(page.items, 1):
+        a = it["attrs"]
+        if a.get("data-op") in ("set", "remove") and a.get("data-field") not in keys:
+            found.append(f"change {n} ({it['change']}): no line of the record carries data-key {a.get('data-field')!r}")
+        if n <= len(CHANGES_PINNED):
+            op, field, value, label, why, verdict = CHANGES_PINNED[n - 1]
+            shown = (a.get("data-op"), a.get("data-field"), a.get("data-value"), it["change"], it["why"], it["verdict"])
+            if shown != (op, field, value, label, why, verdict):
+                found.append(f"change {n}: the page's change, label, explanation or verdict differs from CHANGES_PINNED in this check:\n"
+                             f"  page:   {shown}\n  pinned: {(op, field, value, label, why, verdict)}")
+    plain = [n for n, it in enumerate(page.items, 1) if it["verdict"] == "accepted"]
+    missed = [it["attrs"].get("data-field") for it in page.items if it["verdict"] == "missed"]
+    if page.items and plain != [1]:
+        found.append(f"only change 1 may be plainly accepted; the page marks changes {plain} accepted")
+    if page.items and missed != ["episodeId"]:
+        found.append(f"only the episodeId change may be marked as wrongly accepted; the page marks {missed}")
+    rc, lines = validate(dict(record, pseudonymId=padded))
+    if rc != 0:
+        found.append(f"change 3 says a padded staff number would pass, but the validator refuses {padded!r}: " + " | ".join(lines))
     if len(page.items) != CHANGES:
         found.append(f"the page offers {len(page.items)} changes, not {CHANGES}")
     if page.items and page.items[0]["attrs"].get("data-op") != "none":
@@ -210,11 +273,16 @@ def as_number(text):
 
 
 def count_problems(pages, figures):
-    """pages: {name: text}. Every data-count element shows its figure, and each page carries the counts its copy uses."""
+    """pages: {name: text}. Every data-count element shows its figure, each page carries the counts its copy uses, and every
+    number in a row of figures (.stats .v) carries a data-count."""
     found = []
     for name, text in pages.items():
         seen = set()
-        for key, shown in read(text).counts:
+        page = read(text)
+        bare = page.stat_values.count(False)
+        if bare:
+            found.append(f"{name}: {bare} number(s) in the row of figures carry no data-count")
+        for key, shown in page.counts:
             seen.add(key)
             if key not in figures:
                 found.append(f"{name}: data-count {key!r} is not a count this check knows")
@@ -263,6 +331,18 @@ def self_test():
         ("a count marker removed is refused",
          {"how": how.replace('data-count="being-checked"', 'data-was="being-checked"')}, True),
         ("a change in the data (one more survey question than the pages say) is refused", {"figures": off}, True),
+        ("change 1 marked as the wrongly accepted one is refused",
+         {"std": std.replace('data-verdict="accepted"', 'data-verdict="missed"', 1)}, True),
+        ("the hidden name marked plainly accepted is refused",
+         {"std": std.replace('data-verdict="missed"', 'data-verdict="accepted"', 1)}, True),
+        ("a change whose field no line of the record carries as data-key is refused",
+         {"std": std.replace('data-key="reasonCode"', 'data-key="reason"', 1)}, True),
+        ("a number in the row of figures without data-count is refused",
+         {"how": how.replace('<div class="stats">', '<div class="stats">\n    <div class="stat"><div class="v">5</div><div class="k">x</div></div>', 1)}, True),
+        ("a change's label edited without its explanation is refused",
+         {"std": std.replace('<p class="brk-change">Leave out where the record came from</p>', '<p class="brk-change">Leave out the source</p>', 1)}, True),
+        ("a change's explanation edited without its label is refused",
+         {"std": std.replace('An absence record has to say what kind of system', 'A record has to say what kind of system', 1)}, True),
     ]
     failures = 0
     for label, change, expect_problem in cases:
@@ -279,7 +359,22 @@ def self_test():
         ok = bool(got) == expect_problem
         failures += not ok
         print(("ok  " if ok else "FAIL"), label, "" if ok else got)
-    total = len(cases) + 2
+    # a // inside a value is kept: the record is read without its comments, not by cutting at //
+    slashed = std.replace('<span class="v">"musculoskeletal"</span>', '<span class="v">"muscle//skeletal"</span>', 1)
+    try:
+        ok = record_of(read(slashed)).get("reasonCode") == "muscle//skeletal" and slashed != std
+    except json.JSONDecodeError:
+        ok = False
+    failures += not ok
+    print(("ok  " if ok else "FAIL"), "a // inside a value is read as part of the value")
+    # change 3's claim: a padded staff number passes; a number not padded to the code's form does not
+    for label, padded, expect_problem in (("the padded staff number passes, as change 3 says", PADDED, False),
+                                          ("a staff number not padded to the code's form is named", "owhs:pseudo:4512", True)):
+        got = [x for x in tool_problems(std, padded) if "padded staff number" in x]
+        ok = bool(got) == expect_problem
+        failures += not ok
+        print(("ok  " if ok else "FAIL"), label, "" if ok else got)
+    total = len(cases) + 5
     print(f"{total - failures}/{total} site-example checks passed")
     return 1 if failures else 0
 
