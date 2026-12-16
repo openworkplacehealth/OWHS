@@ -351,9 +351,12 @@ def people():
     return {"creator": creator, "given": given, "family": family, "steward": steward, "steward_legal": legal.group(1).strip()}
 
 
-def in_place_dates():
-    """Dates of registry changelog entries that record a change made inside a published version number."""
-    return sorted(e["date"] for e in changelog_entries("registry") if "in place" in e.get("version", "") and ISO.match(str(e["date"])))
+def in_place_dates(version):
+    """Dates of registry changelog entries that record a change made inside the given published version number
+    (an entry's version cell names it first, as in "v0.9.0 (citations appended in place, version unchanged)")."""
+    own = re.compile(r"^v" + re.escape(str(version)) + r"\b(?![.\d])")
+    return sorted(e["date"] for e in changelog_entries("registry")
+                  if "in place" in e.get("version", "") and own.match(e.get("version", "")) and ISO.match(str(e["date"])))
 
 
 def cite_works():
@@ -364,7 +367,7 @@ def cite_works():
     spec_title = spec_md.splitlines()[0].lstrip("# ").strip()
     spec_date = latest_changelog_date("specification")
     reg_name = current_dataset_name()
-    inplace = in_place_dates()
+    inplace = in_place_dates(d["version"])
     rd = d["rater_disclosure"]
     return {
         "specification": {"title": spec_title, "short": "OWHS specification", "version": "0.2-draft", "date": spec_date, "url": BASE + "spec/",

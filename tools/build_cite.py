@@ -8,8 +8,8 @@ other or from the structured data tools/jsonld.py puts on the cite page.
 
 Versions are identified by version number and address. No DOI has been issued, and nothing here says one has: .zenodo.json exists so that a future
 tagged GitHub release can be archived by Zenodo, which is what would mint one. The dates are the ones each source records for itself (the specification
-and the question bank carry theirs; the registry dataset carries the date it was generated, and the page says plainly that citations were appended to it
-in place afterwards).
+and the question bank carry theirs; the registry dataset carries the date it was generated, and when the changelog records a change made inside
+the current dataset version without a new number, the page says so plainly).
 """
 import json, re, sys
 from pathlib import Path
@@ -151,7 +151,10 @@ def self_test():
         t(f"the cite page states the {k} version, date and address", w["version"] in page and long_date(w["date"]) in page and w["url"] in page)
     t("the specification's date is the specification tab's latest changelog date", c["specification"]["date"] == sd.latest_changelog_date("specification"))
     t("the page says plainly that there is no DOI and claims none", "no DOI yet" in page and not re.search(r"10\.\d{4,}/zenodo", page + f + json.dumps(z)) and "doi:" not in f.lower())
-    t("the registry citation carries the single-rater caveat and the in-place note", "one rater" in page and "changed in place" in page)
+    t("the registry citation carries the single-rater caveat", "one rater" in page)
+    t("the in-place note appears exactly when the current dataset version was changed in place", ("changed in place" in page) == bool(c["registry"]["in_place"]))
+    t("in-place dates belong to the version they name: v0.9.0 has its 19 November 2026 change, v0.9.1 and a longer version number do not",
+      "2026-11-19" in sd.in_place_dates("0.9.0") and not sd.in_place_dates("0.9.1") and not sd.in_place_dates("0.9") and not sd.in_place_dates("0.9.0.1"))
     t("CITATION.cff names the creator and the steward as the repository does", 'family-names: "Fenton"' in f and 'given-names: "Zak"' in f and 'name: "All Toogether Ltd"' in f)
     t("CITATION.cff and .zenodo.json carry the same title, version and licences", z["title"] in f and z["version"] == c["specification"]["version"] and 'version: "0.2-draft"' in f and "CC-BY-4.0" in f and "Apache-2.0" in f)
     t("the Zenodo file names the same creators", [x["name"] for x in z["creators"]] == ["Fenton, Zak", "All Toogether Ltd"])
@@ -161,7 +164,7 @@ def self_test():
     t("each BibTeX entry has balanced braces", all(bibtex(k, w, notes(c)[k]).count("{") == bibtex(k, w, notes(c)[k]).count("}") for k, w in c.items()))
     if fails:
         print("self-test FAILED:\n  " + "\n  ".join(fails)); sys.exit(1)
-    print("self-test ok: 10 cases (versions, dates and addresses on the page, no DOI claimed, caveat, creators, cff and Zenodo agree)")
+    print("self-test ok: 12 cases (versions, dates and addresses on the page, no DOI claimed, caveat, in-place note tied to its version, creators, cff and Zenodo agree)")
 
 
 if __name__ == "__main__":

@@ -9,6 +9,11 @@ Registry grade corrections are not here. They have their own numbered log at
 
 ## 18 December 2026
 
+### Changed: the README names registry dataset v0.9.1
+
+The README's table now gives the instrument registry dataset as v0.9.1, a release that changes wording only. Nothing in the
+specification, schemas, code lists or examples changed.
+
 ### Corrected: the README called OWHS independent and every grade conservative
 
 The README's opening line called OWHS "an independent, open proposal"; it now says "an open proposal". Its description of the instrument registry ended "every claim cited, every grade conservative"; the
