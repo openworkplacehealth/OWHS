@@ -272,7 +272,8 @@ def blocks_for(rel, text, site):
             if stem.startswith("group-"):
                 g = next((g for g in q["groups"] if g["id"] == stem[len("group-"):]), None)
                 if g:
-                    node["about"] = {"@type": "Thing", "name": g["name"], "description": g["scope"]}
+                    name, scope = sd.qb_topic(g)
+                    node["about"] = {"@type": "Thing", "name": name, "description": scope}
                 parents = parents + (("Topics", "question-bank/domains.html"),)
     elif sec == "spec":
         parents = (("Specification", "spec/index.html"),) if rel != "spec/index.html" else ()

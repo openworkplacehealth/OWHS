@@ -90,6 +90,31 @@ def load_bank(site=None):
     return json.loads((site / "question-bank" / "question-bank.json").read_text(encoding="utf-8"))
 
 
+# The question bank's topics as the site names and describes them. The dataset (question-bank.json, its CSV and PDF) keeps
+# its own group names; the pages, their titles and structured data, the search index and llms-full.txt use these.
+# tools/check_plain_pages.py fails when a topic in the dataset has no entry here, or the other way round.
+QB_TOPICS = {
+    "outcomes": ("Wellbeing and satisfaction", "How people rate their lives and their work overall"),
+    "health": ("Health", "General health, mental wellbeing and illness caused by work"),
+    "behaviours": ("Health habits", "Exercise and diet"),
+    "demands": ("Workload and pace", "Deadlines, emotional strain, long hours and physical work"),
+    "control": ("Control and skills", "How much say people have, and the chance to learn"),
+    "support": ("Support", "Help, feedback and recognition from managers and colleagues"),
+    "fairness": ("Fair treatment", "Being treated fairly, and bullying and harassment"),
+    "role": ("Role and purpose", "Knowing what is expected, and feeling the work matters"),
+    "change": ("Change and job security", "How safe the job feels, and how change is handled"),
+    "time": ("Working time", "Flexible working, rest and switching off"),
+    "environment": ("Tools and surroundings", "Having what you need to do the job"),
+    "financial": ("Money", "Pay and financial security"),
+    "culture": ("Health culture", "Whether the employer takes health seriously"),
+}
+
+
+def qb_topic(group):
+    """(name, description) for a question bank group dict, the site's plain wording where it has one."""
+    return QB_TOPICS.get(group["id"], (group["name"], group.get("scope", "")))
+
+
 def short_name(rec):
     rid = rec["instrument_id"]
     if rid in SHORT_NAMES:
@@ -391,8 +416,11 @@ def self_test():
     p = people()
     t("the creator and steward are named as GOVERNANCE.md and README.md name them", (p["creator"], p["steward"], p["steward_legal"]) == ("Zak Fenton", "Alltoogether", "All Toogether Ltd"), p)
     gov = (ROOT / "site" / "governance.html").read_text(encoding="utf-8")
-    m = re.search(r'<h2 id="maintainers">Who maintains this</h2>\s*<p>(.*?)</p>', gov, re.S)
-    t("the governance page's maintainers passage names the creator and steward as GOVERNANCE.md does", bool(m) and p["creator"] in m.group(1) and p["steward_legal"] in m.group(1) and f"trading as {p['steward']}" in m.group(1))
+    m = re.search(r'<h2 id="maintainers">Who looks after it</h2>\s*<p>(.*?)</p>', gov, re.S)
+    lede = re.search(r'<h1>[^<]*</h1>\s*<p class="lede">(.*?)</p>', gov, re.S)
+    t("the governance page names the creator and steward as GOVERNANCE.md does: the creator and steward in its opening, the steward's legal name in the maintainers passage",
+      bool(m) and bool(lede) and p["creator"] in lede.group(1) and p["steward"] in lede.group(1)
+      and p["steward_legal"] in m.group(1) and f"trading as {p['steward']}" in m.group(1))
     c = cite_works()
     t("every citable work has a version, an ISO date, an address and a licence", all(w["version"] and ISO.match(w["date"]) and w["url"].startswith(BASE) and w["licence"] for w in c.values()), c)
     t("the registry citation carries the single-rater caveat from the dataset", "one rater" in c["registry"]["caveat"] and "frozen" in c["registry"]["caveat"])

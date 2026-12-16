@@ -1,17 +1,46 @@
 # How to read the evidence
-<!-- meta: the evidence catalogue, and what a rating does and does not say -->
-<!-- description: How to read the OWHS instrument registry: what a rating, a citation and a conformance check do and do not establish. -->
+<!-- lede: Six things to keep in mind before you use a grade to choose a questionnaire. -->
+<!-- description: Six things to keep in mind before you use a grade to choose a workplace questionnaire. -->
+<!-- layout: plain -->
 
-The Open Workplace Health Standard is an open specification and an evidence catalogue for workplace health measurement. Its purpose is to make definitions, sources and limitations easier to inspect. Publication is an invitation to scrutiny, not evidence that the standard itself has been independently validated.
+<!-- cards -->
 
-The registry was developed with AI assistance. Its ratings remain provisional pending independent human review. A citation makes a claim traceable; it does not, by itself, show that the full paper was read, that the result was extracted correctly or that the finding applies to a particular workplace. Read each rating alongside its sources, rationale and limitations. See the [methods](https://openworkplacehealth.org/methods.html) and [published review notices](https://github.com/openworkplacehealth/OWHS/issues/33).
+## A grade is about one thing
 
-Evidence applies to a particular instrument form, language, population, setting and purpose. A result for a clinical sample, a translated version or a short form should not automatically be transferred to another use. A favourable result and confidence in that result are separate judgements. These distinctions inform the review method; they do not mean that every existing record has already been reassessed. The [COSMIN methodology](https://cosmin.nl/wp-content/uploads/COSMIN-manual-V2_final.pdf) explains these distinctions in measurement reviews.
+A questionnaire can be High for giving steady answers and Absent for predicting absence. Look at the question you care about.
 
-A high rating for one property is not a general recommendation to deploy an instrument. Reliability does not establish every aspect of validity. A screening cut-off is not a population norm, and changing two scores to a common numerical range does not make them equivalent measures. Missing or limited evidence means that confidence is restricted; it does not necessarily mean that an instrument performs poorly.
+## Check who it was tested on
 
-Associations with sickness absence, disability pension or turnover need careful interpretation. Check the exact outcome, how it was obtained, the follow-up period and the population studied. In [Roelen and colleagues' study](https://www.sjweh.fi/show_abstract.php?abstract_id=3428&fullText=1), disability-pension receipt was self-reported by male construction workers. A study of prediction does not show that administering a questionnaire improves health or reduces absence. Those claims require evidence about an intervention and its outcomes.
+A result from hospital patients, or from a translated or shorter version, may not hold for your staff.
 
-Technical conformance answers a narrower question: whether data meet the rules that a particular validator actually checks. It does not establish scientific validity, permission to use an instrument or the anonymity of a release. Minimum group sizes are only one part of disclosure control. Recipients and information available from other sources also matter; see the [ICO's guidance on effective anonymisation](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/how-do-we-ensure-anonymisation-is-effective/).
+Not every record has been rechecked with this in mind yet.
 
-Corrections should be visible and traceable. Published review notices identify disputed claims while formal corrections are considered; a notice does not itself change a grade. Readers can help by identifying an exact claim, providing its primary source and explaining the affected instrument, population or use. Independent review and further validation remain work to be done.
+## A cut-off is not an average
+
+A cut-off score tells you who might need a closer look. It doesn't tell you what is normal.
+
+## Two scores out of 100 may not be comparable
+
+Turning two questionnaires' scores into numbers out of 100 doesn't make them measure the same thing.
+
+## Predicting absence is not preventing it
+
+A study may show that low scores come before absence. That doesn't show that sending out the questionnaire helps anyone. You need evidence on the support you offer for that.
+
+Look at how the outcome was recorded, too. [This study](https://doi.org/10.5271/sjweh.3428) of construction workers looked at who went on to receive a disability pension, not at absence, and the workers reported their pensions themselves.
+
+## Passing the check says nothing about the science
+
+The OWHS check looks at the format of a record. It doesn't tell you that a questionnaire is sound, that you have permission to use it, or that nobody could be identified. [The ICO's guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/how-do-we-ensure-anonymisation-is-effective/) covers that last one.
+
+A minimum group size helps, but it isn't enough on its own. It also matters who gets the figures and what else they already know.
+
+<!-- /cards -->
+
+## If you think we've got something wrong
+
+A reference lets you check a claim. It doesn't prove we read it right. Tell us the exact sentence, the study and who it applies to. [Report a correction](instrument-registry/corrections.html) · [See what's being questioned now](review.html)
+
+The standard itself hasn't been independently tested either.
+
+More: [How we grade](methods.html) · [The COSMIN guide to reviewing questionnaires](https://cosmin.nl/wp-content/uploads/COSMIN-manual-V2_final.pdf)

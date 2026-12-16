@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Workplace Health Standard">
 <meta property="og:url" content="https://openworkplacehealth.org/methods.html">
-<meta property="og:title" content="How the registry grades evidence | OWHS">
-<meta property="og:description" content="How the OWHS instrument registry grades psychometric evidence: the eight properties in plain language, what the grades mean, and their current limits.">
+<meta property="og:title" content="How we grade | OWHS">
+<meta property="og:description" content="What the evidence library looks at, what each grade means, who did the grading and how far you can trust it.">
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,42 +21,22 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
-<title>How the registry grades evidence | OWHS</title>
-<meta name="description" content="How the OWHS instrument registry grades psychometric evidence: the eight properties in plain language, what the grades mean, and their current limits.">
+<title>How we grade | OWHS</title>
+<meta name="description" content="What the evidence library looks at, what each grade means, who did the grading and how far you can trust it.">
 <style>
-:root{--ink:#101418;--body:#33393f;--muted:#5c646c;--line:#e3e6e9;--accent:#0b6e5f;--accent-soft:#e6f2f0;--paper:#ffffff;--wash:#f6f7f8;--mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--body);background:var(--paper);line-height:1.7;font-size:17px}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
-a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-a:hover{color:var(--ink)}
-h1,h2,h3{color:var(--ink);line-height:1.25}
-h1{font-size:clamp(28px,4.5vw,40px);font-weight:700;letter-spacing:-0.02em;margin-bottom:10px}
-h2{font-size:22px;font-weight:700;margin:40px 0 12px}
-h3{font-size:17px;font-weight:600;margin:24px 0 6px}
-p{margin:14px 0;max-width:760px}
-ul,ol{margin:14px 0 14px 22px}
-li{margin:7px 0}
-header{border-bottom:1px solid var(--line);padding:18px 0}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1160px;margin:0 auto;padding:0 24px}
-.mark{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
-.nav-links{display:flex;gap:22px;font-size:15px;flex-wrap:wrap}
-.nav-links a{text-decoration:none;color:var(--body)}
-.nav-links a:hover{color:var(--accent)}
-.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:34px}
-article{padding:56px 0 30px}
-.quote{background:var(--wash);border-left:4px solid var(--accent);padding:22px 26px;margin:26px 0}
-.quote p{font-size:17px;color:var(--ink);font-weight:500;margin:0 0 8px}
-.quote p:last-child{margin-bottom:0}
-.callout{background:var(--accent-soft);border-radius:8px;padding:20px 24px;margin:24px 0}
-.callout p{margin:8px 0}
-table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px}
-th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
-th{background:var(--wash);color:var(--ink);font-weight:600}
-.mono{font-family:var(--mono);font-size:13.5px}
-footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:14px;color:var(--muted)}
-.small{font-size:14px;color:var(--muted)}
+main.plain ul.trust{list-style:none;padding-left:0}
+main.plain ul.trust li{padding-left:0;margin:12px 0}
+main table.look{max-width:880px}
+main table.look th[scope=row]{font-family:var(--font-body);font-weight:400}
+@media (min-width:641px){main table.look th[scope=row]{width:64%}}
+main table.look td.small{color:var(--muted)}
+main.plain .gkey{list-style:none;margin:18px 0 20px;padding:0;display:grid;gap:12px;max-width:880px}
+main.plain .gkey li{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:8px 18px;align-items:center;margin:0;max-width:none;padding:0 0 12px;border-bottom:2px solid var(--wash)}
+main .gk-tiles{display:flex;flex-wrap:wrap;gap:6px}
+main.plain .gkey .g{min-width:5.5rem;justify-content:center}
+main .gk-mark{display:inline-grid;place-items:center;min-width:34px;min-height:34px;border:2px solid var(--wash);border-radius:9px;font-weight:700;font-size:1.125rem;background:var(--paper)}
+@media (max-width:759.98px){main.plain .gkey li{grid-template-columns:1fr}}
 </style>
 <!-- theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,62 +45,73 @@ footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:14px;color
 <link rel="stylesheet" href="/assets/owhs.css">
 <!-- /theme -->
 <!-- mobile --><style>@media (max-width:640px){.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}table:not(.matrix){display:block;max-width:100%;overflow-x:auto}p,li,dd,a,:not(pre)>code{overflow-wrap:anywhere}td p,td li,td a,td code,th a{overflow-wrap:normal}}</style><!-- /mobile -->
-<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/methods.html","url":"https://openworkplacehealth.org/methods.html","name":"How the registry grades evidence","description":"How the OWHS instrument registry grades psychometric evidence: the eight properties in plain language, what the grades mean, and their current limits.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/methods.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/methods.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"How the registry grades evidence","item":"https://openworkplacehealth.org/methods.html"}]}]}</script><!-- /jsonld -->
+<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/methods.html","url":"https://openworkplacehealth.org/methods.html","name":"How we grade","description":"What the evidence library looks at, what each grade means, who did the grading and how far you can trust it.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/methods.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/methods.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"How we grade","item":"https://openworkplacehealth.org/methods.html"}]}]}</script><!-- /jsonld -->
 <!-- analytics --><script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_UBxs6DIFwK73c1QzudH8AWR6HHZtNAkqhpbz3lCcPfg',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',defaults:'2026-05-30',cookieless_mode:'always',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:true,disable_session_recording:true,capture_heatmaps:false,capture_performance:false,capture_dead_clicks:false,rageclick:false,disable_surveys:true});</script><!-- /analytics -->
 </head>
 <body>
 
 <!-- header --><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
 
-<article><div class="wrap">
-  <h1>How the instrument registry grades evidence</h1>
-  <p class="meta">methods · updated 18 December 2026 · registry v0.9.0 · rubric v1.6</p>
+<main id="main" class="plain"><div class="wrap">
+  <h1>How we grade</h1>
+  <p class="lede">The evidence library grades <span data-count="questionnaires">27</span> questionnaires on how well the research says they work. This page says what we look at, what each grade means and how far you can trust it.</p>
 
-  <p><strong>The <a href="instrument-registry/index.html">instrument registry</a> is the open synthesis of the published evidence on instruments used to measure workplace health and wellbeing.</strong> For every instrument it records what it measures, how well, in which populations and languages, and on what licence terms, drawn from the literature and existing systematic reviews, every claim cited. It is maintained, machine-readable and free to use, so that nobody choosing, building, licensing or reviewing a workplace measure has to reassemble the field's evidence themselves. This page explains how to read it, in plain language, and what the grades can and cannot tell you.</p>
+  <section>
+    <h2>How far to trust it</h2>
+    <ul class="trust">
+      <li><strong>One person did the grading.</strong> Zak Fenton, who created OWHS and works for Alltoogether, which runs it, gave or confirmed every grade using <a href="instrument-registry/rubric.html">published rules</a>. No outside specialist has checked them yet.</li>
+      <li><strong>AI helped.</strong> It was used to find and read papers, draft the records and check them against the rules. Five review passes were done by an AI system, Claude Science, and some grades moved as a result. Zak decided each change. None of those passes was independent. <a href="instrument-registry/corrections.html">Every correction</a></li>
+      <li><strong>The grades are frozen</strong> until two outside specialists in questionnaires have joined. New studies are still added in the meantime. <a href="contribute.html#raters">Could you be one?</a></li>
+      <li><strong>Some research will have been missed.</strong> The first searches were general web searches, not a full systematic review, and they were not recorded one by one.</li>
+    </ul>
+    <p>So rely on the studies we list first, and treat the grades as one person's reading of them.</p>
+  </section>
 
-  <h2>The eight properties, in one sentence each</h2>
-  <table>
-    <tr><th>Property</th><th>The question it answers</th></tr>
-    <tr><td>Structural validity</td><td>Does the instrument have the internal shape its authors claim, for example one thing being measured rather than several tangled together?</td></tr>
-    <tr><td>Convergent and discriminant validity</td><td>Does it agree with other measures it should agree with, and differ from ones it should not?</td></tr>
-    <tr><td>Criterion validity (reference standard)</td><td>Does it agree with a trusted benchmark, such as a structured clinical interview?</td></tr>
-    <tr><td>Criterion validity (organisational outcomes)</td><td>Does it predict things organisations care about, such as sickness absence or turnover?</td></tr>
-    <tr><td>Internal consistency</td><td>Do the items hang together as one scale?</td></tr>
-    <tr><td>Test-retest reliability</td><td>Does it give a stable answer when nothing has changed?</td></tr>
-    <tr><td>Measurement invariance</td><td>Does it mean the same thing across groups (sex, age, occupation, language) and over time?</td></tr>
-    <tr><td>Responsiveness</td><td>Does it detect genuine change, and how much change is meaningful?</td></tr>
-  </table>
+  <section>
+    <h2>What we look at</h2>
+    <table class="stack look">
+      <thead><tr><th scope="col">What we ask</th><th scope="col">Technical name</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Does it measure what its authors say: one thing, or several separate things?</th><td class="small" data-label="Technical name">Structural validity</td></tr>
+        <tr><th scope="row">Does it agree with similar questionnaires, and differ from unrelated ones?</th><td class="small" data-label="Technical name">Convergent and discriminant validity</td></tr>
+        <tr><th scope="row">Does it agree with a trusted test, such as a clinical interview?</th><td class="small" data-label="Technical name">Criterion validity (reference standard)</td></tr>
+        <tr><th scope="row">Does it predict things employers care about, such as absence or people leaving?</th><td class="small" data-label="Technical name">Criterion validity (organisational outcomes)</td></tr>
+        <tr><th scope="row">Do its questions hang together?</th><td class="small" data-label="Technical name">Internal consistency</td></tr>
+        <tr><th scope="row">Does it give the same answer when nothing has changed?</th><td class="small" data-label="Technical name">Test-retest reliability</td></tr>
+        <tr><th scope="row">Does it work the same way for different groups, and over time?</th><td class="small" data-label="Technical name">Measurement invariance</td></tr>
+        <tr><th scope="row">Does it pick up real change?</th><td class="small" data-label="Technical name">Responsiveness</td></tr>
+      </tbody>
+    </table>
+    <p>Each record also has a grade for who it has been tested on: which groups, which languages and what scores are normal. Treat that one as a rough summary.</p>
+  </section>
 
-  <p class="small">Each record also carries a ninth graded property, populations, languages and norms, which summarises the breadth and quality of the population evidence rather than a psychometric property in the strict sense. It sits on the record page, not in the matrix, and its grade should be read as a rough summary with the findings.</p>
+  <section>
+    <h2>What the grades mean</h2>
+    <div class="evlib"><ul class="gkey">
+      <li><span class="gk-tiles"><span class="g g-high">High</span><span class="g g-mod">Moderate</span><span class="g g-low">Low</span><span class="g g-vlow">Very low</span></span><span class="gk-text">How good and how consistent the published research is on that question.</span></li>
+      <li><span class="gk-tiles"><span class="g g-abs">Absent</span></span><span class="gk-text">We searched and found nothing. There may be a study we missed.</span></li>
+      <li><span class="gk-tiles"><span class="g g-na">Does not apply</span></span><span class="gk-text">The question makes no sense for this questionnaire.</span></li>
+      <li><span class="gk-tiles"><span class="gk-mark" aria-hidden="true">~</span><span class="gk-mark" aria-hidden="true">*</span></span><span class="gk-text">~ means there isn't much research. * means researchers disagree.</span></li>
+    </ul></div>
+    <p><strong>A low grade doesn't mean a bad questionnaire.</strong> It can mean there isn't much good research on it yet.</p>
+    <p><strong>Don't compare grades between questionnaires.</strong> They measure different things. That is why there is no ranking and no "best" one.</p>
+  </section>
 
-  <h2>What the grades mean</h2>
-  <p><strong>High</strong>, <strong>Moderate</strong>, <strong>Low</strong> and <strong>Very low</strong> summarise the quality and consistency of the published evidence for that property, informed by the COSMIN approach to evaluating measurement studies. <strong>Absent</strong> means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed. It is a finding about the literature, not a grade of the instrument; from dataset v0.5.0 every Absent or Not-applicable cell also names its absence type (nothing found in any population, or a property that does not apply to the construct; evidence that exists only in other populations is graded and flagged indirect, never recorded as Absent), and from v0.3.0 every cell carries an evidence state that keeps "searched and found nothing" (<span class="mono">assessed_absent</span>) separate from "not yet searched" (<span class="mono">not_assessed</span>). The full scale, the downgrade rules and how a cell is derived are in the <a href="instrument-registry/rubric.html">grading rubric, version 1.6</a>. A tilde (~) marks a thin evidence base; an asterisk (*) marks evidence that is actively contested in the literature.</p>
+  <section>
+    <h2>What is in the library, and what isn't</h2>
+    <p>It is a first set of <span data-count="questionnaires">27</span>, not every questionnaire in use. For <span data-count="org-absent">15</span> of them we found no published research on whether they predict absence or turnover, and <span data-count="org-low">7</span> more are graded Low or Very low on that. <a href="instrument-registry/admission.html">Suggest another</a></p>
+    <p>Two grades, on whether the Work Ability Score and the Turnover Intention Scale (TIS-6) predict what happens at work, will be looked at again when the freeze ends. New studies have also marked <span data-count="review-due">19</span> other grades for the specialists to check.</p>
+    <p>Each record says whether an employer can use the questionnaire, when that was checked and where the terms are. For <span data-count="being-checked">12</span> that answer is still being checked. We don't list prices, because they change.</p>
+  </section>
 
-  <div class="callout">
-    <p><strong>Grades are not comparable across instruments.</strong> A wellbeing index and a burnout inventory measure different things; their grades summarise different literatures answering different questions. The registry deliberately publishes no ranking and no "best instrument". The registry tells you what the evidence says about each instrument on its own terms, and it does not choose for you.</p>
-  </div>
-
-  <h2>The honest current limits</h2>
-  <ul>
-    <li><strong>The grades are single-rater, and frozen.</strong> Every grade was assigned by one human rater, Zak Fenton, who created OWHS and is employed by the steward, applying the rules published as <a href="instrument-registry/rubric.html">rubric v1.6</a> (version 1.0 was written after the grades, codifying the practice as applied; version 1.1, before first publication, redefined indirectness by population type rather than country, and every cell was re-read against it, logged as correction C-0004; version 1.2, also before first publication, followed a review pass of that re-read: the flag became three-valued with its basis stated on every cell, a High grade now needs two cited studies with a sample size and a statistic, the six C-0004 grade moves were reversed and six further High grades dropped to Moderate, logged as correction C-0005 with the earlier values kept on each cell; version 1.3, again before first publication, followed a second review pass: the evidence-form rule recodes rather than caps, the High precondition asks for a statistic of the property graded and, on population-sensitive properties, at least one working-adult or general-population study, criterion validity against a reference standard became population-sensitive, one Moderate returned to High and five High grades dropped to Moderate, logged as correction C-0006; version 1.4, after a third review pass that found no grade demonstrably wrong, names the statistics of each property that the High precondition counts and tests them by machine, keeps the evidence a cell dropped from High with in its history, states the internal-consistency rule for item sets, and maps every rule to its check: one High grade dropped to Moderate on a credible published disagreement, logged as correction C-0007; version 1.5, after a fourth review pass returned the first fit-to-publish verdict, requires that a High grade on populations, languages and norms rest on at least one study carrying a norm, cut-off, prevalence or reference value, splits criterion validity so that only an accuracy statistic counts against a reference standard, and reconciles the rubric's statistic lists with the machine check in both directions: one Moderate grade dropped to Low where the record had no reliability coefficient of its own, logged as correction C-0008; version 1.6, after a fifth review pass scoped to the changes of 1.5 returned fit to publish with one grade to move, reads the norm rule as written: one High grade on populations, languages and norms dropped to Moderate where the word that met the rule named a shared-variance figure and not a norm, one status went from well-established to thin, one judgement clause was corrected and one rater note added, logged as correction C-0009). Each of those passes was a review pass over the dataset carried out by an AI system, Claude Science, with the same rater deciding what to change. None was independent: no rater who is not an employee of the steward has yet seen the registry. Grades and statuses are frozen from first publication and stay frozen until two named psychometric raters who are not employees of the steward have joined. Until then, treat the citations as the registry's strongest content and the grades as its structured, disclosed, but not yet independently checked reading of them. If you could be one of those raters, the <a href="contribute.html">contribute page</a> says what is involved.</li>
-    <li><strong>AI assistance and human accountability.</strong> AI assisted retrieval, screening, extraction, synthesis and checks against written rules. Earlier revisions also used AI-derived population flags and scripts to apply rule consequences, as disclosed in rubric section 10. The published grades were assigned or confirmed by the named rater and have not yet been independently reproduced by psychometric raters. Automated sweeps may propose citations and review flags; they may not change grades, statuses, evidence forms, population judgements or licence classifications. What the automation may and may not do is set out on the <a href="automation.html">maintenance page</a>.</li>
-    <li><strong>Synthesis, not systematic review.</strong> A synthesis here means reading across the published studies and reviews and stating what they show, including where they disagree. The registry does not run its own meta-analyses and its searches are not conducted to systematic-review standard. Where a COSMIN review exists for an instrument, the registry cites and summarises it; where none exists, the registry says so and grades what is there. The queries below describe a search design, not a reproducible log of every cell's search or proof of a running database workflow.</li>
-    <li><strong>Search coverage is incomplete.</strong> Searches may miss relevant work because of indexing, terminology, language, access restrictions or unavailable manuals and technical reports. The September 2026 run used web search under database-access restrictions; it did not query the major indexes directly.</li>
-    <li><strong>This is an initial set of 27 instruments.</strong> It includes measures represented in the OWHS question bank and is a bounded selection of the field, not a survey of UK employer usage or a census of measurement evidence. In this set, organisational criterion validity is recorded as Absent for 15 instruments and graded Low or Very low for a further 7. Grade and evidence status are distinct: 8 organisational cells carry the thin-status marker, including TIS-6, which is graded Moderate. Further instruments enter through the <a href="instrument-registry/admission.html">public admission route</a>.</li>
-    <li><strong>Two organisational cells are listed for re-examination.</strong> The organisational criterion validity cells for the Work Ability Score and the Turnover Intention Scale (TIS-6) rest on recorded outcomes (register-based disability pension and absence days; actual leavers against stayers), so they stand under the stated outcome definition. Both were flagged in an earlier review pass as cells to re-examine when the freeze lifts, and they will be, in public, under the rater conditions in force then.</li>
-    <li><strong>Licence terms change without notice.</strong> Each record states a licence class for employer or vendor use (open, free without permission, free for non-commercial use, free with registration, fee-bearing, no formal licence, or unverified), the date it was verified, and links to archived copies of the steward's page, so the basis of every licence claim is independently checkable. The registry records the class and the source, never a price: prices change and the registry would be wrong within the year.</li>
-  </ul>
-
-  <h2>Search design and its present limits</h2>
-  <p>The September 2026 sweep used web search under direct-database access restrictions. The planned deterministic harvester will use instrument names and aliases, measurement-property terms and citation links; its exact queries, sources, search windows and retrieval logs will be published with the implementation. The search strings written for the earlier passes remain in the repository history; their historical hit counts are not a measure of retrieval completeness and not evidence of a live monthly workflow.</p>
-  <p>Earlier literature passes were non-systematic and were not logged per cell. The as-of dates on cells describe those passes. A new citation or a completed search is distinct from human confirmation of a grade.</p>
-
-
-  <p>Evidence reports and accepted corrections are recorded in the <a href="changelog.html">changelog</a> and the sweep reports (<a href="sweeps/2026-09.html">September</a>, <a href="sweeps/2026-10.html">October</a> and <a href="sweeps/2026-11.html">November 2026</a>). Automated retrieval and the end-to-end update pipeline are being built; the <a href="automation.html">maintenance page</a> distinguishes what has run from what is planned. Grades remain frozen; a search result may prompt review but does not confirm or change a grade.</p>
-</div></article>
+  <section>
+    <h2>How it's kept up to date</h2>
+    <p>Since October 2026 a scheduled search for new papers has run every month. October's failed. <span data-claim="cycle-complete:2026-11">November's was completed</span> on the second try, but nobody has read the papers it listed yet. The studies added in November came from a separate web search. A person decides what is added, and a search can never change a grade.</p>
+    <p><a href="automation.html">What has run, and what went wrong</a><span aria-hidden="true"> · </span><a href="sweeps/2026-11.html">Latest report</a></p>
+  </section>
+</div></main>
 
 <footer><div class="wrap">
-  <p>The Open Workplace Health Standard (OWHS) · early open specification · prose CC-BY 4.0, schemas and data Apache 2.0 · <a href="index.html">openworkplacehealth.org</a></p>
 <!-- mark --><div class="site-foot"><div class="site-foot-cols"><nav class="site-foot-col" aria-labelledby="site-foot-standard"><p class="site-foot-head" id="site-foot-standard">The standard</p><ul><li><a href="/how-it-works.html">How it works</a></li><li><a href="/standard.html">Inside the standard</a></li><li><a href="/schemas/">Schemas</a></li><li><a href="/codelists/">Code lists</a></li><li><a href="/check/">Check a file</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-evidence"><p class="site-foot-head" id="site-foot-evidence">The evidence</p><ul><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a href="/methods.html">How we grade</a></li><li><a href="/science.html">How to read the evidence</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-project"><p class="site-foot-head" id="site-foot-project">The project</p><ul><li><a href="/changelog.html">What's new</a></li><li><a href="/why.html">The case for a standard</a></li><li><a href="/governance.html">Governance</a></li><li><a href="/governance.html#maintainers">Who maintains this</a></li><li><a href="/review.html">Open review</a></li><li><a href="/status.html">Is it maintained?</a></li><li><a href="/cite.html">How to cite</a></li><li><a href="/status.html#follow">Follow</a></li><li><a href="/feed.xml">Feed</a></li><li><a href="/legal.html">Legal</a></li><li><a href="/privacy.html">Privacy</a></li></ul></nav></div><p class="tm site-foot-contact">Contact: <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a></p><p class="tm">OWHS® is a registered trade mark of All Toogether Ltd (UK00004439888). For licences and third-party wording, see the <a href="/legal.html">legal page</a>.</p><p class="tm">No cookies, no advertising, no marketing. Visits are counted without identifying anyone. <a href="/privacy.html">Privacy</a> · <a href="/legal.html">Legal</a></p></div><!-- /mark -->
 </div></footer>
 </body>
