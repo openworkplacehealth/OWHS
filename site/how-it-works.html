@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>How it works | OWHS</title>
+<title>How OWHS works | OWHS</title>
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://openworkplacehealth.org/how-it-works.html">
 <!-- auto -->
@@ -13,8 +13,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Workplace Health Standard">
 <meta property="og:url" content="https://openworkplacehealth.org/how-it-works.html">
-<meta property="og:title" content="How it works | OWHS">
-<meta property="og:description" content="The Open Workplace Health Standard on one page: what it is, how a record moves through it without identifying anyone, and how its evidence stays current.">
+<meta property="og:title" content="How OWHS works | OWHS">
+<meta property="og:description" content="Follow one workplace health record from start to finish: how names come off, what the check refuses, what an employer sees, and how the evidence is kept up to date.">
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,76 +22,50 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
-<meta name="description" content="The Open Workplace Health Standard on one page: what it is, how a record moves through it without identifying anyone, and how its evidence stays current.">
+<meta name="description" content="Follow one workplace health record from start to finish: how names come off, what the check refuses, what an employer sees, and how the evidence is kept up to date.">
 <style>
-:root{
-  color-scheme:light;
-  --ink:#101418; --body:#33393f; --muted:#5c646c; --line:#e3e6e9;
-  --accent:#0b6e5f; --accent-deep:#095548; --accent-mid:#6fb0a4; --accent-soft:#e6f2f0; --accent-tint:#f2f8f7;
-  --paper:#ffffff; --wash:#f6f7f8; --on-accent:#ffffff;
-  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,monospace; --sans:'Inter',system-ui,-apple-system,sans-serif;
-}
- *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--sans);color:var(--body);background:var(--paper);line-height:1.55;font-size:15.5px;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-a:hover{color:var(--ink)}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
-header{border-bottom:1px solid var(--line);padding:18px 0}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1160px;margin:0 auto;padding:0 24px}
-.mark{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
-.nav-links{display:flex;gap:22px;font-size:15px;flex-wrap:wrap}
-.nav-links a{text-decoration:none;color:var(--body)}
-.nav-links a:hover,.nav-links a[aria-current]{color:var(--accent)}
-
+*{box-sizing:border-box;margin:0;padding:0}
+main{display:block}
+.wrap{max-width:880px;margin:0 auto}
 .hero{padding:52px 0 34px}
-.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:4px;margin-bottom:18px}
-.hero h1{color:var(--ink);font-size:clamp(30px,4.6vw,46px);font-weight:700;letter-spacing:-0.02em;line-height:1.12;max-width:760px;text-wrap:balance}
-.hero .lede{font-size:18px;margin-top:16px;max-width:680px}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:32px 0 0}
-.stat{padding:16px 18px;border-right:1px solid var(--line);background:var(--paper)}
-.stat:last-child{border-right:0}
-.stat .v{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--accent);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.stat .k{font-size:13px;color:var(--muted);margin-top:8px}
+.hero h1{max-width:760px}
+.hero .lede{margin-top:16px;max-width:680px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;margin:32px 0 0}
+.stat{padding:16px 18px}
+.stats .stat:last-child{border-right:0}
+.stat .v{line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .k{margin-top:8px}
 
-section.band{padding:44px 0;border-top:1px solid var(--line)}
+section.band{padding:44px 0;border-top:2px solid var(--wash)}
 .band-grid{display:grid;grid-template-columns:1fr;gap:22px;align-items:start}
 .band-grid>div:first-child{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;align-items:end}
-.band-grid>div:first-child .tag{grid-column:1/-1}
-.band-grid>div:first-child h2{margin:0}.band-grid>div:first-child .why{margin:0 0 4px}
-.band .tag{font-family:var(--mono);font-size:11.5px;color:var(--accent);display:block;margin-bottom:10px;letter-spacing:.02em}
-.band h2{color:var(--ink);font-size:23px;font-weight:700;line-height:1.2;text-wrap:balance}
-.band .why{margin-top:12px;font-size:14.5px;color:var(--muted)}
+.band-grid>div:first-child h2{margin:0}
+.band-grid>div:first-child .why{margin:0 0 4px}
 
 .three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{border:1px solid var(--line);border-radius:8px;background:var(--paper);display:flex;flex-direction:column;overflow:hidden}
-.card .cap{background:var(--accent-tint);border-bottom:1px solid var(--line);padding:10px 18px;font-family:var(--mono);font-size:11.5px;color:var(--accent)}
+.card{display:flex;flex-direction:column;overflow:hidden}
+.card .cap{padding:10px 18px}
 .card .bd{padding:14px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card h4{font-size:16px;font-weight:600;color:var(--ink);line-height:1.3}
-.card p{font-size:14px;color:var(--body)}
-.card .lic{margin-top:auto;padding-top:10px;font-family:var(--mono);font-size:11.5px;color:var(--muted);border-top:1px dashed var(--line)}
-.card .lic b{color:var(--ink);font-weight:500}
+.card h3{font-size:1.125rem;line-height:1.3}
+.card p{font-size:.9375rem}
+.card .lic{margin-top:auto;padding-top:10px}
 
-.quote{background:var(--wash);border-left:4px solid var(--accent);padding:18px 24px;margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
-.quote .big{font-family:var(--mono);font-size:24px;color:var(--accent);white-space:nowrap;line-height:1.2;font-variant-numeric:tabular-nums}
-.quote .big small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
-.quote p{font-size:15px;color:var(--ink);font-weight:500;margin:0}
-.quote p span{display:block;font-weight:400;color:var(--body);font-size:14px;margin-top:4px}
+.sees{margin-top:14px;background:var(--paper);border:var(--edge);border-radius:var(--r-m);padding:20px 22px}
+.sees h3{margin:0 0 12px}
+.sees-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.sees-cols>div{background:var(--wash);border-radius:var(--r-s);padding:14px 16px}
+.sees h4{margin:0 0 4px}
+.sees-cols p{font-size:.9375rem}
+.sees-under{margin-top:14px}
 
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-.rule{background:var(--wash);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:1.5}
-.rule b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
-.rule.stated{background:var(--accent-soft);border-left:4px solid var(--accent)}
-.rule.stated b{color:var(--accent)}
+.rule{padding:14px 16px;font-size:.9375rem;line-height:1.5}
+.rule b{display:block;margin-bottom:4px}
 
-footer{padding:34px 0 52px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
-footer .fgrid{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start}
-footer p{max-width:760px}
-footer .mark{font-size:15px;margin-bottom:10px}
-.foot-links{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12.5px;text-align:right}
+.steward{margin:44px 0 0}
 
-@media (max-width:900px){.band-grid{gap:16px}.band-grid>div:first-child{grid-template-columns:1fr}.three,.rules{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:last-child{grid-column:1/-1}footer .fgrid{grid-template-columns:1fr}.foot-links{text-align:left}.quote{grid-template-columns:1fr}}
-@media print{header,.nav-links{display:none}.hero{padding-top:12px}section.band{break-inside:avoid;padding:24px 0}body{font-size:12.5px}}
+@media (max-width:900px){.band-grid{gap:16px}.band-grid>div:first-child{grid-template-columns:1fr}.three,.rules,.sees-cols{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats .stat:nth-child(2n){border-right:0}.stats .stat:nth-child(-n+2){border-bottom:2px solid var(--wash)}}
+@media print{header.site-head{display:none}.hero{padding-top:12px}section.band{break-inside:avoid;padding:24px 0}}
 </style>
 <!-- theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,62 +74,71 @@ footer .mark{font-size:15px;margin-bottom:10px}
 <link rel="stylesheet" href="/assets/owhs.css">
 <!-- /theme -->
 <!-- mobile --><style>@media (max-width:640px){.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}table:not(.matrix){display:block;max-width:100%;overflow-x:auto}p,li,dd,a,:not(pre)>code{overflow-wrap:anywhere}td p,td li,td a,td code,th a{overflow-wrap:normal}}</style><!-- /mobile -->
-<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/how-it-works.html","url":"https://openworkplacehealth.org/how-it-works.html","name":"How it works","description":"The Open Workplace Health Standard on one page: what it is, how a record moves through it without identifying anyone, and how its evidence stays current.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/how-it-works.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/how-it-works.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"How it works","item":"https://openworkplacehealth.org/how-it-works.html"}]}]}</script><!-- /jsonld -->
+<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/how-it-works.html","url":"https://openworkplacehealth.org/how-it-works.html","name":"How OWHS works","description":"Follow one workplace health record from start to finish: how names come off, what the check refuses, what an employer sees, and how the evidence is kept up to date.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/how-it-works.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/how-it-works.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"How OWHS works","item":"https://openworkplacehealth.org/how-it-works.html"}]}]}</script><!-- /jsonld -->
 <!-- analytics --><script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_UBxs6DIFwK73c1QzudH8AWR6HHZtNAkqhpbz3lCcPfg',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',defaults:'2026-05-30',cookieless_mode:'always',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:true,disable_session_recording:true,capture_heatmaps:false,capture_performance:false,capture_dead_clicks:false,rageclick:false,disable_surveys:true});</script><!-- /analytics -->
 </head>
 <body>
 <!-- header --><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html" aria-current="page">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
 
+<main id="main">
 <div class="hero"><div class="wrap">
   <span class="status">OWHS v0.2 draft · early open specification · on one page</span>
-  <h1>What it is, how a record moves through it, and how it stays current.</h1>
-  <p class="lede">An open data standard for UK workplace health, private by design, free for anyone to implement, with the evidence behind it kept up to date by a monthly cycle that a named human signs off.</p>
+  <h1>How OWHS works</h1>
+  <p class="lede">OWHS is a free set of definitions for workplace health records in the UK. It says what to record, how to write it down and what an employer is allowed to see. This page follows one record from start to finish, then shows how the evidence behind it is kept up to date.</p>
   <div class="stats">
-    <div class="stat"><div class="v">16</div><div class="k">entities defined, one shared shape, each with an executable schema</div></div>
-    <div class="stat"><div class="v">27</div><div class="k">versioned code lists, anchored to ONS, HSE, the fit note</div></div>
-    <div class="stat"><div class="v">27</div><div class="k">instruments graded, stage one of the field, every claim cited</div></div>
-    <div class="stat"><div class="v">85</div><div class="k">survey items with provenance and rights</div></div>
-    <div class="stat"><div class="v">n &ge; 5</div><div class="k">smallest group an employer ever sees</div></div>
+    <div class="stat"><div class="v" data-count="record-types">16</div><div class="k">kinds of record, each with a format a computer can check</div></div>
+    <div class="stat"><div class="v" data-count="code-lists">27</div><div class="k">lists of agreed terms, such as reasons for absence</div></div>
+    <div class="stat"><div class="v" data-count="questionnaires">27</div><div class="k">questionnaires, with the published evidence on each one graded</div></div>
+    <div class="stat"><div class="v" data-count="survey-questions">85</div><div class="k">survey questions, with who owns each one</div></div>
   </div>
 </div></div>
 
 <!-- BAND 1 -->
-<section class="band"><div class="wrap band-grid">
+<section class="band" aria-labelledby="b1h"><div class="wrap band-grid">
   <div>
-    <span class="tag">what it is</span>
-    <h2>Three open, versioned things anyone may use</h2>
-    <p class="why">Free to implement, commercially or not, with no permission and no payment. The steward is named on every page, and so is its conflict of interest.</p>
+    <h2 id="b1h">Three things, all free to use</h2>
+    <p class="why">You don't need permission and there is nothing to pay, whether or not you make money from what you build. Questionnaires written by other people keep their own terms, and the evidence library shows what those are.</p>
   </div>
   <div>
     <div class="three">
       <div class="card">
-        <div class="cap">specification · v0.2 draft</div>
+        <div class="cap">The standard · v0.2 draft</div>
         <div class="bd">
-          <h4>A shared shape for workplace health records</h4>
-          <p>Sickness absence, return to work, occupational health, wellbeing measurement and benefits, defined once in plain language and JSON Schema, using the definitions the UK already trusts.</p>
-          <div class="lic"><b>CC-BY 4.0</b> prose · <b>Apache 2.0</b> schemas · validator included</div>
+          <h3><a href="standard.html">One way to write down a workplace health record</a></h3>
+          <p>It covers sickness absence, return to work, occupational health, wellbeing surveys and benefits. Where the UK already has a definition, such as the Office for National Statistics' reasons for absence, OWHS uses that one.</p>
+          <div class="lic">Text CC BY 4.0 · Schemas Apache 2.0</div>
         </div>
       </div>
       <div class="card">
-        <div class="cap">instrument registry · v0.9.0</div>
+        <div class="cap">Evidence library · v0.9.0</div>
         <div class="bd">
-          <h4>What the evidence says about 27 questionnaires, stage one of the whole field</h4>
-          <p>The open synthesis of the published evidence on workplace health and wellbeing instruments. Each graded across nine measurement properties, every claim cited, single items linked to the instruments they screen for, licence class verified against the steward's own page and archived. No ranking, no "best": it says what the literature says and leaves the choice to you.</p>
-          <div class="lic"><b>JSON · CSV · PDF</b> · published grading rubric v1.6</div>
+          <h3><a href="instrument-registry/">What the research says about <span data-count="questionnaires">27</span> questionnaires</a></h3>
+          <p>Each one is graded on how well it has been tested, with the studies listed. It also says whether an employer can use it. For <span data-count="being-checked">12</span> of them that answer is still being checked. There is no ranking and no "best" one.</p>
+          <div class="lic">JSON · CSV · PDF</div>
         </div>
       </div>
       <div class="card">
-        <div class="cap">question bank · v0.2</div>
+        <div class="cap">Question bank · v0.2</div>
         <div class="bd">
-          <h4>85 survey items with provenance and rights</h4>
-          <p>Each item traced to its source instrument, its licence position and its evidence record, grouped by topic. Nothing is reproduced that the rights-holder has not permitted.</p>
-          <div class="lic"><b>JSON · CSV · PDF</b> · per-item rights table</div>
+          <h3><a href="question-bank/"><span data-count="survey-questions">85</span> survey questions, and who owns them</a></h3>
+          <p>Grouped by topic. The wording is shown for the <span data-count="shown-wording">46</span> questions where the owner's terms allow it. For the rest, the bank tells you where the question comes from and who to ask.</p>
+          <div class="lic">JSON · CSV · PDF</div>
         </div>
       </div>
     </div>
-    <div class="quote">
-      <div class="big">n &ge; 5<small>n &ge; 10 for distress</small></div>
-      <p>Privacy is conformance, not a promise.<span>OWHS prohibits direct identifiers in payloads. Its schemas reject undeclared core properties and apply the stated restrictions to extension keys. They cannot detect identifiers inside permitted values. Employer-visible aggregates must satisfy the applicable floor of five respondents, or ten for severe-distress measures. Individual instrument results are never employer-visible. Only the expressly classified individual-employer fields may be disclosed at individual grain under the specification's independent-legal-basis condition. Structural validation does not establish lawful processing or safe disclosure.</span></p>
+    <div class="sees">
+      <h3>What an employer sees</h3>
+      <div class="sees-cols">
+        <div>
+          <h4>As group figures</h4>
+          <p>Only for groups of five or more people, or ten for measures of severe distress. Smaller groups are held back, and the report says so.</p>
+        </div>
+        <div>
+          <h4>About one person</h4>
+          <p>A short list of fields, such as absence dates or an agreed adjustment, held against a code and only where the employer has a separate legal basis. Never anyone's survey answers.</p>
+        </div>
+      </div>
+      <p class="sees-under">The check can refuse a record that breaks the format. It can't tell you that holding the data is lawful. That stays with the organisation.</p>
     </div>
   </div>
 </div></section>
@@ -189,7 +172,7 @@ footer .mark{font-size:15px;margin-bottom:10px}
         </li>
         <li>
           <div class="box"><p class="t"><span class="n" aria-hidden="true">3</span>It takes a set shape</p>
-            <p>There are 16 record types, such as an absence, a return to work or a completed survey.</p>
+            <p>There are <span data-count="record-types">16</span> record types, such as an absence, a return to work or a completed survey.</p>
             <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
           <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
         </li>
@@ -212,9 +195,9 @@ footer .mark{font-size:15px;margin-bottom:10px}
     </div>
   </figure>
   <div class="rules">
-    <div class="rule"><b>If you implement systems</b>Adopt one entity or one code list; that is a real test. Map an export you already produce and report where it broke. A failed mapping is worth as much as a clean one. To see where a mapped record fails, paste it into <a href="check/">Check a file</a>, which runs the reference validator in your browser and sends nothing anywhere.</div>
-    <div class="rule"><b>If you are an employer</b>You never see an individual's survey answers. What you may see about one person is a short list of fields, such as absence dates and a fitness-for-work opinion. They are held against a code, only where you have a separate legal basis, and the standard lists each one. You see rates, counts above the floor, and the completion rate that tells you how much the number can bear.</div>
-    <div class="rule"><b>If you set national definitions</b>Built to be overwritten: a namespace is reserved for official definitions, so when they arrive they slot in rather than start over.</div>
+    <div class="rule"><b>If you build software.</b> Start with one kind of record or one list of terms. Try it on an export you already produce and tell us where it didn't fit: that is as useful to us as one that worked. <a href="check/">Check a file</a> shows you what would be refused. It runs in your browser and your file isn't sent anywhere.</div>
+    <div class="rule"><b>If you are an employer.</b> You get rates and counts for groups, with how many people took part, so you can judge how much weight a figure will bear. <a href="spec/#field-tables-entity-by-entity">The specification</a> lists what you may hold about one person.</div>
+    <div class="rule"><b>If you set national definitions.</b> OWHS keeps a place for official definitions. When yours are published, they can be added without starting again.</div>
   </div>
 </div></section>
 
@@ -269,22 +252,16 @@ footer .mark{font-size:15px;margin-bottom:10px}
     <p class="under">The search has had problems, and we publish them. <a href="automation.html">See what has run so far</a></p>
   </figure>
   <div class="rules">
-    <div class="rule stated"><b>Stated on every page</b>All grades were assigned by one rater, employed by the steward. Grades are frozen from first publication until two named psychometric raters who are not steward employees have joined.</div>
-    <div class="rule"><b>Reproducible by design</b>Every graded cell names the rubric version, the date its literature was last searched, and the date a human last confirmed it. The rubric is published so anyone can redo a cell, or argue with it.</div>
-    <div class="rule"><b>Correctable in public</b>Errata are listed. Instrument authors have a right of reply, published beside their record, dated and unedited. If stewardship fails, the licences let anyone fork and continue.</div>
+    <div class="rule stated"><b>One person graded all of it.</b> The grades were given or confirmed by one person, who works for the organisation that runs OWHS. They are frozen until two outside specialists have joined. <a href="methods.html">How we grade</a></div>
+    <div class="rule"><b>Every grade is dated.</b> Each one shows when the research was last searched and when the grade was last confirmed. The rules are published, so you can grade it yourself and disagree.</div>
+    <div class="rule"><b>Mistakes are fixed in public.</b> Corrections are listed. People who wrote a questionnaire can reply, and their reply is published next to its record, unedited. If this project ever stopped, the licences let anyone carry it on.</div>
   </div>
 </div></section>
 
-<footer><div class="wrap fgrid">
-  <div>
-    <a class="mark" href="index.html"><span class="dot"></span>OWHS</a>
-    <p>The Open Workplace Health Standard is an early open specification, created by <a href="https://www.linkedin.com/in/zak-fenton-a433624b/">Zak Fenton</a> and currently stewarded by Alltoogether, which builds products that may implement it. It is open to inspect, use, challenge and improve. If it earns independent use and recurring contribution, its governance will move to a multi-stakeholder structure so that no single commercial organisation controls its future.</p>
-  </div>
-  <div class="foot-links">
-    <a href="https://openworkplacehealth.org">openworkplacehealth.org</a>
-    <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a>
-    <span>spec v0.2 draft · registry v0.9.0 · September 2026</span>
-  </div>
+<div class="wrap"><p class="steward">OWHS was created by <a href="https://www.linkedin.com/in/zak-fenton-a433624b/">Zak Fenton</a> and is run by Alltoogether, which sells products that may use it. If other organisations take it up, control will move to a group in which no single company decides. <a href="governance.html">How it is governed</a></p></div>
+</main>
+
+<footer><div class="wrap">
 <!-- mark --><div class="site-foot"><div class="site-foot-cols"><nav class="site-foot-col" aria-labelledby="site-foot-standard"><p class="site-foot-head" id="site-foot-standard">The standard</p><ul><li><a href="/how-it-works.html">How it works</a></li><li><a href="/standard.html">Inside the standard</a></li><li><a href="/schemas/">Schemas</a></li><li><a href="/codelists/">Code lists</a></li><li><a href="/check/">Check a file</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-evidence"><p class="site-foot-head" id="site-foot-evidence">The evidence</p><ul><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a href="/methods.html">How we grade</a></li><li><a href="/science.html">How to read the evidence</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-project"><p class="site-foot-head" id="site-foot-project">The project</p><ul><li><a href="/changelog.html">What's new</a></li><li><a href="/why.html">The case for a standard</a></li><li><a href="/governance.html">Governance</a></li><li><a href="/governance.html#maintainers">Who maintains this</a></li><li><a href="/review.html">Open review</a></li><li><a href="/status.html">Is it maintained?</a></li><li><a href="/cite.html">How to cite</a></li><li><a href="/status.html#follow">Follow</a></li><li><a href="/feed.xml">Feed</a></li><li><a href="/legal.html">Legal</a></li><li><a href="/privacy.html">Privacy</a></li></ul></nav></div><p class="tm site-foot-contact">Contact: <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a></p><p class="tm">OWHS® is a registered trade mark of All Toogether Ltd (UK00004439888). For licences and third-party wording, see the <a href="/legal.html">legal page</a>.</p><p class="tm">No cookies, no advertising, no marketing. Visits are counted without identifying anyone. <a href="/privacy.html">Privacy</a> · <a href="/legal.html">Legal</a></p></div><!-- /mark -->
 </div></footer>
 

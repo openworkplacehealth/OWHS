@@ -55,6 +55,14 @@
     <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;The drawings, redrawn, and two figures corrected.&lt;/strong&gt; The entity map page is now interactive: pick a record to see what it is and what it joins to. Every record type is also written out as a list. Two links that the specification describes but no field records yet are named under the map, not drawn. The entity map on Inside the standard is redrawn in the site&#x27;s colours and links to that page. Corrected: two figures on How it works were wrong. One said the conformance check replaces names with codes; the organisation holding the data does that. The other described the evidence updates as a loop that files itself; only the searches and checks run on a schedule, and a person sorts, proposes, decides and publishes every change. The question bank PDF is now built from the dataset, in the site&#x27;s colours; its wording is unchanged apart from four doubled full stops, now single. Links to the site now share a new image.&lt;/p&gt;</content>
   </entry>
   <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-site-plain-words-how-it-works-and-standard</id>
+    <title>Site: How it works and Inside the standard, in plainer words.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;How it works and Inside the standard, in plainer words.&lt;/strong&gt; Both pages are rewritten so that you don&#x27;t need to know the technical terms. Inside the standard now lets you try to break a record and shows what the checker says, including the one thing it can&#x27;t catch.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-17-site-new-home-page</id>
     <title>Site: A new home page.</title>
     <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>

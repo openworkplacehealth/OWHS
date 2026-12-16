@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Open Workplace Health Standard">
 <meta property="og:url" content="https://openworkplacehealth.org/standard.html">
 <meta property="og:title" content="Inside the standard | OWHS">
-<meta property="og:description" content="The Open Workplace Health Standard at a glance: the entities, a real record, the four privacy classes and the three conformance levels.">
+<meta property="og:description" content="See what an OWHS record looks like, try to break one, and check which fields an employer can and can't see.">
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,64 +22,52 @@
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
 <title>Inside the standard | OWHS</title>
-<meta name="description" content="The Open Workplace Health Standard at a glance: the entities, a real record, the four privacy classes and the three conformance levels.">
+<meta name="description" content="See what an OWHS record looks like, try to break one, and check which fields an employer can and can't see.">
 <style>
-:root{--ink:#101418;--body:#33393f;--muted:#5c646c;--line:#e3e6e9;--accent:#0b6e5f;--accent-soft:#e6f2f0;--paper:#ffffff;--wash:#f6f7f8;--mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--body);background:var(--paper);line-height:1.7;font-size:17px}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
-a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-a:hover{color:var(--ink)}
-h1,h2{color:var(--ink);line-height:1.25}
-h1{font-size:clamp(28px,4.5vw,40px);font-weight:700;letter-spacing:-0.02em;margin-bottom:10px}
-h2{font-size:22px;font-weight:700;margin:44px 0 12px}
-p{margin:14px 0;max-width:760px}
-code{font-family:var(--mono);font-size:14px;background:var(--wash);padding:2px 7px;border-radius:4px;color:var(--ink)}
-header{border-bottom:1px solid var(--line);padding:18px 0}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1160px;margin:0 auto;padding:0 24px}
-.mark{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
-.nav-links{display:flex;gap:22px;font-size:15px;flex-wrap:wrap}
-.nav-links a{text-decoration:none;color:var(--body)}
-.nav-links a:hover{color:var(--accent)}
-.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:34px}
-article{padding:56px 0 30px}
-table{border-collapse:collapse;width:100%;margin:20px 0;font-size:14.5px}
-th{text-align:left;padding:9px 12px;border-bottom:2px solid var(--ink);font-weight:600;color:var(--ink);font-size:13px}
-td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-td:first-child{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--ink)}
-.pill{display:inline-block;font-family:var(--mono);font-size:11.5px;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:middle}
-.pill.res{background:#f4f0e6;color:#8a6d1f}
-pre{background:#0f1720;color:#d7e0e8;border-radius:8px;padding:20px 22px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.65;margin:20px 0}
-pre .c{color:#7f9aae}
-pre .k{color:#8fd3c4}
-.cta{display:inline-block;padding:12px 22px;border-radius:6px;font-weight:600;font-size:15.5px;text-decoration:none;background:var(--accent);color:#fff;margin-top:6px}
-.cta:hover{background:#095548;color:#fff}
-footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:14px;color:var(--muted)}
-.small{font-size:14px;color:var(--muted)}
-pre{white-space:pre-wrap;word-break:break-word}
-@media (max-width:640px){
-  table,tbody,tr,td{display:block;width:100%}
-  thead,th{display:none}
-  table tr:first-child{display:none;border:none;padding:0;margin:0}
-  table tr{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:10px 0}
-  td{border:none;padding:2px 0;font-size:14.5px}
-  td:first-child{white-space:normal;font-size:13px;color:var(--accent);font-weight:600;margin-bottom:4px}
-  tr:nth-child(even) td{background:transparent}
-}
-.fig{border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden;margin:18px 0}
-.fig .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--wash);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.fig .cap b{color:var(--accent);font-weight:500}
-.fig .cap a{text-decoration:none}
+main{display:block;padding:48px 0 8px}
+main .wrap{max-width:1120px;margin:0 auto}
+.std-head{max-width:880px}
+.std-head h1{margin-bottom:12px}
+main section{padding-top:clamp(52px,6vw,80px)}
+main h2{margin:0 0 14px}
+main p{margin:14px 0}
+main h2 + p{margin-top:0}
+.recs-table,.vis-table{width:100%;max-width:980px;margin:22px 0 10px}
+.recs-table tbody th,.vis-table tbody th{font-family:var(--font-body);font-weight:400;border-bottom:2px solid var(--wash)}
+.recs-table tr.grp th{padding-top:30px;font-family:var(--font-display);font-weight:800;font-size:1.1875rem;border-bottom:var(--edge)}
+.recs-table th[scope=row]{width:36%}
+.recs-table .tech,.recs-table .plain{display:block}
+.recs-table code,.vis-table code{font-size:.875rem;font-weight:700}
+.recs-table .plain{color:var(--muted);font-size:.9375rem;line-height:1.4;margin-top:4px}
+.recs-table .plain + .tech{margin-top:12px}
+.vis-table th[scope=row]{width:24%}
+.vis-table .ex-l{display:none}
+.fig{margin:22px 0 8px}
+.fig .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 18px}
 .fig svg{width:100%;height:auto;display:block;padding:14px 12px 6px}
-.legend{display:flex;gap:18px;flex-wrap:wrap;padding:10px 18px 12px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
-.legend i.s{background:var(--accent-soft);border:1px solid #6fb0a4}
-.legend i.o{background:var(--paper);border:1.5px solid var(--body)}
-.legend i.d{background:var(--wash);border:1px solid #b9c0c6}
-.legend i.r{background:var(--paper);border:1px dashed #9aa3ab}
-ul,ol{max-width:760px}
+.legend{display:flex;gap:10px 22px;flex-wrap:wrap;padding:12px 18px;font-size:.9375rem;border-top:2px solid var(--wash)}
+.legend i{display:inline-block;margin-right:8px}
+.levels{list-style:none;counter-reset:lv;display:grid;gap:12px;margin:20px 0;max-width:780px}
+.levels li{counter-increment:lv;position:relative;max-width:none;padding:14px 18px 14px 64px;background:var(--paper);border:var(--edge);border-radius:var(--r-m)}
+.levels li::before{content:counter(lv);position:absolute;left:18px;top:13px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-family:var(--font-display);font-weight:800}
+.more-links{margin:6px 0 0 1.3em}
+.more-links li{margin:6px 0}
+@media (max-width:640px){
+  main table.recs-table,main table.recs-table thead,main table.recs-table tbody,main table.recs-table tr,main table.recs-table th,main table.recs-table td,
+  main table.vis-table,main table.vis-table thead,main table.vis-table tbody,main table.vis-table tr,main table.vis-table th,main table.vis-table td{display:block;width:auto;max-width:100%;overflow:visible}
+  main table.recs-table thead,main table.vis-table thead{display:none}
+  main table.recs-table tbody tr:not(.grp),main table.vis-table tbody tr{padding:12px 0;border-bottom:2px solid var(--wash)}
+  main table.recs-table tbody th,main table.recs-table tbody td,main table.vis-table tbody th,main table.vis-table tbody td{border:0;padding:0}
+  main table.recs-table tr.grp th{padding:26px 0 8px;border-bottom:var(--edge)}
+  main table.recs-table td,main table.vis-table td{margin-top:6px}
+  main table.recs-table th[scope=row],main table.vis-table th[scope=row]{width:auto}
+  .vis-table .ex-l{display:inline;font-weight:700}
+}
+@media print{header.site-head{display:none}main{padding-top:0}main section{padding-top:28px}.fig,.levels li,tr{break-inside:avoid}}
 </style>
+<link rel="stylesheet" href="/assets/break.css">
+<script src="/assets/break.js" defer></script>
 <!-- theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,50 +75,143 @@ ul,ol{max-width:760px}
 <link rel="stylesheet" href="/assets/owhs.css">
 <!-- /theme -->
 <!-- mobile --><style>@media (max-width:640px){.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}table:not(.matrix){display:block;max-width:100%;overflow-x:auto}p,li,dd,a,:not(pre)>code{overflow-wrap:anywhere}td p,td li,td a,td code,th a{overflow-wrap:normal}}</style><!-- /mobile -->
-<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/standard.html","url":"https://openworkplacehealth.org/standard.html","name":"Inside the standard","description":"The Open Workplace Health Standard at a glance: the entities, a real record, the four privacy classes and the three conformance levels.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/standard.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/standard.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"Inside the standard","item":"https://openworkplacehealth.org/standard.html"}]}]}</script><!-- /jsonld -->
+<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/standard.html","url":"https://openworkplacehealth.org/standard.html","name":"Inside the standard","description":"See what an OWHS record looks like, try to break one, and check which fields an employer can and can't see.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/standard.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/standard.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"Inside the standard","item":"https://openworkplacehealth.org/standard.html"}]}]}</script><!-- /jsonld -->
 <!-- analytics --><script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_UBxs6DIFwK73c1QzudH8AWR6HHZtNAkqhpbz3lCcPfg',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',defaults:'2026-05-30',cookieless_mode:'always',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:true,disable_session_recording:true,capture_heatmaps:false,capture_performance:false,capture_dead_clicks:false,rageclick:false,disable_surveys:true});</script><!-- /analytics -->
 </head>
 <body>
 
 <!-- header --><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html" aria-current="page">The standard</a></li><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
 
-<article><div class="wrap">
+<main id="main"><div class="wrap">
+
+<div class="std-head">
   <h1>Inside the standard</h1>
-  <p class="meta">OWHS v0.2 draft · the shape of it, on one page · <a href="spec/index.html">full specification</a> readable and downloadable</p>
+  <p class="meta">Version 0.2, draft · <a href="spec/">Read the full specification</a></p>
+  <p class="lede">This page shows you the standard itself: the records it covers, a real example you can try to break, and the rules on who sees what. The specification has every field and every rule.</p>
+</div>
 
-  <p>This page is for the reader who wants to see the actual shape of the thing: the entities, a real record, and the rules that make a record valid. It summarises a specification that runs to full per-field tables, versioned code lists, worked JSON Schemas with passing and failing examples, and a reference validator, all <a href="spec/index.html">readable and downloadable here</a>.</p>
+<section class="brk" id="try" aria-labelledby="try-h">
+  <h2 id="try-h">Try to break it</h2>
+  <p>This is one sickness absence, written the OWHS way. The person is made up. Pick a change and see what the checker says.</p>
+  <!-- The record and the seven changes below are the tool's only source: /assets/break.js builds the choices and the result from
+       them. Every checker line is the reference validator's own output, proven by tools/check_site_examples.py. -->
+  <div class="brk-body" id="brk">
+    <div class="brk-slot" id="brk-slot"></div>
+<pre class="brk-rec" id="brk-rec"><span class="ln">{</span><span class="ln" data-key="episodeId">  <span class="k">"episodeId"</span>: <span class="v">"abs-2026-000123"</span>,</span><span class="ln" data-key="pseudonymId">  <span class="k">"pseudonymId"</span>: <span class="v">"owhs:pseudo:a1b2c3d4e5f60718"</span>,<span class="c">// keyed hash; no name, ever</span></span><span class="ln" data-key="reasonCode">  <span class="k">"reasonCode"</span>: <span class="v">"musculoskeletal"</span>,<span class="c">// ONS reason taxonomy</span></span><span class="ln" data-key="startDate">  <span class="k">"startDate"</span>: <span class="v">"2026-03-02"</span>,</span><span class="ln" data-key="endDate">  <span class="k">"endDate"</span>: <span class="v">"2026-03-13"</span>,</span><span class="ln" data-key="workingDaysLost">  <span class="k">"workingDaysLost"</span>: <span class="v">9</span>,<span class="c">// ONS 7.5-hour day unit</span></span><span class="ln" data-key="fitNoteFlag">  <span class="k">"fitNoteFlag"</span>: <span class="v">true</span>,</span><span class="ln" data-key="workRelatedFlag">  <span class="k">"workRelatedFlag"</span>: <span class="v">false</span>,</span><span class="ln" data-key="sourceProvenance">  <span class="k">"sourceProvenance"</span>: <span class="v">{ <span class="k">"sourceType"</span>: "hris" }</span></span><span class="ln">}</span></pre>
+    <div class="brk-static" id="brk-static">
+      <p class="brk-q" id="brk-q">What would you change?</p>
+      <ol class="brk-list" id="brk-list" aria-labelledby="brk-q">
+        <li data-op="none">
+          <p class="brk-change">Nothing. Leave it as it is</p>
+          <div class="brk-res" data-verdict="accepted">
+            <p class="brk-verdict"><strong class="brk-word">Accepted.</strong> <span class="brk-why">Every field is one the standard knows, and the dates are in order.</span></p>
+            <p class="brk-says-h">What the checker says</p>
+            <p class="brk-says"><code>VALID</code></p>
+          </div>
+        </li>
+        <li data-op="add" data-field="name" data-value="&quot;Jane Smith&quot;">
+          <p class="brk-change">Add the person's name</p>
+          <div class="brk-res" data-verdict="refused">
+            <p class="brk-verdict"><strong class="brk-word">Refused.</strong> <span class="brk-why">There is no field for a name, so the whole record is turned away.</span></p>
+            <p class="brk-says-h">What the checker says</p>
+            <p class="brk-says"><code>[additionalProperties] &lt;root&gt;: Additional properties are not allowed ('name' was unexpected)</code></p>
+          </div>
+        </li>
+        <li data-op="set" data-field="pseudonymId" data-value="&quot;EMP-004512&quot;">
+          <p class="brk-change">Use their staff number instead of a code</p>
+          <div class="brk-res" data-verdict="refused">
+            <p class="brk-verdict"><strong class="brk-word">Refused.</strong> <span class="brk-why">The code has to be a scrambled one that gives nothing away. A staff number can be looked up.</span></p>
+            <p class="brk-says-h">What the checker says</p>
+            <p class="brk-says"><code>[pattern] pseudonymId: 'EMP-004512' does not match '^owhs:pseudo:[0-9a-f]{16,64}$'</code></p>
+          </div>
+        </li>
+        <li data-op="set" data-field="reasonCode" data-value="&quot;bad back&quot;">
+          <p class="brk-change">Describe the reason in your own words</p>
+          <div class="brk-res" data-verdict="refused">
+            <p class="brk-verdict"><strong class="brk-word">Refused.</strong> <span class="brk-why">The reason has to come from the agreed list, so that figures from different employers can be compared.</span></p>
+            <p class="brk-says-h">What the checker says</p>
+            <p class="brk-says"><code>[enum] reasonCode: 'bad back' is not one of ['minor-illness', 'musculoskeletal', 'other', 'mental-health', 'gastrointestinal', 'respiratory', 'eye-ear-nose-mouth-dental', 'genito-urinary', 'heart-blood-pressure-circulation', 'headaches-migraines', 'prefers-not-to-give-details']</code></p>
+          </div>
+        </li>
+        <li data-op="remove" data-field="sourceProvenance">
+          <p class="brk-change">Leave out where the record came from</p>
+          <div class="brk-res" data-verdict="refused">
+            <p class="brk-verdict"><strong class="brk-word">Refused.</strong> <span class="brk-why">Every record has to say what kind of system it came from.</span></p>
+            <p class="brk-says-h">What the checker says</p>
+            <p class="brk-says"><code>[required] &lt;root&gt;: 'sourceProvenance' is a required property</code></p>
+          </div>
+        </li>
+        <li data-op="set" data-field="endDate" data-value="&quot;2026-02-27&quot;">
+          <p class="brk-change">Finish the absence before it starts</p>
+          <div class="brk-res" data-verdict="refused">
+            <p class="brk-verdict"><strong class="brk-word">Refused.</strong> <span class="brk-why">An absence can't end before it starts.</span></p>
+            <p class="brk-says-h">What the checker says</p>
+            <p class="brk-says"><code>[C1] &lt;root&gt;: endDate '2026-02-27' precedes startDate '2026-03-02'</code></p>
+          </div>
+        </li>
+        <li data-op="set" data-field="episodeId" data-value="&quot;abs-jane-smith&quot;">
+          <p class="brk-change">Hide the name inside the record's own ID</p>
+          <div class="brk-res" data-verdict="missed">
+            <p class="brk-verdict"><strong class="brk-word">Accepted, and it shouldn't be.</strong> <span class="brk-why">The checker looks at the shape of a record, not at what the words mean. It can't spot a name typed into a field that is allowed. The organisation holding the data has to make sure that never happens.</span></p>
+            <p class="brk-says-h">What the checker says</p>
+            <p class="brk-says"><code>VALID</code></p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <p class="brk-more" id="brk-more">Want to try a file of your own? <a href="check/">Check a file</a></p>
+  </div>
+</section>
 
-  <h2>The entities</h2>
+<section id="records" aria-labelledby="records-h">
+  <h2 id="records-h">What it records</h2>
+  <p><span data-count="record-types">Sixteen</span> kinds of record, a shared list of health topics, and two names held for later. The names on the left are the ones used in the files. <a href="erd.html">See how they join up</a></p>
+<!-- erd-records -->
+<table class="recs-table">
+<thead><tr><th scope="col">Record</th><th scope="col">What it holds</th></tr></thead>
+<tbody data-group="employer">
+<tr class="grp"><th scope="rowgroup" colspan="2">The employer</th></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#organisation-new-in-v0.2"><code>Organisation</code></a></span><span class="plain">The employer</span></th><td>The employer, with its Companies House number, industry code and size band.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#orgunit-new-in-v0.2"><code>OrgUnit</code></a></span><span class="plain">A team</span></th><td>A team or department. It is the smallest unit a group report can describe.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#benefitentitlement-new-in-v0.2"><code>BenefitEntitlement</code></a></span><span class="plain">Support on offer</span></th><td>The support on offer, both what the law requires and what the employer buys, and how people get to it.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#benefitutilisation-new-in-v0.2"><code>BenefitUtilisation</code></a></span><span class="plain">Support used</span></th><td>How many times a service was used in a period. Counts only, never who used it.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#disabilityparticipation-new-in-v0.2"><code>DisabilityParticipation</code></a></span><span class="plain">Disability figures</span></th><td>Kept very small until there is a national definition to follow.</td></tr>
+</tbody>
+<tbody data-group="person">
+<tr class="grp"><th scope="rowgroup" colspan="2">One person, without a name</th></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#workerpseudonym-new-in-v0.2"><code>WorkerPseudonym</code></a></span><span class="plain">A person, without a name</span></th><td>A code that stands in for a person, with broad bands such as age group. There is no field for a name, an email address or a date of birth.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#absenceepisode"><code>AbsenceEpisode</code></a></span><span class="plain">A sickness absence</span></th><td>One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#returntoworkoutcome"><code>ReturnToWorkOutcome</code></a></span><span class="plain">The return to work</span></th><td>What happened next: whether the person came back in full, on a phased return or not at all, and whether the return lasted.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#ohepisode"><code>OHEpisode</code></a></span><span class="plain">An occupational health case</span></th><td>A referral to occupational health and the opinion given to the manager. There is no field for a diagnosis or clinical notes.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#reasonableadjustment-new-in-v0.2"><code>ReasonableAdjustment</code></a></span><span class="plain">An adjustment</span></th><td>An Equality Act adjustment: category, status, review date. One of the few things lawfully individual and employer-visible, and enumerated as such.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#instrumentadministration"><code>InstrumentAdministration</code></a></span><span class="plain">A survey taken</span></th><td>One completed questionnaire: which one, which version and the score. The questions themselves are not copied in.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#wellbeingobservation"><code>WellbeingObservation</code></a></span><span class="plain">A single question answered</span></th><td>The answer to a single wellbeing question, and how the question was asked.</td></tr>
+</tbody>
+<tbody data-group="out">
+<tr class="grp"><th scope="rowgroup" colspan="2">What comes out</th></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#aggregatereport"><code>AggregateReport</code></a></span><span class="plain">A group report</span></th><td>A figure for a group: how many people it covers, how many took part and what was held back.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#benchmarkrelease-new-in-v0.2"><code>BenchmarkRelease</code></a></span><span class="plain">A comparison set</span></th><td>A set of figures to compare against, showing which kinds of employer went into it and how many.</td></tr>
+</tbody>
+<tbody data-group="shared">
+<tr class="grp"><th scope="rowgroup" colspan="2">Shared lists</th></tr>
+<tr><th scope="row"><span class="tech"><code>ConstructDomain</code></span><span class="plain">Health topics</span></th><td>The shared list of health topics that surveys, questions and benefits all point to.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#measurementcontext"><code>MeasurementContext</code></a></span><span class="plain">How it was measured</span></th><td>What you need to know before comparing two scores: which system, how it was scored, over what period.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#crosswalk-new-in-v0.2"><code>Crosswalk</code></a></span><span class="plain">Links to other frameworks</span></th><td>How OWHS terms line up with the HSE Management Standards and ISO 45003.</td></tr>
+</tbody>
+<tbody data-group="reserved">
+<tr class="grp"><th scope="rowgroup" colspan="2">Reserved for later</th></tr>
+<tr><th scope="row"><span class="tech"><code>RiskAssessment</code></span><span class="plain">A risk assessment</span><span class="tech"><code>WorkplaceIncident</code></span><span class="plain">A workplace incident</span></th><td>Names held for a later version. They have no fields yet.</td></tr>
+</tbody>
+</table>
+<!-- /erd-records -->
+  <p class="small">Some sectors need more than this, such as legally required health surveillance. Those go in <a href="spec/index.html#the-profile-mechanism">add-on profiles</a>, which add to the standard without changing it.</p>
+</section>
 
-  <table>
-    <tr><th>Entity</th><th>What it records</th></tr>
-    <tr><td>Organisation</td><td>The employer: Companies House number, SIC code for ONS-comparable sector, size band. Identity for organisations, never for people.</td></tr>
-    <tr><td>OrgUnit</td><td>Team or department, the unit results are aggregated to.</td></tr>
-    <tr><td>WorkerPseudonym</td><td>A person, pseudonymously: an opaque identifier plus banded demographics only. Names, emails and dates of birth are structurally forbidden everywhere.</td></tr>
-    <tr><td>AbsenceEpisode</td><td>One episode of sickness absence, with the ONS reason taxonomy and working-days-lost semantics, a fit-note flag, work-relatedness, and provenance. Optional SNOMED clinical-cause extension for those licensed to use it.</td></tr>
-    <tr><td>ReturnToWorkOutcome</td><td>What happened after: outcome type, adjustments drawn from the fit note's own categories, and sustained-return checkpoints. The entity with no official taxonomy anywhere: insurer and OH case systems track this in proprietary, non-harmonised ways.</td></tr>
-    <tr><td>OHEpisode</td><td>An occupational-health referral and its management-facing result: referral reason, assessment type, categorical fitness opinion. Diagnosis and clinical content cannot appear, by schema.</td></tr>
-    <tr><td>ReasonableAdjustment</td><td>An Equality Act adjustment: category, status, review date. One of the few things lawfully individual and employer-visible, and enumerated as such.</td></tr>
-    <tr><td>WellbeingObservation</td><td>One answer to one survey item from any vendor's product, with construct code, native and normalised values, and a sampling-design descriptor so consumers know whether gaps are planned or dropout.</td></tr>
-    <tr><td>InstrumentAdministration</td><td>A completed validated instrument, referenced by citation and version, never reproduced: scores, band per the instrument's published cut-points.</td></tr>
-    <tr><td>MeasurementContext</td><td>What makes scores comparable: producing system, scoring approach, window, known limitations.</td></tr>
-    <tr><td>BenefitEntitlement</td><td>What support a workforce has: statutory (SSP semantics) and commercial (the UK market's own product vocabulary), with access routes and health-domain tags shared with measurement.</td></tr>
-    <tr><td>BenefitUtilisation</td><td>Whether provision gets used: aggregate counts per service per period. Individual usage is never employer-visible.</td></tr>
-    <tr><td>AggregateReport</td><td>Employer-visible aggregate results: level, n, value with interval, completion rate, and suppression metadata recording what was withheld and why.</td></tr>
-    <tr><td>BenchmarkRelease</td><td>A published comparison set with composition disclosed: contributing organisations, sectors, size bands, sample sizes, validity window.</td></tr>
-    <tr><td>Crosswalk</td><td>Versioned mappings from every construct to the HSE Management Standards, ISO 45003, and the reserved namespace for the Workplace Health Intelligence Unit.</td></tr>
-    <tr><td>DisabilityParticipation <span class="pill res">reserved</span></td><td>The WHIU's third measure, held deliberately minimal until national definitions exist.</td></tr>
-    <tr><td>RiskAssessment / WorkplaceIncident <span class="pill res">reserved</span></td><td>Reserved shapes for psychosocial risk assessments and RIDDOR-adjacent incident records, not built in v0.1 or v0.2.</td></tr>
-  </table>
-
-  <p class="small">Statutory health surveillance, sector screening and vendor-specific machinery live in named profiles that extend the core without touching it. The full catalogue, field tables and code lists are in the specification.</p>
-
-
-  <h2 id="entity-map">The entity map</h2>
-  <p>The same model as a picture: how the entities relate, which flows aggregate, and where the
-  reserved shapes sit. Drawn from the specification's data model.</p>
-  <div class="fig">
-    <div class="cap"><span><b>figure</b> · the entity map, the same entities in v0.1 and v0.2</span><span><a href="erd.html">open the interactive map</a></span></div>
+<section aria-labelledby="entity-map">
+  <h2 id="entity-map">How the records join up</h2>
+  <p>The same records as a picture. <a href="erd.html">Open the interactive map</a> to pick one and see what it connects to.</p>
+  <figure class="fig">
+    <figcaption class="cap"><span><b>The entity map</b></span><span><a href="erd.html">Open the interactive map</a></span></figcaption>
 <!-- erd -->
 <a class="erd-open" href="erd.html">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" role="img" aria-labelledby="erd-title erd-desc" font-family="'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, 'Segoe UI', system-ui, sans-serif">
@@ -234,65 +315,57 @@ ul,ol{max-width:760px}
 </a>
 <!-- /erd -->
     <div class="legend">
-      <span><i class="o"></i>organisation level</span>
-      <span><i class="s"></i>individual records; field-level disclosure rules apply</span>
-      <span><i></i>aggregate reporting output</span>
-      <span><i class="d"></i>shared definitions</span>
-      <span><i class="r"></i>reserved, no fields yet</span>
+      <span><i class="o"></i>The employer</span>
+      <span><i class="s"></i>One person, without a name</span>
+      <span><i></i>What comes out</span>
+      <span><i class="d"></i>Shared lists</span>
+      <span><i class="r"></i>Names held for later</span>
     </div>
-    <p class="small">Individual instrument results are never employer-visible. Only the expressly classified individual-employer fields may be disclosed at individual grain under the specification's independent-legal-basis condition. The diagram does not grant permission to disclose a record.</p>
-  </div>
-  <p class="small">Solid lines are structural references. Dotted lines are the aggregation flow. Aggregate-only field values reach an employer through a report that satisfies the privacy profile. The expressly classified individual-employer fields have a separate, narrow disclosure condition; individual instrument results remain prohibited from employer-visible output. Dashed outlines are reserved
-  names, listed since v0.1 and not yet built. <a href="erd.html">Open the map on its own page</a>.</p>
+    <p>Solid lines are links between records. Dotted lines show records being added up into a group report. The drawing shows what joins to what. It doesn't show who is allowed to see a record: that is set field by field, in the table below.</p>
+  </figure>
+</section>
 
-  <h2>A real record</h2>
-
-  <p>This is a valid <code>AbsenceEpisode</code>, exactly as the schema accepts it:</p>
-
-<pre>{
-  <span class="k">"episodeId"</span>: "abs-2026-000123",
-  <span class="k">"pseudonymId"</span>: "owhs:pseudo:a1b2c3d4e5f60718",   <span class="c">// keyed hash; no name, ever</span>
-  <span class="k">"reasonCode"</span>: "musculoskeletal",               <span class="c">// ONS reason taxonomy</span>
-  <span class="k">"startDate"</span>: "2026-03-02",
-  <span class="k">"endDate"</span>: "2026-03-13",
-  <span class="k">"workingDaysLost"</span>: 9,                          <span class="c">// ONS 7.5-hour day unit</span>
-  <span class="k">"fitNoteFlag"</span>: true,
-  <span class="k">"workRelatedFlag"</span>: false,
-  <span class="k">"sourceProvenance"</span>: { <span class="k">"sourceType"</span>: "hris" }
-}</pre>
-
-  <p>And this is what the reference validator says about the same record with a name added, a raw employee identifier as its pseudonym, a free-text reason and no provenance:</p>
-
-<pre><span class="c">[additionalProperties] &lt;root&gt;: Additional properties are not allowed ('name' was unexpected)</span>
-<span class="c">[required] &lt;root&gt;: 'sourceProvenance' is a required property</span>
-<span class="c">[pattern] pseudonymId: 'EMP-Jane-Smith' does not match '^owhs:pseudo:[0-9a-f]{16,64}$'</span>
-<span class="c">[enum] reasonCode: 'back-pain' is not one of ['minor-illness', 'musculoskeletal', 'other', 'mental-health', 'gastrointestinal', 'respiratory', 'eye-ear-nose-mouth-dental', 'genito-urinary', 'heart-blood-pressure-circulation', 'headaches-migraines', 'prefers-not-to-give-details']</span></pre>
-
-  <p>That is the design in one demonstration: privacy violations are not policy breaches to be audited after the fact. They are invalid data.</p>
-
-  <h2>The four visibility classes</h2>
-
-  <table>
-    <tr><th>Class</th><th>Meaning</th></tr>
-    <tr><td>open</td><td>Structural metadata, never personal. May appear in any output.</td></tr>
-    <tr><td>aggregate-only</td><td>Employer-visible only through an AggregateReport clearing the floor: five people minimum, ten for severe-distress measures.</td></tr>
-    <tr><td>individual-never</td><td>Never leaves the producer at individual grain in any output, even to the employer. All instrument results. All safeguarding-category signals, at any group size.</td></tr>
-    <tr><td>individual-employer</td><td>The narrow, exhaustively enumerated exception: things an employer lawfully holds about an identified pseudonym under an independent legal basis, such as a released fitness opinion or an Equality Act adjustment. Never clinical content.</td></tr>
+<section id="who-sees-what" aria-labelledby="who-h">
+  <h2 id="who-h">Who can see what</h2>
+  <p>Every field in the standard carries one of four labels.</p>
+  <table class="vis-table">
+    <thead><tr><th scope="col">Label</th><th scope="col">What it means</th><th scope="col">For example</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><code>open</code></th><td>Nothing personal. It can appear anywhere.</td><td><span class="ex-l">For example: </span>The employer's size band</td></tr>
+      <tr><th scope="row"><code>aggregate-only</code></th><td>An employer sees it only as a group figure, for five or more people, or ten for measures of severe distress.</td><td><span class="ex-l">For example: </span>The reason for an absence</td></tr>
+      <tr><th scope="row"><code>individual-employer</code></th><td>An employer may hold it about one person, against a code, only with a separate legal basis. The specification lists every one.</td><td><span class="ex-l">For example: </span>The dates of an absence</td></tr>
+      <tr><th scope="row"><code>individual-never</code></th><td>It never leaves the organisation that collected it, except as part of a group figure. Safeguarding signals are never reported, even for a large group.</td><td><span class="ex-l">For example: </span>A survey score</td></tr>
+    </tbody>
   </table>
+</section>
 
-  <h2>Three conformance levels</h2>
+<section id="levels" aria-labelledby="levels-h">
+  <h2 id="levels-h">Three levels of check</h2>
+  <p>Software can say how far it goes.</p>
+  <ol class="levels" role="list">
+    <li><strong>The format is right.</strong> Every field is known, nothing required is missing and the dates are in order.</li>
+    <li><strong>The terms are current.</strong> Every coded value is on the latest version of its list.</li>
+    <li><strong>The privacy rules are followed.</strong> Small groups are held back, and nothing is shown to someone who shouldn't see it.</li>
+  </ol>
+  <p>Level 3 takes more than a checker. Someone has to look at how the data is really held and shared.</p>
+</section>
 
-  <p><strong>Level 1, schema-valid:</strong> the structures hold, the identifier ban passes, the cross-field rules fire. <strong>Level 2, current code lists:</strong> every coded value resolves against the versioned registries, and dates make sense. <strong>Level 3, privacy profile:</strong> the aggregation floors, visibility classes and safeguarding exclusions are enforced, and a producer that cannot clear a floor refuses to emit the value rather than hiding it. A producer declares the highest level it meets; a consumer states the minimum it accepts.</p>
+<section id="read-more" aria-labelledby="more-h">
+  <h2 id="more-h">Read the whole thing</h2>
+  <ul class="more-links">
+    <li><a href="spec/">The full specification</a></li>
+    <li><a href="schemas/">Schemas</a>, the formats a computer can check</li>
+    <li><a href="codelists/">Code lists</a>, the agreed terms</li>
+    <li><a href="spec/index.html#the-honesty-pass-disputable-decisions-and-open-questions">The choices we think you should argue with</a></li>
+    <li><a href="https://github.com/openworkplacehealth/OWHS">Suggest a change</a></li>
+  </ul>
+  <p>A longer guide to what each health topic means and when two scores can be compared is available from <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a>.</p>
+</section>
 
-  <h2>Read the whole thing</h2>
-
-  <p>The full specification, schemas, examples, code lists and the honesty pass (our own list of the decisions most worth disputing) are <a href="spec/index.html">published here</a>; the machine-readable parts also have their own listings, one for the <a href="schemas/index.html">JSON Schemas</a> and one for the <a href="codelists/index.html">code lists</a>. There is an open change process at <a href="https://github.com/openworkplacehealth/OWHS">github.com/openworkplacehealth/OWHS</a>. Two of the specification's siblings are already live on this site: the <a href="instrument-registry/index.html">instrument registry</a> and the <a href="question-bank/index.html">question bank</a>. The Measurement Companion (construct definitions, the framework crosswalk, comparability rules) is available on request from <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a>.</p>
-
-  <p><a class="cta" href="spec/index.html">Read the draft specification</a></p>
-</div></article>
+</div></main>
 
 <footer><div class="wrap">
-  <p>The Open Workplace Health Standard (OWHS) · stewarded by <a href="https://www.alltoogether.com">Alltoogether</a> · early open specification · CC-BY 4.0 · <a href="index.html">openworkplacehealth.org</a></p>
+  <p>Run by <a href="https://www.alltoogether.com">Alltoogether</a>.</p>
 <!-- mark --><div class="site-foot"><div class="site-foot-cols"><nav class="site-foot-col" aria-labelledby="site-foot-standard"><p class="site-foot-head" id="site-foot-standard">The standard</p><ul><li><a href="/how-it-works.html">How it works</a></li><li><a href="/standard.html">Inside the standard</a></li><li><a href="/schemas/">Schemas</a></li><li><a href="/codelists/">Code lists</a></li><li><a href="/check/">Check a file</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-evidence"><p class="site-foot-head" id="site-foot-evidence">The evidence</p><ul><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a href="/methods.html">How we grade</a></li><li><a href="/science.html">How to read the evidence</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-project"><p class="site-foot-head" id="site-foot-project">The project</p><ul><li><a href="/changelog.html">What's new</a></li><li><a href="/why.html">The case for a standard</a></li><li><a href="/governance.html">Governance</a></li><li><a href="/governance.html#maintainers">Who maintains this</a></li><li><a href="/review.html">Open review</a></li><li><a href="/status.html">Is it maintained?</a></li><li><a href="/cite.html">How to cite</a></li><li><a href="/status.html#follow">Follow</a></li><li><a href="/feed.xml">Feed</a></li><li><a href="/legal.html">Legal</a></li><li><a href="/privacy.html">Privacy</a></li></ul></nav></div><p class="tm site-foot-contact">Contact: <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a></p><p class="tm">OWHS® is a registered trade mark of All Toogether Ltd (UK00004439888). For licences and third-party wording, see the <a href="/legal.html">legal page</a>.</p><p class="tm">No cookies, no advertising, no marketing. Visits are counted without identifying anyone. <a href="/privacy.html">Privacy</a> · <a href="/legal.html">Legal</a></p></div><!-- /mark -->
 </div></footer>
 

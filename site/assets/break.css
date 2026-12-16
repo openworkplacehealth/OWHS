@@ -1,0 +1,92 @@
+/* "Try to break it" on Inside the standard (/standard.html), with /assets/break.js.
+
+   The stamp tool puts /assets/owhs.css after this file, so every rule here is scoped under .brk and outranks the shared rules by
+   specificity, not by order. Colours and faces are the shared tokens from owhs.css; tangerine is not used, because nothing here is
+   an action that goes anywhere.
+
+   Scripts off, and in print: the record, then the seven changes and their results as a numbered list.
+   Scripts on (html.brk-js): the choices and the result above the record on a phone; from 900px the record on the left and the
+   choices and the result on the right. Each of the record and the result shares one grid cell with every other state of itself,
+   laid hidden, so it is always as tall as its tallest state and nothing below it moves when the choice changes. */
+
+.brk .brk-body { margin-top: 22px; }
+
+/* The record */
+.brk pre.brk-rec {
+  margin: 0; padding: 16px 18px; background: var(--paper); color: var(--ink); border: var(--edge); border-radius: var(--r-m);
+  font-family: var(--font-code); font-size: 0.875rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; max-width: 100%;
+}
+.brk pre.brk-rec .ln { display: block; padding: 0 8px; margin: 0 -8px; border-left: 4px solid transparent; border-radius: 4px; }
+.brk pre.brk-rec .ln.is-added, .brk pre.brk-rec .ln.is-changed { background: var(--wash); border-left-color: var(--ink); }
+.brk pre.brk-rec .ln.is-changed .v, .brk pre.brk-rec .ln.is-added { font-weight: 700; }
+.brk pre.brk-rec .ln.is-removed { background: var(--bad-soft); border-left-color: var(--bad); text-decoration: line-through; text-decoration-thickness: 2px; }
+.brk pre.brk-rec .c { display: block; padding-left: 4ch; }
+.brk pre.brk-rec .c.is-gone { display: none; }
+.brk pre.brk-rec .brk-tag {
+  display: inline-block; margin-left: 10px; padding: 0 8px; border-radius: 8px; vertical-align: 1px;
+  font-family: var(--font-body); font-size: 0.8125rem; font-weight: 700; line-height: 1.5; text-decoration: none;
+  background: var(--ink); color: var(--paper);
+}
+.brk pre.brk-rec .is-removed .brk-tag { background: var(--bad); }
+
+/* Scripts off: the question and the seven changes, each with its result */
+.brk .brk-static { margin-top: 26px; }
+.brk .brk-q { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; line-height: 1.3; color: var(--ink); margin: 0 0 12px; }
+.brk .brk-list { margin: 0; padding-left: 1.7em; display: grid; gap: 18px; }
+.brk .brk-list > li { max-width: 72ch; padding-left: 4px; }
+.brk .brk-list > li::marker { font-family: var(--font-display); font-weight: 800; }
+.brk .brk-change { font-family: var(--font-display); font-weight: 700; margin: 0 0 6px; }
+.brk .brk-list .brk-res { border-left: 6px solid var(--ink); padding: 2px 0 2px 14px; }
+.brk .brk-list .brk-res[data-verdict="refused"] { border-left-color: var(--bad); }
+.brk .brk-list .brk-res[data-verdict="missed"] { border-left-color: var(--amber); }
+
+/* A result, in the list or in the tool */
+.brk .brk-res p { margin: 0; }
+.brk .brk-word { font-family: var(--font-display); font-weight: 800; }
+.brk .brk-res .brk-says-h { margin-top: 10px; font-size: 0.875rem; font-weight: 700; color: var(--ink); }
+.brk .brk-res .brk-says { margin-top: 2px; }
+.brk .brk-says code { font-size: 0.8125rem; line-height: 1.6; background: var(--paper); border: 2px solid var(--wash); padding: 1px 6px; overflow-wrap: anywhere; }
+.brk .brk-more { margin: 22px 0 0; }
+
+/* Scripts on */
+.brk-js .brk .brk-static { display: none; }
+.brk-js .brk .brk-body { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tool" "more" "rec"; align-items: start; }
+.brk-js .brk .brk-slot { grid-area: tool; min-width: 0; }
+.brk-js .brk .brk-recwrap { grid-area: rec; display: grid; min-width: 0; }
+.brk-js .brk .brk-recwrap > pre { grid-area: 1 / 1; }
+.brk-js .brk .brk-more { grid-area: more; margin: 0; }
+.brk .brk-sizer { visibility: hidden; }
+@media (min-width: 900px) {
+  .brk-js .brk .brk-body { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-areas: "rec tool" "rec more"; grid-template-rows: auto 1fr; column-gap: 32px; row-gap: 18px; }
+}
+
+/* The choices: real radio buttons, each label at least 48px tall */
+.brk .brk-choose { border: 0; margin: 0; padding: 0; min-width: 0; }
+.brk .brk-choose legend { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; line-height: 1.3; color: var(--ink); padding: 0; margin: 0 0 12px; }
+.brk .brk-opts { display: grid; gap: 8px; }
+.brk .brk-opt {
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 14px; margin: 0;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--line); border-radius: 12px; line-height: 1.35; cursor: pointer;
+}
+.brk .brk-opt input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.brk .brk-opt:hover { border-color: var(--ink); }
+.brk .brk-opt:has(input:checked) { background: var(--wash); border-color: var(--ink); }
+.brk .brk-opt:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The result on show, and its hidden twins */
+.brk .brk-outwrap { display: grid; margin-top: 16px; }
+.brk .brk-outwrap > .brk-result { grid-area: 1 / 1; }
+.brk .brk-result { background: var(--paper); color: var(--ink); border: var(--edge); border-left-width: 8px; border-radius: var(--r-m); padding: 14px 18px 16px; }
+.brk .brk-result[data-verdict="refused"] { background: var(--bad-soft); border-color: var(--bad); }
+.brk .brk-result[data-verdict="missed"] { background: var(--amber-soft); border-color: var(--amber); }
+.brk .brk-result .brk-word { display: block; font-size: 1.375rem; line-height: 1.2; margin-bottom: 6px; }
+
+@media print {
+  .brk-js .brk .brk-body { display: block; }
+  .brk-js .brk .brk-slot, .brk-js .brk .brk-recwrap > pre { display: none; }
+  .brk-js .brk .brk-recwrap { display: block; }
+  .brk-js .brk .brk-recwrap > pre.brk-base { display: block; visibility: visible; }
+  .brk-js .brk .brk-static { display: block; }
+  .brk .brk-more { margin-top: 18px; }
+  .brk .brk-list > li { break-inside: avoid; }
+}
