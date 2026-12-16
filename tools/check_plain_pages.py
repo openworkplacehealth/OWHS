@@ -20,8 +20,10 @@ Usage:
 3. The question bank's title and description state the number of questions, which must be the number in the data.
 4. Completed searches. A statement that a month's evidence search was completed is marked data-claim="cycle-complete:YYYY-MM"
    (How we grade, and the maintenance page site/automation.html, where a data-date="YYYY-MM-DD" gives the day it was
-   completed). Each needs an entry in evidence/watermarks.json for that cycle (and that day as advanced_on), so the sentence
-   fails here once the watermark file no longer records it. Both pages must carry the marker.
+   completed). Each needs a record of that cycle (and that day as advanced_on) in evidence/watermarks.json, or in PAST_CYCLES
+   below: the watermark file keeps only the latest cycle of each query, so a cycle a page still names is copied to PAST_CYCLES
+   from the committed watermark file before a later one replaces it. Where the file has the cycle, the file decides.
+   Both pages must carry the marker.
 """
 import json
 import pathlib
@@ -38,6 +40,8 @@ METHODS = "methods.html"
 BANK = "question-bank/index.html"
 AUTOMATION = "automation.html"
 WATERMARKS = ROOT / "evidence" / "watermarks.json"
+# cycle_id: advanced_on, as evidence/watermarks.json recorded it (2026-11: run d57a49bf280e777a, GitHub run 44581601008)
+PAST_CYCLES = {"2026-11": "2026-11-19"}
 TOPICS = {"outcomes": "Wellbeing and satisfaction", "health": "Health", "behaviours": "Health habits", "demands": "Workload and pace",
           "control": "Control and skills", "support": "Support", "fairness": "Fair treatment", "role": "Role and purpose",
           "change": "Change and job security", "time": "Working time", "environment": "Tools and surroundings", "financial": "Money",
@@ -122,7 +126,7 @@ def group_parts(text):
 
 
 def claim_problems(pages, cycles):
-    """pages: {rel: text}; cycles: {cycle_id: advanced_on} from evidence/watermarks.json."""
+    """pages: {rel: text}; cycles: {cycle_id: advanced_on} from watermark_cycles()."""
     found = []
     for rel, text in pages.items():
         marks = re.findall(r'<[^>]*data-claim="cycle-complete:(\d{4}-\d{2})"[^>]*>', text)
@@ -132,9 +136,9 @@ def claim_problems(pages, cycles):
             cyc = re.search(r'cycle-complete:(\d{4}-\d{2})"', tag)
             day = re.search(r'data-date="([^"]*)"', tag)
             if not cyc or cyc.group(1) not in cycles:
-                found.append(f"{rel}: says the {cyc.group(1) if cyc else '?'} search was completed, but evidence/watermarks.json does not record that cycle")
+                found.append(f"{rel}: says the {cyc.group(1) if cyc else '?'} search was completed, but neither evidence/watermarks.json nor PAST_CYCLES records that cycle")
             elif day and day.group(1) != cycles[cyc.group(1)]:
-                found.append(f"{rel}: gives {day.group(1)} as the day the {cyc.group(1)} search was completed; evidence/watermarks.json gives {cycles[cyc.group(1)]}")
+                found.append(f"{rel}: gives {day.group(1)} as the day the {cyc.group(1)} search was completed; the record gives {cycles[cyc.group(1)]}")
     return found
 
 
@@ -197,7 +201,8 @@ def problems(pages, figures, groups, group_pages, cycles=None):
 
 def watermark_cycles(text=None):
     data = json.loads(text if text is not None else WATERMARKS.read_text(encoding="utf-8"))
-    return {e.get("cycle_id"): e.get("advanced_on") for e in data.get("entries", {}).values() if e.get("cycle_id")}
+    recorded = {e.get("cycle_id"): e.get("advanced_on") for e in data.get("entries", {}).values() if e.get("cycle_id")}
+    return {**PAST_CYCLES, **recorded}
 
 
 def load():
@@ -226,7 +231,11 @@ def self_test():
         ("a group page whose title keeps the old name is refused", {"gp": dict(gp, behaviours=re.sub(r"<title>[^:<]*:", "<title>Health behaviours:", beh, count=1))}, True),
         ("a group callout that states a zero is refused", {"gp": dict(gp, behaviours=beh.replace("in this domain, all listed", "in this domain; 0 verified and rendered with wording.\nThe rest are listed", 1))}, True),
         ("a group callout with the wrong number of questions is refused", {"gp": dict(gp, time=re.sub(r'(<div class="callout">)\d+', r"\g<1>70", gp["time"], count=1))}, True),
-        ("a completed search the watermark file no longer records is refused", {"cycles": {}}, True),
+        ("a completed search with no record is refused", {"cycles": {}}, True),
+        ("a past search still passes once a later one replaces it in the watermark file",
+         {"cycles": watermark_cycles('{"entries": {"q": {"cycle_id": "2026-12", "advanced_on": "2026-12-20"}}}')}, False),
+        ("a watermark file that gives the past search another day is refused",
+         {"cycles": watermark_cycles('{"entries": {"q": {"cycle_id": "2026-11", "advanced_on": "2026-11-20"}}}')}, True),
         ("a completion day that differs from the watermark file is refused", {"a": a.replace('data-date="2026-11-19"', 'data-date="2026-11-18"', 1)}, True),
         ("a removed completed-search marker is refused", {"m": m.replace('data-claim="cycle-complete:2026-11"', 'data-was="x"', 1)}, True),
         ("a title that states another number of questions is refused", {"b": b.replace("<title>Question bank: 85", "<title>Question bank: 86", 1)}, True),
@@ -255,7 +264,7 @@ def main(argv):
     print("ok: every count on site/methods.html and site/question-bank/index.html matches the repository ("
           + ", ".join(f"{k} {v}" for k, v in figures.items() if ":" not in k)
           + f"), as do the {len(groups)} topic cards, their names, the group pages' headings, titles and callouts,"
-          + " and the completed search the pages state is recorded in evidence/watermarks.json")
+          + " and the completed search the pages state is on record")
     return 0
 
 
