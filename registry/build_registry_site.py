@@ -57,16 +57,13 @@ FROZEN = str(RATER.get("frozen_since", "from first publication"))
 FROZEN_PHRASE = f"frozen {FROZEN}" if FROZEN.startswith("from") else f"frozen since {FROZEN}"
 
 # Purpose statement. Rendered on the index, the how-to-read page and the README.
-PURPOSE = ("<b>The instrument registry is the open synthesis of the published evidence on instruments used to measure "
-           "workplace health and wellbeing.</b> For every instrument it records what it measures, how well, in which populations "
-           "and languages, and on what licence terms, drawn from the literature and existing systematic reviews, every claim cited. "
-           "It is maintained, machine-readable and free to use, so that nobody choosing, building, "
-           "licensing or reviewing a workplace measure has to reassemble the field's evidence themselves.")
-SYNTHESIS_EDGE = ("<b>Synthesis, not systematic review.</b> A synthesis here means reading across the published studies and reviews "
-                  "and stating what they show, including where they disagree. The registry does not run its own meta-analyses and its "
-                  "searches are not conducted to systematic-review standard. Where a COSMIN review exists for an instrument, the registry "
-                  "cites and summarises it; where none exists, the registry says so and grades what is there. The search venues and strings "
-                  "the sweep runs are published, so the coverage can be checked and improved by anyone.")
+PURPOSE = ("The evidence library brings together the published research on questionnaires used to measure health and wellbeing at work. "
+           "For each one it records what it measures, how well, for which groups and languages, and on what licence terms. "
+           "Every claim has a reference. It is free to use.")
+SYNTHESIS_EDGE = ("It isn't a systematic review. We read the published studies and reviews we found and say what they show, including where "
+                  "they disagree. We don't combine their results into new statistics, and our searches don't meet systematic-review standard. "
+                  "Where a review using the COSMIN method exists, we cite it and summarise it. Where there isn't one, we say so and grade what we found. "
+                  "The places we search and the search terms are published, so anyone can check them.")
 
 # Relations (schema 0.4, corresponds-with added in 0.5): recorded forward only on the source record; the inverse is computed here.
 REL_LABEL = {"item-of": "item of", "short-form-of": "short form of", "screens-for": "screens for", "embeds": "embeds",
@@ -814,24 +811,23 @@ def verdict_summary(rec):
         parts.append(('limited' if (high or mod) else 'The published evidence is limited') + f' for {join_list(low + vlow)}')
     p2 = "; ".join(parts) + "." if parts else "No property of this record has yet been graded on located evidence."
     if absent_pg:
-        p2 += f' No published evidence was located for {join_list(absent_pg)}: none was found in a web search that was not systematic, so if you need {"that property" if len(absent_pg) == 1 else "those properties"} evidenced, this instrument does not yet carry {"it" if len(absent_pg) == 1 else "them"}.'
+        p2 += f' We found no published evidence for {join_list(absent_pg)}. The web search was not systematic, so there may be studies we missed. Unless one turns up, this questionnaire has no evidence for {"that property" if len(absent_pg) == 1 else "those properties"}.'
     if absent_ce:
-        p2 += f' {join_list(absent_ce)[0].upper() + join_list(absent_ce)[1:]} {"does" if len(absent_ce) == 1 else "do"} not apply to this construct: no reference standard exists for it, so nothing is graded and nothing is missing.'
+        p2 += f' {join_list(absent_ce)[0].upper() + join_list(absent_ce)[1:]} {"does" if len(absent_ce) == 1 else "do"} not apply here, because there is no reference standard for what this measures.'
     if contested:
-        p2 += f' The evidence base for {join_list(contested)} is contested in the published literature.'
+        p2 += f' Published studies disagree about {join_list(contested)}.'
     if graded and indirect:
         n = len(indirect); m = len(graded)
         head = ("The one graded property rests" if m == 1 else f"All {m} graded properties rest" if n == m else f"{n} of the {m} graded properties rest")
-        p2 += f' {head} on evidence from clinical, student or otherwise non-working samples; where the property is sensitive to population that evidence cannot carry a High grade, and the reason is stated on each cell below.'
+        p2 += f' {head} on evidence from clinical, student or other non-working samples. Where it matters who was studied, that evidence cannot earn a High grade. Each cell below gives the reason.'
     if graded and general:
         n = len(general); m = len(graded)
         p2 += (f' {"The one graded property rests" if m == 1 else ("All " + str(m) + " graded properties rest") if n == m else (str(n) + " of the " + str(m) + " graded properties rest")}'
-               ' on adult general-population samples rather than samples of working adults; the flag says so on each cell.')
+               ' on samples of adults in general, not of working adults. The flag on each cell says so.')
     return (f'<div class="verdict"><p>{p2}</p>'
-            '<p class="caveat-line">Grades summarise the published evidence for this instrument on its own terms; they are not comparable '
-            'across instruments, and this page makes no recommendation. Whether an instrument fits your workforce is a judgement this '
-            'registry informs but cannot make. Full evidence, with citations, below. This summary is generated from the record\'s data, '
-            'not written by hand.</p></div>')
+            '<p class="caveat-line">These grades are about the published evidence for this questionnaire only. Don\'t compare them with the grades '
+            'of another one, and don\'t read them as a recommendation. Whether it suits your own staff is for you to judge. '
+            'This summary is generated from the record\'s data.</p></div>')
 
 def sweep_pages():
     """(page file name, page name, visible text) for each sweep report in the site copy being built."""
@@ -1299,7 +1295,7 @@ def record_page(rec):
             + '</div></div><p class="visually-hidden" id="ev-live" aria-live="polite"></p></div>')
     title = sd.record_title(rec)   # both apply the licence hold
     desc = sd.record_description(rec, on_watchlist=_on_watchlist(rec))
-    (SITE / f"{rid}.html").write_text(page(title, body, desc, wide=True), encoding="utf-8")
+    (SITE / f"{rid}.html").write_text(record_wording(rid, page(title, body, desc, wide=True)), encoding="utf-8")
 
 def index_cell(p):
     return f'<td>{tile(p)}</td>'
@@ -1348,14 +1344,15 @@ def build_index():
 <ul class="key-grades" aria-label="Grades and marks"><li><span class="g g-high">High</span></li><li><span class="g g-mod">Moderate</span></li><li><span class="g g-low">Low</span></li><li><span class="g g-vlow">Very low</span></li><li><span class="g g-abs">Absent</span></li><li><span class="g g-na">Does not apply</span></li><li class="key-mark"><span class="mk" aria-hidden="true">*</span> contested</li><li class="key-mark"><span class="mk" aria-hidden="true">~</span> thin</li><li class="key-mark"><span class="mk due" aria-hidden="true">&#9679;</span> review due</li></ul>
 <p class="key-line">A grade says how much confidence the published evidence gives for working adults. It is not the size of the result.</p>
 <details class="how"><summary>How to read the grid</summary>
-<p><b>Reading the cells.</b> Grades run High / Moderate / Low / Very low, assigned under
-<a href="rubric.html">rubric v{esc(D.get("rubric", {}).get("version", ""))}</a>.
-<b>Absent</b> means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed.
-<b>not assessed</b> (hatched) would mean the registry has not yet searched: a gap in our work, not a finding; no cell is in that state in this version.
-<b>Does not apply</b> means the property has no target for this instrument: a category error for its type (for example internal
-consistency of a single item) or a construct with no reference standard. It is a category difference, never a gap. Suffix <b>*</b> marks a contested evidence base; <b>~</b> marks a thin one;
-<span class="due">&#9679;</span> marks a cell where a sweep added a citation after the grade was last confirmed (review due, grade unchanged).
-Scroll the matrix sideways on small screens; the instrument column stays fixed.</p>
+<p>Grades run from High to Very low, and are given under <a href="rubric.html">rubric v{esc(D.get("rubric", {}).get("version", ""))}</a>.</p>
+<ul>
+<li><b>Absent</b> means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed.</li>
+<li><b>Does not apply</b> means the property can't apply to this questionnaire, or there is no trusted test to compare it with.</li>
+<li><b>*</b> means published studies disagree.</li>
+<li><b>~</b> means there are few studies, small samples or narrow settings.</li>
+<li><span class="due">&#9679;</span> means a search has added a study since the grade was last confirmed. The grade hasn't changed.</li>
+</ul>
+<p>A hatched cell would mean we hadn't searched yet. There are none in this version. On a small screen, scroll the grid sideways.</p>
 </details>
 </div>
 <p class="scroll-line">Scroll sideways for all eight grades.</p>
@@ -1369,12 +1366,9 @@ Scroll the matrix sideways on small screens; the instrument column stays fixed.<
 </tbody>
 </table>
 </div>
-<p class="legend">Every cell links to full findings, provenance and citations on the instrument's record page (click the
-instrument name). Grades are for a working-adult audience: evidence earned in clinical, student, adolescent or otherwise
-non-working samples is flagged indirect and already downgraded, so totals of studies are not what these cells report.
-Country and language are never a reason for a downgrade; they are recorded on the record and graded under measurement
-invariance. The single-item measures, and what each has been shown to screen for, are on their
-<a href="single-items.html">own page</a>. Method in full: <a href="how-to-read.html">how to read this registry</a>.</p>
+<p class="legend">Choose a questionnaire to see the studies behind its grades. Grades are about working adults, so evidence from patients, students
+or teenagers is flagged as indirect, and where it matters who was studied it can't earn a High grade. Country and language never lower a grade. The single questions have <a href="single-items.html">their own page</a>.
+The full method is in <a href="how-to-read.html">how to read this registry</a>.</p>
 <aside class="who-box" aria-labelledby="who-title">
 <p><strong id="who-title">Who graded this.</strong> {WHO_GRADED} {WHO_LINKS}</p>
 </aside>
@@ -1383,41 +1377,26 @@ invariance. The single-item measures, and what each has been shown to screen for
 </ul></nav>
 <div class="lib-about">
 <p class="meta">OWHS v0.2 draft &middot; resource, not the normative spec &middot; {len(GRADED)} instruments graded, {len(RECORDS)} records{watch} &middot; initial instrument set &middot; dataset v{esc(D["version"])}</p>
-<p>An evidence registry for the instruments used to measure workplace health and wellbeing: per-property
-grades with provenance, licence status verified against current steward terms, and a public corrections log. It is a resource
-maintained under the Open Workplace Health Standard, distinct from the normative specification. It describes instruments;
-it never reproduces them. It grades evidence about instruments, never evidence about interventions.</p>
-<p class="meta"><a href="../cite.html">How to cite this registry</a>: version, date, licence and the single-rater caveat, with no DOI claimed.</p>
-<div class="callout"><b>What the current matrix records.</b> Across the {len(GRADED)} instruments,
-{TRT_HIGH} reach a High grade for test-retest reliability and {TRT_WEAK} are graded Absent, Very low or Low.
-Organisational criterion validity is recorded as Absent for {ORG_ABSENT} and graded Low or Very low for a further {ORG_THIN}.
-These counts describe the current registered assessments; they do not rank instruments or establish how commonly an instrument is used.
-The separate thin-status marker is explained in the matrix legend.</div>
-<p class="legend"><b>What inclusion means.</b> Inclusion in the registry records evidence, provenance and
-licence position. It does not indicate that the steward uses, recommends or endorses an instrument for a
-particular product or workplace setting. Some records are clinical symptom measures that can arise in
-occupational-health settings and carry materially different safeguards and interpretation from workplace
-wellbeing measures. A grade describes the published evidence for a property, never the suitability of an
-instrument for a general employee survey.</p>
-<h2 id="the-field-in-stages">The field, in stages</h2>
-<p>The registry's scope is the whole field: every instrument with published measurement-property evidence in working-age
-populations, in any country, whose construct sits in the workplace health and wellbeing code list. It is built one record at a
-time, properly or not at all, and the stages are public.</p>
-<p><b>Stage one, the initial instrument set.</b> The initial set contains {len(GRADED)} instruments, including measures represented in the OWHS question bank. It is a bounded selection of the field, not a survey of UK employer usage or a census of measurement evidence. Further instruments enter through the <a href="admission.html">public admission route</a>.</p>
-<p><b>Stage two, the occupational-epidemiology tradition and the single items.</b> The instruments built to measure job conditions
-and validated against recorded outcomes in long cohorts: the Job Content Questionnaire and the Effort-Reward Imbalance
-questionnaire first, then the short demand-control forms and the organisational-justice scales. Alongside them, the
-well-evidenced single-item measures that have been validated against a multi-item instrument for the same construct.</p>
-<p><b>After that, by proposal and by sweep.</b> Anyone may propose an instrument. A proposal names the construct, cites two studies
-reporting a measurement property in working-age samples, and identifies the licence position. Verified proposals join the
-watchlist, where every property reads not assessed until a rater grades it. Proposals we decline are listed with the reason.
-The steward's own proposals go through the same public route. The rule in full:
-<a href="admission.html">how an instrument enters this registry</a>.</p>
-<h2 id="related-resources">Related resources</h2>
-<p>The <a href="../question-bank/index.html">Workplace Wellbeing Question Bank</a> catalogues single survey items from the
-public commons with per-item provenance and licensing; where an instrument here also appears there, the two records
-cross-link. Corrections to any published record are logged publicly on the
-<a href="corrections.html">corrections and verifications page</a>.</p>
+<p>The library grades the published research on questionnaires used to measure health and wellbeing at work. Each record shows where its grades come from
+and what we know about its licence. It never reproduces the questions, and it doesn't cover research on whether support or treatment works. It is kept alongside the standard and isn't part of its rules.</p>
+<p class="meta"><a href="../cite.html">How to cite this registry</a>: the version, the date, the licence and the note that one person did the grading. There is no DOI yet.</p>
+<div class="callout"><b>Two gaps in the evidence.</b> For test-retest reliability, which is whether a questionnaire gives the same result when repeated, {TRT_WEAK} of the {len(GRADED)} are Absent, Very low or Low. The number graded High is {TRT_HIGH}.
+For links to absence, turnover or performance, {ORG_ABSENT} are Absent and {ORG_THIN} more are Low or Very low.
+These counts describe the grades in this library. They don't rank the questionnaires or show how widely each one is used.</div>
+<p class="legend"><b>What being listed means.</b> A record sets out the evidence and the licence position. It doesn't mean that Alltoogether, which runs OWHS, uses, recommends or endorses
+the questionnaire. Some records are for clinical symptom questionnaires that can come up in occupational health. Those need different safeguards from a workplace wellbeing survey, and their scores are read differently.
+A grade can't tell you whether a questionnaire suits a general staff survey.</p>
+<h2 id="the-field-in-stages">What is covered, and what comes next</h2>
+<p>The aim is to cover every questionnaire on workplace health and wellbeing that has published research on how well it works in people of working age, in any country, as long as it measures something on the standard's <a href="../codelists/index.html#construct-domain">list of health topics</a>. Records are added one at a time.</p>
+<p><b>The first set.</b> These {len(GRADED)} include measures used in the OWHS question bank. They are a starting selection. They don't show what UK employers use, and they don't cover all the research.</p>
+<p><b>The next set.</b> Questionnaires about working conditions that have been tested against recorded outcomes in long-running studies. The Job Content Questionnaire
+and the Effort-Reward Imbalance questionnaire come first, then the short demand-control forms and the organisational-justice scales. We also plan to add single questions that have been tested against a longer questionnaire on the same subject.</p>
+<p><b>After that.</b> Anyone can propose a questionnaire, and the steward's own proposals go through the same public route. A proposal says what the questionnaire measures, cites two studies of how well it
+works in people of working age, and gives the licence position. Once checked, it joins a watchlist and stays ungraded until a rater grades it. If we turn one down, we publish the reason.
+<a href="admission.html">How a questionnaire gets in</a></p>
+<h2 id="related-resources">Related pages</h2>
+<p>The <a href="../question-bank/index.html">question bank</a> lists single survey questions, with the source and licence of each. Where a questionnaire appears in both, the two records link to each other.
+Corrections to any record are on the <a href="corrections.html">corrections page</a>.</p>
 </div>
 </div>
 """
@@ -1437,6 +1416,37 @@ RATER_NOTE_WORDING = [("the second independent check", "the second review pass")
 DATASET_CHANGELOG_WORDING = [("external-review reconciliation", "review-pass reconciliation"),
                             (" per schema rule 7", ""), (" per schema v0.2 rule 4", "")]
 VERIFICATION_WORDING = [("performed at ingest by the maintaining thread", "performed at ingest by the maintainers")]
+# The same rule for the findings on the record pages: wording only, with no grade, figure, study or claim changed. {record: [(old, new), ...]}
+RECORD_WORDING = {
+    "who-5": [("Importantly, this criterion evidence", "This criterion evidence")],
+    "wemwbs": [("The picture is more nuanced under stricter modelling.", "Stricter modelling gives a less clear-cut result.")],
+    "uwes-9": [("crucially, UWES scores were NOT associated", "UWES scores were not associated"),
+               ("The thinness of a replicated UWES-9 test-retest base is itself the finding.", "The replicated test-retest evidence for the UWES-9 is thin.")],
+    "phq-9": [("A crucial nuance is reference-standard dependence: sensitivity", "The result depends on the reference standard used: sensitivity"),
+              ("diagnostic-accuracy literature, and this asymmetry is itself the finding.", "diagnostic-accuracy literature.")],
+    "gad-7": [("The absence of a consistent, short-interval, well-sampled retest estimate is itself the finding.", "No consistent, short-interval, well-sampled retest estimate was located."),
+              ("longitudinal invariance was NOT established", "longitudinal invariance was not established")],
+    "k10": [("Critically, neither the", "Neither the")],
+    "cbi": [("The absence of a reported retest coefficient is itself the finding: temporal stability", "With no retest coefficient reported, temporal stability")],
+    "wpai": [("This is an important and honestly-reported gap:", "This is an important gap:"),
+             ("The absence of objectively-anchored organisational criterion evidence is itself the finding.", "No objectively anchored organisational criterion evidence was located.")],
+    "eurofound-ewcs": [("Absence of retest evidence for these item sets is the finding.", "No retest evidence was located for these item sets.")],
+    "isi": [("against organisational endpoints is the finding, and it matters directly", "against organisational endpoints matters directly")],
+    "single-fatigue": [(" This absence is the finding.", "")],
+    "miss": [("The absence is total and is the finding: the MISS", "The MISS"), ("is itself the finding and is a material gap", "is a material gap")],
+    "tis-6": [("Four honest limitations stand out.", "There are four main limitations.")],
+    "csps-wellbeing": [("Absence of retest evidence is itself the finding for this item-set.", "No retest evidence was located for this item set.")],
+    "fcs-maps": [("Absence of retest evidence is the finding for this item set.", "No retest evidence was located for this item set.")],
+    "single-job-satisfaction": [("is itself the finding and a real gap", "is a real gap")],
+}
+
+def record_wording(rid, page_html):
+    for old, new in RECORD_WORDING.get(rid, []):
+        if old not in page_html:
+            raise SystemExit(f"{rid}: {old!r} is no longer on the record page; the render-time wording must be re-reviewed")
+        page_html = page_html.replace(old, new)
+    return page_html
+
 REVIEWER_NOTE = ("Corrections C-0005 to C-0009 came from checks by an AI system, Claude Science, which the project ran in September 2026. "
                  "It read no cited papers in the first check and only abstracts in the other four. Where those entries mention a reviewer, they "
                  "mean this AI system. Zak Fenton, who does the grading, decided what to change. No outside person has reviewed the grades.")
@@ -1586,140 +1596,138 @@ def build_how():
             raise SystemExit(f"licence_classes: {old!r} not found exactly once; the render-time wording must be re-reviewed")
     body = f"""
 <h1>How to read this registry</h1>
-<p class="lede">Every convention in the registry exists to stop a reader over-trusting a number. This page is the method.</p>
+<p class="lede">What the grades, labels and flags on each record mean, and the rules behind them.</p>
 <p class="purpose">{PURPOSE}</p>
 <p>{SYNTHESIS_EDGE}</p>
 
-<h2>The grade scale</h2>
-<p>Each property carries one of <span class="grade g-high">High</span> <span class="grade g-mod">Moderate</span>
-<span class="grade g-low">Low</span> <span class="grade g-vlow">Very low</span>, or one of two non-grades:
-<span class="grade g-absent">Absent</span>, meaning no published evidence was found in a web search that was not systematic, which is reported as a finding about
-the literature; and <span class="grade g-na">Not applicable</span>, meaning the property is a category error for the
-instrument's type (a single item has no internal consistency to report). The two non-grades are deliberately distinct:
-absence is information, not-applicable is taxonomy, and a registry that lets them blur misleads exactly the reader it
-exists to protect. Every ungraded cell also names its absence type: <b>population-general</b> (searched, nothing found in any
-population) or <b>category-error</b> (the property does not apply to the construct, for example a criterion reference standard for a
-construct that has none, or measurement invariance of a single item). Evidence that exists only in other populations is never
-recorded as Absent: it is graded and flagged indirect. Ungraded cells carry no indirectness flag: there is no grade for the flag to qualify.
-On the grid and the record pages, every cell whose absence type is category-error shows <span class="grade g-na">Does not apply</span>;
-the grade the dataset records for it stays in the cell's detail.</p>
+<h2 id="the-grade-scale">The grades</h2>
+<p>Each property we grade gets <span class="grade g-high">High</span> <span class="grade g-mod">Moderate</span>
+<span class="grade g-low">Low</span> or <span class="grade g-vlow">Very low</span>. Two other marks are used where there is no grade:</p>
+<ul>
+<li><span class="grade g-absent">Absent</span> We searched the web and found no published evidence. The search was not systematic, so evidence may exist that it missed.</li>
+<li><span class="grade g-na">Not applicable</span> The property can't apply to this kind of questionnaire. For example, internal consistency is about whether several questions agree, so it can't apply to a single question.</li>
+</ul>
+<p>Absent means we found no research. Not applicable means there is nothing to look for. The data also gives a reason for every cell without a grade:</p>
+<ul>
+<li><b>population-general</b> We searched and found nothing for any group of people.</li>
+<li><b>category-error</b> The property does not apply, either because of the type of questionnaire or because there is no trusted test for what it measures. These cells show as <span class="grade g-na">Does not apply</span> on the grid and the record pages. The grade recorded in the dataset stays in the cell's detail.</li>
+</ul>
+<p>If the only evidence comes from other groups of people, the cell is not marked Absent. It is graded and flagged as indirect. A cell without a grade has no flag.</p>
 
-<h2>Evidence states: what the registry did, not what the literature says</h2>
-<p>Every cell also records the registry's own work on it. <b>assessed</b>: searched and graded. <b>assessed_absent</b>: searched,
-and graded Absent. Absent means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed. <b>not_assessed</b>: not yet searched, which
-says nothing about the literature; new instruments enter the watchlist in this state until a rater grades them. <b>not_applicable</b>:
-category error. Each cell also carries the rubric version it was graded under, the date its literature was last searched, the
-date a human last confirmed the grade, and a review-due flag set whenever a sweep adds a citation after that confirmation.
-The full method is the <a href="rubric.html">grading rubric</a>.</p>
+<h2 id="evidence-states-what-the-registry-did-not-what-the-literature-says">What we have done for each cell</h2>
+<ul>
+<li><b>assessed</b> We searched and gave a grade.</li>
+<li><b>assessed_absent</b> We searched and found no published evidence.</li>
+<li><b>not_assessed</b> We haven't searched yet, so this says nothing about the research. New questionnaires start here until a rater grades them.</li>
+<li><b>not_applicable</b> The property does not apply.</li>
+</ul>
+<p>Each cell also records the version of the rules it was graded under, when the research was last searched and when a person last confirmed the grade.
+It is marked as due for review whenever a search adds a study after that. The full rules are in the <a href="rubric.html">grading rubric</a>.</p>
 
 <h2 id="raters">Who graded this, and the freeze</h2>
-<p>{esc(rater_note_display(RATER.get("note", "")))} Unfreeze condition: {esc(RATER.get("unfreeze_condition", ""))} The registry is looking for those raters:
-psychometricians or measurement researchers with no financial interest in the instruments they would grade (instrument authors
-are welcome as reviewers of their own records, never as raters of them). Write to hello@openworkplacehealth.org.</p>
+<p>One person, who works for Alltoogether, the company that runs OWHS, gave or confirmed every grade. Grades and statuses are frozen. We still correct mistakes of fact, but no grade moves until two
+named specialists who don't work for Alltoogether have joined and the rubric's rules for comparing raters are in use.</p>
+<p>We're looking for those two people: psychometricians or measurement researchers with no financial interest in the questionnaires they would grade.
+If you wrote a questionnaire you can review its record, but you can't grade it. Write to <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a>.</p>
+<details class="passes"><summary>What each review pass changed, as the dataset records it</summary>
+<p>{esc(rater_note_display(RATER.get("note", "")))} Unfreeze condition: {esc(RATER.get("unfreeze_condition", ""))}</p>
+</details>
 
-<h2>The four status tokens</h2>
-<p>The grade says how strong the evidence is; the status says what kind of literature produced it:
-<span class="stat st-well">well-established</span> a mature, replicated evidence base;
-<span class="stat st-contested">contested</span> credible published disagreement (this badge is displayed prominently on
-record pages, never buried);
-<span class="stat st-thin">thin</span> few studies, small samples, or narrow settings;
-<span class="stat st-untested">untested</span> the specific claim has not been directly examined.
-Moderate-and-contested and Moderate-and-thin are different situations that previously shared a word; here they never do.</p>
+<h2 id="the-four-status-tokens">The four statuses</h2>
+<p>The grade says how strong the evidence is. The status describes the research behind it, because a Moderate grade can come from many studies that disagree or from only a few studies.</p>
+<ul>
+<li><span class="stat st-well">well-established</span> There are many studies, repeated by several research groups.</li>
+<li><span class="stat st-contested">contested</span> Credible published studies disagree.</li>
+<li><span class="stat st-thin">thin</span> There are few studies, small samples or narrow settings.</li>
+<li><span class="stat st-untested">untested</span> We found no study that directly examined the claim for this questionnaire. Any evidence comes from similar cases.</li>
+</ul>
 
-<h2>Indirectness: who the grade is for</h2>
-<p>Grades are for a working-adult audience, not bibliometric totals. Every grade carries a three-value indirectness flag with its reason:
-<span class="ind ind-direct">direct</span> evidence earned on samples of working adults, in any country and any language;
-<span class="ind ind-general">general</span> evidence earned on adult general-population samples that include working adults
-without isolating them; <span class="ind ind-indirect">indirect</span> evidence earned in clinical, student, adolescent,
-older-adult or otherwise non-working samples. The flag and the grade are separate facts: a grade never moves because a flag moved.
-The flag bites only where the property is sensitive to who was sampled (convergent validity, both criterion validities, responsiveness,
-populations and languages): there a High grade needs direct or general evidence, and indirect evidence caps the grade at Moderate.
-Criterion validity against a reference standard is on that list because a cut-off validated in a clinic, where the condition is common,
-is not a cut-off validated in a workforce, where it is rare. For the properties that are about the instrument's own structure
-(internal consistency, structural validity, invariance, test-retest) the flag is recorded and shown but does not move the grade.
-Each flag names the samples it rests on, quoted from the cell's own findings, each naming a population (a sample size or a country
-on its own is not a reason), or says that it falls back to the population the instrument is fielded on because the cited studies describe
-no sample. Country and language are never a reason for a downgrade: where the evidence
-was earned is recorded on the cell as a fact, and whether an instrument behaves the same across languages is a graded property
-of its own, measurement invariance. A large clinical literature does not entitle an instrument to a High grade for workplace use;
-the flag is where that discipline lives. A High grade has a precondition: at least two cited studies with a sample size and a
-statistic of the property graded, listed on the cell as its High basis, and on a population-sensitive property at least one of them
-in a working-adult or general-population sample, and on populations, languages and norms at least one of them carrying a norm,
-cut-off, prevalence or reference value; a cell that cannot show them is Moderate at most. The numbers the grade rests on,
-with their intervals and sample sizes, are in the findings on each cell. A record-level deployment context caveat, where present, states once anything that cuts across every
-property (for example a clinical-origin instrument deployed in a workplace) and is shown at the top of the evidence section.</p>
+<h2 id="indirectness-who-the-grade-is-for">Who the evidence comes from</h2>
+<p>Grades are about working adults. Every grade has a flag that says who was studied, with the reason for the flag:</p>
+<ul>
+<li><span class="ind ind-direct">direct</span> Working adults, in any country and any language.</li>
+<li><span class="ind ind-general">general</span> Adults in general. The sample includes people who work but doesn't separate them out.</li>
+<li><span class="ind ind-indirect">indirect</span> Patients, students, teenagers, older adults or other people who aren't working.</li>
+</ul>
+<p>The flag limits the grade only where it matters who was studied: convergent validity, both kinds of criterion validity, responsiveness, and populations and languages.
+For those, a High grade needs direct or general evidence, and indirect evidence can reach Moderate at most. For example, a cut-off score
+tested in a clinic, where the condition is common, may not work in a workforce, where it is rare.</p>
+<p>For the properties about the questionnaire's own structure (internal consistency, structural validity, invariance and test-retest) the flag is shown but doesn't affect the grade.
+The flag and the grade are recorded separately, and a grade never moves just because a flag has moved.</p>
+<p>Each flag names the groups it is based on, using the cell's own findings. A sample size or a country isn't enough. If the studies we cite don't describe who took part,
+the flag says so and uses the people the questionnaire is meant for.</p>
+<p>Country and language never lower a grade. We record where the research was done, and whether a questionnaire works the same way in different languages is graded separately, as measurement invariance.</p>
+<h3 id="what-a-high-grade-needs">What a High grade needs</h3>
+<ul>
+<li>At least two cited studies, each with a sample size and a statistic for the property being graded. The cell lists them.</li>
+<li>Where it matters who was studied, at least one of those must be of working adults or adults in general.</li>
+<li>For populations, languages and norms, at least one must give a norm, a cut-off, a prevalence or a reference value.</li>
+</ul>
+<p>A cell that can't show these is Moderate at most. The figures behind each grade, with their intervals and sample sizes, are in the cell's findings.</p>
+<p>Some records have a caveat at the top of the evidence section. It covers anything that affects every grade on the page, such as a questionnaire made for clinics being used at work.</p>
 
-<h2>Relations between records</h2>
-<p>Where a published study links two records, the link is recorded as data and shown on both record pages: an item to its
-parent set, a single item or short form to the full instrument it was derived from, a single item to a multi-item instrument
-it has been shown to screen for (with reported sensitivity and specificity against the longer instrument's threshold), a
-single item to a multi-item instrument it corresponds with (a reported correlation only, which is convergence, not screening),
-and a composite survey to an instrument it fields verbatim. Every relation cites the study it rests on; a relation without one is not recorded. A relation
-is a fact about the literature, never a recommendation: the registry does not say which form an implementer should use, and
-it never states a threshold for action. The single-item measures are gathered on <a href="single-items.html">their own page</a>.</p>
+<h2 id="relations-between-records">Links between records</h2>
+<p>When a published study connects two questionnaires, both records show the link and the study. A link can say that:</p>
+<ul>
+<li>a question belongs to a set</li>
+<li>a single question or short form was taken from a longer questionnaire</li>
+<li>a single question has been shown to screen for a longer questionnaire's result, with its sensitivity and specificity reported</li>
+<li>a single question corresponds with a longer questionnaire, which means only that a correlation was reported</li>
+<li>a survey includes another questionnaire word for word.</li>
+</ul>
+<p>A link without a study behind it isn't recorded. A link isn't a recommendation to use one form over another, and we never give a score at which an employer should act.
+The single questions have <a href="single-items.html">their own page</a>.</p>
 
-<h2>Evidence-form provenance</h2>
-<p>Every grade names what the evidence was earned on: <b>canonical</b> (the fielded instrument, as versioned),
-<b>derivative</b> (a named reworded or short form), <b>parent</b> (a longer parent form), or <b>mixed</b>. Borrowed evidence
-can no longer be silently read as evidence for the fielded instrument.</p>
+<h2 id="evidence-form-provenance">Which version was studied</h2>
+<p>Questionnaires are often shortened or reworded, so every grade says which version the evidence is about:</p>
+<ul>
+<li><b>canonical</b> The version named on the record.</li>
+<li><b>derivative</b> A named short or reworded version.</li>
+<li><b>parent</b> The longer questionnaire it came from.</li>
+<li><b>mixed</b> More than one of these.</li>
+</ul>
 
-<h2>Criterion validity is two properties, never one</h2>
-<p>Validity against a diagnostic or health reference standard and validity against organisational outcomes (absence,
-turnover, performance) diverge so sharply across this registry that a merged grade actively misleads, in exactly the
-direction that harms a workplace reader. They are graded separately everywhere, by schema rule.</p>
+<h2 id="criterion-validity-is-two-properties-never-one">Why criterion validity has two grades</h2>
+<p>A questionnaire can agree well with a trusted test, such as a clinical interview, and have no published evidence that it predicts absence, turnover or performance.
+One combined grade would hide that from an employer. So the two are always graded separately, and the dataset's format requires it.</p>
 
-<h2 id="organisational-outcomes">Criterion validity against organisational outcomes</h2>
-<p>This property records whether an instrument's scores have been shown to relate to outcomes an organisation records:
-sickness absence, return to work, occupational health referral, enacted adjustments, benefit use, actual turnover, rated or
-objective performance, and safety incidents. In the current set of {len(GRADED)} instruments, organisational criterion validity is recorded as Absent for {ORG_ABSENT}.</p>
-<p><b>What counts as an outcome here.</b> An organisational outcome is an event the organisation recorded, an outcome linked
-from a register, or a performance measure rated independently of the person completing the instrument. Self-reported
-constructs do not count in this property, however work-related they are: an association between an instrument and
-self-reported turnover intention, self-rated productivity loss or self-rated work capacity is convergent validity between two
-self-reports, and it is graded as convergent validity. Keeping the two apart is what stops this property from measuring
-itself.</p>
-<p><b>What the evidence records.</b> Each located finding names the outcome, its source, the study design, any follow-up
-interval, the effect and its direction, the sample and population, and the form of the instrument the evidence was earned on.
-In the current dataset version those findings are prose on the record page; from the next dataset version they are
-structured fields, so that a reader can filter the registry on which outcomes have located evidence for an instrument.</p>
-<p><b>What this property does not say.</b> It does not say the instrument will predict outcomes in your organisation: the
-evidence was earned in named populations and settings, which every finding states. It does not rank instruments, and the
-registry publishes no ordering of instruments on this or any other property. It says nothing about whether measuring
-something changes it: evidence about interventions is a different literature, and this registry does not cover it.</p>
+<h2 id="organisational-outcomes">What counts as predicting an outcome at work</h2>
+<p>This grade is about whether scores have been shown to relate to things an organisation records: sickness absence, return to work, occupational health
+referrals, adjustments put in place, use of benefits, people leaving, performance that is measured or rated by someone else, and safety incidents. For {ORG_ABSENT} of the current {len(GRADED)} questionnaires it is Absent.</p>
+<p><b>What counts.</b> The outcome has to be something the organisation recorded, something taken from a register, or performance judged by someone other than the person who filled in the questionnaire.
+What people say about themselves doesn't count, even when it is about work. If a score goes with someone's own report that they intend to leave, or of how productive or able to work they feel, that is
+two self-reports agreeing. We grade it as convergent validity.</p>
+<p><b>What we record.</b> Each finding gives the outcome and where it was recorded, the type of study, any follow-up period, the size and direction of the effect, who was studied and
+which version of the questionnaire was used. In this version of the dataset the findings are written as text. The next version will hold them as separate fields, so you can filter by outcome.</p>
+<p><b>What it can't tell you.</b> The evidence comes from particular groups in particular places, so it can't tell you that a questionnaire will predict anything in your organisation.
+We don't rank questionnaires on this or anything else. We also don't cover whether measuring something, or offering support, changes it.</p>
 
-<h2>Test-retest is structured, not prose</h2>
-<p>Retest findings are recorded as structured entries (coefficient, coefficient type, interval, sample, population), so
-bundled ICCs and internal-consistency contamination cannot pass as stability evidence. In the current set of {len(GRADED)} instruments, test-retest reliability has {TRT_HIGH} High grades and {TRT_ABSENT} Absent cells.</p>
+<h2 id="test-retest-is-structured-not-prose">How repeat results are recorded</h2>
+<p>For each study that gave a questionnaire twice, the data has separate fields for the coefficient, its type, the gap between the two, the sample and who was studied. That way a figure for
+internal consistency can't be mistaken for one about repeat results. Across the current {len(GRADED)} questionnaires, test-retest reliability has {TRT_HIGH} High grades and {TRT_ABSENT} Absent cells.</p>
 
-<h2>Licence currency</h2>
-<p>Licence status is verified against the steward's current distribution terms, with the verification date shown on every
-record. Founding papers and review literature are never acceptable licence sources; that rule was learned publicly
-(correction C-0001) and is now schema law. Where a steward's terms could not yet be verified, the record says so plainly
-and displays no settled status.</p>
+<h2 id="licence-currency">How we check licences</h2>
+<p>We check the licence against the owner's current terms and show the date we did it. The original paper about a questionnaire, or a review of the research, is never accepted as the source for its licence.
+We learned that from a mistake of our own (correction C-0001), and the dataset's format now enforces it. If we couldn't confirm the terms, the record says so and gives no settled licence status.</p>
 
-<h2>Licence classes</h2>
-<p>Each record carries a licence class for one audience, an employer or a vendor acting for one:
-{"; ".join(f"<b>{esc(k)}</b>: {esc(licence_class_display(v).rstrip('.'))}" for k, v in LIC_CLASSES.items())}. The registry records the class, the steward's
-source page and an archived copy of it, never a price.</p>
+<h2 id="licence-classes">Licence classes</h2>
+<p>The class on each record is for an employer, or a company acting for one:</p>
+<ul>
+{"".join(f"<li><b>{esc(k)}</b> {esc(licence_class_display(v).rstrip('.'))}.</li>" for k, v in LIC_CLASSES.items())}
+</ul>
+<p>We record the class, the owner's page and an archived copy of that page. We don't record prices.</p>
 
-<h2>The corrections policy, errata and right of reply</h2>
-<p>Disputed or wrong statements in published records are checked and fixed publicly: every correction carries the old
-value, the new value, and the source that settled it, on the <a href="corrections.html">corrections page</a>. A registry
-that corrected itself silently would be indistinguishable from one that was never wrong; the log is the difference.
-An instrument's steward, developer or copyright holder has a right of reply: a written response is published beside the
-record, dated and unedited, with the registry's reply.</p>
+<h2 id="the-corrections-policy-errata-and-right-of-reply">Corrections and replies</h2>
+<p>If a published record is wrong or disputed, we check it and fix it in public. Each correction shows the old value, the new value and the source that settled it, on the <a href="corrections.html">corrections page</a>.
+Anyone who wrote, owns or holds the copyright in a questionnaire can reply. The reply is published next to the record, dated and unedited, with our answer.</p>
 
-<h2>What the automation does and does not do</h2>
-<p>AI systems assist the rater with retrieval, screening, extraction and drafting, and run the monthly sweeps. They do not
-assign grades, statuses, evidence forms or indirectness flags, and nothing they produce reaches the dataset except through
-a change a human reviews and merges. What the automation may do, and where it has failed, is on the
-<a href="../automation.html">automation page</a>.</p>
+<h2 id="what-the-automation-does-and-does-not-do">What AI does here</h2>
+<p>AI helps to find, sort and read papers and to draft text, and it runs the monthly searches. It doesn't give grades, statuses, versions or flags. A person has to review and merge every change
+before it reaches the dataset. <a href="../automation.html">What AI may do, and what has gone wrong</a></p>
 
-<h2>What this registry is not</h2>
-<p>It is not part of the normative OWHS specification, it does not recommend instruments, it does not advise what to
-measure, and it never reproduces instrument item text. It grades evidence about instruments, never evidence about
-interventions. It describes the published evidence so that whoever chooses can choose with their eyes open. How an
-instrument comes to be here at all is a separate rule: <a href="admission.html">how an instrument enters this registry</a>.</p>
+<h2 id="what-this-registry-is-not">What this doesn't cover</h2>
+<p>This library is separate from the standard's own rules. It doesn't recommend questionnaires, tell you what to measure or reproduce any questions. It covers research on
+questionnaires, and leaves out research on whether support or treatment works. There is a separate page on <a href="admission.html">how a questionnaire gets in</a>.</p>
 """
     # Record pages link each status word to its meaning here (term() above), so the word's first
     # definition on this page carries a stable id. A word that loses its definition fails the build.
@@ -1731,7 +1739,7 @@ instrument comes to be here at all is a separate rule: <a href="admission.html">
     body = with_toc(body)
     (SITE / "how-to-read.html").write_text(page("How to read this registry | OWHS", body,
         "The registry's method: grade scale, status tokens, indirectness, evidence-form provenance, licence currency, corrections policy.",
-        here="how"), encoding="utf-8")
+        here="how", css_extra="details.passes{margin:14px 0;padding:12px 16px;max-width:880px}details.passes summary{cursor:pointer;font-size:16px}"), encoding="utf-8")
 
 def build_single_items():
     cards = ""
@@ -1741,7 +1749,7 @@ def build_single_items():
         if rels:
             lis = ""
             for label, tid, tname, evidence, note in rels:
-                tgt = f'<a href="{esc(tid)}.html">{esc(tname)}</a>' if tid else f'{esc(tname)} <span class="meta">(no registry record yet)</span>'
+                tgt = f'<a href="{esc(tid)}.html">{esc(tname)}</a>' if tid else f'{esc(tname)} <span class="relnote">(no registry record yet)</span>'
                 lis += f'<li><b>{esc(label)}</b> {tgt}. {md(evidence)}' + (f' <span class="relnote">{md(note)}</span>' if note else "") + '</li>'
             relhtml = f'<ul class="rels">{lis}</ul>'
         else:
@@ -1761,26 +1769,22 @@ def build_single_items():
     body = f"""
 <span class="status-chip">{len(SINGLE_ITEMS)} single-item records &middot; dataset v{esc(D["version"])}</span>
 <h1>Single-item measures</h1>
-<p class="lede">A single question is what an organisation can field every month. This page gathers every single-item record in
-the registry, what each has been shown to screen for, and the published correspondence with the full instrument.</p>
-<p>A single item cannot carry internal consistency or structural validity; those properties are category errors for it and are
-recorded as not applicable, never as absent. What a single item can carry, and what these records grade, is test-retest
-reliability, criterion validity and convergent validity against a multi-item instrument for the same construct. Where a
-published study reports that correspondence, it is recorded as a relation with the study cited: <b>screens for</b> where the
-study reports sensitivity and specificity against the instrument's threshold, <b>corresponds with</b> where it reports a
-correlation only (convergence, which is not a screening claim), and <b>short form of</b> where the item was derived from the
-instrument.</p>
-<div class="callout">The registry records that a single item has been shown to screen for a construct; it never says that an
-organisation should use the item instead of the instrument, and it never states a threshold for action. Those are the
-implementer's decisions and outside the registry.</div>
+<p class="lede">Some things can be measured with one question, which is easier to ask often. This page lists every single question in
+the library and what published studies say about how it compares with a longer questionnaire.</p>
+<p>Internal consistency and structural validity need several questions, so they are marked as not applicable here. A single question can be graded on whether it gives the same result when repeated,
+whether it agrees with a trusted test, whether it predicts outcomes at work and whether it agrees with a longer questionnaire on the same subject.</p>
+<p>Where a published study compares the two, the entry says how:</p>
+<ul>
+<li><b>screens for</b> The study reports sensitivity and specificity against the longer questionnaire's threshold.</li>
+<li><b>corresponds with</b> The study reports a correlation only, which doesn't show that the question works for screening.</li>
+<li><b>short form of</b> The question was taken from the longer questionnaire.</li>
+</ul>
+<div class="callout">We don't say that you should use a single question in place of the full questionnaire, and we never give a score at which an employer should act.</div>
 {cards}
 <h2>Single items still to enter</h2>
-<p>Stage two of the field adds the well-evidenced single items that have been validated against a multi-item instrument for the
-same construct: the single-item burnout measure (validated against the Maslach emotional-exhaustion scale) and the single-item
-work-engagement measure (validated against the UWES). Each enters through the same <a href="admission.html">admission rule</a>;
-single items have exactly the measurement-property literature the rule asks for.</p>
-<p class="meta">The four ONS-4 items are single items administered as a set; they are recorded as item records of
-<a href="ons-4.html">ONS-4</a> and carry their evidence at the set level.</p>
+<p>Two more are planned: a single question on burnout, tested against the Maslach emotional-exhaustion scale, and a single question on
+work engagement, tested against the UWES. Both have to meet the same <a href="admission.html">admission rules</a> as everything else.</p>
+<p class="meta">The four ONS-4 questions are asked as a set, so their evidence is on the <a href="ons-4.html">ONS-4</a> record.</p>
 """
     body = with_toc(body)
     (SITE / "single-items.html").write_text(page("Single-item measures | OWHS", body,

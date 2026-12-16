@@ -1,8 +1,8 @@
 # Supplied-entity graph validation, v0.2
 
-`tools/check_entity_graph.py` checks a producer-side bundle of v0.2 records for organisation-scoped integrity: that the records
-declared to belong together do belong together. It is an optional check on a supplied set of records. It is not a release envelope,
-not a roster, not a privacy assessment and not a conformance certificate.
+`tools/check_entity_graph.py` checks that a set of v0.2 records fits together. It checks each record's format and dates, and that where
+one record refers to another, the other one is there and, within an organisation, belongs to the same one. The check is optional. Passing it doesn't show that the set is complete, that it protects anyone's
+privacy or that it conforms to the standard.
 
 To run it on a bundle without installing anything, paste the bundle into [Check a file](/check/). The page runs this same checker,
 unchanged, in your browser, and sends nothing anywhere.

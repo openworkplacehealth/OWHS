@@ -73,19 +73,19 @@ def cite_page():
 <div class="cite"><p>{sp.esc(plain(w))}</p></div>
 {extra}<details><summary>BibTeX</summary><pre class="bib">{sp.esc(bibtex(key, w, n[key if key != 'specification' else 'specification']))}</pre></details>"""
     spec_extra = (f"<p>{sp.esc(s['status'])} The archived v0.1 draft stays at <a href=\"spec/OWHS-v0.1-draft.html\">its own address</a> and is cited by that address and its own version.</p>")
-    reg_extra = (f"<p><strong>Caveat that the registry itself publishes.</strong> {sp.esc(r['caveat'])} The dataset is schema {sp.esc(r['schema_version'])}, graded under rubric {sp.esc(r['rubric'])}. "
+    reg_extra = (f"<p><strong>Before you cite a grade.</strong> {sp.esc(r['caveat'])} The dataset is schema {sp.esc(r['schema_version'])}, graded under rubric {sp.esc(r['rubric'])}. "
                  f"The file is at <a href=\"{r['file']}\">{r['file']}</a>.</p>{inplace}")
     qb_extra = (f"<p>The bank holds {q['counts']['items_catalogued']} catalogued items in {q['counts']['groups']} topic groups. Wording is reproduced only for the {q['counts']['items_verified_rendered']} items "
                 f"verified verbatim and licensed for redistribution; cite an item's own source for its wording, not this bank. The file is at <a href=\"{q['file']}\">{q['file']}</a>.</p>")
     return f"""<span class="status-chip">cite · generated from the repository</span>
 <h1>How to cite OWHS</h1>
-<p class="lede">Each part of OWHS is cited by its version number and its address. <strong>There is no DOI yet.</strong> No archived release has been made, so none has been issued, and this page will say so when that changes. The repository also carries a <a href="{sd.GITHUB}/blob/main/CITATION.cff">CITATION.cff</a> file, which GitHub reads to offer a citation for the repository as a whole.</p>
-<p>Add the date you accessed the page to any reference. The three works below are different things with their own versions: the specification, the registry dataset and the question bank.</p>
+<p class="lede">Each part of OWHS is cited by its version number and its address. <strong>There is no DOI yet.</strong> A DOI comes with an archived release, and we haven't made one. The repository also carries a <a href="{sd.GITHUB}/blob/main/CITATION.cff">CITATION.cff</a> file, which GitHub reads to offer a citation for the repository as a whole.</p>
+<p>Add the date you opened the page to any reference. The specification, the registry dataset and the question bank each have their own version.</p>
 {block("The specification", s, spec_extra, "specification")}
 {block("The instrument registry dataset", r, reg_extra, "registry")}
 {block("The question bank", q, qb_extra, "question_bank")}
-<h2 id="what">What a citation does and does not say</h2>
-<p>Citing a version records which document or dataset you used. It does not mean the thing is endorsed, certified or final. The specification is a draft. The registry's grades are single-rater and are not a recommendation. Where you rely on a specific grade, licence class or item, cite the page for that record and the date you read it.</p>
+<h2 id="what">What a citation shows</h2>
+<p>A citation records which document or dataset you used. It doesn't mean that anyone has endorsed or certified it. The specification is a draft. The registry's grades are single-rater and are not a recommendation. Where you rely on a specific grade, licence class or item, cite the page for that record and the date you read it.</p>
 <p>To report something wrong in what you cite, see the <a href="instrument-registry/corrections.html">corrections process</a> or <a href="contribute.html">how to contribute</a>.</p>
 """
 

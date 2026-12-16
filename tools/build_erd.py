@@ -176,9 +176,9 @@ PAGE = {
     "joins": "Joins to:",
     "fields": "See the fields for {name}",
     # which fields an employer may see (the wording corrected in pull request 79), kept under the map
-    "visibility": ("Individual instrument results are never employer-visible. Only the expressly classified individual-employer fields "
-                   "may be disclosed at individual grain under the specification's independent-legal-basis condition. The diagram does "
-                   "not grant permission to disclose a record."),
+    "visibility": ("Nobody's own survey results are ever shown to their employer. An employer may see some other details about one person, but "
+                   "only the fields the specification lists, and only with a separate legal basis. This map doesn't give anyone permission to "
+                   "share a record."),
 }
 
 # ---------------------------------------------------------------------------------------------------------------------------

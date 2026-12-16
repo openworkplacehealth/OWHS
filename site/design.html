@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Workplace Health Standard">
 <meta property="og:url" content="https://openworkplacehealth.org/design.html">
-<meta property="og:title" content="Design notes: how OWHS was built | OWHS">
-<meta property="og:description" content="How OWHS was designed: borrowed definitions, privacy as conformance, the core-and-profiles boundary, and what was deliberately left open.">
+<meta property="og:title" content="Why OWHS is built this way | OWHS">
+<meta property="og:description" content="The main choices behind OWHS: official definitions first, privacy rules inside the standard, no company's product in the core, and what was left open.">
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
-<title>Design notes: how OWHS was built | OWHS</title>
-<meta name="description" content="How OWHS was designed: borrowed definitions, privacy as conformance, the core-and-profiles boundary, and what was deliberately left open.">
+<title>Why OWHS is built this way | OWHS</title>
+<meta name="description" content="The main choices behind OWHS: official definitions first, privacy rules inside the standard, no company's product in the core, and what was left open.">
 <style>
 :root{--ink:#101418;--body:#33393f;--muted:#5c646c;--line:#e3e6e9;--accent:#0b6e5f;--accent-soft:#e6f2f0;--paper:#ffffff;--wash:#f6f7f8;--mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -55,7 +55,7 @@ ul,ol{max-width:760px}
 <link rel="stylesheet" href="/assets/owhs.css">
 <!-- /theme -->
 <!-- mobile --><style>@media (max-width:640px){.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}table:not(.matrix){display:block;max-width:100%;overflow-x:auto}p,li,dd,a,:not(pre)>code{overflow-wrap:anywhere}td p,td li,td a,td code,th a{overflow-wrap:normal}}</style><!-- /mobile -->
-<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/design.html","url":"https://openworkplacehealth.org/design.html","name":"Design notes: how OWHS was built","description":"How OWHS was designed: borrowed definitions, privacy as conformance, the core-and-profiles boundary, and what was deliberately left open.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/design.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/design.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"Design notes: how OWHS was built","item":"https://openworkplacehealth.org/design.html"}]}]}</script><!-- /jsonld -->
+<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/design.html","url":"https://openworkplacehealth.org/design.html","name":"Why OWHS is built this way","description":"The main choices behind OWHS: official definitions first, privacy rules inside the standard, no company's product in the core, and what was left open.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/design.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/design.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"Why OWHS is built this way","item":"https://openworkplacehealth.org/design.html"}]}]}</script><!-- /jsonld -->
 <!-- analytics --><script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_UBxs6DIFwK73c1QzudH8AWR6HHZtNAkqhpbz3lCcPfg',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',defaults:'2026-05-30',cookieless_mode:'always',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:true,disable_session_recording:true,capture_heatmaps:false,capture_performance:false,capture_dead_clicks:false,rageclick:false,disable_surveys:true});</script><!-- /analytics -->
 </head>
 <body>
@@ -63,40 +63,71 @@ ul,ol{max-width:760px}
 <!-- header --><a class="skip-link" href="#main">Skip to content</a><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
 
 <!-- main --><main id="main"><article><div class="wrap">
-  <h1>Design notes: how OWHS was built</h1>
-  <p class="meta">OWHS · essay two of two · July 2026 · <a href="why.html">read the case first</a></p>
+  <h1>Why OWHS is built this way</h1>
+  <p class="meta">OWHS · design notes · first published July 2026, reworded December 2026 · <a href="why.html">why the standard exists</a></p>
 
-  <p>A data standard is a long series of judgement calls, and the reader deserves to know which calls were made, why, and which ones we are least sure about. These notes summarise the reasoning behind version 0.1. Version 0.2 extends the model to sixteen entity types; the reasoning for those additions is in the specification itself, not yet here. The full specification carries the detail, including a section we think every standard should have and few do: an honest list of our own most disputable decisions.</p>
+  <p>Writing a data standard means making a lot of choices. These notes explain the main ones in version 0.1, and the ones we're least sure about. Version 0.2 went on to cover sixteen kinds of record. The reasons for those additions are in <a href="spec/index.html">the specification</a>, which also has a list of <a href="spec/index.html#the-honesty-pass-disputable-decisions-and-open-questions">the choices we think you should argue with</a>.</p>
 
-  <h2>Borrow definitions, never invent them</h2>
+  <h2>Use the official definition if there is one</h2>
 
-  <p>The first rule of the design: where an authoritative UK definition exists, OWHS adopts it verbatim and cites it, and where none exists, OWHS says so openly rather than dressing an invention up as an anchor. Absence reasons use the ONS taxonomy, so an organisation's rate is comparable with the national series. The psychosocial constructs anchor to the HSE Management Standards' six domains, in HSE's own words. Return-to-work adjustments use the statutory fit note's "may be fit" categories, which turn out to be a ready-made controlled vocabulary that nobody had treated as data. Statutory entitlement follows Statutory Sick Pay's own rules. The one place we had no official incumbent to borrow from is the one government itself flags as nationally unmeasured: return-to-work outcomes. Insurer rehabilitation and occupational-health teams do track these case by case, but each in its own vocabulary; no harmonised taxonomy exists. Our five-value outcome list is honest invention, marked provisional, with one deliberate refinement: an exit through ill-health retirement is recorded distinctly, so that "did not return" can never quietly absorb the most serious outcome an absence can have.</p>
+  <p>Where the UK already has an official definition, OWHS uses it and says where it came from. Reasons for absence use the Office for National Statistics' categories, so the labels match the national figures. That doesn't make an employer's rate directly comparable with the national one. Topics about working conditions follow the six areas in the HSE Management Standards. Changes that help someone back to work use the "may be fit" options on the fit note. Statutory sick pay follows the government's own rules.</p>
 
-  <h2>Privacy is conformance, not a promise</h2>
+  <p>We found no official list for what happens after an absence. Insurers and occupational health teams track it case by case, each in their own words. So we wrote a list of five outcomes and marked it provisional. Leaving work through ill health is a separate outcome, because it would be easy to lose inside "did not return", and it is the most serious way an absence can end.</p>
 
-  <p>Most data specifications treat privacy as guidance for implementers. Workplace-health data is too dangerous for that, because the person the data describes works for the organisation that holds it. So OWHS makes the privacy rules part of the standard's definition of validity. A payload containing a name, an email address or a date of birth is not a badly behaved record: it is structurally invalid, rejected by the schema itself. Aggregates below five people are not hidden by polite convention: a conforming producer refuses to emit them, ten for severe-distress measures, in line with the small-cell suppression used in official statistics. Safeguarding-category signals, bullying and harassment among them, never appear in employer-visible output at any group size, because the employer may be the source of the harm. And every aggregate travels with its completion rate and a record of what was suppressed, so a reader can always see what is not being said.</p>
+  <h2>The privacy rules are part of the standard</h2>
 
-  <p>The most contestable decision in the whole design sits here, and we prefer to name it ourselves. There is a small, exhaustively enumerated class of information an employer may lawfully hold about an identified individual: a released occupational-health fitness opinion, a reasonable adjustment under the Equality Act, a return-to-work plan the worker is party to. We created a visibility class for exactly these, the only class exempt from the aggregation floor, carrying no clinical content, ever. A privacy purist would argue a workplace-health standard should refuse to normalise any individual-level, employer-visible field. We think that position makes the occupational-health and adjustments entities useless to the small-company manager who lawfully holds this information anyway, and that the bounded, schema-enforced version is safer than the unstandardised status quo. But it is a judgement, not a fact, and it is flagged as such in the specification.</p>
+  <p>Health information about staff is held by the organisation they work for, and that organisation can act on it. So following the privacy rules is part of what it means to meet this standard.</p>
 
-  <h2>Identity that cannot leak</h2>
+  <ul>
+    <li>There is no field for a name, an email address or a date of birth. A record with one added is refused.</li>
+    <li>A figure about fewer than five people has to be held back, or fewer than ten for measures of severe distress. Official statistics use similar minimums, but we chose these numbers ourselves.</li>
+    <li>Safeguarding concerns, such as bullying and harassment, never appear in an employer's report, whatever the size of the group. The employer may be the cause.</li>
+    <li>Every group figure says how many people took part and whether anything was held back.</li>
+  </ul>
 
-  <p>Records need to link within an employer over time, and must never link across employers or back to a person. OWHS does this with a keyed one-way hash: each organisation holds one secret, the pseudonym is derived from it, and the secret never appears in any payload. The same person at two employers produces two unrelated identifiers, and no party holds a key that could join them. Cross-employer linkage is not forbidden by policy; it is impossible by construction. A cryptographer would note that a per-worker-salt design in dedicated hardware would be stronger, and they would be right. It would also be unimplementable by a twelve-person company, and a standard small employers cannot implement protects nobody. We chose one secret, one library call, and said so.</p>
+  <p>A checker can test the format of a record. It can't spot a name typed into a field that is allowed, so the organisation holding the data still has to prevent that.</p>
 
-  <h2>A vendor-neutral core, with a boundary that gets tested</h2>
+  <h2>The choice most likely to be disputed</h2>
 
-  <p>Every field in the core passed one test: would a competing broker, an HR software vendor and an occupational-health provider all recognise this as their concept too? Anything that failed went behind the profile boundary, a labelled extension mechanism through which any vendor can carry product-specific machinery without touching the core. A profile may narrow the core but never widen it, and above all may never weaken a privacy rule. The first profile is the steward's own, and that is deliberate: if the company that wrote the standard can express its own product entirely as an extension, without a single special accommodation in the core, the boundary is in the right place. The standard's first conformance test is aimed at its own author.</p>
+  <p>An employer may lawfully hold a few details about one person. Examples are the dates of an absence, an occupational health opinion that has been released to them, an adjustment under the Equality Act and a return to work plan the person has agreed to. OWHS has a separate label for these. It is the only label that lets a detail about one person skip the minimum group size. The specification lists every field that carries it, and none of them may hold clinical information.</p>
 
-  <h2>Occupational health, handled with respect</h2>
+  <p>You could argue that a workplace health standard should have no such label at all. We think that would make the occupational health and adjustment records useless to a manager in a small company, who lawfully holds this information anyway. We also think a fixed list is safer than everyone deciding for themselves. Both are judgements, and the specification marks them as open to dispute.</p>
 
-  <p>The hardest scoping call was occupational health, which sits closer to a clinical record than anything else an employer touches. We put the referral-to-opinion envelope in the core, because it is precisely what small employers buy OH for, and the categorical fitness opinion is the operational output a manager acts on. But the boundary is enforced in schema: no diagnosis, no symptoms, no report text, no clinical codes can appear in an OHEpisode, and an opinion appears only where its release to the employer is recorded. Statutory health surveillance and sector-specific screening live in a named profile, so the core is never burdened with hazard-specific machinery most companies will never need.</p>
+  <h2>Codes in place of names</h2>
 
-  <h2>What we deliberately left open</h2>
+  <p>An employer needs to connect one person's records over time without putting a name on them. Each organisation keeps one secret key and uses it to turn its own reference for each person into a code. The key is never sent with the data.</p>
 
-  <p>A proposal published before the national definitions exist should hold its provisional choices loosely, and the specification does this in the open. The sustained return-to-work checkpoints are recommendations, not locked values, because the Workplace Health Intelligence Unit may define different windows. Disability participation, the WHIU's third measure, is a reserved entity, deliberately minimal, because inventing semantics government is about to define would help nobody. A namespace is reserved throughout for national definitions to supersede ours. And the safeguarding-category list, the line that decides what an employer never sees, is explicitly a governance decision rather than an implementer's one: it ships provisional, and ratifying it is reserved as one of the first formal acts of the multi-stakeholder governance this project commits to if it earns independent use, because a line that important should not be drawn by one firm alone.</p>
+  <p>The same person at two employers gets two unrelated codes, and there is no shared key that would match them. If a key leaks, someone who also has that organisation's staff records could work out whose code is whose, so the key has to be looked after.</p>
 
-  <p>That last sentence is the design philosophy in miniature. The specification includes its own list of disputable decisions, its own inventory of assumptions the national unit could contradict, and a public decision log that started before the standard was announced. We would rather publish our reasoning and be corrected than publish conclusions and be believed.</p>
+  <p>A separate key for every person, kept in special hardware, would be stronger. A company of twelve people couldn't run that, so we chose one key for each organisation.</p>
 
-  <p class="small">The full specification, schemas, worked examples and the honesty pass are <a href="spec/index.html">readable and downloadable here</a>, with an open change process at <a href="https://github.com/openworkplacehealth/OWHS">github.com/openworkplacehealth/OWHS</a>. To tell us where it breaks, the <a href="contribute.html">contribute page</a> has three small asks. For why the standard exists at all, read <a href="why.html">the case</a>.</p>
+  <h2>No company's product in the core</h2>
+
+  <p>The core is the main part of the standard, the part everyone uses. Every field in it had to pass one test: would a rival broker, an HR software company and an occupational health provider all recognise it as something they use too? Anything that failed has to go in a profile, which is an add-on any company can write. A profile can make the rules tighter. It can't loosen them, and it can never weaken a privacy rule.</p>
+
+  <p>The plan is for Alltoogether, which wrote the first draft, to describe its own product in a profile. If that can't be done without changing the core, we've drawn the line in the wrong place. That profile hasn't been published yet. The only one so far is a made-up example.</p>
+
+  <h2>Occupational health without the clinical notes</h2>
+
+  <p>Deciding how much occupational health to include was the hardest question about what the standard should cover. The core has the referral and the opinion on whether someone is fit for work, because that is what a small employer pays for and what a manager acts on. The occupational health record has no field for a diagnosis, symptoms, the report or a clinical code. An opinion can be included only if the record says it was released to the employer.</p>
+
+  <p>The core can record that a health check required by law took place. The detail of those checks, and checks specific to one industry, are meant for a profile, because most companies will never need them.</p>
+
+  <h2>What we left open</h2>
+
+  <p>The government's Workplace Health Intelligence Unit may define some of this differently, so parts of OWHS are meant to be replaced:</p>
+
+  <ul>
+    <li>We recommend checking whether a return to work has lasted at 4, 13 and 26 weeks, but other periods are allowed.</li>
+    <li>The record for disability figures is kept very small until there is a national measure.</li>
+    <li>A place is kept for official national codes.</li>
+  </ul>
+
+  <p>The list of safeguarding concerns decides what an employer never sees, and one company shouldn't settle that alone. It is provisional. If OWHS is used widely enough for a wider group to take over, agreeing that list will be one of its first jobs.</p>
+
+  <h2>If you disagree</h2>
+
+  <p>The first decisions are in a <a href="https://github.com/openworkplacehealth/OWHS/blob/main/DECISIONS.md">public log</a>, with the reasons. The specification also lists the assumptions that a national definition could overturn. <a href="contribute.html">Tell us which choice is wrong</a>, and what it would break for you.</p>
 </div></article></main><!-- /main -->
 
 <footer><div class="wrap">

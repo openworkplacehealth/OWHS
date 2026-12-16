@@ -47,6 +47,14 @@
     <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Record pages: working notes removed, grade meaning added.&lt;/strong&gt; Removed: the working notes at the foot of each record page. They were drafting notes, and on two records they contradicted the licence shown above them. The notes remain in the dataset download. Corrected: the rater note on How to read these records described review passes as independent checks; none was independent. Added: a line under the grades on every record saying what a grade means. No grade and no record data changed.&lt;/p&gt;</content>
   </entry>
   <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-registry-writing-check</id>
+    <title>Registry Page generator (v0.9.0 unchanged): How to read this registry, single questions and the notes under the evidence grid, in plain words.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;How to read this registry, single questions and the notes under the evidence grid, in plain words.&lt;/strong&gt; The summary on every record is shorter, and one or two sentences in the findings of 16 records have been reworded. This changes how the pages read. No grade, status, flag, figure or cited study has changed, and the v0.9.0 dataset files are the same as before. The grading rubric and the admission rules are untouched.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-site-credibility-corrections</id>
     <title>Site: Corrections to how the site describes its own evidence.</title>
     <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
@@ -85,6 +93,14 @@
     <published>2026-12-18T00:00:00Z</published>
     <updated>2026-12-18T00:00:00Z</updated>
     <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Six more pages in plainer words:&lt;/strong&gt; Take part, the case for a standard, who runs OWHS, how we grade, how to read the evidence, and the question bank. Corrected: How we grade said the monthly search was still planned. It has been scheduled since October 2026. The maintenance page said no month had been completed. November 2026 was. The case for a standard said SNOMED CT&#x27;s UK licence was limited to health and care use. It also allows a licensee&#x27;s internal business use.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-site-writing-check</id>
+    <title>Site: A writing check on the pages not yet in plain words: the design notes, the question bank&#x27;s rights and ...</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;A writing check on the pages not yet in plain words:&lt;/strong&gt; the design notes, the question bank&#x27;s rights and verification pages, the code lists, how to cite OWHS, and small changes on the entity map, the entity graph guide, Who runs OWHS, Take part and Legal. The design notes now say that Alltoogether&#x27;s own profile hasn&#x27;t been published, and that someone holding both a leaked key and the staff records could work out whose code is whose. The rules on what may be shown haven&#x27;t changed.&lt;/p&gt;</content>
   </entry>
   <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-17-site-new-home-page</id>
