@@ -7,6 +7,22 @@
   <updated>2026-12-18T00:00:00Z</updated>
   <author><name>Open Workplace Health Standard</name></author>
   <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-registry-new-record-page-layout</id>
+    <title>Registry Page generator (v0.9.0 unchanged): New page layout for every record.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;New page layout for every record.&lt;/strong&gt; The record pages have a new layout. Three garbled sentences on the record pages are corrected. Where a property does not apply to a measure, its cell now says Does not apply; the grade recorded in the dataset is unchanged. No grade, citation or record data changed.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-site-evidence-library-answer-first</id>
+    <title>Site: Evidence library: the answer first.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Evidence library: the answer first.&lt;/strong&gt; Each measure now opens with what it measures, whether an employer can use it, and how good the evidence is. The studies behind each grade open on demand, and every section can be linked to. The grid has a new column showing which measures are free for employers. Where the terms are still being confirmed, it says so.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-registry-record-pages-notes-and-grade-meaning</id>
     <title>Registry Page generator (v0.9.0 unchanged): Record pages: working notes removed, grade meaning added.</title>
     <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>

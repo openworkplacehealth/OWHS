@@ -139,6 +139,10 @@ def neutral_voice(t):
     t = re.sub(r"\bI (?=[a-z])", "the maintainers ", t)
     t = t.replace("the maintainers was ", "the maintainers were ")
     t = t.replace("The maintainers was ", "The maintainers were ")
+    # The three phrasings that the general rule below would garble ("in when this record was researched", "researched's"), first.
+    t = t.replace(" in this session's searches", " in the searches for this record")
+    t = t.replace(" in this session's retrieval", " in the retrieval for this record")
+    t = t.replace(" in this session", " when this record was researched")
     t = t.replace(" this session", " when this record was researched")   # the research, not the later AI checks
     # record_notes are not rendered, so a page never points at them
     t = t.replace(" (see record_notes)", "").replace("subgrades and record_notes", "subgrades")
@@ -331,7 +335,9 @@ footer.owhs p{max-width:800px}
 @media (max-width:640px){ body{font-size:15.5px} .wrap{padding:0 16px 24px} }
 """
 
-def page(title, body, desc="", here=""):
+def page(title, body, desc="", here="", wide=False, css_extra=""):
+    """One registry page. wide=True gives the evidence library's wider column (index and record pages); every registry page loads the
+    small evidence-library script (/assets/evidence.js, deferred), which only adds to what the page already does without it."""
     def lk(href, label, key):
         cls = ' class="here"' if key == here else ''
         return f'<a href="{href}"{cls}>{label}</a>'
@@ -351,7 +357,8 @@ def page(title, body, desc="", here=""):
 <meta name="description" content="{esc(desc)}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS}{css_extra}</style>
+<script src="/assets/evidence.js" defer></script>
 </head>
 <body>
 <header class="owhs"><div class="navbar">
@@ -370,8 +377,8 @@ def page(title, body, desc="", here=""):
     <a href="../search.html">Search</a>
   </nav>
 </div></header>
-<div class="subnav"><div class="wrap">{sub}</div></div>
-<article><div class="wrap">
+<div class="subnav reg-subnav"><div class="wrap">{sub}</div></div>
+<article><div class="wrap{' wide' if wide else ''}">
 {body}
 </div></article>
 <footer class="owhs"><div class="wrap">
@@ -444,8 +451,10 @@ def licence_block(rec):
     if unverified:
         # the bold label already states the position; drop a duplicate leading sentence
         lic = re.sub(r"^Not yet (verified|confirmed) against the steward's current distribution terms\.\s*", "", lic)
+        # a date reads "attempted 2026-07-12"; a sentence needs a colon
+        att_sep = " " if re.match(r"\d{4}-", str(date or "")) else ": "
         inner = (class_line(ident) + f'<b>Licence status: not yet verified against current steward terms.</b> {md(lic)}'
-                 + (f'<br><span class="meta">Verification attempted {esc(date)}; steward source: {md(src)}</span>' if src else "")
+                 + (f'<br><span class="meta">Verification attempted{att_sep}{esc(date)}; steward source: {md(src)}</span>' if src else "")
                  + archived_links(ident))
         return f'<div class="licbad">{inner}</div>'
     inner = (class_line(ident) + f'<b>Licence status</b> (verified {timed(esc(date))}): {md(lic)}'
@@ -592,29 +601,212 @@ GRADE_MEANING = ("A grade says how much confidence the published evidence gives 
                  "It does not describe the size of the result. A measure can show strong figures and still get a lower grade when "
                  "the studies are few or were not done with people at work.")
 
-def verdict_box(rec):
-    """Plain-English summary generated from the record's own grades and licence class. No hand prose."""
-    ident = rec["identity"]
-    name = rec["display_name"]
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Evidence library layout (approved 15 December 2026): the answer first, the studies behind each grade on demand, every section linkable.
+# Nothing below changes a grade or a word of the dataset; it decides only where the dataset's own text sits on the page.
+
+# The eight properties in plain words, each with its technical name kept beside it as a tag, and a stable id for its section.
+PLAIN = {"structural_validity": "The questions fit together as designed",
+         "convergent_discriminant_validity": "Agrees with similar measures",
+         "criterion_validity_reference_standard": "Matches a recognised reference",
+         "criterion_validity_organisational": "Linked to absence, turnover or performance",
+         "internal_consistency": "The questions agree with each other",
+         "test_retest_reliability": "Gives the same result when repeated",
+         "measurement_invariance": "Works the same way across groups",
+         "responsiveness_mic": "Picks up real change"}
+PROP_ID = {"structural_validity": "structural-validity", "convergent_discriminant_validity": "convergent-validity",
+           "criterion_validity_reference_standard": "criterion-reference", "criterion_validity_organisational": "criterion-organisational",
+           "internal_consistency": "internal-consistency", "test_retest_reliability": "test-retest",
+           "measurement_invariance": "invariance", "responsiveness_mic": "responsiveness"}
+
+# The licence hold list, its label and its line live in tools/site_data.py (LICENCE_HOLD), so every output that states a licence
+# answer (these pages, their titles and descriptions, the structured data, llms.txt, llms-full.txt and the PDF) holds the same records.
+LICENCE_HOLD, HOLD_LABEL, HOLD_LINE, on_hold = sd.LICENCE_HOLD, sd.HOLD_LABEL, sd.HOLD_LINE, sd.on_hold
+# What the grid's "Free for employers?" column says for each licence class of a record that is not held.
+EMPLOYER_USE = {"open": ("Yes", "Free to use."),
+                "free-no-permission": ("Yes", "Free to use, no permission needed."),
+                "free-non-commercial": ("Ask first", "Free for research. An employer needs the owner's permission."),
+                "fee-bearing": ("Paid", "A licence is sold by the owner."),
+                "no-formal-licence": ("Yes", "A general question. There is nothing to license.")}
+USE_KEY = {"Yes": "yes", "Ask first": "ask", "Paid": "paid", HOLD_LABEL: "checking"}
+
+def employer_use(rec):
+    """(label, line) for the grid and the record's answer. A class with no label is refused unless the record is held."""
+    if on_hold(rec):
+        return HOLD_LABEL, HOLD_LINE
+    cls = rec["identity"].get("licence_class")
+    if cls not in EMPLOYER_USE:
+        raise SystemExit(f"{rec['instrument_id']}: licence class {cls!r} has no employer-use label and the record is not on LICENCE_HOLD")
+    label, line = EMPLOYER_USE[cls]
+    if cls == "no-formal-licence" and rec["instrument_type"] != "single-item":
+        line = sd.sentence_case(sd.LICENCE_ANSWER[cls]) + "."   # "A general question" is true only of a single question
+    return label, line
+
+LINK_SVG = ('<svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" '
+            'stroke-width="2" stroke-linecap="round"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1"/>'
+            '<path d="M11.5 8.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/></svg>')
+
+def heading(level, hid, inner, label, cls="hd"):
+    """A heading with a stable id and a small link mark that copies the section's address."""
+    return (f'<div class="{cls}"><h{level} id="{hid}">{inner}</h{level}>'
+            f'<a class="anchor" href="#{hid}" aria-label="Copy a link to {html.escape(label)}">{LINK_SVG}</a></div>')
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+def long_date(iso):
+    """'2026-09-01' as '<time datetime="2026-09-01">1 September 2026</time>'; anything that is not one ISO date is returned escaped."""
+    s = str(iso or "")
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", s)
+    if not m:
+        return esc(s)
+    return f'<time datetime="{s}">{int(m.group(3))} {MONTHS[int(m.group(2)) - 1]} {m.group(1)}</time>'
+
+# Sentence ends, found on the raw text so that the pieces join back to exactly the original. A full stop ends a sentence only
+# outside brackets and links, after a word that is not a common abbreviation or an initial, and before a capital letter.
+ABBREV = {"e.g", "i.e", "al", "cf", "vs", "approx", "fig", "figs", "no", "nos", "st", "dr", "mr", "ms", "mrs", "prof", "ca", "c",
+          "p", "pp", "vol", "ed", "eds", "inc", "ltd", "co", "u.s", "u.k", "etc", "resp", "sd", "n"}
+def sentence_spans(t):
+    """Split t into sentences; ' '.join(result) == t whenever t has single spaces after its sentence ends."""
+    t = str(t or "")
+    out, start, depth, i = [], 0, 0, 0
+    while i < len(t):
+        ch = t[i]
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth = max(0, depth - 1)
+        elif ch in ".?!" and depth == 0 and i + 2 < len(t) and t[i + 1] == " ":
+            nxt = t[i + 2]
+            nxt2 = t[i + 3] if i + 3 < len(t) else ""
+            starts = nxt.isupper() or (nxt in "'\"([" and nxt2.isupper())
+            word = re.search(r"([A-Za-z.]+)$", t[start:i])
+            w = word.group(1).lower() if word else ""
+            initial = bool(re.search(r"(^|[\s(])[A-Z]$", t[start:i]))
+            if starts and ch != "." or (starts and w not in ABBREV and not initial):
+                out.append(t[start:i + 1])
+                start = i + 2
+                i += 2
+                continue
+        i += 1
+    if start < len(t):
+        out.append(t[start:])
+    return out
+
+def split_first(t):
+    """(first sentence, the rest) of a text; the rest is '' for a one-sentence text."""
+    parts = sentence_spans(t)
+    return (parts[0], " ".join(parts[1:])) if parts else ("", "")
+
+def paragraphs(t, limit=120):
+    """A long paragraph broken at sentence ends into pieces of about limit words; no word changes."""
+    parts, out, cur, n = sentence_spans(t), [], [], 0
+    for s in parts:
+        w = len(s.split())
+        if cur and n + w > limit:
+            out.append(" ".join(cur)); cur, n = [], 0
+        cur.append(s); n += w
+    if cur:
+        out.append(" ".join(cur))
+    return out
+
+def norm_link(u):
+    u = str(u or "").strip().lower()
+    u = re.sub(r"^https?://(dx\.)?doi\.org/", "", u)
+    return u.rstrip("/")
+
+def ref_map(rec):
+    """{normalised DOI or address: (anchor id, citation)} for a record's reference list; ids are stable, built from the citation key."""
+    out, used = {}, set()
+    for c in rec.get("citations") or []:
+        base = re.sub(r"[^a-z0-9-]+", "-", str(c.get("key") or "").lower()).strip("-")
+        if not base:
+            first = re.split(r"[ ,]", str(c.get("authors") or "ref").strip())[0]
+            base = re.sub(r"[^a-z0-9-]+", "-", (first + str(c.get("year") or "")).lower()).strip("-") or "ref"
+        rid, k = "ref-" + base, 2
+        while rid in used:
+            rid = f"ref-{base}-{k}"; k += 1
+        used.add(rid)
+        c["_anchor"] = rid
+        for link in (c.get("doi"), c.get("url")):
+            if link and norm_link(link) not in out:
+                out[norm_link(link)] = (rid, c)
+    return out
+
+MD_LINK = re.compile(r"\[([^\]]+)\]\((https?://(?:\([^()\s]*\)|[^()\s])+)\)")
+def md_cite(s, refs):
+    """md(), except that a link to a study in the record's own reference list points at that reference on the page (where its DOI is
+    shown in full); any other link keeps its outside address."""
+    s = esc(s)
+    def sub(m):
+        hit = refs.get(norm_link(html.unescape(m.group(2))))
+        if hit:
+            return f'<a class="cite" href="#{hit[0]}">{m.group(1)}</a>'
+        return f'<a href="{m.group(2)}">{m.group(1)}</a>'
+    return MD_LINK.sub(sub, s)
+
+def cited_in(text, refs, acc):
+    """Append (label, href) for each study cited in raw text, in order, once each."""
+    for m in MD_LINK.finditer(str(text or "")):
+        hit = refs.get(norm_link(m.group(2)))
+        href = "#" + hit[0] if hit else m.group(2)
+        if href not in [h for _, h in acc]:
+            acc.append((m.group(1), href))
+
+TERM_WORDS = ("well-established", "contested", "thin", "untested", "direct", "general", "indirect",
+              "canonical", "derivative", "parent", "mixed", "population-general", "category-error")
+
+def term(word, kind="term"):
+    """A status word linked to its meaning on How to read a record."""
+    w = str(word)
+    if w not in TERM_WORDS:
+        return f'<span class="{kind}">{esc(w)}</span>'
+    return f'<a class="{kind}" href="how-to-read.html#term-{re.sub(r"[^a-z0-9]+", "-", w.lower()).strip("-")}">{esc(w)}</a>'
+
+MARKS = [("contested", "*", "contested: credible published disagreement"),
+         ("thin", "~", "thin: few studies, small samples, or narrow settings"),
+         ("due", "&#9679;", "a sweep added a citation after the grade was last confirmed (review due, grade unchanged)")]
+
+def tile(p, short=False):
+    """A grade as a tile: the word, the marks, and their meaning for a screen reader."""
+    g = p.get("grade"); state = p.get("evidence_state")
+    if state == "not_assessed" or (g is None and state != "not_applicable"):
+        return '<span class="g g-unassessed"><span class="g-word">Not yet assessed</span></span>'
+    if g == "Not-applicable":
+        return '<span class="g g-na"><span class="g-word">Does not apply</span></span>'
+    if g == "Absent" and p.get("absence_type") == "category-error":
+        # The property has no target for this construct (no reference standard exists): it shows as Does not apply, like a type
+        # error. The grade the dataset records stays in the screen-reader text here and in the property's opened section.
+        return ('<span class="g g-na"><span class="g-word">Does not apply</span><span class="visually-hidden"> (recorded grade: Absent, '
+                + esc(ABSENCE_SHORT["category-error"]) + ')</span></span>')
+    if g == "Absent":
+        return ('<span class="g g-abs"><span class="g-word">Absent</span><span class="visually-hidden">: '
+                + esc(ABSENCE_SHORT.get(p.get("absence_type"), ABSENCE_SHORT["population-general"])) + '</span></span>')
+    cls = GRADE_CLASS.get(g, "g-low")
+    out = f'<span class="g {cls}"><span class="g-word">{esc(g)}</span>'
+    st = p.get("status")
+    for key, sym, meaning in MARKS:
+        if (key == "due" and p.get("review_due")) or (key != "due" and st == key):
+            out += f'<span class="mk" aria-hidden="true">{sym}</span><span class="visually-hidden"> ({meaning})</span>'
+    return out + '</span>'
+
+def marks_used(props):
+    used = []
+    for key, sym, meaning in MARKS:
+        if any((key == "due" and p.get("review_due")) or (key != "due" and p.get("status") == key and p.get("grade") not in ("Absent", "Not-applicable", None))
+               for p in props):
+            used.append((sym, meaning))
+    return used
+
+def verdict_summary(rec):
+    """The generated plain-English summary of the record's grades (the 'In plain English' box before this layout), and its caveat."""
     cols = [(k, rec[k]) for k, _ in MATRIX_COLS if isinstance(rec.get(k), dict)]
     def of(grade): return [LOWER[k] for k, p in cols if p.get("grade") == grade]
-    high, mod, low, vlow, absent = of("High"), of("Moderate"), of("Low"), of("Very low"), of("Absent")
+    high, mod, low, vlow = of("High"), of("Moderate"), of("Low"), of("Very low")
     contested = [LOWER[k] for k, p in cols if p.get("status") == "contested"]
     graded = [(k, p) for k, p in cols if p.get("grade") in ("High", "Moderate", "Low", "Very low")]
     indirect = [k for k, p in graded if ind_head(p.get("indirectness")) == "indirect"]
     general = [k for k, p in graded if ind_head(p.get("indirectness")) == "general"]
     absent_pg = [LOWER[k] for k, p in cols if p.get("grade") == "Absent" and p.get("absence_type") in (None, "population-general")]
     absent_ce = [LOWER[k] for k, p in cols if p.get("grade") == "Absent" and p.get("absence_type") == "category-error"]
-    ip = item_phrase(ident.get("item_count")) if rec["instrument_type"] != "single-item" else ""
-    tp = TYPE_PHRASE.get(rec["instrument_type"], rec["instrument_type"])
-    p1 = f'{esc(name)} is {"an" if tp[0] in "aeiou" else "a"} {tp}' + (f' ({esc(ip)})' if ip else "")
-    claim = first_sentence(rec.get("constructs_claimed"))
-    p1 += f'. <b>What it claims to measure:</b> {esc(claim)}' + ("" if claim.endswith("...") else ".")
-    cls = ident.get("licence_class")
-    answer, when = sd.licence_clause(ident)
-    p0 = ""
-    if answer:   # the licence answer leads the box: it is what most readers arrive to find out
-        p0 = f'<p class="answer"><b>Licence for an employer or vendor:</b> {esc(sd.sentence_case(answer))}. {timed(esc(when))}</p>'
     parts = []
     if high: parts.append(f'The published evidence is strongest for {join_list(high)}')
     if mod: parts.append(('moderate' if high else 'The published evidence is moderate') + f' for {join_list(mod)}')
@@ -635,17 +827,7 @@ def verdict_box(rec):
         n = len(general); m = len(graded)
         p2 += (f' {"The one graded property rests" if m == 1 else ("All " + str(m) + " graded properties rest") if n == m else (str(n) + " of the " + str(m) + " graded properties rest")}'
                ' on adult general-population samples rather than samples of working adults; the flag says so on each cell.')
-    chips = ""
-    for k, p in cols:
-        g = p.get("grade"); state = p.get("evidence_state")
-        c = {"High": "c-high", "Moderate": "c-mod", "Low": "c-low", "Very low": "c-vlow", "Absent": "c-absent", "Not-applicable": "c-na"}.get(g, "")
-        label = {"Not-applicable": "n/a", None: "not assessed"}.get(g, g)
-        if state == "not_assessed": label, c = "not assessed", ""
-        chips += f'<span class="chip {c}">{esc(SHORT[k])}: {esc(label)}</span>'
-    if cls:
-        chips += f'<span class="chip c-lic">Licence: {esc(cls)}</span>'
-    return (f'<div class="verdict"><h2>In plain English</h2>{p0}<p>{p1}</p><p>{p2}</p><div class="facts">{chips}</div>'
-            f'<p class="caveat-line">{GRADE_MEANING}</p>'
+    return (f'<div class="verdict"><p>{p2}</p>'
             '<p class="caveat-line">Grades summarise the published evidence for this instrument on its own terms; they are not comparable '
             'across instruments, and this page makes no recommendation. Whether an instrument fits your workforce is a judgement this '
             'registry informs but cannot make. Full evidence, with citations, below. This summary is generated from the record\'s data, '
@@ -661,9 +843,243 @@ def sweep_pages():
         out.append((f.name, " ".join(m.group(1).split()).split(" | ")[0].split(" \u00b7 ")[0] if m else f.stem, text))
     return out
 
-def related_block(rec):
-    """Links generated from the data: records that share a question-bank topic group, the question-bank topic groups, the rubric and
-    admission versions in force, and the sweep reports that name the instrument. No link is chosen by hand."""
+COMMON_KEYS = (("evidence_state", "state: {}"), ("rubric_version", "rubric v{}"), ("as_of", "literature as of {}"),
+               ("grade_last_confirmed", "grade confirmed {}"))
+
+def common_values(props):
+    """The value most properties of a record share for each field that every property used to repeat; said once, in About this record."""
+    out = {}
+    for k, _ in COMMON_KEYS:
+        vals = [str(p.get(k)) for p in props if p.get(k)]
+        if vals:
+            out[k] = max(sorted(set(vals)), key=vals.count)
+    return out
+
+# What a property says with its section closed: only the record's own sentences, whole and in order. The first sentence, and the
+# second as well when it turns or qualifies the first (it starts with However, But, Yet or Although, or contains "however", "more
+# contested", "more nuanced" or "is contested"). SUMMARY_LENGTH names the cells where that rule still misleads, each read in place
+# (review of 15 December 2026), with the number of leading sentences to show, never more than four. A name that does not match a
+# record and one of its properties stops the build (check_summary_length).
+TURN_START = re.compile(r"^(However|But|Yet|Although)\b")
+TURN_WORDS = ("however", "more contested", "more nuanced", "is contested")
+SUMMARY_LENGTH = {
+    ("wemwbs", "structural-validity"): 2,          # single factor, then "more nuanced under stricter modelling"
+    ("wemwbs", "criterion-reference"): 2,          # no reference standard, then what the Low grade rests on
+    ("gad-7", "structural-validity"): 4,           # the competing two-factor structure is the fourth sentence
+    ("olbi", "structural-validity"): 2,            # "However, the separability of the two factors is contested"
+    ("uwes-9", "convergent-validity"): 2,          # "Discriminant validity is more contested."
+    ("mbi", "structural-validity"): 3,             # the bifactor reanalysis is the third sentence
+    ("mbi", "responsiveness"): 2,                  # no minimal important change located
+    ("tis-6", "structural-validity"): 3,           # "not universal across languages, however" is the third sentence
+    ("single-fatigue", "responsiveness"): 2,       # no formal responsiveness study located
+    ("k10", "criterion-reference"): 2,             # the first sentence alone names no evidence
+    ("eurofound-ewcs", "criterion-reference"): 3,  # no standard for the job-quality sets; the grade rests on the embedded WHO-5
+    ("copsoq-iii", "test-retest"): 3,              # "essentially Absent", then the parent-form studies the Low grade rests on
+    ("single-stress", "convergent-validity"): 2,   # "The best-evidenced property." names no evidence
+    ("single-stress", "criterion-organisational"): 2,  # "Present and, for one hard outcome, prospective." names no study
+}
+
+def summary_count(rid, pid, parts):
+    if (rid, pid) in SUMMARY_LENGTH:
+        return SUMMARY_LENGTH[(rid, pid)]
+    if len(parts) > 1 and (TURN_START.match(parts[1]) or any(w in parts[1].lower() for w in TURN_WORDS)):
+        return 2
+    return 1
+
+def check_summary_length():
+    pid_key = {v: k for k, v in PROP_ID.items()}
+    bad = []
+    for (rid, pid), n in SUMMARY_LENGTH.items():
+        key = pid_key.get(pid)
+        if rid not in BY_ID or key is None or not isinstance(BY_ID[rid].get(key), dict):
+            bad.append(f"{rid} / {pid}: no such record and property")
+        elif not 1 <= n <= 4:
+            bad.append(f"{rid} / {pid}: {n} sentences (one to four)")
+    if bad:
+        raise SystemExit("SUMMARY_LENGTH names cells that do not exist:\n  " + "\n  ".join(bad))
+
+def authors_text(c):
+    """A citation's authors as plain text: character references held in the dataset (such as &#xe4;) decoded, so esc() escapes once."""
+    return html.unescape(str(c.get("authors") or ""))
+
+def short_study(c):
+    """A short study name from a citation: the first author's surname, '& surname' for two authors or 'et al' for more, and the year.
+    Authors are split on ';' as well as ','; trailing initials are dropped."""
+    names = [a.strip() for a in re.split(r"[;,]", authors_text(c)) if a.strip()]
+    etal = any(re.search(r"\bet al\.?$", a) for a in names)
+    names = [re.sub(r"\s*\bet al\.?$", "", a).strip() for a in names]
+    names = [n for n in names if n]
+    def surname(a):
+        tokens = a.split()
+        while len(tokens) > 1 and tokens[-1].replace(".", "").replace("-", "").isupper() and len(tokens[-1].replace(".", "")) <= 4:
+            tokens.pop()
+        return " ".join(tokens)
+    if not names:
+        return str(c.get("year", ""))
+    if len(names) == 1 and not etal:
+        lead = surname(names[0])
+    elif len(names) == 2 and not etal:
+        lead = f"{surname(names[0])} & {surname(names[1])}"
+    else:
+        lead = f"{surname(names[0])} et al"
+    return f"{lead} {c.get('year', '')}".strip()
+
+def prop_section(rec, key, label, refs, common, plain=None, pid=None, graded=True):
+    """One property: an always-visible row (plain name, technical tag, grade, the first sentence of its text, the studies behind it)
+    and a closed section with everything else the record holds for it. Nothing is said twice and nothing is dropped."""
+    p = rec.get(key)
+    if not isinstance(p, dict):
+        return ""
+    plain = plain or PLAIN.get(key, label); pid = pid or PROP_ID.get(key, key.replace("_", "-"))
+    inner_head = f'<span class="pn">{esc(plain)}</span>' + (f' <span class="tag">{esc(label)}</span>' if label != plain else "")
+    # The text, in the order the record page has always shown it.
+    if key == "test_retest_reliability":
+        f = p.get("findings")
+        texts = [p["summary"]] if p.get("summary") else ([f] if isinstance(f, str) and f else [])
+    elif key in ("populations_languages_norms",):
+        texts = [p.get("findings") or p.get("summary")] if (p.get("findings") or p.get("summary")) else []
+    else:
+        f = p.get("findings")
+        texts = ([drafting_cleanup(f)] if isinstance(f, str) and f else []) + ([p["summary"]] if p.get("summary") else [])
+    first, rest_texts = "", []
+    if texts:
+        parts = sentence_spans(texts[0])
+        n = summary_count(rec["instrument_id"], pid, parts)
+        first, rest = " ".join(parts[:n]), " ".join(parts[n:])
+        rest_texts = ([rest] if rest else []) + texts[1:]
+    # Studies behind the grade: the High precondition studies where the cell has them, otherwise every study its text cites.
+    studies = []
+    if p.get("grade") == "High" and p.get("precondition_evidence"):
+        for x in p["precondition_evidence"]:
+            hit = refs.get(norm_link(x.get("doi"))) if x.get("doi") else None
+            href = "#" + hit[0] if hit else (f'https://doi.org/{x["doi"]}' if x.get("doi") else "")
+            if href and href not in [h for _, h in studies]:
+                studies.append((esc(x.get("citation", "")), href))
+    else:
+        for t in texts:
+            cited_in(t, refs, studies)
+        if key == "test_retest_reliability" and isinstance(p.get("findings"), list):
+            for x in p["findings"]:
+                c = next((c for c in rec.get("citations") or [] if c.get("key") and c.get("key") == x.get("citation_key")), None)
+                if c and "#" + c["_anchor"] not in [h for _, h in studies]:
+                    studies.append((esc(short_study(c)), "#" + c["_anchor"]))
+    # Why the grade is what it is, on the closed row: an indirect or general flag with its basis, the sub-grades in one line, the
+    # parent the grade is inherited from, and a review-due note. The verdict's "stated on each cell below" rests on this.
+    notes, body = [], []
+    if p.get("indirectness"):
+        ind = str(p["indirectness"]).strip(); head = ind_head(ind)
+        note = ind[len(head):].lstrip(";, ") if head else ind
+        basis = p.get("indirectness_basis")
+        basis = "; ".join(basis) if isinstance(basis, list) else str(basis or "")
+        if head in ("indirect", "general"):
+            notes.append(f'<p class="row-note"><a class="flag-word" href="how-to-read.html#term-{head}">{head.capitalize()} evidence</a>'
+                         + (f': {esc(note)}' if note else "") + (f' (flag basis: {esc(basis)})' if basis else "") + '</p>')
+        else:
+            line = (term(head, "flag-word") if head else '<span class="flag-word">indirectness</span>') + (f' {esc(note)}' if note else "")
+            body.append(f'<p class="flag">{line}' + (f' (flag basis: {esc(basis)})' if basis else "") + '</p>')
+    subs = p.get("subgrades")
+    sub_pairs = [(x.get("subgroup"), x.get("grade")) for x in subs if isinstance(x, dict) and x.get("subgroup") and x.get("grade")] if isinstance(subs, list) else []
+    if sub_pairs:
+        notes.append('<p class="row-note"><b>Sub-grades:</b> ' + "; ".join(f'{esc(sd.sentence_case(str(s)))}: {esc(g)}' for s, g in sub_pairs) + '.</p>')
+    if p.get("inherited_from"):
+        src = BY_ID.get(p["inherited_from"])
+        notes.append(f'<p class="row-note">Grade and flag inherited from the parent record '
+                     f'<a href="{esc(p["inherited_from"])}.html">{esc(src["display_name"] if src else p["inherited_from"])}</a>; the evidence is the parent\'s.</p>')
+    if p.get("review_due"):
+        notes.append('<p class="row-note rd"><b>Review due:</b> a citation was added after the grade was last confirmed; the grade is unchanged until a rater confirms it.</p>')
+    row = f'<div class="prop-head">{heading(3, pid, inner_head, plain, "hd prop-hd")}'
+    if graded:
+        row += f'<div class="prop-grade">{tile(p)}</div>'
+    if first:
+        row += f'<p class="prop-sum">{md_cite(first, refs)}</p>'
+    row += "".join(notes)
+    if studies:
+        lis = "".join(f'<li><a class="cite" href="{h}">{lbl}</a></li>' for lbl, h in studies)
+        row += f'<div class="cites"><span class="cites-label" id="cl-{pid}">Studies:</span> <ul aria-labelledby="cl-{pid}">{lis}</ul></div>'
+    row += '</div>'
+    # The closed part
+    if p.get("grade") in ("Absent", "Not-applicable") and p.get("absence_type"):
+        rec_grade = "Recorded grade: Absent. " if p.get("grade") == "Absent" and p["absence_type"] == "category-error" else ""
+        body.append(f'<p class="flag">{rec_grade}<span class="flag-word">absence type: {term(p["absence_type"])}</span> {esc(ABSENCE_SHORT.get(p["absence_type"], ""))}</p>')
+    meta = []
+    if p.get("status"): meta.append(term(p["status"]))
+    if p.get("evidence_form"): meta.append(f'evidence form: {term(p["evidence_form"])}')
+    for k, fmt in COMMON_KEYS:   # said once in About this record; kept here only where this property differs
+        if p.get(k) and str(p.get(k)) != common.get(k):
+            meta.append(esc(fmt.format(p[k])))
+    meta += previous_lines(p)
+    if meta:
+        body.append(f'<p class="meta">{" &middot; ".join(meta)}</p>')
+    if key == "test_retest_reliability" and isinstance(p.get("findings"), list) and p["findings"]:
+        rows = "".join("<tr>" + "".join(f"<td>{md_cite(x.get(c, ''), refs)}</td>" for c in
+                                         ("coefficient", "coefficient_type", "interval", "sample_n", "population", "evidence_form")) + "</tr>"
+                       for x in p["findings"])
+        body.append(table_box(f"Retest coefficients: {plain}",
+                              '<table class="studies"><thead><tr><th scope="col">Coefficient</th><th scope="col">Type</th><th scope="col">Interval</th>'
+                              '<th scope="col">Sample</th><th scope="col">Population</th><th scope="col">Evidence form</th></tr></thead><tbody>' + rows + "</tbody></table>"))
+    for t in rest_texts:
+        for para in paragraphs(t):
+            body.append(f'<p>{md_cite(para, refs)}</p>')
+    if subs:
+        items = ""
+        if isinstance(subs, list):
+            for sgv in subs:
+                if isinstance(sgv, dict) and (sgv.get("subgroup"), sgv.get("grade")) in sub_pairs:
+                    # the subgroup and its grade are on the closed row; its note, and anything else the entry holds, are here
+                    rest = {k: v for k, v in sgv.items() if k not in ("subgroup", "grade", "note")}
+                    if sgv.get("note") or rest:
+                        items += (f'<li><b>{esc(sd.sentence_case(str(sgv["subgroup"])))}:</b> {md_cite(sgv.get("note", ""), refs)}'
+                                  + (f' {md_cite(json.dumps(rest), refs)}' if rest else "") + '</li>')
+                else:
+                    items += f"<li>{md_cite(sgv if isinstance(sgv, str) else json.dumps(sgv), refs)}</li>"
+        elif isinstance(subs, dict):
+            for sk, sv in subs.items(): items += f"<li><b>{esc(sk)}:</b> {md_cite(sv if isinstance(sv, str) else json.dumps(sv), refs)}</li>"
+        if items:
+            body.append(f'<p class="tbl-intro"><b>Sub-grades (evidence differs by subgroup):</b></p><ul class="subgrades">{items}</ul>')
+    if p.get("grade") == "High" and p.get("precondition_evidence"):
+        tagged = any("population" in x for x in p["precondition_evidence"])
+        rows = ""
+        for x in p["precondition_evidence"]:
+            hit = refs.get(norm_link(x.get("doi"))) if x.get("doi") else None
+            study = f'<a class="cite" href="#{hit[0]}">{esc(x.get("citation", ""))}</a>' if hit else md_cite(x.get("citation", ""), refs)
+            rows += ("<tr>" + f'<th scope="row">{study}</th>' + "".join(f"<td>{md_cite(x.get(c, ''), refs)}</td>" for c in ("n", "statistic"))
+                     + (f'<td>{esc(x.get("population", ""))}</td>' if tagged else "")
+                     + (f'<td><a class="url" href="https://doi.org/{esc(x["doi"])}">{esc(x["doi"])}</a></td>' if x.get("doi") else "<td></td>")
+                     + "</tr>")
+        body.append('<p class="tbl-intro"><b>High precondition (rubric 1.6):</b> the cited studies that meet the High precondition, each with a sample size and a statistic of this property'
+                    + ('; on this population-sensitive property at least one is working-adults or general.' if tagged else '.') + '</p>')
+        body.append(table_box(f"Studies behind the grade: {plain}",
+                              '<table class="studies"><thead><tr><th scope="col">Study</th><th scope="col">Sample</th><th scope="col">Statistic</th>'
+                              + ('<th scope="col">Population</th>' if tagged else '') + '<th scope="col">DOI</th></tr></thead><tbody>' + rows + "</tbody></table>"))
+    if p.get("confidence_note"):
+        body.append(f'<p class="conf"><b>Confidence note (legacy, first pass; not the basis of the grade):</b> {md_cite(p["confidence_note"], refs)}</p>')
+    out = f'<section class="prop" aria-labelledby="{pid}">{row}'
+    if body:
+        word = "studies" if studies else "detail"
+        out += (f'<details class="prop-more" id="d-{pid}"><summary><span class="s-closed">Show the {word}</span><span class="s-open">Hide the {word}</span>'
+                '<svg class="chev" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M6.5 9l4.5 4.5L15.5 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>'
+                f'<div class="prop-body">{"".join(body)}</div></details>')
+    return out + '</section>'
+
+def table_box(label, table):
+    """A studies table in its own sideways-scrolling box, with the line that says so above it (shown only when the table overflows)."""
+    return (f'<p class="scroll-note">Scroll sideways to see the whole table.</p>'
+            f'<div class="tbl-box" role="region" aria-label="{html.escape(label)}" tabindex="0">{table}</div>')
+
+def correction_banner(rec):
+    """A visible notice on a record that a logged correction names: its own date, its own words up to a full stop, and a link to it."""
+    out = []
+    for c in D.get("corrections", []):
+        if c.get("instrument_id") != rec["instrument_id"] or not c.get("description"):
+            continue
+        first, _ = split_first(c["description"])
+        out.append(f'<div class="banner" role="note"><svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false"><circle cx="14" cy="14" r="12" fill="#ffffff" stroke="#3b1a4a" stroke-width="2.5"/>'
+                   '<path d="M14 8v7" stroke="#3b1a4a" stroke-width="2.8" stroke-linecap="round"/><circle cx="14" cy="19.5" r="1.7" fill="#3b1a4a"/></svg>'
+                   f'<p><strong>Corrected on {long_date(c.get("date"))}:</strong> {md(first)} <a href="corrections.html#{esc(c["id"])}">See the correction.</a></p></div>')
+    return "".join(out)
+
+def related_items(rec):
+    """The related links (question-bank topic groups, records sharing them, the rules in force, sweep reports, the whole registry)."""
     rid = rec["instrument_id"]; items = []
     groups = {}
     for iid, topic, g in bank_links_for(rid):
@@ -672,11 +1088,8 @@ def related_block(rec):
     if groups:
         links = " &middot; ".join(f'<a href="../question-bank/group-{esc(g)}.html">{esc(gnames.get(g, g))}</a>' for g in groups)
         items.append(f'<li><b>Question-bank topic groups for this instrument:</b> {links}</li>')
-        mates = []
-        for r in PARENTS:
-            if r["instrument_id"] == rid or r["instrument_id"] == rec.get("parent_id"): continue
-            if any(g in groups for _, _, g in bank_links_for(r["instrument_id"])):
-                mates.append(r)
+        mates = [r for r in PARENTS if r["instrument_id"] not in (rid, rec.get("parent_id"))
+                 and any(g in groups for _, _, g in bank_links_for(r["instrument_id"]))]
         if mates:
             links = " &middot; ".join(f'<a href="{esc(r["instrument_id"])}.html">{esc(sd.short_name(r))}</a>' for r in mates)
             items.append(f'<li><b>Other registry records with items in the same topic groups:</b> {links}</li>')
@@ -691,132 +1104,259 @@ def related_block(rec):
         links = " &middot; ".join(f'<a href="../sweeps/{esc(fn)}">{esc(nm)}</a>' for fn, nm in hits)
         items.append(f'<li><b>Evidence sweep reports that name this instrument:</b> {links}</li>')
     items.append('<li><b>The whole registry:</b> <a href="index.html">the grade matrix</a> &middot; <a href="downloads.html">the data as JSON, CSV and PDF</a></li>')
-    return '<h2>Related</h2><ul class="rels">' + "".join(items) + '</ul>'
+    return "".join(items)
+
+def slug(text):
+    t = html.unescape(re.sub(r"<[^>]+>", "", str(text))).lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-") or "section"
+
+def with_toc(body, extra=()):
+    """Give every h2 and h3 a stable id (an id already set is kept) and put an 'On this page' list of the h2s after the page's opening
+    paragraph. extra: further (id, label) entries for the end of the list, such as a closed section at the foot of the page."""
+    used = set(re.findall(r'\bid="([^"]+)"', body))
+    entries = []
+    def fix(m):
+        lvl, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
+        idm = re.search(r'\bid="([^"]+)"', attrs)
+        if idm:
+            hid = idm.group(1)
+        else:
+            base = slug(inner); hid, k = base, 2
+            while hid in used:
+                hid = f"{base}-{k}"; k += 1
+            used.add(hid); attrs += f' id="{hid}"'
+        if lvl == "2":
+            entries.append((hid, re.sub(r"<[^>]+>", "", inner)))
+        return f"<h{lvl}{attrs}>{inner}</h{lvl}>"
+    body = re.sub(r"<h([23])((?:\s[^>]*)?)>(.*?)</h\1>", fix, body, flags=re.S)
+    entries += list(extra)
+    if len(entries) < 2:
+        return body
+    toc = ('<nav class="toc onpage" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol>'
+           + "".join(f'<li><a href="#{h}">{t}</a></li>' for h, t in entries) + '</ol></nav>')
+    m = re.search(r'<p class="lede">.*?</p>', body, re.S) or re.search(r"</h1>", body)
+    return body[:m.end()] + "\n" + toc + body[m.end():]
+
+WHO_GRADED = ("Graded by one person, who works for the project's steward, with AI used for searching, drafting and checking. "
+              "No one outside the project has checked the grades yet. Grades are frozen until two outside raters join.")
+WHO_LINKS = ('<a class="go" href="how-to-read.html#raters">How the grading works</a> '
+             '<a class="go" href="how-to-read.html#raters">Volunteer as a rater</a>')
 
 def record_page(rec):
-    rid = rec["instrument_id"]; ident = rec["identity"]
-    contested = [lbl for k, lbl in PROPS if isinstance(rec.get(k), dict) and rec[k].get("status") == "contested"]
-    chips = f'<span class="status-chip">{esc(rec["instrument_type"])} &middot; dataset v{esc(D["version"])}</span>'
-    if contested:
-        chips += f' <span class="stat st-contested" style="font-size:12px">contested: {esc(", ".join(contested))}</span>'
-    lvd = str(ident.get("licence_verified_date") or "")
-    lvd_disp = lvd if re.match(r"^\d{4}-\d{2}-\d{2}$", lvd) else "not yet verified"
-    lr = rec.get("last_reviewed") or REVIEW_DATE
-    meta_line = (f'<p class="meta">Licence verified: {timed(esc(lvd_disp))} &middot; literature last reviewed: {timed(esc(lr))} &middot; '
-                 f'grades last confirmed: {timed(esc(CONFIRMED))} &middot; rubric v{esc(D.get("rubric", {}).get("version", ""))}</p>')
-    body = [f'{chips}<h1>{esc(rec["display_name"])}</h1>']
-    if not rec.get("parent_id"):
-        body.append(verdict_box(rec))
-    body.append(meta_line)   # the plain-English answer is the first text after the heading; the dates follow it
-    body.append(freeze_banner())
-    if rec.get("parent_id"):
+    rid = rec["instrument_id"]; ident = rec["identity"]; is_item = bool(rec.get("parent_id"))
+    refs = ref_map(rec)
+    props = [rec[k] for k, _ in PROPS if isinstance(rec.get(k), dict)]
+    common = common_values(props)
+    name = rec["display_name"]
+    # Summary card: the three answers (two on an item record, whose evidence is held on its set)
+    ip = item_phrase(ident.get("item_count")) if rec["instrument_type"] != "single-item" else ""
+    tagtext = TYPE_PHRASE.get(rec["instrument_type"], rec["instrument_type"]) + (f" &middot; {esc(ip)}" if ip else "")
+    claim = first_sentence(rec.get("constructs_claimed"))
+    label, line = employer_use(rec)
+    if on_hold(rec):
+        lic_answer = f'<strong class="answer-word">{esc(HOLD_LABEL)}.</strong> {esc(HOLD_LINE)}'
+    else:
+        answer, when = sd.licence_answer(rec)
+        # The date written out on the card ("Checked 12 July 2026."); where the record gives prose after the date, the card says the basis is on the record.
+        raw = ident.get("licence_verified_date")
+        if when and sd.strict_date(raw):
+            when = f"Checked {long_date(sd.strict_date(raw))}."
+        elif when and sd.leading_date(raw):
+            when = f"Checked {long_date(sd.leading_date(raw))}; the basis is stated on the record."
+        lic_answer = (f'<strong class="answer-word">{esc(label)}.</strong> {esc(sd.sentence_case(answer))}.' if answer else esc(line)) + (f' {when}' if when else "")
+    ans = [f'<div class="ans">{heading(2, "what-it-measures", "What it measures", "What it measures")}<p>{esc(claim)}{"" if claim.endswith("...") else "."}</p></div>',
+           f'<div class="ans">{heading(2, "can-an-employer-use-it", "Can an employer use it?", "Can an employer use it?")}<p>{lic_answer}</p>'
+           '<a class="go" href="#licence">Licence detail</a></div>']
+    if not is_item:
+        chips = "".join(f'<li><a class="chip" href="#{PROP_ID[k]}"><span class="chip-name">{esc(PLAIN[k])}</span>{tile(rec[k])}</a></li>'
+                        for k, _ in MATRIX_COLS if isinstance(rec.get(k), dict))
+        mk = marks_used([rec[k] for k, _ in MATRIX_COLS if isinstance(rec.get(k), dict)])
+        marks = ('<dl class="marks">' + "".join(f'<div><dt aria-hidden="true">{s}</dt><dd>{m}</dd></div>' for s, m in mk) + '</dl>') if mk else ""
+        ans.append(f'<div class="ans ans-ev">{heading(2, "how-good-is-the-evidence", "How good is the evidence?", "How good is the evidence?")}'
+                   f'<ul class="strip">{chips}</ul><p class="meaning">{GRADE_MEANING}</p>{marks}</div>')
+    card_line = ""
+    if is_item:
         par = BY_ID[rec["parent_id"]]
-        body.append(f'<div class="callout">An item record of the <a href="{esc(par["instrument_id"])}.html">{esc(par["display_name"])}</a> item set. Graded evidence is held at the set level.</div>')
-    if rec.get("items"):
-        links = " &middot; ".join(f'<a href="{esc(i)}.html">{esc(BY_ID[i]["display_name"])}</a>' for i in rec["items"])
-        body.append(f'<div class="callout"><b>Item set.</b> The items are first-class records: {links}</div>')
-    body.append('<h2>Identity</h2><div class="idgrid">')
+        card_line = f'<p class="card-line">An item record of the <a href="{esc(par["instrument_id"])}.html">{esc(par["display_name"])}</a> item set. Graded evidence is held at the set level.</p>'
+    lr = rec.get("last_reviewed") or REVIEW_DATE
+    top = (f'<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../index.html">Home</a></li><li><a href="index.html">Evidence library</a></li>'
+           f'<li><span aria-current="page">{esc(sd.short_name(rec))}</span></li></ol></nav>'
+           f'<section class="card{" card-item" if is_item else ""}" aria-labelledby="page-title"><div class="card-head"><h1 id="page-title">{esc(name)}</h1>'
+           f'<span class="tag tag-lg">{tagtext}</span></div><div class="answers{" two" if len(ans) == 2 else ""}">{"".join(ans)}</div>{card_line}</section>'
+           f'<p class="card-foot">Last reviewed {long_date(lr)}. <a class="go" href="../cite.html#registry">How to cite this record</a></p>'
+           + correction_banner(rec))
+    # About this measure
+    about = [heading(2, "about-this-measure", "About this measure", "About this measure"), '<dl class="facts">']
     for k, lbl in [("current_version", "Version"), ("item_count", "Structure"), ("original_citation", "Original citation"),
                    ("steward_publisher", "Steward / publisher")]:
-        if ident.get(k): body.append(f'<p><b>{lbl}:</b> {md(ident[k])}</p>')
-    body.append("</div>")
-    body.append(licence_block(rec))
+        if ident.get(k): about.append(f'<div><dt>{lbl}</dt><dd>{md(ident[k])}</dd></div>')
+    about.append("</dl>")
+    if rec.get("items"):
+        links = " &middot; ".join(f'<a href="{esc(i)}.html">{esc(BY_ID[i]["display_name"])}</a>' for i in rec["items"])
+        about.append(f'<p class="items-line"><b>Item set.</b> The items are first-class records: {links}</p>')
     if rec.get("constructs_claimed"):
-        body.append(f'<h2>Constructs claimed</h2><p class="findings">{md(rec["constructs_claimed"])}</p>')
+        about.append(heading(3, "constructs-claimed", "Constructs claimed", "Constructs claimed"))
+        about += [f'<p>{md_cite(x, refs)}</p>' for x in paragraphs(rec["constructs_claimed"])]
     bl = bank_links_for(rid)
     if bl:
-        links = " &middot; ".join(f'<a href="../question-bank/group-{g}.html#{i}">{esc(t)}</a>' for i, t, g in bl)
-        body.append(f'<div class="banklink"><b>In the question bank:</b> {links}</div>')
+        about.append('<p class="qb">In the question bank:</p><ul class="qb-list">'
+                     + "".join(f'<li><a href="../question-bank/group-{g}.html#{i}">{esc(t)}</a></li>' for i, t, g in bl) + '</ul>')
     rels = relations_of(rec)
     if rels:
         lis = ""
-        for label, tid, tname, evidence, note in rels:
-            tgt = f'<a href="{esc(tid)}.html">{esc(tname)}</a>' if tid else f'{esc(tname)} <span class="meta">(no registry record yet)</span>'
-            lis += f'<li><b>{esc(label)}</b> {tgt}. {md(evidence)}' + (f' <span class="relnote">{md(note)}</span>' if note else "") + '</li>'
-        body.append(f'<h2>Relations to other records</h2><ul class="rels">{lis}</ul>'
-                    '<p class="meta">A relation is published fact about the literature, with the study it rests on. It never says which form an implementer should use.</p>')
-    body.append("<h2>Evidence</h2>")
+        for rl, tid, tname, evidence, note in rels:
+            tgt = f'<a href="{esc(tid)}.html">{esc(tname)}</a>' if tid else f'{esc(tname)} <span class="meta-inline">(no registry record yet)</span>'
+            lis += f'<li><span class="tag">{esc(rl)}</span> {tgt}. {md(evidence)}' + (f' <span class="relnote">{md(note)}</span>' if note else "") + '</li>'
+        about.append(heading(3, "relations-to-other-records", "Relations to other records", "Relations to other records"))
+        about.append(f'<ul class="rel">{lis}</ul><p class="small">A relation is published fact about the literature, with the study it rests on. It never says which form an implementer should use.</p>')
+    pop = rec.get("populations_languages_norms")
+    if isinstance(pop, dict) and (pop.get("findings") or pop.get("summary")):
+        about.append(prop_section(rec, "populations_languages_norms", "Populations, languages and norms", refs, common,
+                                  plain="Populations, languages and norms", pid="populations-languages-and-norms", graded=False)
+                     .replace('class="prop"', 'class="prop prop-pop"', 1))
+    elif isinstance(pop, str) and pop:
+        about.append(heading(3, "populations-languages-and-norms", "Populations, languages and norms", "Populations, languages and norms"))
+        about += [f'<p>{md_cite(x, refs)}</p>' for x in paragraphs(pop)]
+    # Licence
+    lic = [heading(2, "licence", "Licence", "Licence")]
+    if on_hold(rec):
+        lic.append(f'<div class="lic-held"><p class="lic-hold"><b>{esc(HOLD_LABEL)}.</b> {esc(HOLD_LINE)} The detail recorded so far:</p>{licence_block(rec)}</div>')
+    else:
+        lic.append(licence_block(rec))
+    # The evidence
+    ev = ['<div class="ev-top">' + heading(2, "evidence", "The evidence, property by property", "The evidence, property by property")
+          + '<div class="ev-controls" hidden><div class="ctl-btns"><button type="button" class="ctl" data-ev="open-all">Open all</button>'
+          '<button type="button" class="ctl" data-ev="close-all">Close all</button></div><p class="ctl-hint">Searching the page? Open all first.</p></div></div>']
+    if not is_item:
+        ev.append(verdict_summary(rec))
     if rec.get("deployment_context_caveat"):
-        body.append(f'<div class="caveat"><b>Deployment context caveat.</b> {md(rec["deployment_context_caveat"])} <span class="meta">(applies to every property below)</span></div>')
-    for k, lbl in PROPS:
-        body.append(prop_block(rec, k, lbl))
-    for k, lbl in [("populations_languages_norms", "Populations, languages and norms"),
-                   ("criticisms_controversies", "Criticisms and controversies")]:
-        v = rec.get(k)
-        if isinstance(v, dict) and (v.get("findings") or v.get("summary")):
-            body.append(f'<h2>{lbl}</h2><p class="findings">{md(v.get("findings") or v.get("summary"))}</p>')
-        elif isinstance(v, str) and v:
-            body.append(f'<h2>{lbl}</h2><p class="findings">{md(v)}</p>')
+        ev.append(f'<p class="caveat"><b>Deployment context caveat.</b> {md_cite(rec["deployment_context_caveat"], refs)} <span class="meta-inline">(applies to every property below)</span></p>')
+    ev.append('<div class="props">' + "".join(prop_section(rec, k, lbl, refs, common) for k, lbl in PROPS) + '</div>')
+    secs = [("about-this-measure", "About this measure", "".join(about)), ("licence", "Licence", "".join(lic)),
+            ("evidence", "The evidence, property by property", "".join(ev))]
+    crit = rec.get("criticisms_controversies")
+    ctext = (crit.get("findings") or crit.get("summary")) if isinstance(crit, dict) else crit
+    if ctext:
+        secs.append(("criticisms-and-cautions", "Criticisms and cautions",
+                     heading(2, "criticisms-and-cautions", "Criticisms and cautions", "Criticisms and cautions")
+                     + "".join(f'<p>{md_cite(x, refs)}</p>' for x in paragraphs(ctext))))
     cits = rec.get("citations") or []
     if cits:
         lis = ""
         for c in cits:
             link = c.get("doi") or c.get("url") or ""
-            txt = f'{esc(c.get("authors",""))} ({esc(c.get("year",""))}). {esc(c.get("title",""))}'
+            txt = f'{esc(authors_text(c))} ({esc(c.get("year",""))}). {esc(html.unescape(str(c.get("title",""))))}'
             if c.get("source"): txt += f'. {esc(c["source"])}'
             if link:
                 if not str(link).startswith("http"): link = "https://doi.org/" + str(link)
-                txt += f' <a href="{esc(link)}">{esc(link)}</a>'
-            lis += f"<li>{txt}</li>"
-        body.append(f'<h2>References ({len(cits)})</h2><ol class="refs">{lis}</ol>')
-    # record_notes are drafting notes from the research passes; they stay in the dataset download and are not rendered here.
-    body.append(related_block(rec))
-    (SITE / f"{rid}.html").write_text(
-        page(sd.record_title(rec), "\n".join(body), sd.record_description(rec, on_watchlist=_on_watchlist(rec))),
-        encoding="utf-8")
+                txt += f' <a class="url" href="{esc(link)}">{esc(link)}</a>'
+            lis += f'<li id="{c["_anchor"]}">{txt}</li>'
+        secs.append(("references", "References", heading(2, "references", "References", "References") + f'<ol class="refs">{lis}</ol>'))
+    # About this record
+    lvd = str(ident.get("licence_verified_date") or "")
+    lvd_disp = long_date(lvd) if re.match(r"^\d{4}-\d{2}-\d{2}$", lvd) else "not yet verified"
+    facts = [("Record type", esc(rec["instrument_type"])),
+             ("Dataset version", f'v{esc(D["version"])} (schema {esc(D.get("schema_version", ""))})'),
+             ("Rubric version", esc(D.get("rubric", {}).get("version", ""))),
+             ("Literature last searched", long_date(lr)),
+             ("Grades last confirmed", long_date(CONFIRMED)),
+             ("Licence checked", lvd_disp)]
+    due = [k for k, _ in PROPS if isinstance(rec.get(k), dict) and rec[k].get("review_due")]
+    if due:
+        facts.append(("Review due", " &middot; ".join(f'<a href="#{PROP_ID[k]}">{esc(PLAIN[k])}</a>' for k in due)))
+    if common:
+        differs = any(p.get(k) and str(p.get(k)) != common.get(k) for p in props for k, _ in COMMON_KEYS)
+        facts.append(("Every property", " &middot; ".join(esc(fmt.format(common[k])) for k, fmt in COMMON_KEYS if k in common)
+                      + (", unless its section notes otherwise" if differs else "")))
+    arec = (heading(2, "about-this-record", "About this record", "About this record") + f'<div class="freeze"><p>{WHO_GRADED}</p></div><dl class="facts">'
+            + "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts) + '</dl>'
+            '<ul class="rec-links"><li><a class="go" href="how-to-read.html#raters">How the grading works</a></li>'
+            '<li><a class="go" href="how-to-read.html#raters">Volunteer as a rater</a></li>'
+            '<li><a class="go" href="corrections.html">Corrections</a></li><li><a class="go" href="downloads.html">Download this record</a></li></ul>'
+            + heading(3, "related", "Related", "Related") + f'<ul class="rels">{related_items(rec)}</ul>')
+    secs.append(("about-this-record", "About this record", arec))
+    # Contents list, matching the headings word for word
+    toc = []
+    for sid, title, _ in secs:
+        sub = ""
+        if sid == "evidence":
+            sub = "<ol>" + "".join(f'<li><a href="#{PROP_ID[k]}">{esc(PLAIN[k])}</a></li>' for k, _ in PROPS if isinstance(rec.get(k), dict)) + "</ol>"
+        toc.append(f'<li><a href="#{sid}">{esc(title)}</a>{sub}</li>')
+    body = (f'<div class="evrec">{top}<div class="body-grid"><nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2>'
+            f'<ol>{"".join(toc)}</ol></nav><div class="doc-main">'
+            + "".join(f'<section class="sec{" sec-ev" if sid == "evidence" else ""}" aria-labelledby="{sid}">{content}</section>' for sid, _, content in secs)
+            + '</div></div><p class="visually-hidden" id="ev-live" aria-live="polite"></p></div>')
+    title = sd.record_title(rec)   # both apply the licence hold
+    desc = sd.record_description(rec, on_watchlist=_on_watchlist(rec))
+    (SITE / f"{rid}.html").write_text(page(title, body, desc, wide=True), encoding="utf-8")
+
+def index_cell(p):
+    return f'<td>{tile(p)}</td>'
 
 def build_index():
-    rows = ""
+    sizes = {"n-single": 0, "n-short": 0, "n-long": 0, "n-set": 0}
+    rows, combos = "", set()
     for r in PARENTS:
-        cells = "".join(grade_cell(r[k]) for k, _ in MATRIX_COLS)
-        rows += f'<tr class="{size_class(r)}"><td><a href="{esc(r["instrument_id"])}.html">{esc(r["display_name"])}</a></td>{cells}</tr>\n'
-    heads = "".join(f"<th>{esc(h)}</th>" for _, h in MATRIX_COLS)
-    body = f"""
-<span class="status-chip">OWHS v0.2 draft &middot; resource, not the normative spec &middot; {len(GRADED)} instruments graded, {len(RECORDS)} records, {len(WATCHLIST)} on the watchlist &middot; initial instrument set &middot; dataset v{esc(D["version"])}</span>
-<h1>Instrument Registry</h1>
-<p class="lede">An evidence registry for the instruments used to measure workplace health and wellbeing: per-property
-grades with provenance, licence status verified against current steward terms, and a public corrections log. It is a resource
-maintained under the Open Workplace Health Standard, distinct from the normative specification. It describes instruments;
-it never reproduces them. It grades evidence about instruments, never evidence about interventions.</p>
-<p class="purpose">{PURPOSE}</p>
-<p class="meta"><a href="../cite.html">How to cite this registry</a>: version, date, licence and the single-rater caveat, with no DOI claimed.</p>
-
-<div class="callout"><b>What the current matrix records.</b> Across the {len(GRADED)} instruments,
-{TRT_HIGH} reach a High grade for test-retest reliability and {TRT_WEAK} are graded Absent, Very low or Low.
-Organisational criterion validity is recorded as Absent for {ORG_ABSENT} and graded Low or Very low for a further {ORG_THIN}.
-These counts describe the current registered assessments; they do not rank instruments or establish how commonly an instrument is used.
-The separate thin-status marker is explained in the matrix legend.</div>
-
-{freeze_banner()}
-<h2>The grade matrix</h2>
-<p class="legend"><b>What inclusion means.</b> Inclusion in the registry records evidence, provenance and
-licence position. It does not indicate that the steward uses, recommends or endorses an instrument for a
-particular product or workplace setting. Some records are clinical symptom measures that can arise in
-occupational-health settings and carry materially different safeguards and interpretation from workplace
-wellbeing measures. A grade describes the published evidence for a property, never the suitability of an
-instrument for a general employee survey.</p>
-<p class="legend"><b>Reading the cells.</b> Grades run High / Moderate / Low / Very low, assigned under
+        label, line = employer_use(r)
+        ukey = USE_KEY[label]
+        sizes[size_class(r)] += 1
+        combos.add((ukey, size_class(r)))
+        cells = "".join(index_cell(r[k]) for k, _ in MATRIX_COLS)
+        rid = esc(r["instrument_id"])
+        rows += (f'<tr class="{size_class(r)} l-{ukey}"><th scope="row" class="stick"><a href="{rid}.html">{esc(r["display_name"])}</a></th>'
+                 f'<td class="lic-td"><span class="lic lic-{ukey}" tabindex="0" aria-describedby="lt-{rid}">{esc(label)}</span>'
+                 f'<span class="lic-tip" role="tooltip" id="lt-{rid}">{esc(line)}</span></td>{cells}</tr>\n')
+    # An empty table is never shown: where no measure matches both filters, one row says so.
+    empty = [(u, s) for u in ("yes", "ask", "paid") for s in sizes if (u, s) not in combos]
+    css_extra = "".join(f".evlib:has(#l-{u}:checked):has(#f-{s[2:]}:checked) tr.nomatch{{display:table-row}}" for u, s in empty)
+    heads = "".join(f'<th scope="col"><span class="h-plain">{esc(PLAIN[k])}</span><span class="tag">{esc(h)}</span></th>' for k, h in MATRIX_COLS)
+    nparents = len(PARENTS)
+    watch = f", {len(WATCHLIST)} on the watchlist" if WATCHLIST else ""
+    body = f"""<div class="evlib">
+<p class="stamp">Data version {esc(D["version"])}</p>
+<h1>Evidence library</h1>
+<p class="title-line">{len(GRADED)} surveys and measures, each graded on eight things. Pick one to see the studies behind its grades.</p>
+<div class="filters">
+<div class="filter-row" role="group" aria-labelledby="f-lic-label"><span class="f-label" id="f-lic-label">Show:</span>
+<input type="radio" name="lic" id="l-all" checked><label for="l-all">All</label>
+<input type="radio" name="lic" id="l-yes"><label for="l-yes">Free for employers</label>
+<input type="radio" name="lic" id="l-ask"><label for="l-ask">Ask first</label>
+<input type="radio" name="lic" id="l-paid"><label for="l-paid">Paid</label>
+</div>
+<details class="more-filters" id="more-filters"><summary>More filters</summary>
+<div class="filter-row" role="group" aria-label="Filter the matrix by instrument length. A filter, never a sort: rows keep their order.">
+<input type="radio" name="size" id="f-all" checked><label for="f-all">all {nparents}</label>
+<input type="radio" name="size" id="f-single"><label for="f-single">single items ({sizes["n-single"]})</label>
+<input type="radio" name="size" id="f-short"><label for="f-short">2 to 10 items ({sizes["n-short"]})</label>
+<input type="radio" name="size" id="f-long"><label for="f-long">more than 10 items ({sizes["n-long"]})</label>
+<input type="radio" name="size" id="f-set"><label for="f-set">item sets and surveys ({sizes["n-set"]})</label>
+</div>
+</details>
+</div>
+<div class="key" id="grade-key">
+<ul class="key-grades" aria-label="Grades and marks"><li><span class="g g-high">High</span></li><li><span class="g g-mod">Moderate</span></li><li><span class="g g-low">Low</span></li><li><span class="g g-vlow">Very low</span></li><li><span class="g g-abs">Absent</span></li><li><span class="g g-na">Does not apply</span></li><li class="key-mark"><span class="mk" aria-hidden="true">*</span> contested</li><li class="key-mark"><span class="mk" aria-hidden="true">~</span> thin</li><li class="key-mark"><span class="mk due" aria-hidden="true">&#9679;</span> review due</li></ul>
+<p class="key-line">A grade says how much confidence the published evidence gives for working adults. It is not the size of the result.</p>
+<details class="how"><summary>How to read the grid</summary>
+<p><b>Reading the cells.</b> Grades run High / Moderate / Low / Very low, assigned under
 <a href="rubric.html">rubric v{esc(D.get("rubric", {}).get("version", ""))}</a>.
 <b>Absent</b> means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed.
 <b>not assessed</b> (hatched) would mean the registry has not yet searched: a gap in our work, not a finding; no cell is in that state in this version.
-<b>n/a</b> means the property is a category error for that instrument type (for example internal consistency of a single
-item): a category difference, never a gap. Suffix <b>*</b> marks a contested evidence base; <b>~</b> marks a thin one;
+<b>Does not apply</b> means the property has no target for this instrument: a category error for its type (for example internal
+consistency of a single item) or a construct with no reference standard. It is a category difference, never a gap. Suffix <b>*</b> marks a contested evidence base; <b>~</b> marks a thin one;
 <span class="due">&#9679;</span> marks a cell where a sweep added a citation after the grade was last confirmed (review due, grade unchanged).
 Scroll the matrix sideways on small screens; the instrument column stays fixed.</p>
-<div class="filter" role="group" aria-label="Filter the matrix by instrument length. A filter, never a sort: rows keep their order.">
-<span class="filterlabel">Show:</span>
-<input type="radio" name="size" id="f-all" checked><label for="f-all">all {len(PARENTS)}</label>
-<input type="radio" name="size" id="f-single"><label for="f-single">single items ({sum(1 for r in PARENTS if size_class(r) == "n-single")})</label>
-<input type="radio" name="size" id="f-short"><label for="f-short">2 to 10 items ({sum(1 for r in PARENTS if size_class(r) == "n-short")})</label>
-<input type="radio" name="size" id="f-long"><label for="f-long">more than 10 items ({sum(1 for r in PARENTS if size_class(r) == "n-long")})</label>
-<input type="radio" name="size" id="f-set"><label for="f-set">item sets and surveys ({sum(1 for r in PARENTS if size_class(r) == "n-set")})</label>
-<div class="matrixwrap">
-<table class="matrix">
-<thead><tr><th>Instrument</th>{heads}</tr></thead>
-<tbody>
-{rows}</tbody>
-</table>
+</details>
 </div>
+<p class="scroll-line">Scroll sideways for all eight grades.</p>
+<div class="grid-box" role="region" aria-labelledby="grid-caption" tabindex="0">
+<table class="evgrid">
+<caption id="grid-caption" class="visually-hidden">Evidence library: {nparents} measures, whether an employer may use each free, and its eight grades</caption>
+<colgroup><col class="c-name"><col class="c-lic"><col span="8"></colgroup>
+<thead><tr><th scope="col" class="stick corner"><span class="visually-hidden">Instrument</span></th><th scope="col" class="h-lic"><span class="h-plain">Free for employers?</span></th>{heads}</tr></thead>
+<tbody>
+{rows}<tr class="nomatch"><td colspan="10">No measure matches both filters.</td></tr>
+</tbody>
+</table>
 </div>
 <p class="legend">Every cell links to full findings, provenance and citations on the instrument's record page (click the
 instrument name). Grades are for a working-adult audience: evidence earned in clinical, student, adolescent or otherwise
@@ -824,8 +1364,31 @@ non-working samples is flagged indirect and already downgraded, so totals of stu
 Country and language are never a reason for a downgrade; they are recorded on the record and graded under measurement
 invariance. The single-item measures, and what each has been shown to screen for, are on their
 <a href="single-items.html">own page</a>. Method in full: <a href="how-to-read.html">how to read this registry</a>.</p>
-
-<h2>The field, in stages</h2>
+<aside class="who-box" aria-labelledby="who-title">
+<p><strong id="who-title">Who graded this.</strong> {WHO_GRADED} {WHO_LINKS}</p>
+</aside>
+<nav class="support" aria-label="About the evidence library"><ul>
+<li><a href="how-to-read.html">How to read a record</a></li><li><a href="rubric.html">The grading rules</a></li><li><a href="admission.html">What gets in</a></li><li><a href="corrections.html">Corrections</a></li><li><a href="downloads.html">Downloads</a></li>
+</ul></nav>
+<div class="lib-about">
+<p class="meta">OWHS v0.2 draft &middot; resource, not the normative spec &middot; {len(GRADED)} instruments graded, {len(RECORDS)} records{watch} &middot; initial instrument set &middot; dataset v{esc(D["version"])}</p>
+<p>An evidence registry for the instruments used to measure workplace health and wellbeing: per-property
+grades with provenance, licence status verified against current steward terms, and a public corrections log. It is a resource
+maintained under the Open Workplace Health Standard, distinct from the normative specification. It describes instruments;
+it never reproduces them. It grades evidence about instruments, never evidence about interventions.</p>
+<p class="meta"><a href="../cite.html">How to cite this registry</a>: version, date, licence and the single-rater caveat, with no DOI claimed.</p>
+<div class="callout"><b>What the current matrix records.</b> Across the {len(GRADED)} instruments,
+{TRT_HIGH} reach a High grade for test-retest reliability and {TRT_WEAK} are graded Absent, Very low or Low.
+Organisational criterion validity is recorded as Absent for {ORG_ABSENT} and graded Low or Very low for a further {ORG_THIN}.
+These counts describe the current registered assessments; they do not rank instruments or establish how commonly an instrument is used.
+The separate thin-status marker is explained in the matrix legend.</div>
+<p class="legend"><b>What inclusion means.</b> Inclusion in the registry records evidence, provenance and
+licence position. It does not indicate that the steward uses, recommends or endorses an instrument for a
+particular product or workplace setting. Some records are clinical symptom measures that can arise in
+occupational-health settings and carry materially different safeguards and interpretation from workplace
+wellbeing measures. A grade describes the published evidence for a property, never the suitability of an
+instrument for a general employee survey.</p>
+<h2 id="the-field-in-stages">The field, in stages</h2>
 <p>The registry's scope is the whole field: every instrument with published measurement-property evidence in working-age
 populations, in any country, whose construct sits in the workplace health and wellbeing code list. It is built one record at a
 time, properly or not at all, and the stages are public.</p>
@@ -839,16 +1402,18 @@ reporting a measurement property in working-age samples, and identifies the lice
 watchlist, where every property reads not assessed until a rater grades it. Proposals we decline are listed with the reason.
 The steward's own proposals go through the same public route. The rule in full:
 <a href="admission.html">how an instrument enters this registry</a>.</p>
-
-<h2>Related resources</h2>
+<h2 id="related-resources">Related resources</h2>
 <p>The <a href="../question-bank/index.html">Workplace Wellbeing Question Bank</a> catalogues single survey items from the
 public commons with per-item provenance and licensing; where an instrument here also appears there, the two records
 cross-link. Corrections to any published record are logged publicly on the
 <a href="corrections.html">corrections and verifications page</a>.</p>
+</div>
+</div>
 """
     (SITE / "index.html").write_text(page("Instrument evidence registry: licences and graded evidence | OWHS", body,
         f"Graded psychometric evidence and the recorded employer or vendor licence position for {len(GRADED)} instruments used to measure workplace health and wellbeing, with provenance, citations and a public corrections log.",
-        here="index"), encoding="utf-8")
+        here="index", wide=True, css_extra=css_extra), encoding="utf-8")
+
 
 # Render-time wording corrections. The v0.9.0 dataset is a published release and stays verbatim (the JSON download is
 # byte-identical to it); these change only how its text reads on the pages. Every pass described in the dataset was a
@@ -925,7 +1490,9 @@ absence is information, not-applicable is taxonomy, and a registry that lets the
 exists to protect. Every ungraded cell also names its absence type: <b>population-general</b> (searched, nothing found in any
 population) or <b>category-error</b> (the property does not apply to the construct, for example a criterion reference standard for a
 construct that has none, or measurement invariance of a single item). Evidence that exists only in other populations is never
-recorded as Absent: it is graded and flagged indirect. Ungraded cells carry no indirectness flag: there is no grade for the flag to qualify.</p>
+recorded as Absent: it is graded and flagged indirect. Ungraded cells carry no indirectness flag: there is no grade for the flag to qualify.
+On the grid and the record pages, every cell whose absence type is category-error shows <span class="grade g-na">Does not apply</span>;
+the grade the dataset records for it stays in the cell's detail.</p>
 
 <h2>Evidence states: what the registry did, not what the literature says</h2>
 <p>Every cell also records the registry's own work on it. <b>assessed</b>: searched and graded. <b>assessed_absent</b>: searched,
@@ -1044,6 +1611,14 @@ measure, and it never reproduces instrument item text. It grades evidence about 
 interventions. It describes the published evidence so that whoever chooses can choose with their eyes open. How an
 instrument comes to be here at all is a separate rule: <a href="admission.html">how an instrument enters this registry</a>.</p>
 """
+    # Record pages link each status word to its meaning here (term() above), so the word's first
+    # definition on this page carries a stable id. A word that loses its definition fails the build.
+    for w in TERM_WORDS:
+        body, n = re.subn(rf'<(span class="(?:stat|ind) [^"]+"|b)>{re.escape(w)}</',
+                          lambda m: f'<{m.group(1)} id="term-{w}">{w}</', body, count=1)
+        if n != 1:
+            raise SystemExit(f"how-to-read: no definition of {w!r} to anchor term-{w}")
+    body = with_toc(body)
     (SITE / "how-to-read.html").write_text(page("How to read this registry | OWHS", body,
         "The registry's method: grade scale, status tokens, indirectness, evidence-form provenance, licence currency, corrections policy.",
         here="how"), encoding="utf-8")
@@ -1070,7 +1645,7 @@ def build_single_items():
                 c = {"High": "c-high", "Moderate": "c-mod", "Low": "c-low", "Very low": "c-vlow", "Absent": "c-absent"}.get(g, "")
                 graded.append(f'<span class="chip {c}">{esc(lbl)}: {esc(g)}</span>')
         chips = "".join(graded)
-        cards += (f'<div class="si"><h3><a href="{esc(r["instrument_id"])}.html">{esc(r["display_name"])}</a></h3>'
+        cards += (f'<div class="si"><h2><a href="{esc(r["instrument_id"])}.html">{esc(r["display_name"])}</a></h2>'
                   f'<p class="findings"><b>What it claims to measure:</b> {esc(claim)}{"" if claim.endswith("...") else "."}</p>'
                   f'{relhtml}<div class="facts">{chips}</div></div>')
     body = f"""
@@ -1097,6 +1672,7 @@ single items have exactly the measurement-property literature the rule asks for.
 <p class="meta">The four ONS-4 items are single items administered as a set; they are recorded as item records of
 <a href="ons-4.html">ONS-4</a> and carry their evidence at the set level.</p>
 """
+    body = with_toc(body)
     (SITE / "single-items.html").write_text(page("Single-item measures | OWHS", body,
         "Every single-item measure in the registry, what each has been shown to screen for, and the published correspondence with the full instrument.",
         here="single"), encoding="utf-8")
@@ -1157,6 +1733,13 @@ def md_to_html(text):
 def build_rubric():
     text = RUBRIC_MD.read_text(encoding="utf-8")
     text = re.sub(r"^# .*\n", "", text, count=1)          # page supplies the h1
+    # The version history (every "**Version 1.x" paragraph and its list) moves from the top of the
+    # page to a closed section at the end, words unchanged. The rubric file itself is not edited.
+    hist_start = text.find("**Version ")
+    hist_end = text.find("Every graded cell in the registry names the rubric version")
+    if hist_start < 0 or hist_end < hist_start or text.count("Every graded cell in the registry names the rubric version") != 1:
+        raise SystemExit("rubric: version history not found where expected; the move to the end must be re-reviewed")
+    history, text = text[hist_start:hist_end], text[:hist_start] + text[hist_end:]
     body = f"""
 <h1>Grading rubric, version {esc(D.get("rubric", {}).get("version", ""))}</h1>
 <p class="lede">The reference a reader, a reviewer or a second rater needs to reproduce a cell or to argue with it. Every graded
@@ -1164,8 +1747,11 @@ cell names the rubric version it was graded under; grades move only under a publ
 process, by a human.</p>
 {freeze_banner()}
 <div class="rubric">{md_to_html(text)}</div>
+<details class="history" id="version-history"><summary>Version history</summary>
+<div class="rubric">{md_to_html(history)}</div></details>
 <p class="meta">Source: <a href="RUBRIC-v{esc(D.get("rubric", {}).get("version", ""))}.md">RUBRIC-v{esc(D.get("rubric", {}).get("version", ""))}.md</a> in the dataset bundle. CC BY 4.0.</p>
 """
+    body = with_toc(body, extra=[("version-history", "Version history")])
     (SITE / "rubric.html").write_text(page("Grading rubric | OWHS", body,
         "The registry's grading rubric: grade scale, status tokens, evidence states, indirectness, how a cell is derived, what may move a grade, the role of AI.",
         here="rubric"), encoding="utf-8")
@@ -1196,6 +1782,7 @@ assigns a grade.</p>
 Registry text; the construct-domain admission rule for the standard itself is decided by RFC under the
 <a href="../governance.html">governance page</a>, not here.</p>
 """
+    body = with_toc(body)
     (SITE / "admission.html").write_text(page("How an instrument enters this registry | OWHS", body,
         "The registry's admission rule: three doors, what a proposal must contain, the clerical check, watchlist, queue, decline reasons, conflict of interest.",
         here="admission"), encoding="utf-8")
@@ -1266,6 +1853,7 @@ public, newest first.</p>
 <h2 id="dataset-changes">Dataset changes</h2>
 {''.join(chg)}
 """
+    body = with_toc(body)
     (SITE / "corrections.html").write_text(page("Corrections, errata and right of reply | OWHS", body,
         "The registry's public corrections log, errata and right-of-reply responses: old value, new value, and the source that settled it.",
         here="corrections"), encoding="utf-8")
@@ -1288,7 +1876,7 @@ record, forward only, each with the study it rests on; the <a href="single-items
 <h2>Previous versions</h2>
 <p>Earlier dataset files stay at their URLs so that citations resolve: {", ".join(f'<a href="{v}">{v}</a>' for v in PREVIOUS)}.
 What changed between versions is on the <a href="corrections.html">corrections page</a> under dataset changes.</p>
-<h2>How to cite</h2>
+<h2 id="how-to-cite">How to cite</h2>
 <div class="callout">Open Workplace Health Standard, Instrument Registry, dataset v{esc(D["version"])} ({esc(REVIEW_DATE)}).
 Available at openworkplacehealth.org. Grades are editorial assessments of published evidence for a working-adult
 audience; see the methodology page for the grading conventions.</div>
@@ -1299,6 +1887,7 @@ licensed <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. I
 this registry; each instrument's own licence status is recorded on its page, verified against the steward's current terms
 where possible.</p>
 """
+    body = with_toc(body)
     (SITE / "downloads.html").write_text(page("Downloads | OWHS", body,
         "Download the registry as JSON, CSV, or PDF.", here="downloads"), encoding="utf-8")
 
@@ -1319,7 +1908,7 @@ def build_pdf():
     story = [Paragraph("OWHS Instrument Registry", h1),
              Paragraph(f"Dataset v{D['version']}, reviewed {REVIEW_DATE}. A resource maintained under the Open Workplace Health "
                        "Standard, distinct from the normative specification. Absent = none found in a web search that was not systematic; "
-                       "n/a = category difference for the instrument type. * contested, ~ thin. Grades assigned by a single "
+                       "Does not apply = the property has no target for this instrument. * contested, ~ thin. Grades assigned by a single "
                        f"rater employed by the steward under rubric v{D.get('rubric', {}).get('version', '')}; {FROZEN_PHRASE} "
                        "until independent raters join.", small),
              Spacer(1, 6)]
@@ -1328,7 +1917,7 @@ def build_pdf():
         row = [Paragraph(r["display_name"], cell)]
         for k, _ in MATRIX_COLS:
             p = r[k]; g = p.get("grade")
-            txt = {"Not-applicable": "n/a", None: ""}.get(g, g)
+            txt = "Does not apply" if g == "Not-applicable" or (g == "Absent" and p.get("absence_type") == "category-error") else {None: ""}.get(g, g)
             if g not in ("Not-applicable", "Absent", None):
                 txt += {"contested": " *", "thin": " ~"}.get(p.get("status"), "")
             row.append(Paragraph(txt or "", cell))
@@ -1342,9 +1931,15 @@ def build_pdf():
     for r in PARENTS:
         ident = r["identity"]
         lic = str(ident.get("licence_status", ""))
-        licline = "Licence not yet verified against current steward terms." if lic.lower().startswith("not verified") \
-                  else f"Licence verified {ident.get('licence_verified_date')}."
-        grades = "; ".join(f"{h}: {r[k].get('grade')}" for k, h in MATRIX_COLS)
+        if on_hold(r):
+            licline = f"Licence for employer use: {HOLD_LABEL.lower()}. {HOLD_LINE}"
+        else:
+            licline = "Licence not yet verified against current steward terms." if lic.lower().startswith("not verified") \
+                      else f"Licence verified {ident.get('licence_verified_date')}."
+        def _word(c):   # the same words as the matrix above
+            na = c.get("grade") == "Not-applicable" or (c.get("grade") == "Absent" and c.get("absence_type") == "category-error")
+            return "Does not apply" if na else c.get("grade")
+        grades = "; ".join(f"{h}: {_word(r[k])}" for k, h in MATRIX_COLS)
         story.append(Paragraph(f"<b>{r['display_name']}</b> ({r['instrument_type']}). {licline} {grades}.", small))
     doc.build(story)
 
@@ -1421,7 +2016,7 @@ def check():
         print(f"up to date: site/instrument-registry ({len(names)} generated files match the source)")
 
 def self_test():
-    """Link conversion keeps a URL whole when it contains balanced parentheses (DOIs such as 10.1016/s0140-6736(16)31279-x)
+    """Voice normalisation never garbles a sentence; short study names split authors on ';' and ','. Link conversion keeps a URL whole when it contains balanced parentheses (DOIs such as 10.1016/s0140-6736(16)31279-x)
     and still stops at the closing parenthesis of the citation, a comma or whitespace; a URL without parentheses is unchanged."""
     cases = [
         (md, "change ([West C. 2016](https://doi.org/10.1016/s0140-6736(16)31279-x)). However",
@@ -1432,6 +2027,18 @@ def self_test():
          '<p>text (<a href="https://doi.org/10.1016/s1389-9457(00)00065-4">Bastien 2001</a>). Next</p>'),
         (md_to_html, "(doi:10.1016/s1389-9457(00)00065-4, and doi:10.1002/mpr.145)",
          '<p>(<a href="https://doi.org/10.1016/s1389-9457(00)00065-4">doi:10.1016/s1389-9457(00)00065-4</a>, and <a href="https://doi.org/10.1002/mpr.145">doi:10.1002/mpr.145</a>)</p>'),
+        # the voice normalisation never garbles a sentence
+        (neutral_voice, "No canonical K10 was located in this session's searches.", "No canonical K10 was located in the searches for this record."),
+        (neutral_voice, "Outcomes were not located in this session's retrieval; the review", "Outcomes were not located in the retrieval for this record; the review"),
+        (neutral_voice, "was not located for the WAI in this session. Several", "was not located for the WAI when this record was researched. Several"),
+        (neutral_voice, "was located this session. The", "was located when this record was researched. The"),
+        # short study names: authors split on ';' and ','; initials dropped; '&' for two authors, 'et al' for more
+        (short_study, {"authors": "Phang JK; Kwan YH; Fong W; Tan CS; Lui NL; Thumboo J et al", "year": 2020}, "Phang et al 2020"),
+        (short_study, {"authors": "Thorsen SV, Bjorner JB", "year": 2010}, "Thorsen & Bjorner 2010"),
+        (short_study, {"authors": "Baka Ł.; Basińska B.", "year": 2016}, "Baka & Basińska 2016"),
+        (short_study, {"authors": "Schougaard, Laurberg, Lomborg, et al.", "year": 2022}, "Schougaard et al 2022"),
+        (short_study, {"authors": "Kinnunen U, N&#xe4;tti J", "year": 2005}, "Kinnunen & Nätti 2005"),
+        (authors_text, {"authors": "J&#xe4;&#xe4;skel&#xe4;inen A"}, "Jääskeläinen A"),
     ]
     failures = []
     for fn, given, want in cases:
@@ -1440,7 +2047,7 @@ def self_test():
             failures.append(f"{fn.__name__}({given!r})\n  got  {got!r}\n  want {want!r}")
     if failures:
         print("self-test FAILED"); print("\n".join(failures)); sys.exit(1)
-    print(f"self-test ok: {len(cases)} link-conversion cases (parenthesised DOIs whole, plain links unchanged)")
+    print(f"self-test ok: {len(cases)} cases (parenthesised DOIs whole, plain links unchanged, voice normalisation, short study names)")
 
 
 def main():
@@ -1449,6 +2056,7 @@ def main():
     if "--self-test" in sys.argv:
         return self_test()
     conformance_gate()
+    check_summary_length()
     build_index(); build_how(); build_admission(); build_rubric(); build_corrections(); build_downloads(); build_single_items()
     for r in RECORDS: record_page(r)
     # data files into site
@@ -1504,7 +2112,18 @@ def main():
                 rank_hits.append(f"{f.name}: {pat}")
     if rank_hits:
         raise SystemExit("FILTER-NEVER-SORT GATE FAILED:\n  " + "\n  ".join(rank_hits))
-    print("gates: neutrality clean, dashes clean, no sort or composite score")
+    # TEXT GATE: the voice normalisation never garbles a sentence ("in when this record was researched", "researched's"), and a
+    # character reference held in the dataset (such as &#xe4; in an author's name) is decoded before it is escaped, never shown raw.
+    GARBLED = [r"in when this record", r"researched's", r"&amp;#x", r"&amp;#\d"]
+    text_hits = [f"{f.name}: {pat}" for f in sorted(SITE.glob("*.html")) for pat in GARBLED if re.search(pat, f.read_text(encoding="utf-8"))]
+    if text_hits:
+        raise SystemExit("TEXT GATE FAILED:\n  " + "\n  ".join(text_hits))
+    # LICENCE HOLD GATE: a held record's page states no licence answer outside its Licence section's held block, and the registry
+    # index row says Being checked. tools/site_data.py --self-test checks the other outputs (llms, search, the PDF and the rest).
+    held = sd.held_answer_problems(SITE_ROOT, only_registry=True)
+    if held:
+        raise SystemExit("LICENCE HOLD GATE FAILED:\n  " + "\n  ".join(held))
+    print("gates: neutrality clean, dashes clean, no sort or composite score, no garbled text, held licences hold")
     print(f"site built: {len(list(SITE.glob('*.html')))} pages + JSON/CSV/PDF")
 
 if __name__ == "__main__":

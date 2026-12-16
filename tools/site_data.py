@@ -42,6 +42,23 @@ LICENCE_TITLE = {
     "unverified": None,
 }
 
+# LICENCE HOLD LIST. Records whose licence position is not shown as an answer until a person has re-read the owner's own terms.
+# Why each is here (review 07, claim 9, 15 December 2026): copsoq-iii, cbi, olbi, tis-6, eurofound-ewcs and fcs-maps have a recorded
+# class that conflicts with, or is not supported by, the recorded source; wai, was and wpai were never verified; k10 and ipaq-sf have
+# licence pages that nobody has re-read since the terms were recorded (open issues #53 and #57); miss records its own note that the
+# reuse terms are not positively established, so a clear yes is not supported. A held record never states a licence answer in any
+# output: its page, title, description and structured data, the registry index, llms.txt, llms-full.txt and the registry PDF all
+# say "Being checked", and the detail recorded so far stays only in the record's Licence section. An item record whose parent is
+# held is held with it. Remove a record from this list only when its terms have been confirmed. held_answer_problems() checks every
+# output; it runs in this file's --self-test.
+LICENCE_HOLD = frozenset({"copsoq-iii", "cbi", "olbi", "tis-6", "eurofound-ewcs", "fcs-maps", "wai", "was", "wpai", "k10", "ipaq-sf", "miss"})
+HOLD_LABEL, HOLD_LINE = "Being checked", "We are confirming the terms with the owner's own page."
+
+
+def on_hold(rec):
+    return rec["instrument_id"] in LICENCE_HOLD or rec.get("parent_id") in LICENCE_HOLD
+
+
 # Short names for page titles. A record not listed falls back to a short parenthetical abbreviation, else its display name.
 SHORT_NAMES = {
     "ons-4": "ONS-4", "ons-4-life-satisfaction": "ONS-4 life satisfaction item", "ons-4-worthwhile": "ONS-4 worthwhile item",
@@ -110,6 +127,13 @@ def licence_clause(ident):
     return answer, when
 
 
+def licence_answer(rec):
+    """licence_clause() for a whole record, with the hold applied: a held record gets no answer and no date, ('', '')."""
+    if on_hold(rec):
+        return "", ""
+    return licence_clause(rec["identity"])
+
+
 def sentence_case(t):
     return t[:1].upper() + t[1:]
 
@@ -122,7 +146,7 @@ def record_title(rec):
     A class with no stated answer (unverified) gets the neutral form. When the full form is over TITLE_LIMIT, the answer is kept and the tail is dropped,
     and only then the answer is replaced by the neutral wording."""
     s = short_name(rec)
-    phrase = LICENCE_TITLE.get(rec["identity"].get("licence_class"))
+    phrase = None if on_hold(rec) else LICENCE_TITLE.get(rec["identity"].get("licence_class"))
     if phrase is None:
         forms = [f"{s}: licence for employer use and evidence | OWHS", f"{s}: employer licence and evidence | OWHS"]
     else:
@@ -132,6 +156,9 @@ def record_title(rec):
 
 def record_description(rec, on_watchlist=False):
     s = short_name(rec)
+    if on_hold(rec):
+        return (f"Licence for employer or vendor use of {s}: being checked. {HOLD_LINE} "
+                "Graded psychometric evidence with citations; grades are single-rater and not a recommendation.")
     answer, when = licence_clause(rec["identity"])
     if answer:
         head = f"Licence for employer or vendor use of {s}: {answer}."
@@ -140,6 +167,113 @@ def record_description(rec, on_watchlist=False):
     tail = ("It is on the watchlist and not yet graded." if on_watchlist
             else "Graded psychometric evidence with citations; grades are single-rater and not a recommendation.")
     return " ".join(x for x in (head, when, tail) if x)
+
+
+def _div_end(text, start):
+    """The index just past the </div> that closes the <div ...> opening at start."""
+    depth, i = 0, start
+    for m in re.finditer(r"<(/?)div\b[^>]*>", text[start:]):
+        depth += -1 if m.group(1) else 1
+        if depth == 0:
+            return start + m.end()
+    return len(text)
+
+
+def pdf_text(path):
+    """The text a PDF draws, from its Flate-compressed content streams, with all whitespace removed (lines and font runs split words
+    unpredictably, so callers compare without spaces)."""
+    import base64, zlib
+    raw, out = Path(path).read_bytes(), []
+    for m in re.finditer(rb"\bstream\r?\n(.*?)endstream", raw, re.S):
+        data = m.group(1).strip()
+        if data.endswith(b"~>"):   # reportlab writes ASCII85 then Flate
+            data = base64.a85decode(data[:-2])
+        try:
+            data = zlib.decompress(data)
+        except zlib.error:
+            pass
+        for s in re.findall(rb"\(((?:\\.|[^\\)])*)\)", data):
+            out.append(re.sub(rb"\\(.)", rb"\1", s).decode("latin-1"))
+    return re.sub(r"\s+", "", "".join(out))
+
+
+def held_answer_problems(site=None, only_registry=False):
+    """Where a record on LICENCE_HOLD states a licence answer (its class's LICENCE_ANSWER or LICENCE_TITLE wording) in any output.
+    Checked: the record page outside the held block of its Licence section, with its title, description and structured data; the
+    answer on its card; its row on the registry index; and, unless only_registry, its llms.txt line, its llms-full.txt section, its
+    search entry, any home or question-bank passage that links to it, and its line in the registry PDF."""
+    site = Path(site) if site else ROOT / "site"
+    reg = site / "instrument-registry"
+    d = load_dataset()
+    held = [r for r in d["records"] if on_hold(r)]
+    problems = []
+
+    def scan(where, text, r):
+        flat = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).lower()
+        cls = r["identity"].get("licence_class")
+        for ph in (LICENCE_ANSWER.get(cls), LICENCE_TITLE.get(cls)):
+            if ph and ph.lower() in flat:
+                problems.append(f"{where}: held record {r['instrument_id']} states the licence answer {ph!r}")
+
+    index = (reg / "index.html").read_text(encoding="utf-8")
+    for r in held:
+        rid = r["instrument_id"]
+        page = (reg / f"{rid}.html").read_text(encoding="utf-8")
+        i = page.find('<div class="lic-held">')
+        if i < 0:
+            problems.append(f"instrument-registry/{rid}.html: held record has no held block in its Licence section")
+            outside = page
+        else:
+            outside = page[:i] + page[_div_end(page, i):]
+        scan(f"instrument-registry/{rid}.html", outside, r)
+        word = re.search(r'class="answer-word">(.*?)</strong>', page)
+        if not word or word.group(1) != HOLD_LABEL + ".":
+            problems.append(f"instrument-registry/{rid}.html: the card's answer is {word.group(1) if word else None!r}, not {HOLD_LABEL!r}")
+        if not r.get("parent_id"):
+            row = re.search(rf'<tr class="([^"]*)"><th scope="row" class="stick"><a href="{re.escape(rid)}\.html">.*?</tr>', index, re.S)
+            if not row or "l-checking" not in row.group(1).split():
+                problems.append(f"instrument-registry/index.html: the row for held record {rid} does not say {HOLD_LABEL!r}")
+            elif row:
+                scan("instrument-registry/index.html", row.group(0), r)
+        if only_registry:
+            continue
+        url = f"{BASE}instrument-registry/{rid}.html"
+        llms = (site / "llms.txt").read_text(encoding="utf-8")
+        line = next((l for l in llms.splitlines() if l.startswith(f"- {url} :")), None)
+        if line is None:
+            problems.append(f"llms.txt: no line for {rid}")
+        else:
+            scan("llms.txt", line, r)
+        full = (site / "llms-full.txt").read_text(encoding="utf-8")
+        m = re.search(rf"\n## [^\n]*\nURL: {re.escape(url)}\n(.*?)(?=\n## |\n# |\Z)", full, re.S)
+        if not m:
+            problems.append(f"llms-full.txt: no section for {rid}")
+        else:
+            scan("llms-full.txt", m.group(0), r)
+        for e in re.findall(r'\{[^{}]*"u": "instrument-registry/' + re.escape(rid) + r'\.html"[^{}]*\}', (site / "search.html").read_text(encoding="utf-8")):
+            scan("search.html", e, r)
+        for f in [site / "index.html"] + sorted((site / "question-bank").glob("*.html")):
+            t = f.read_text(encoding="utf-8")
+            for hit in re.finditer(r"instrument-registry/" + re.escape(rid) + r"\.html", t):
+                scan(f.relative_to(site).as_posix(), t[max(0, hit.start() - 600): hit.end() + 200], r)
+    if not only_registry:
+        pdf = pdf_text(reg / "instrument-registry.pdf").lower()
+        for r in held:
+            if r.get("parent_id"):
+                continue
+            name = re.sub(r"\s+", "", f"{r['display_name']} ({r['instrument_type']}).").lower()
+            at = pdf.find(name)
+            if at < 0:
+                problems.append(f"instrument-registry.pdf: no record summary found for {r['instrument_id']}")
+                continue
+            after = pdf[at + len(name): at + len(name) + 160]
+            if not after.startswith(re.sub(r"\s+", "", f"Licence for employer use: {HOLD_LABEL}.").lower()):
+                problems.append(f"instrument-registry.pdf: the summary for held record {r['instrument_id']} does not say {HOLD_LABEL!r}")
+            cls = r["identity"].get("licence_class")
+            for ph in (LICENCE_ANSWER.get(cls), LICENCE_TITLE.get(cls)):
+                if ph and re.sub(r"\s+", "", ph).lower() in after:
+                    problems.append(f"instrument-registry.pdf: held record {r['instrument_id']} states the licence answer {ph!r}")
+    return problems
 
 
 def latest_dataset_date(d):
@@ -262,6 +396,15 @@ def self_test():
     c = cite_works()
     t("every citable work has a version, an ISO date, an address and a licence", all(w["version"] and ISO.match(w["date"]) and w["url"].startswith(BASE) and w["licence"] for w in c.values()), c)
     t("the registry citation carries the single-rater caveat from the dataset", "one rater" in c["registry"]["caveat"] and "frozen" in c["registry"]["caveat"])
+    ids = {r["instrument_id"]: r for r in d["records"]}
+    t("every record on the licence hold exists", LICENCE_HOLD <= set(ids), sorted(LICENCE_HOLD - set(ids)))
+    t("MISS is held: its own note says the reuse terms are not positively established", on_hold(ids["miss"]))
+    t("a held record's title states no answer", all(record_title(r).endswith(("licence for employer use and evidence | OWHS", "employer licence and evidence | OWHS")) for r in d["records"] if on_hold(r)))
+    t("a held record's description says it is being checked", all("being checked" in record_description(r) for r in d["records"] if on_hold(r)))
+    t("a held record gets no answer and no date", all(licence_answer(r) == ("", "") for r in d["records"] if on_hold(r)))
+    t("an item record of a held parent is held", all(on_hold(r) for r in d["records"] if r.get("parent_id") in LICENCE_HOLD))
+    held = held_answer_problems()
+    t("no held record states a licence answer in any output", not held, held)
     if fails:
         print("self-test FAILED: " + "; ".join(fails)); sys.exit(1)
     print(f"self-test ok: {len(d['records'])} records worded, {len(LICENCE_ANSWER)} licence classes covered")

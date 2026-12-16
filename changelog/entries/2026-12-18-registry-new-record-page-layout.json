@@ -1,0 +1,8 @@
+{
+ "tab": "registry",
+ "date": "2026-12-18",
+ "shown": "18 December 2026",
+ "version": "Page generator (v0.9.0 unchanged)",
+ "order": 1,
+ "html": "<strong>New page layout for every record.</strong> The record pages have a new layout. Three garbled sentences on the record pages are corrected. Where a property does not apply to a measure, its cell now says Does not apply; the grade recorded in the dataset is unchanged. No grade, citation or record data changed."
+}
