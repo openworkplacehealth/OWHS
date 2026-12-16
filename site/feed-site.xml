@@ -31,6 +31,14 @@
     <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;The drawings, redrawn, and two figures corrected.&lt;/strong&gt; The entity map page is now interactive: pick a record to see what it is and what it joins to. Every record type is also written out as a list. Two links that the specification describes but no field records yet are named under the map, not drawn. The entity map on Inside the standard is redrawn in the site&#x27;s colours and links to that page. Corrected: two figures on How it works were wrong. One said the conformance check replaces names with codes; the organisation holding the data does that. The other described the evidence updates as a loop that files itself; only the searches and checks run on a schedule, and a person sorts, proposes, decides and publishes every change. The question bank PDF is now built from the dataset, in the site&#x27;s colours; its wording is unchanged apart from four doubled full stops, now single. Links to the site now share a new image.&lt;/p&gt;</content>
   </entry>
   <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-site-evidence-library-on-dataset-v0-9-1</id>
+    <title>Site: The evidence library now uses dataset v0.9.1.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;The evidence library now uses dataset v0.9.1.&lt;/strong&gt; The record pages, downloads, citation details, search and the files for AI assistants are built from it. A few sentences in the findings read slightly differently where drafting phrases were taken out. The downloads page lists v0.9.0 with the earlier versions. How to cite no longer says the current version was changed in place, because v0.9.1 has not been.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-site-plain-words-how-it-works-and-standard</id>
     <title>Site: How it works and Inside the standard, in plainer words.</title>
     <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>

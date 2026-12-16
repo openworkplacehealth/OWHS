@@ -18,7 +18,7 @@ import site_data as sd                              # shared wording of a licenc
 SITE_ROOT = Path(os.environ.get("OWHS_SITE_DIR", ROOT / "site"))   # overridable so --check can build into a copy
 SITE = SITE_ROOT / "instrument-registry"
 SITE.mkdir(parents=True, exist_ok=True)
-DATASET = "instrument-evidence-base-v0.9.0.json"
+DATASET = "instrument-evidence-base-v0.9.1.json"
 # Every earlier dataset, rubric and admission version is copied to the site unchanged, at a stable URL for citation.
 PREVIOUS = sorted((p.name for p in HERE.glob("instrument-evidence-base-v*.json") if p.name != DATASET), reverse=True)
 ARCHIVED_DOCS = sorted(p.name for p in list(HERE.glob("RUBRIC-v*.md")) + list(HERE.glob("ADMISSION-v*.md")))
@@ -51,7 +51,10 @@ def _trt(r): return ((r.get("test_retest_reliability") or {}).get("grade")) or "
 TRT_HIGH = sum(1 for r in GRADED if _trt(r) == "High")
 TRT_WEAK = sum(1 for r in GRADED if _trt(r) in ("Absent", "Very low", "Low"))
 TRT_ABSENT = sum(1 for r in GRADED if _trt(r) == "Absent")
-REVIEW_DATE = D.get("generated", "2026-07-12")
+GENERATED = D.get("generated", "2026-07-12")   # the date this dataset version was generated
+# The date the evidence was last reviewed: v0.9.0's generated date. v0.9.1 (generated 2026-12-18) changed wording only, so a record
+# without its own last_reviewed date, and the PDF's "reviewed" line, keep this date and never imply the evidence was re-read.
+REVIEW_DATE = "2026-09-03"
 CONFIRMED = "2026-09-03"   # grade_last_confirmed across the dataset (rubric 1.6 re-read before first publication)
 FROZEN = str(RATER.get("frozen_since", "from first publication"))
 FROZEN_PHRASE = f"frozen {FROZEN}" if FROZEN.startswith("from") else f"frozen since {FROZEN}"
@@ -125,9 +128,10 @@ MATRIX_COLS = [("structural_validity", "Structural"), ("convergent_discriminant_
 def neutral_voice(t):
     """Presentation-level voice normalization for public pages.
 
-    The dataset prose was written as a research log (first-person voice,
-    'this session'). The dataset stays verbatim; pages render in neutral
-    registry voice. The first-person pattern requires a following lowercase
+    The dataset prose up to v0.9.0 was written as a research log (first-person
+    voice, 'this session'). v0.9.1 takes that voice out of the record text; the
+    history it keeps verbatim (such as a '[Previously: ...]' licence note) still
+    renders in neutral registry voice. The first-person pattern requires a following lowercase
     word so author initials ('Schonfeld I.'), 'Part I:', 'I-squared' and
     title-case quotes ('How Am I Doing?') are never touched.
     """
@@ -379,7 +383,7 @@ def page(title, body, desc="", here="", wide=False, css_extra=""):
 {body}
 </div></article>
 <footer class="owhs"><div class="wrap">
-  <p>OWHS Instrument Registry, dataset version {esc(D['version'])} (schema {esc(D.get('schema_version',''))}), generated {esc(REVIEW_DATE)};
+  <p>OWHS Instrument Registry, dataset version {esc(D['version'])} (schema {esc(D.get('schema_version',''))}), generated {esc(GENERATED)};
   grades last confirmed {esc(CONFIRMED)} under <a href="rubric.html">rubric v{esc(D.get('rubric', {}).get('version', ''))}</a>. A resource maintained under the
   Open Workplace Health Standard, distinct from the normative specification. Grades are editorial assessments of published
   evidence for a working-adult audience in any country; they are not part of the standard and change through the registry's public
@@ -399,27 +403,22 @@ def drafting_cleanup(text):
     t = re.sub(r"Per schema rule 7, (\w)", lambda m: m.group(1).upper(), t)
     t = t.replace(" under rule 7", "")
     t = t.replace(" (schema v0.2 rule 4)", "")
-    t = t.replace(" from the founder's session", "")
     return t
 
 def licence_display(text):
     """Presentation-level cleanup of licence prose for public pages.
 
-    The dataset's licence_status fields were written as research-session notes
-    (first-person voice, 'this session', bracketed [Previously: ...] history).
-    The dataset stays verbatim; the page rewrites session-log phrasing to a
-    neutral registry voice and drops the inline history (the corrections and
-    verifications log is the public home for history).
+    Up to v0.9.0 the dataset's licence_status fields were written as research-session
+    notes; v0.9.1 takes that voice out of the data. The page still drops the inline
+    [Previously: ...] history (the corrections and verifications log is the public home
+    for history), spells out the bare "Not verified." that opens three unverified
+    records, and does not shout one "NOT".
     """
     t = drafting_cleanup(text)
     t = re.sub(r"\s*\[Previously:.*?\]", "", t, flags=re.S)
-    t = t.replace("I was unable to reach a primary steward licence page this session.",
-                  "a primary steward licence page could not be reached at the last verification attempt.")
-    t = t.replace("could NOT be read this session", "could not be read at the last verification attempt")
-    t = t.replace("Not verified this session.", "Not yet verified against the steward's current distribution terms.")
-    t = t.replace("Not confirmed this session", "Not yet confirmed against the steward's current distribution terms")
+    t = re.sub(r"^Not verified\. ", "Not yet verified against the steward's current distribution terms. ", t)
+    t = t.replace("could NOT be read", "could not be read")
     t = t.replace("Rule 7 requires", "The registry's licence-currency rule requires")
-    t = t.replace("this session", "at the last verification attempt")
     return t
 
 def archived_links(ident):
@@ -1295,7 +1294,7 @@ def record_page(rec):
             + '</div></div><p class="visually-hidden" id="ev-live" aria-live="polite"></p></div>')
     title = sd.record_title(rec)   # both apply the licence hold
     desc = sd.record_description(rec, on_watchlist=_on_watchlist(rec))
-    (SITE / f"{rid}.html").write_text(record_wording(rid, page(title, body, desc, wide=True)), encoding="utf-8")
+    (SITE / f"{rid}.html").write_text(page(title, body, desc, wide=True), encoding="utf-8")
 
 def index_cell(p):
     return f'<td>{tile(p)}</td>'
@@ -1405,48 +1404,19 @@ Corrections to any record are on the <a href="corrections.html">corrections page
         here="index", wide=True, css_extra=css_extra), encoding="utf-8")
 
 
-# Render-time wording corrections. The v0.9.0 dataset is a published release and stays verbatim (the JSON download is
-# byte-identical to it); these change only how its text reads on the pages. Every pass described in the dataset was a
-# review pass carried out by an AI system, Claude Science, with the one human rater deciding what to change; none was
-# independent or external (RUBRIC-v1.6.md, "On the word check").
+# Render-time wording corrections. The dataset's rater note, its earlier changelog entries, its verifications and its licence
+# class definitions are published history and stay verbatim (the JSON download is byte-identical to the dataset); these change
+# only how that text reads on the pages. Every pass described in the dataset was a review pass carried out by an AI system,
+# Claude Science, with the one human rater deciding what to change; none was independent or external (RUBRIC-v1.6.md, "On the word check").
 # Each replacement must find its text, so a change to the dataset's wording refuses the build rather than rendering it uncorrected.
+# The record findings carried a table of the same kind up to v0.9.0. Dataset v0.9.1 holds those 16 records' rewording in the data
+# itself, so the record pages render the dataset's text as it stands.
 RATER_NOTE_WORDING = [("the second independent check", "the second review pass"), ("the third independent check", "the third review pass"),
                       ("the fourth independent check", "the fourth review pass"), ("the fifth independent check", "the fifth review pass"),
                       ("the independent check", "the first review pass")]
 DATASET_CHANGELOG_WORDING = [("external-review reconciliation", "review-pass reconciliation"),
                             (" per schema rule 7", ""), (" per schema v0.2 rule 4", "")]
 VERIFICATION_WORDING = [("performed at ingest by the maintaining thread", "performed at ingest by the maintainers")]
-# The same rule for the findings on the record pages: wording only, with no grade, figure, study or claim changed. {record: [(old, new), ...]}
-RECORD_WORDING = {
-    "who-5": [("Importantly, this criterion evidence", "This criterion evidence")],
-    "wemwbs": [("The picture is more nuanced under stricter modelling.", "Stricter modelling gives a less clear-cut result.")],
-    "uwes-9": [("crucially, UWES scores were NOT associated", "UWES scores were not associated"),
-               ("The thinness of a replicated UWES-9 test-retest base is itself the finding.", "The replicated test-retest evidence for the UWES-9 is thin.")],
-    "phq-9": [("A crucial nuance is reference-standard dependence: sensitivity", "The result depends on the reference standard used: sensitivity"),
-              ("diagnostic-accuracy literature, and this asymmetry is itself the finding.", "diagnostic-accuracy literature.")],
-    "gad-7": [("The absence of a consistent, short-interval, well-sampled retest estimate is itself the finding.", "No consistent, short-interval, well-sampled retest estimate was located."),
-              ("longitudinal invariance was NOT established", "longitudinal invariance was not established")],
-    "k10": [("Critically, neither the", "Neither the")],
-    "cbi": [("The absence of a reported retest coefficient is itself the finding: temporal stability", "With no retest coefficient reported, temporal stability")],
-    "wpai": [("This is an important and honestly-reported gap:", "This is an important gap:"),
-             ("The absence of objectively-anchored organisational criterion evidence is itself the finding.", "No objectively anchored organisational criterion evidence was located.")],
-    "eurofound-ewcs": [("Absence of retest evidence for these item sets is the finding.", "No retest evidence was located for these item sets.")],
-    "isi": [("against organisational endpoints is the finding, and it matters directly", "against organisational endpoints matters directly")],
-    "single-fatigue": [(" This absence is the finding.", "")],
-    "miss": [("The absence is total and is the finding: the MISS", "The MISS"), ("is itself the finding and is a material gap", "is a material gap")],
-    "tis-6": [("Four honest limitations stand out.", "There are four main limitations.")],
-    "csps-wellbeing": [("Absence of retest evidence is itself the finding for this item-set.", "No retest evidence was located for this item set.")],
-    "fcs-maps": [("Absence of retest evidence is the finding for this item set.", "No retest evidence was located for this item set.")],
-    "single-job-satisfaction": [("is itself the finding and a real gap", "is a real gap")],
-}
-
-def record_wording(rid, page_html):
-    for old, new in RECORD_WORDING.get(rid, []):
-        if old not in page_html:
-            raise SystemExit(f"{rid}: {old!r} is no longer on the record page; the render-time wording must be re-reviewed")
-        page_html = page_html.replace(old, new)
-    return page_html
-
 REVIEWER_NOTE = ("Corrections C-0005 to C-0009 came from checks by an AI system, Claude Science, which the project ran in September 2026. "
                  "It read no cited papers in the first check and only abstracts in the other four. Where those entries mention a reviewer, they "
                  "mean this AI system. Zak Fenton, who does the grading, decided what to change. No outside person has reviewed the grades.")

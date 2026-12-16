@@ -1,0 +1,7 @@
+{
+ "tab": "registry",
+ "date": "2026-12-18",
+ "shown": "18 December 2026",
+ "version": "v0.9.1",
+ "html": "<strong>Dataset v0.9.1: wording only.</strong> Each of the 31 records loses its working notes field. It held drafting notes and was never shown on the pages. Phrases left over from drafting, such as \"this session\" and \"I was unable to\", are taken out of the record text. The rewording that the record pages already showed for 16 records is now in the data itself. No grade, status, licence position, citation, figure or record date changed. Version 0.9.0 stays available to download, unchanged, with the earlier versions."
+}

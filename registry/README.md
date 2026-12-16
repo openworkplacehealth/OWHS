@@ -5,7 +5,7 @@ the HTML.
 
 | File | What it is |
 |---|---|
-| `instrument-evidence-base-v0.9.0.json` | The current dataset: 31 records (27 instruments, four ONS item records), 279 property cells, citations, licence positions, corrections log. Every earlier version is kept beside it at a stable name for citation; superseded versions are left as published. |
+| `instrument-evidence-base-v0.9.1.json` | The current dataset: 31 records (27 instruments, four ONS item records), 279 property cells, citations, licence positions, corrections log. Every earlier version is kept beside it at a stable name for citation; superseded versions are left as published. |
 | `RUBRIC-v1.6.md`, earlier rubrics | The grading rules the current dataset was graded under, and every earlier version, left as published. |
 | `ADMISSION-v1.1.md`, `ADMISSION-v1.0.md` | How an instrument enters the registry. |
 | `registry_gate.py` | The conformance gate: the structural and rule-precondition checks rubric section 10 enumerates. The build refuses to run if the dataset breaks one. |
@@ -56,3 +56,8 @@ without internal working notes.
 ## Dataset files are public projections
 
 The dataset files here from v0.3.0 onward are public projections (projection 1.0) of the released scientific versions: each carries a `public_projection` block stating that private stewardship metadata (one record-level field, null in every released version, and the policy object describing it) is omitted and that one historical changelog clause naming it carries a neutral marker; scientific identity, citations, evidence and property blocks are unchanged, and the dataset version numbers are the scientific versions. v0.1 to v0.2.2 never carried the field and are unchanged.
+
+v0.9.1 is a wording-only release made from the public copy of v0.9.0. It removes the `record_notes` field, which held drafting
+notes and was never shown on the pages, and takes working-note phrases such as "this session" out of the record text. No grade,
+status, licence position, citation, date or figure changed. Its `public_projection` block still names 0.9.0 as the scientific
+version it projects. v0.9.0 stays here, unchanged, beside the earlier versions.
