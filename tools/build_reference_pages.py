@@ -209,10 +209,11 @@ def build_codelists():
     total = sum(x["values"] for x in reg["lists"])
     parts = ['<span class="status-chip">Code lists &middot; versioned independently &middot; Apache 2.0</span>',
              "<h1>Code lists</h1>",
-             f'<p class="lede">The {len(reg["lists"])} controlled vocabularies the schemas pin by name and version, {total} codes in all, listed from the files themselves. '
-             "Each list is published as raw JSON; every released version of a list is kept.</p>",
-             f'<div class="callout">{esc(reg["note"])} The specification\'s <a href="../spec/index.html#code-lists">code lists section</a> says which fields use which list. '
-             'The <a href="../schemas/index.html">schemas</a> have their own page. The crosswalk files in <code>mappings/</code> map one list to an external classification; they are not code lists.</div>']
+             f'<p class="lede">The {len(reg["lists"])} lists of agreed terms that the schemas use, with {total} codes in all. '
+             "You can download each one as JSON, and every released version is kept.</p>",
+             f'<div class="callout">Each list has its own version number, separate from the specification. A schema names the exact version it uses, so it keeps working when a list changes. Old versions are never edited. '
+             'The specification says <a href="../spec/index.html#code-lists">which fields use which list</a>. '
+             'The files in <code>mappings/</code>, which match a list to an outside classification, are not code lists. The <a href="../schemas/index.html">schemas</a> have their own page.</div>']
     toc = " &middot; ".join(f'<a href="#{esc(x["name"])}">{esc(x["name"])}</a>' for x in reg["lists"])
     parts.append(f'<p class="meta">{toc}</p>')
     for item in reg["lists"]:

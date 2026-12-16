@@ -75,9 +75,9 @@ footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:14px;color
 <!-- main --><main id="main"><article><div class="wrap">
   <h1>Supplied-entity graph validation, v0.2</h1>
   <p class="meta"></p>
-<p><code>tools/check_entity_graph.py</code> checks a producer-side bundle of v0.2 records for organisation-scoped integrity: that the records
-declared to belong together do belong together. It is an optional check on a supplied set of records. It is not a release envelope,
-not a roster, not a privacy assessment and not a conformance certificate.</p>
+<p><code>tools/check_entity_graph.py</code> checks that a set of v0.2 records fits together. It checks each record's format and dates, and that where
+one record refers to another, the other one is there and, within an organisation, belongs to the same one. The check is optional. Passing it doesn't show that the set is complete, that it protects anyone's
+privacy or that it conforms to the standard.</p>
 <p>To run it on a bundle without installing anything, paste the bundle into <a href="/check/">Check a file</a>. The page runs this same checker,
 unchanged, in your browser, and sends nothing anywhere.</p>
 <h2>The envelope</h2>

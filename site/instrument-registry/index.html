@@ -180,14 +180,15 @@ footer.owhs p{max-width:800px}
 <ul class="key-grades" aria-label="Grades and marks"><li><span class="g g-high">High</span></li><li><span class="g g-mod">Moderate</span></li><li><span class="g g-low">Low</span></li><li><span class="g g-vlow">Very low</span></li><li><span class="g g-abs">Absent</span></li><li><span class="g g-na">Does not apply</span></li><li class="key-mark"><span class="mk" aria-hidden="true">*</span> contested</li><li class="key-mark"><span class="mk" aria-hidden="true">~</span> thin</li><li class="key-mark"><span class="mk due" aria-hidden="true">&#9679;</span> review due</li></ul>
 <p class="key-line">A grade says how much confidence the published evidence gives for working adults. It is not the size of the result.</p>
 <details class="how"><summary>How to read the grid</summary>
-<p><b>Reading the cells.</b> Grades run High / Moderate / Low / Very low, assigned under
-<a href="rubric.html">rubric v1.6</a>.
-<b>Absent</b> means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed.
-<b>not assessed</b> (hatched) would mean the registry has not yet searched: a gap in our work, not a finding; no cell is in that state in this version.
-<b>Does not apply</b> means the property has no target for this instrument: a category error for its type (for example internal
-consistency of a single item) or a construct with no reference standard. It is a category difference, never a gap. Suffix <b>*</b> marks a contested evidence base; <b>~</b> marks a thin one;
-<span class="due">&#9679;</span> marks a cell where a sweep added a citation after the grade was last confirmed (review due, grade unchanged).
-Scroll the matrix sideways on small screens; the instrument column stays fixed.</p>
+<p>Grades run from High to Very low, and are given under <a href="rubric.html">rubric v1.6</a>.</p>
+<ul>
+<li><b>Absent</b> means no published evidence was found in the web search run so far. That search was not systematic, so evidence may exist that it missed.</li>
+<li><b>Does not apply</b> means the property can't apply to this questionnaire, or there is no trusted test to compare it with.</li>
+<li><b>*</b> means published studies disagree.</li>
+<li><b>~</b> means there are few studies, small samples or narrow settings.</li>
+<li><span class="due">&#9679;</span> means a search has added a study since the grade was last confirmed. The grade hasn't changed.</li>
+</ul>
+<p>A hatched cell would mean we hadn't searched yet. There are none in this version. On a small screen, scroll the grid sideways.</p>
 </details>
 </div>
 <p class="scroll-line">Scroll sideways for all eight grades.</p>
@@ -228,12 +229,9 @@ Scroll the matrix sideways on small screens; the instrument column stays fixed.<
 </tbody>
 </table>
 </div>
-<p class="legend">Every cell links to full findings, provenance and citations on the instrument's record page (click the
-instrument name). Grades are for a working-adult audience: evidence earned in clinical, student, adolescent or otherwise
-non-working samples is flagged indirect and already downgraded, so totals of studies are not what these cells report.
-Country and language are never a reason for a downgrade; they are recorded on the record and graded under measurement
-invariance. The single-item measures, and what each has been shown to screen for, are on their
-<a href="single-items.html">own page</a>. Method in full: <a href="how-to-read.html">how to read this registry</a>.</p>
+<p class="legend">Choose a questionnaire to see the studies behind its grades. Grades are about working adults, so evidence from patients, students
+or teenagers is flagged as indirect, and where it matters who was studied it can't earn a High grade. Country and language never lower a grade. The single questions have <a href="single-items.html">their own page</a>.
+The full method is in <a href="how-to-read.html">how to read this registry</a>.</p>
 <aside class="who-box" aria-labelledby="who-title">
 <p><strong id="who-title">Who graded this.</strong> Graded by one person, who works for the project's steward, with AI used for searching, drafting and checking. No one outside the project has checked the grades yet. Grades are frozen until two outside raters join. <a class="go" href="how-to-read.html#raters">How the grading works</a> <a class="go" href="how-to-read.html#raters">Volunteer as a rater</a></p>
 </aside>
@@ -242,41 +240,26 @@ invariance. The single-item measures, and what each has been shown to screen for
 </ul></nav>
 <div class="lib-about">
 <p class="meta">OWHS v0.2 draft &middot; resource, not the normative spec &middot; 27 instruments graded, 31 records &middot; initial instrument set &middot; dataset v0.9.0</p>
-<p>An evidence registry for the instruments used to measure workplace health and wellbeing: per-property
-grades with provenance, licence status verified against current steward terms, and a public corrections log. It is a resource
-maintained under the Open Workplace Health Standard, distinct from the normative specification. It describes instruments;
-it never reproduces them. It grades evidence about instruments, never evidence about interventions.</p>
-<p class="meta"><a href="../cite.html">How to cite this registry</a>: version, date, licence and the single-rater caveat, with no DOI claimed.</p>
-<div class="callout"><b>What the current matrix records.</b> Across the 27 instruments,
-0 reach a High grade for test-retest reliability and 23 are graded Absent, Very low or Low.
-Organisational criterion validity is recorded as Absent for 15 and graded Low or Very low for a further 7.
-These counts describe the current registered assessments; they do not rank instruments or establish how commonly an instrument is used.
-The separate thin-status marker is explained in the matrix legend.</div>
-<p class="legend"><b>What inclusion means.</b> Inclusion in the registry records evidence, provenance and
-licence position. It does not indicate that the steward uses, recommends or endorses an instrument for a
-particular product or workplace setting. Some records are clinical symptom measures that can arise in
-occupational-health settings and carry materially different safeguards and interpretation from workplace
-wellbeing measures. A grade describes the published evidence for a property, never the suitability of an
-instrument for a general employee survey.</p>
-<h2 id="the-field-in-stages">The field, in stages</h2>
-<p>The registry's scope is the whole field: every instrument with published measurement-property evidence in working-age
-populations, in any country, whose construct sits in the workplace health and wellbeing code list. It is built one record at a
-time, properly or not at all, and the stages are public.</p>
-<p><b>Stage one, the initial instrument set.</b> The initial set contains 27 instruments, including measures represented in the OWHS question bank. It is a bounded selection of the field, not a survey of UK employer usage or a census of measurement evidence. Further instruments enter through the <a href="admission.html">public admission route</a>.</p>
-<p><b>Stage two, the occupational-epidemiology tradition and the single items.</b> The instruments built to measure job conditions
-and validated against recorded outcomes in long cohorts: the Job Content Questionnaire and the Effort-Reward Imbalance
-questionnaire first, then the short demand-control forms and the organisational-justice scales. Alongside them, the
-well-evidenced single-item measures that have been validated against a multi-item instrument for the same construct.</p>
-<p><b>After that, by proposal and by sweep.</b> Anyone may propose an instrument. A proposal names the construct, cites two studies
-reporting a measurement property in working-age samples, and identifies the licence position. Verified proposals join the
-watchlist, where every property reads not assessed until a rater grades it. Proposals we decline are listed with the reason.
-The steward's own proposals go through the same public route. The rule in full:
-<a href="admission.html">how an instrument enters this registry</a>.</p>
-<h2 id="related-resources">Related resources</h2>
-<p>The <a href="../question-bank/index.html">Workplace Wellbeing Question Bank</a> catalogues single survey items from the
-public commons with per-item provenance and licensing; where an instrument here also appears there, the two records
-cross-link. Corrections to any published record are logged publicly on the
-<a href="corrections.html">corrections and verifications page</a>.</p>
+<p>The library grades the published research on questionnaires used to measure health and wellbeing at work. Each record shows where its grades come from
+and what we know about its licence. It never reproduces the questions, and it doesn't cover research on whether support or treatment works. It is kept alongside the standard and isn't part of its rules.</p>
+<p class="meta"><a href="../cite.html">How to cite this registry</a>: the version, the date, the licence and the note that one person did the grading. There is no DOI yet.</p>
+<div class="callout"><b>Two gaps in the evidence.</b> For test-retest reliability, which is whether a questionnaire gives the same result when repeated, 23 of the 27 are Absent, Very low or Low. The number graded High is 0.
+For links to absence, turnover or performance, 15 are Absent and 7 more are Low or Very low.
+These counts describe the grades in this library. They don't rank the questionnaires or show how widely each one is used.</div>
+<p class="legend"><b>What being listed means.</b> A record sets out the evidence and the licence position. It doesn't mean that Alltoogether, which runs OWHS, uses, recommends or endorses
+the questionnaire. Some records are for clinical symptom questionnaires that can come up in occupational health. Those need different safeguards from a workplace wellbeing survey, and their scores are read differently.
+A grade can't tell you whether a questionnaire suits a general staff survey.</p>
+<h2 id="the-field-in-stages">What is covered, and what comes next</h2>
+<p>The aim is to cover every questionnaire on workplace health and wellbeing that has published research on how well it works in people of working age, in any country, as long as it measures something on the standard's <a href="../codelists/index.html#construct-domain">list of health topics</a>. Records are added one at a time.</p>
+<p><b>The first set.</b> These 27 include measures used in the OWHS question bank. They are a starting selection. They don't show what UK employers use, and they don't cover all the research.</p>
+<p><b>The next set.</b> Questionnaires about working conditions that have been tested against recorded outcomes in long-running studies. The Job Content Questionnaire
+and the Effort-Reward Imbalance questionnaire come first, then the short demand-control forms and the organisational-justice scales. We also plan to add single questions that have been tested against a longer questionnaire on the same subject.</p>
+<p><b>After that.</b> Anyone can propose a questionnaire, and the steward's own proposals go through the same public route. A proposal says what the questionnaire measures, cites two studies of how well it
+works in people of working age, and gives the licence position. Once checked, it joins a watchlist and stays ungraded until a rater grades it. If we turn one down, we publish the reason.
+<a href="admission.html">How a questionnaire gets in</a></p>
+<h2 id="related-resources">Related pages</h2>
+<p>The <a href="../question-bank/index.html">question bank</a> lists single survey questions, with the source and licence of each. Where a questionnaire appears in both, the two records link to each other.
+Corrections to any record are on the <a href="corrections.html">corrections page</a>.</p>
 </div>
 </div>
 
