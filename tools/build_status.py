@@ -42,7 +42,7 @@ JOBS = {
                              "issues": ("title", "Retraction watch")},
     "tripwire.yml": {"name": "Did the search finish?", "what": "Checks that the month's search finished. If it didn't, it raises a public issue.",
                      "issues": ("title", "No verified evidence sweep for")},
-    "licence-watch.yml": {"name": "Licences", "what": "Checks whether the terms for using a questionnaire have changed. A person reads any change.",
+    "licence-watch.yml": {"name": "Licences", "what": "Checks whether the terms for using a questionnaire have changed. A person then has to read any change.",
                           "issues": ("label", "licence")},
 }
 # The feeds in the words the page uses, keyed by build_feeds' tab (None is the feed of everything). The self-test refuses a feed with no word here.
