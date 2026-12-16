@@ -89,10 +89,12 @@ jobs:
         run: python tools/check_placeholders.py --self-test
       - name: the nine remaining entity types (schemas, fixtures and named rules through the real validator)
         run: python tools/check_remaining_entities.py --self-test
-      - name: the entity map drawings and the pages they are spliced into match fresh generation
+      - name: the entity map drawings, the map page's record list and the pages they are spliced into match fresh generation, and every join in spec/erd.mmd is on the map or left out by name
         run: python tools/build_erd.py --check
-      - name: the entity map's marker contract refuses reversed, missing and duplicated markers
+      - name: the entity map's marker contract refuses reversed, missing and duplicated markers, and its join checks catch a new link, a missing route and a moved field heading
         run: python tools/build_erd.py --self-test
+      - name: the question bank PDF is a fresh build of the question bank dataset, with every item in order and no withheld wording
+        run: python tools/build_question_bank_pdf.py --check
       - name: the current v0.2 download, the site's schema, example and code-list mirrors and the schemas published at their identifiers are a fresh build of their sources
         run: python tools/build_bundle.py --check
       - name: bundle builder check refuses a stale member, a missing, extra, duplicate or misordered member, a mismatched or orphan mirror file, an identifier copy that is missing, differs or is not declared

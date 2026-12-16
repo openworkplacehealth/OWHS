@@ -19,52 +19,12 @@
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Open Workplace Health Standard: an open data standard for UK workplace health">
+<meta property="og:image:alt" content="One shared way to record workplace health. The Open Workplace Health Standard, openworkplacehealth.org">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
-<style>
-:root{--ink:#101418;--body:#33393f;--muted:#5c646c;--line:#e3e6e9;--accent:#0b6e5f;--accent-deep:#095548;--accent-mid:#6fb0a4;--accent-soft:#e6f2f0;--accent-tint:#f2f8f7;--paper:#ffffff;--wash:#f6f7f8;--mono:'IBM Plex Mono',monospace}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--body);background:var(--paper);line-height:1.7;font-size:17px}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
-.wide{max-width:1080px}
-a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-a:hover{color:var(--ink)}
-h1,h2{color:var(--ink);line-height:1.25}
-h1{font-size:clamp(28px,4.5vw,40px);font-weight:700;letter-spacing:-0.02em;margin-bottom:10px}
-h2{font-size:22px;font-weight:700;margin:44px 0 12px}
-p{margin:14px 0;max-width:760px}
-code{font-family:var(--mono);font-size:14px;background:var(--wash);padding:2px 7px;border-radius:4px;color:var(--ink)}
-header{border-bottom:1px solid var(--line);padding:18px 0}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1160px;margin:0 auto;padding:0 24px}
-.mark{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
-.nav-links{display:flex;gap:22px;font-size:15px;flex-wrap:wrap}
-.nav-links a{text-decoration:none;color:var(--body)}
-.nav-links a:hover{color:var(--accent)}
-.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:34px}
-article{padding:56px 0 30px}
-.fig{border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden;margin:24px 0}
-.fig .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--wash);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.fig .cap b{color:var(--accent);font-weight:500}
-.fig svg{width:100%;height:auto;display:block;padding:14px 12px 6px}
-.legend{display:flex;gap:18px;flex-wrap:wrap;padding:10px 18px 12px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
-.legend i.s{background:var(--accent-soft);border:1px solid var(--accent-mid)}
-.legend i.o{background:var(--paper);border:1.5px solid var(--body)}
-.legend i.d{background:var(--wash);border:1px solid #b9c0c6}
-.legend i.r{background:var(--paper);border:1px dashed #9aa3ab}
-.legend .ln{display:inline-block;width:22px;border-top:1.5px solid var(--accent-mid);vertical-align:3px;margin-right:6px}
-.legend .ln.agg{border-top:1.5px dotted var(--accent)}
-.legend .ln.res{border-top:1.5px dashed #9aa3ab}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:8px 0 12px}
-.three>div{border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px;line-height:1.55}
-.three h3{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--accent);margin-bottom:6px}
-footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:14px;color:var(--muted)}
-.small{font-size:14px;color:var(--muted)}
-@media (max-width:760px){.three{grid-template-columns:1fr}}
-</style>
+<link rel="stylesheet" href="/assets/erd.css">
+<script src="/assets/erd.js" defer></script>
 <!-- theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -79,160 +39,213 @@ footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:14px;color
 
 <!-- header --><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
 
-<article><div class="wrap wide">
-  <h1>The entity map</h1>
-  <p class="meta">spec v0.2 draft · nineteen names on one page · drawn from the specification's data model</p>
-
-  <p>The data model as one picture. Read it left to right: the organisation and what it provides, the
-  pseudonymous worker and every record that hangs off that pseudonym, the shared definitions those records
-  point at, and on the right the report used for employer-visible aggregate results.</p>
-
-  <div class="fig">
-    <div class="cap"><span><b>figure</b> · the entity map, drawn for v0.1 and unchanged in v0.2</span><span>seventeen entities · two reserved names</span></div>
+<main class="erdmap" id="main">
 <!-- erd -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="erd-title erd-desc" font-family="Inter, system-ui, -apple-system, sans-serif">
-<title id="erd-title">OWHS entity map, drawn for v0.1 and unchanged in v0.2</title>
-<desc id="erd-desc">Nineteen boxes on a grid: organisation-level entities across the top, the worker pseudonym and its individual-level records in the middle, the shared definitions along the bottom, the aggregate report and benchmark release on the right, and two reserved names. Solid lines are structural references, dotted lines are the aggregation flow into the report, dashed lines mark reserved names.</desc>
-<defs><marker id="erd-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6fb0a4"/></marker><marker id="erd-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0b6e5f"/></marker></defs>
-<rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
-<path d="M 190 63 L 258 63" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 105 86 L 105 140" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 280 86 C 280 113 176 113 176 140" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 20 63 L 8 63 L 8 363 L 20 363" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 105 40 L 105 20 L 581 20 L 581 40" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 666 63 L 734 63" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 190 163 L 212 163 L 212 363 L 258 363" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 212 163 L 258 163" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 212 263 L 258 263" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 212 313 L 581 313 L 581 286" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 581 313 L 581 340" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 428 163 L 496 163" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 428 263 L 496 263" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 410 240 C 410 213 516 213 516 186" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 631 240 L 631 186" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 343 386 L 343 412 L 819 412 L 819 440" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 581 386 L 581 440" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 641 40 L 641 8 L 936 8 L 936 522 L 616 522 L 616 486" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 343 140 L 343 126 L 700 126 L 700 263 L 734 263" fill="none" stroke="#0b6e5f" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#erd-ag)"/>
-<path d="M 666 163 L 700 163" fill="none" stroke="#0b6e5f" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 666 363 L 700 363 L 700 263" fill="none" stroke="#0b6e5f" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 819 86 L 819 240" fill="none" stroke="#0b6e5f" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#erd-ag)"/>
-<path d="M 819 340 L 819 286" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 758 240 L 758 100 L 378 100 L 378 86" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 904 275 L 920 275 L 920 463 L 904 463" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 428 463 L 496 463" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 105 240 L 105 186" fill="none" stroke="#9aa3ab" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-<path d="M 105 486 L 105 508 L 581 508 L 581 486" fill="none" stroke="#9aa3ab" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-<text x="224" y="57" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">has</text>
-<text x="112" y="118" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">scopes</text>
-<text x="264" y="118" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">groups</text>
-<text x="14" y="226" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">reports</text>
-<text x="343" y="15" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">provides</text>
-<text x="700" y="57" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">used via</text>
-<text x="218" y="236" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">subject of</text>
-<text x="462" y="157" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">resolved by</text>
-<text x="462" y="257" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">recommends</text>
-<text x="418" y="216" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">informs</text>
-<text x="637" y="216" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">enacted in</text>
-<text x="587" y="428" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">measures, scores</text>
-<text x="813" y="428" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">produced under</text>
-<text x="946" y="300" transform="rotate(-90 946 300)" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">tagged with</text>
-<text x="825" y="166" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#0b6e5f" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">aggregated into</text>
-<text x="694" y="236" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#0b6e5f" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">aggregated into</text>
-<text x="825" y="318" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">composed from</text>
-<text x="492" y="95" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">scoped to</text>
-<text x="929" y="380" transform="rotate(-90 929 380)" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">references</text>
-<text x="462" y="457" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">maps</text>
-<text x="112" y="216" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#9aa3ab" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">reserved</text>
-<text x="343" y="503" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#9aa3ab" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">reserved</text>
-<g><rect x="20" y="40" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="105" y="60" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">Organisation</text>
-<text x="105" y="75" text-anchor="middle" font-size="9.5" fill="#5c646c">the employer, outer boundary</text></g>
-<g><rect x="258" y="40" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="343" y="60" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">OrgUnit</text>
-<text x="343" y="75" text-anchor="middle" font-size="9.5" fill="#5c646c">team; smallest unit reported</text></g>
-<g><rect x="496" y="40" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="581" y="60" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">BenefitEntitlement</text>
-<text x="581" y="75" text-anchor="middle" font-size="9.5" fill="#5c646c">what support the workforce has</text></g>
-<g><rect x="734" y="40" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="819" y="60" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">BenefitUtilisation</text>
-<text x="819" y="75" text-anchor="middle" font-size="9.5" fill="#5c646c">counts per service per period</text></g>
-<g><rect x="20" y="140" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="105" y="160" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">WorkerPseudonym</text>
-<text x="105" y="175" text-anchor="middle" font-size="9.5" fill="#5c646c">opaque, per employer, banded</text></g>
-<g><rect x="258" y="140" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="343" y="160" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">AbsenceEpisode</text>
-<text x="343" y="175" text-anchor="middle" font-size="9.5" fill="#5c646c">one sickness absence</text></g>
-<g><rect x="496" y="140" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="581" y="160" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">ReturnToWorkOutcome</text>
-<text x="581" y="175" text-anchor="middle" font-size="9.5" fill="#5c646c">what happened after</text></g>
-<g><rect x="20" y="240" width="170" height="46" rx="6" fill="none" stroke="#9aa3ab" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="105" y="260" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#5c646c">WorkplaceIncident</text>
-<text x="105" y="275" text-anchor="middle" font-size="9.5" fill="#5c646c">reserved, no fields yet</text></g>
-<g><rect x="258" y="240" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="343" y="260" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">OHEpisode</text>
-<text x="343" y="275" text-anchor="middle" font-size="9.5" fill="#5c646c">referral to fitness opinion</text></g>
-<g><rect x="496" y="240" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="581" y="260" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">ReasonableAdjustment</text>
-<text x="581" y="275" text-anchor="middle" font-size="9.5" fill="#5c646c">Equality Act s.20 adjustment</text></g>
-<g><rect x="734" y="240" width="170" height="46" rx="6" fill="#0b6e5f" stroke="#0b6e5f" stroke-width="1.2"/>
-<text x="819" y="260" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#ffffff">AggregateReport</text>
-<text x="819" y="275" text-anchor="middle" font-size="9.5" fill="#cfe5e0">aggregate results for release</text></g>
-<g><rect x="20" y="340" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="105" y="360" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">DisabilityParticipation</text>
-<text x="105" y="375" text-anchor="middle" font-size="9.5" fill="#5c646c">org level, banded, n at least 10</text></g>
-<g><rect x="258" y="340" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="343" y="360" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">InstrumentAdministration</text>
-<text x="343" y="375" text-anchor="middle" font-size="9.5" fill="#5c646c">scores and band, never items</text></g>
-<g><rect x="496" y="340" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="581" y="360" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">WellbeingObservation</text>
-<text x="581" y="375" text-anchor="middle" font-size="9.5" fill="#5c646c">one item, one occasion</text></g>
-<g><rect x="734" y="340" width="170" height="46" rx="6" fill="#0b6e5f" stroke="#0b6e5f" stroke-width="1.2"/>
-<text x="819" y="360" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#ffffff">BenchmarkRelease</text>
-<text x="819" y="375" text-anchor="middle" font-size="9.5" fill="#cfe5e0">comparison set, composition shown</text></g>
-<g><rect x="20" y="440" width="170" height="46" rx="6" fill="none" stroke="#9aa3ab" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="105" y="460" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#5c646c">RiskAssessment</text>
-<text x="105" y="475" text-anchor="middle" font-size="9.5" fill="#5c646c">reserved, no fields yet</text></g>
-<g><rect x="258" y="440" width="170" height="46" rx="6" fill="#f6f7f8" stroke="#b9c0c6" stroke-width="1.2"/>
-<text x="343" y="460" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">Crosswalk</text>
-<text x="343" y="475" text-anchor="middle" font-size="9.5" fill="#5c646c">to HSE MS, ISO 45003, whiu:</text></g>
-<g><rect x="496" y="440" width="170" height="46" rx="6" fill="#f6f7f8" stroke="#b9c0c6" stroke-width="1.2"/>
-<text x="581" y="460" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">ConstructDomain</text>
-<text x="581" y="475" text-anchor="middle" font-size="9.5" fill="#5c646c">one health-domain vocabulary</text></g>
-<g><rect x="734" y="440" width="170" height="46" rx="6" fill="#f6f7f8" stroke="#b9c0c6" stroke-width="1.2"/>
-<text x="819" y="460" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">MeasurementContext</text>
-<text x="819" y="475" text-anchor="middle" font-size="9.5" fill="#5c646c">what makes scores comparable</text></g>
-</svg>
+<section class="title-block" aria-labelledby="page-title"><div class="wrap">
+<nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="index.html">Home</a></li><li><span aria-current="page">The entity map</span></li></ol></nav>
+<h1 id="page-title">What OWHS records, and how it joins up</h1>
+<p class="title-line">19 kinds of record. Tap one to see what it is and what it connects to.</p>
+</div></section>
+<!-- The map, the panel and the phone view are drawn here by /assets/erd.js from the list below. -->
+<div class="wrap" id="map-slot"></div>
+<div class="wrap"><p class="erd-visibility">Individual instrument results are never employer-visible. Only the expressly classified individual-employer fields may be disclosed at individual grain under the specification's independent-legal-basis condition. The diagram does not grant permission to disclose a record.</p></div>
+<section class="sec" id="story-sec" aria-labelledby="story-title"><div class="wrap">
+<div class="sec-head"><h2 id="story-title">Follow one absence through</h2><p>Sam is made up. The steps are what the standard records.</p></div>
+<ol class="story" id="story">
+<li data-ids="Organisation OrgUnit"><strong>The employer and Sam's team are already on record.</strong></li>
+<li data-ids="WorkerPseudonym AbsenceEpisode"><strong>Sam goes off sick with a bad back.</strong> A sickness absence is recorded against a code that stands in for Sam. Sam's name is not in it.</li>
+<li data-ids="OHEpisode"><strong>Sam is referred to occupational health.</strong> The case is recorded, and it ends with a fitness-for-work opinion.</li>
+<li data-ids="ReasonableAdjustment"><strong>Occupational health recommends a later start time.</strong> An adjustment is recorded.</li>
+<li data-ids="ReturnToWorkOutcome"><strong>Sam comes back on a phased return.</strong> The return to work is recorded.</li>
+<li data-ids="AggregateReport OrgUnit"><strong>At the end of the quarter the team's absences are added up.</strong> That makes a group report. If fewer than five people are in the group, the figure is withheld.</li>
+<li data-ids="BenchmarkRelease"><strong>The report can be set beside figures from other employers.</strong></li>
+</ol>
+</div></section>
+<section class="sec" id="list-sec" aria-labelledby="list-title"><div class="wrap">
+<div class="sec-head"><h2 id="list-title">Every record type, as a list</h2></div>
+<div class="groups" id="records">
+<section class="group" data-group="employer" aria-labelledby="g-employer">
+<h3 id="g-employer">The employer</h3>
+<ul class="recs">
+<li class="rec" id="rec-Organisation" data-id="Organisation">
+<div class="rec-name"><h4>The employer</h4> <span class="tag">Organisation</span></div>
+<div><p class="desc">The organisation the records belong to. Everything else sits inside it.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-OrgUnit" data-to="OrgUnit" data-verb="has">has → A team</a></li>
+<li><a href="#rec-WorkerPseudonym" data-to="WorkerPseudonym" data-verb="covers">covers → A person, without a name</a></li>
+<li><a href="#rec-BenefitEntitlement" data-to="BenefitEntitlement" data-verb="offers">offers → Support on offer</a></li>
+<li><a href="#rec-DisabilityParticipation" data-to="DisabilityParticipation" data-verb="reports">reports → Disability figures</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#organisation-new-in-v0.2">See the fields for the employer</a></p></div>
+</li>
+<li class="rec" id="rec-OrgUnit" data-id="OrgUnit">
+<div class="rec-name"><h4>A team</h4> <span class="tag">OrgUnit</span></div>
+<div><p class="desc">A team or department. It is the smallest group a report can describe.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-WorkerPseudonym" data-to="WorkerPseudonym" data-verb="groups">groups → A person, without a name</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#orgunit-new-in-v0.2">See the fields for a team</a></p></div>
+</li>
+<li class="rec" id="rec-BenefitEntitlement" data-id="BenefitEntitlement">
+<div class="rec-name"><h4>Support on offer</h4> <span class="tag">BenefitEntitlement</span></div>
+<div><p class="desc">The health and wellbeing support the workforce has.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-ConstructDomain" data-to="ConstructDomain" data-verb="covers topic">covers topic → Health topics</a></li>
+<li><a href="#rec-BenefitUtilisation" data-to="BenefitUtilisation" data-verb="used through">used through → Support used</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#benefitentitlement-new-in-v0.2">See the fields for support on offer</a></p></div>
+</li>
+<li class="rec" id="rec-BenefitUtilisation" data-id="BenefitUtilisation">
+<div class="rec-name"><h4>Support used</h4> <span class="tag">BenefitUtilisation</span></div>
+<div><p class="desc">How many times each service was used in a period. Counts only, never names.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-AggregateReport" data-to="AggregateReport" data-verb="added up into">added up into → A group report</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#benefitutilisation-new-in-v0.2">See the fields for support used</a></p></div>
+</li>
+<li class="rec" id="rec-DisabilityParticipation" data-id="DisabilityParticipation">
+<div class="rec-name"><h4>Disability figures</h4> <span class="tag">DisabilityParticipation</span></div>
+<div><p class="desc">Figures for the whole organisation, in bands, shown only for groups of ten or more.</p>
+<p class="fields"><a class="go" href="spec/index.html#disabilityparticipation-new-in-v0.2">See the fields for disability figures</a></p></div>
+</li>
+</ul>
+</section>
+<section class="group" data-group="person" aria-labelledby="g-person">
+<h3 id="g-person">One person, without a name</h3>
+<ul class="recs">
+<li class="rec" id="rec-WorkerPseudonym" data-id="WorkerPseudonym">
+<div class="rec-name"><h4>A person, without a name</h4> <span class="tag">WorkerPseudonym</span></div>
+<div><p class="desc">A code that stands in for one worker. No name and no staff number. Details such as age are kept as bands.</p>
+<p class="fields"><a class="go" href="spec/index.html#workerpseudonym-new-in-v0.2">See the fields for a person, without a name</a></p></div>
+</li>
+<li class="rec" id="rec-AbsenceEpisode" data-id="AbsenceEpisode">
+<div class="rec-name"><h4>A sickness absence</h4> <span class="tag">AbsenceEpisode</span></div>
+<div><p class="desc">One spell off sick: when it began, how long it lasted, and the reason from a standard list.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-WorkerPseudonym" data-to="WorkerPseudonym" data-verb="is about">is about → A person, without a name</a></li>
+<li><a href="#rec-ReturnToWorkOutcome" data-to="ReturnToWorkOutcome" data-verb="ends with">ends with → The return to work</a></li>
+<li><a href="#rec-AggregateReport" data-to="AggregateReport" data-verb="added up into">added up into → A group report</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#absenceepisode">See the fields for a sickness absence</a></p></div>
+</li>
+<li class="rec" id="rec-ReturnToWorkOutcome" data-id="ReturnToWorkOutcome">
+<div class="rec-name"><h4>The return to work</h4> <span class="tag">ReturnToWorkOutcome</span></div>
+<div><p class="desc">What happened next: back in full, a phased return, or not yet back.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-AggregateReport" data-to="AggregateReport" data-verb="added up into">added up into → A group report</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#returntoworkoutcome">See the fields for the return to work</a></p></div>
+</li>
+<li class="rec" id="rec-OHEpisode" data-id="OHEpisode">
+<div class="rec-name"><h4>An occupational health case</h4> <span class="tag">OHEpisode</span></div>
+<div><p class="desc">From the referral through to the fitness-for-work opinion.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-WorkerPseudonym" data-to="WorkerPseudonym" data-verb="is about">is about → A person, without a name</a></li>
+<li><a href="#rec-ReasonableAdjustment" data-to="ReasonableAdjustment" data-verb="recommends">recommends → An adjustment</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#ohepisode">See the fields for an occupational health case</a></p></div>
+</li>
+<li class="rec" id="rec-ReasonableAdjustment" data-id="ReasonableAdjustment">
+<div class="rec-name"><h4>An adjustment</h4> <span class="tag">ReasonableAdjustment</span></div>
+<div><p class="desc">A change made so someone can do their job, under the Equality Act.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-WorkerPseudonym" data-to="WorkerPseudonym" data-verb="is about">is about → A person, without a name</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#reasonableadjustment-new-in-v0.2">See the fields for an adjustment</a></p></div>
+</li>
+<li class="rec" id="rec-InstrumentAdministration" data-id="InstrumentAdministration">
+<div class="rec-name"><h4>A survey taken</h4> <span class="tag">InstrumentAdministration</span></div>
+<div><p class="desc">One person completing one questionnaire. The score and its band are kept. The individual answers are not.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-WorkerPseudonym" data-to="WorkerPseudonym" data-verb="is about">is about → A person, without a name</a></li>
+<li><a href="#rec-ConstructDomain" data-to="ConstructDomain" data-verb="covers topic">covers topic → Health topics</a></li>
+<li><a href="#rec-MeasurementContext" data-to="MeasurementContext" data-verb="measured under">measured under → How it was measured</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#instrumentadministration">See the fields for a survey taken</a></p></div>
+</li>
+<li class="rec" id="rec-WellbeingObservation" data-id="WellbeingObservation">
+<div class="rec-name"><h4>A single question answered</h4> <span class="tag">WellbeingObservation</span></div>
+<div><p class="desc">One wellbeing question, answered on one occasion.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-WorkerPseudonym" data-to="WorkerPseudonym" data-verb="is about">is about → A person, without a name</a></li>
+<li><a href="#rec-ConstructDomain" data-to="ConstructDomain" data-verb="covers topic">covers topic → Health topics</a></li>
+<li><a href="#rec-MeasurementContext" data-to="MeasurementContext" data-verb="measured under">measured under → How it was measured</a></li>
+<li><a href="#rec-AggregateReport" data-to="AggregateReport" data-verb="added up into">added up into → A group report</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#wellbeingobservation">See the fields for a single question answered</a></p></div>
+</li>
+</ul>
+</section>
+<section class="group" data-group="out" aria-labelledby="g-out">
+<h3 id="g-out">What comes out</h3>
+<ul class="recs">
+<li class="rec" id="rec-AggregateReport" data-id="AggregateReport">
+<div class="rec-name"><h4>A group report</h4> <span class="tag">AggregateReport</span></div>
+<div><p class="desc">Results for a group of people. Small groups are withheld.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-MeasurementContext" data-to="MeasurementContext" data-verb="refers to">refers to → How it was measured</a></li>
+<li><a href="#rec-OrgUnit" data-to="OrgUnit" data-verb="describes">describes → A team</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#aggregatereport">See the fields for a group report</a></p></div>
+</li>
+<li class="rec" id="rec-BenchmarkRelease" data-id="BenchmarkRelease">
+<div class="rec-name"><h4>A comparison set</h4> <span class="tag">BenchmarkRelease</span></div>
+<div><p class="desc">Figures from many employers to compare against, with what went into them shown.</p>
+<p class="fields"><a class="go" href="spec/index.html#benchmarkrelease-new-in-v0.2">See the fields for a comparison set</a></p></div>
+</li>
+</ul>
+</section>
+<section class="group" data-group="shared" aria-labelledby="g-shared">
+<h3 id="g-shared">Shared lists</h3>
+<ul class="recs">
+<li class="rec" id="rec-ConstructDomain" data-id="ConstructDomain">
+<div class="rec-name"><h4>Health topics</h4> <span class="tag">ConstructDomain</span></div>
+<div><p class="desc">One shared list of health topics, so everyone uses the same words.</p></div>
+</li>
+<li class="rec" id="rec-MeasurementContext" data-id="MeasurementContext">
+<div class="rec-name"><h4>How it was measured</h4> <span class="tag">MeasurementContext</span></div>
+<div><p class="desc">The details that make two scores comparable.</p>
+<p class="fields"><a class="go" href="spec/index.html#measurementcontext">See the fields for how it was measured</a></p></div>
+</li>
+<li class="rec" id="rec-Crosswalk" data-id="Crosswalk">
+<div class="rec-name"><h4>Links to other frameworks</h4> <span class="tag">Crosswalk</span></div>
+<div><p class="desc">How OWHS terms line up with the HSE Management Standards and ISO 45003.</p>
+<p class="joins-label">Joins to:</p>
+<ul class="joins">
+<li><a href="#rec-ConstructDomain" data-to="ConstructDomain" data-verb="covers topic">covers topic → Health topics</a></li>
+</ul>
+<p class="fields"><a class="go" href="spec/index.html#crosswalk-new-in-v0.2">See the fields for links to other frameworks</a></p></div>
+</li>
+</ul>
+</section>
+<section class="group" data-group="reserved" aria-labelledby="g-reserved">
+<h3 id="g-reserved">Reserved for later</h3>
+<ul class="recs">
+<li class="rec" id="rec-WorkplaceIncident" data-id="WorkplaceIncident">
+<div class="rec-name"><h4>A workplace incident</h4> <span class="tag">WorkplaceIncident</span></div>
+<div><p class="desc">The name is held for a later version. It has no fields yet.</p></div>
+</li>
+<li class="rec" id="rec-RiskAssessment" data-id="RiskAssessment">
+<div class="rec-name"><h4>A risk assessment</h4> <span class="tag">RiskAssessment</span></div>
+<div><p class="desc">The name is held for a later version. It has no fields yet.</p></div>
+</li>
+</ul>
+</section>
+</div>
+</div></section>
 <!-- /erd -->
-    <div class="legend">
-      <span><i class="o"></i>organisation level</span>
-      <span><i class="s"></i>individual records; field-level disclosure rules apply</span>
-      <span><i></i>aggregate reporting output</span>
-      <span><i class="d"></i>shared definitions</span>
-      <span><i class="r"></i>reserved, no fields yet</span>
-      <span><span class="ln"></span>structural reference</span>
-      <span><span class="ln agg"></span>aggregation flow</span>
-    </div>
-    <p class="small">Individual instrument results are never employer-visible. Only the expressly classified individual-employer fields may be disclosed at individual grain under the specification's independent-legal-basis condition. The diagram does not grant permission to disclose a record.</p>
-  </div>
-
-  <div class="three">
-    <div><h3>one pseudonym, five records</h3>Absence, occupational health, adjustment, observation and instrument
-    result all hang off <code>WorkerPseudonym</code>: opaque, per employer, banded demographics only. Instrument results are never
-    employer-visible at that grain. Only the listed individual-employer fields may be.</div>
-    <div><h3>one vocabulary for both sides</h3>What a survey measures and what a benefit targets are tagged with the same
-    <code>ConstructDomain</code>, so provision and measurement can finally be read against each other.
-    <code>Crosswalk</code> maps it to the HSE Management Standards, ISO 45003 and the WHIU's reserved namespace.</div>
-    <div><h3>one door out</h3>Absence, outcomes, observations and benefit usage reach the employer only through
-    <code>AggregateReport</code>, with its floor, interval and suppression metadata, and from there into a
-    <code>BenchmarkRelease</code> with its composition disclosed.</div>
-  </div>
-
-  <p class="small">The relationships are those of the specification's entity catalogue, section 2; the Mermaid source is
-  <a href="spec/diagrams/owhs_erd_v0.1.mmd">in the bundle</a>. The entity table with each purpose and cardinality is on
-  <a href="standard.html#entity-map">Inside the standard</a>; field tables, privacy classes and code lists are in the
-  <a href="spec/index.html#entity-catalogue">full specification</a>.</p>
-</div></article>
+</main>
 
 <footer><div class="wrap">
   <p>The Open Workplace Health Standard (OWHS) · stewarded by <a href="https://www.alltoogether.com">Alltoogether</a> · early open specification · CC-BY 4.0 · <a href="index.html">openworkplacehealth.org</a></p>

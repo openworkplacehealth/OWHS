@@ -1898,10 +1898,10 @@ def build_pdf():
     from reportlab.lib import colors
     from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
     styles = getSampleStyleSheet()
-    h1 = ParagraphStyle("h1x", parent=styles["Heading1"], fontSize=16, spaceAfter=4)
-    h2 = ParagraphStyle("h2x", parent=styles["Heading2"], fontSize=11, textColor=colors.HexColor("#0b6e5f"), spaceBefore=8, spaceAfter=2)
-    small = ParagraphStyle("s", parent=styles["BodyText"], fontSize=7.5, leading=9.5, textColor=colors.HexColor("#5c646c"))
-    cell = ParagraphStyle("c", parent=styles["BodyText"], fontSize=6.6, leading=8)
+    h1 = ParagraphStyle("h1x", parent=styles["Heading1"], fontSize=16, spaceAfter=4, textColor=colors.HexColor("#3b1a4a"))
+    h2 = ParagraphStyle("h2x", parent=styles["Heading2"], fontSize=11, textColor=colors.HexColor("#3b1a4a"), spaceBefore=8, spaceAfter=2)
+    small = ParagraphStyle("s", parent=styles["BodyText"], fontSize=7.5, leading=9.5, textColor=colors.HexColor("#5c4568"))
+    cell = ParagraphStyle("c", parent=styles["BodyText"], fontSize=6.6, leading=8, textColor=colors.HexColor("#3b1a4a"))
     doc = SimpleDocTemplate(str(SITE / "instrument-registry.pdf"), pagesize=landscape(A4),
                             leftMargin=14*mm, rightMargin=14*mm, topMargin=12*mm, bottomMargin=12*mm,
                             title="OWHS Instrument Registry")
@@ -1923,9 +1923,10 @@ def build_pdf():
             row.append(Paragraph(txt or "", cell))
         data.append(row)
     t = Table(data, colWidths=[62*mm] + [24.5*mm]*8, repeatRows=1)
-    t.setStyle(TableStyle([("FONTSIZE", (0,0), (-1,0), 7), ("BACKGROUND", (0,0), (-1,0), colors.HexColor("#f6f7f8")),
-                           ("LINEBELOW", (0,0), (-1,0), 1, colors.HexColor("#101418")),
-                           ("LINEBELOW", (0,1), (-1,-1), 0.25, colors.HexColor("#e3e6e9")),
+    t.setStyle(TableStyle([("FONTSIZE", (0,0), (-1,0), 7), ("BACKGROUND", (0,0), (-1,0), colors.HexColor("#e9dff4")),
+                           ("TEXTCOLOR", (0,0), (-1,0), colors.HexColor("#3b1a4a")),
+                           ("LINEBELOW", (0,0), (-1,0), 1, colors.HexColor("#3b1a4a")),
+                           ("LINEBELOW", (0,1), (-1,-1), 0.25, colors.HexColor("#d9c9e8")),
                            ("VALIGN", (0,0), (-1,-1), "TOP")]))
     story += [t, Spacer(1, 10), Paragraph("Record summaries", h2)]
     for r in PARENTS:

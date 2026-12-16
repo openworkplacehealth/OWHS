@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1200">
+<title>OWHS social card, 1200 by 630</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600..800&display=swap">
+<style>
+/* Source for site/owhs-card.png. Render at exactly 1200 by 630, device scale 1, after document.fonts.ready.
+   Sizes are set so the card still reads at 300px wide (a quarter): headline 26px, name and address about 11px there. */
+:root {
+  color-scheme: light;
+  --ink: #3b1a4a;      /* aubergine: type and outlines */
+  --action: #ff6b1a;   /* tangerine: the one small accent, under the address */
+  --ground: #f6f2fb;   /* lavender ground */
+  --paper: #ffffff;
+  --wash: #e9dff4;
+  --muted: #5c4568;
+  --display: "Bricolage Grotesque", "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--ground); }
+.card {
+  position: relative; width: 1200px; height: 630px; overflow: hidden;
+  background: var(--ground); color: var(--ink); font-family: var(--body);
+  border: 8px solid var(--ink); border-radius: 0;
+  padding: 50px 64px 0 64px;
+}
+.blob { position: absolute; pointer-events: none; }
+.blob-a { right: -150px; bottom: -190px; width: 700px; }
+.blob-b { right: 64px; top: 200px; width: 190px; }
+.mark { position: relative; display: flex; align-items: center; gap: 22px; }
+.mark svg { width: 84px; height: 84px; flex: none; color: var(--ink); }
+.mark-word { font-family: var(--display); font-weight: 800; font-size: 80px; line-height: 1; letter-spacing: -0.02em; }
+.mark-full { font-size: 40px; line-height: 1.1; color: var(--muted); font-weight: 700; margin-left: 10px; padding-left: 30px; border-left: 4px solid var(--wash); }
+h1 {
+  position: relative; margin: 38px 0 0; max-width: 960px;
+  font-family: var(--display); font-weight: 800; font-size: 100px; line-height: 0.98; letter-spacing: -0.025em;
+}
+.url {
+  position: absolute; left: 64px; bottom: 50px;
+  font-family: var(--body); font-weight: 700; font-size: 44px; line-height: 1;
+  text-decoration: underline; text-decoration-color: var(--action); text-decoration-thickness: 8px; text-underline-offset: 14px;
+}
+</style>
+</head>
+<body>
+<div class="card" role="img" aria-label="OWHS, Open Workplace Health Standard. One shared way to record workplace health. openworkplacehealth.org">
+  <svg class="blob blob-a" viewBox="0 0 800 700" aria-hidden="true"><path d="M455 38c112 8 238 62 290 170s16 214-38 300-170 160-300 150S160 600 102 500 38 300 104 200 343 30 455 38z" fill="#e9dff4"/></svg>
+  <svg class="blob blob-b" viewBox="0 0 220 180" aria-hidden="true"><path d="M104 14c50-6 98 22 104 66s-30 84-80 88-104-18-112-60 38-88 88-94z" fill="none" stroke="#3b1a4a" stroke-width="3" stroke-dasharray="9 11" stroke-linecap="round" opacity=".5"/></svg>
+  <div class="mark">
+    <!-- The header logo exactly as tools/stamp_canonical.py draws it (LOGO), only scaled up: same viewBox, paths and stroke width. -->
+    <svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <span class="mark-word">OWHS</span>
+    <span class="mark-full">Open Workplace Health Standard</span>
+  </div>
+  <h1>One shared way to record workplace health.</h1>
+  <div class="url">openworkplacehealth.org</div>
+</div>
+</body>
+</html>

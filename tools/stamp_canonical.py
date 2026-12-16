@@ -193,7 +193,7 @@ for p in sorted(SITE.rglob("*.html")):
     # and summary_large_image is what makes the card the wide format rather than a thumbnail.
     block += [f'<meta property="og:image" content="{BASE}owhs-card.png">',
               '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
-              '<meta property="og:image:alt" content="The Open Workplace Health Standard: an open data standard for UK workplace health">',
+              '<meta property="og:image:alt" content="One shared way to record workplace health. The Open Workplace Health Standard, openworkplacehealth.org">',
               '<meta name="twitter:card" content="summary_large_image">',
               f'<meta name="twitter:image" content="{BASE}owhs-card.png">', '<!-- /auto -->']
     block = "\n".join(block)
