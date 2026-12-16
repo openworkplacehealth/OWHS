@@ -134,10 +134,14 @@ def instrument_entries(dataset):
 
 
 def question_entries(bank):
+    sys.path.insert(0, str(ROOT / "tools"))
+    import site_data as sd
+    topic = {g["id"]: sd.qb_topic(g)[0] for g in bank.get("groups", [])}
     out = []
     for it in bank["items"]:
         wording = it.get("wording", "") if it.get("render", True) else ""
-        x = " ".join(p for p in (wording, it.get("source_survey", ""), it.get("group_name", "")) if p)
+        # the site's plain topic name, not the dataset's group name
+        x = " ".join(p for p in (wording, it.get("source_survey", ""), topic.get(it["group"], it.get("group_name", ""))) if p)
         out.append({"t": "Question", "n": it["topic"], "x": x[:EXCERPT], "u": f"question-bank/group-{it['group']}.html"})
     return out
 

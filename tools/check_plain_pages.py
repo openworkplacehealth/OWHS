@@ -2,28 +2,32 @@
 """The figures and names on the plain-words pages are the ones the data gives.
 
 Usage:
-  python tools/check_plain_pages.py             check site/methods.html, site/question-bank/index.html and the group pages
+  python tools/check_plain_pages.py             check site/methods.html, site/automation.html, the question bank's front page, its topics
+                                                page and its group pages
   python tools/check_plain_pages.py --self-test the check refuses a wrong count, a missing marker, a zero, a renamed topic, a data change
                                                 and a completed search the watermark file does not record
 
 1. Counts. Every element carrying data-count on How we grade (site/methods.html) and on the question bank's front page shows the
    figure the repository gives now: questionnaires (top-level records in the current registry dataset), being-checked (those whose
    licence answer is held, tools/site_data.py), org-absent and org-low (records whose organisational criterion validity is Absent,
-   or Low or Very low), survey-questions and shown-wording (the question bank's items, and those whose wording it shows), and for
-   each topic topic-questions:<id> and topic-wording:<id>. Each page must carry the counts its copy uses, so removing a marker fails
-   too. A topic with no wording shown carries no wording count at all: the card never says zero.
+   or Low or Very low), review-due (graded cells whose review_due flag is set because a study was added after the grade was last
+   confirmed, leaving out the two cells How we grade names separately, RECHECK), survey-questions and shown-wording (the question
+   bank's items, and those whose wording it shows), and for each topic topic-questions:<id> and topic-wording:<id>. Each page must
+   carry the counts its copy uses, so removing a marker fails too. A topic with no wording shown carries no wording count at all:
+   no card says zero. The question bank's topics page (question-bank/domains.html) carries the same topic counts.
 2. Topic names. The question bank's topics keep their ids and order from site/question-bank/question-bank.json, but the pages use
-   plainer names, held here in TOPICS (the dataset keeps its own). Every topic in the data has one card on the front page, linking to
-   its group page, under the name held here, and each group page's h1 is that name.
-   Each group page's title tag starts with the same name. Each group page's callout states the topic's number of questions and,
-   when any is shown, the number with wording; a topic with no wording shown says so without a zero count.
+   plainer names and descriptions, held in tools/site_data.py QB_TOPICS (the dataset keeps its own). Every topic in the data has one
+   card on the front page and one on the topics page, linking to its group page, under that name (on the topics page with that
+   description first), and each group page's h1 is that name and its title tag starts with it. Each group page's callout is the
+   sentence CALLOUT builds from the data: the number of questions, then all, some (with the number) or none of them with wording,
+   and for the rest the reason, which must be true of every item without wording (none of them verified against the original).
 3. The question bank's title and description state the number of questions, which must be the number in the data.
 4. Completed searches. A statement that a month's evidence search was completed is marked data-claim="cycle-complete:YYYY-MM"
    (How we grade, and the maintenance page site/automation.html, where a data-date="YYYY-MM-DD" gives the day it was
    completed). Each needs a record of that cycle (and that day as advanced_on) in evidence/watermarks.json, or in PAST_CYCLES
    below: the watermark file keeps only the latest cycle of each query, so a cycle a page still names is copied to PAST_CYCLES
    from the committed watermark file before a later one replaces it. Where the file has the cycle, the file decides.
-   Both pages must carry the marker.
+   Both pages must carry the marker, and the marked words must name the cycle's month ("November's was completed").
 """
 import json
 import pathlib
@@ -39,13 +43,17 @@ sys.dont_write_bytecode = True
 METHODS = "methods.html"
 BANK = "question-bank/index.html"
 AUTOMATION = "automation.html"
+DOMAINS = "question-bank/domains.html"
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+# the two organisational-validity cells How we grade names as to be looked at again; the review-due count leaves them out
+RECHECK = {("was", "criterion_validity_organisational"), ("tis-6", "criterion_validity_organisational")}
+WHY_HELD = "we haven't checked it against the original or confirmed we're allowed to reprint it"
 WATERMARKS = ROOT / "evidence" / "watermarks.json"
 # cycle_id: advanced_on, as evidence/watermarks.json recorded it (2026-11: run d57a49bf280e777a, GitHub run 44581601008)
 PAST_CYCLES = {"2026-11": "2026-11-19"}
-TOPICS = {"outcomes": "Wellbeing and satisfaction", "health": "Health", "behaviours": "Health habits", "demands": "Workload and pace",
-          "control": "Control and skills", "support": "Support", "fairness": "Fair treatment", "role": "Role and purpose",
-          "change": "Change and job security", "time": "Working time", "environment": "Tools and surroundings", "financial": "Money",
-          "culture": "Health culture"}
+import site_data as _sd  # noqa: E402
+TOPICS = {gid: name for gid, (name, _) in _sd.QB_TOPICS.items()}
+TOPIC_DESC = {gid: desc for gid, (_, desc) in _sd.QB_TOPICS.items()}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
 
@@ -68,6 +76,8 @@ class Reader(HTMLParser):
             self.cards.append(self.card)
         if self.card is not None and "dn" in (a.get("class") or "").split():
             self.open.append(["name", self.depth, []])
+        if self.card is not None and "ds" in (a.get("class") or "").split():
+            self.open.append(["desc", self.depth, []])
 
     def handle_endtag(self, tag):
         if tag in VOID:
@@ -75,8 +85,8 @@ class Reader(HTMLParser):
         for entry in [e for e in self.open if e[1] == self.depth]:
             kind, _, buf = entry
             text = " ".join("".join(buf).split())
-            if kind == "name":
-                self.card["name"] = text
+            if kind in ("name", "desc"):
+                self.card[kind] = text
             else:
                 self.counts.append((kind[6:], text))
             self.open.remove(entry)
@@ -103,17 +113,31 @@ def facts():
     org = [(r.get("criterion_validity_organisational") or {}).get("grade") for r in top]
     f = {"questionnaires": len(top), "being-checked": sum(1 for r in top if sd.on_hold(r)),
          "org-absent": org.count("Absent"), "org-low": org.count("Low") + org.count("Very low"),
-         "survey-questions": len(bank["items"]), "shown-wording": sum(1 for i in bank["items"] if i.get("render"))}
+         "survey-questions": len(bank["items"]), "shown-wording": sum(1 for i in bank["items"] if i.get("render")),
+         "review-due": sum(1 for r in sd.load_dataset()["records"] for c, o in r.items()
+                           if isinstance(o, dict) and o.get("review_due") is True and (r["instrument_id"], c) not in RECHECK),
+         "recheck-cells": sum(1 for r in sd.load_dataset()["records"] for c in r if (r["instrument_id"], c) in RECHECK)}
     for g in bank["groups"]:
         f["topic-questions:" + g["id"]] = sum(1 for i in bank["items"] if i["group"] == g["id"])
         f["topic-wording:" + g["id"]] = sum(1 for i in bank["items"] if i["group"] == g["id"] and i.get("render"))
+        f["held-verified:" + g["id"]] = sum(1 for i in bank["items"] if i["group"] == g["id"] and not i.get("render") and i.get("verification") == "verified")
     return f, [g["id"] for g in bank["groups"]]
 
 
 def needs(figures, groups):
     bank = {"survey-questions", "shown-wording"} | {"topic-questions:" + g for g in groups}
     bank |= {"topic-wording:" + g for g in groups if figures["topic-wording:" + g]}
-    return {METHODS: {"questionnaires", "being-checked", "org-absent", "org-low"}, BANK: bank}
+    return {METHODS: {"questionnaires", "being-checked", "org-absent", "org-low", "review-due"}, BANK: bank, DOMAINS: set(bank) - {"survey-questions", "shown-wording"}}
+
+
+def CALLOUT(n, w):
+    """The group page callout's words for a topic with n questions, w of them with wording shown."""
+    q = f"{n} question{'s' if n != 1 else ''}."
+    if w == 0:
+        return f"{q} We don't show the wording yet, because {WHY_HELD}."
+    if w == n:
+        return f"{q} The wording is shown for all of them."
+    return f"{q} The wording is shown for {w} of them. For the rest, {WHY_HELD}."
 
 
 def group_parts(text):
@@ -139,6 +163,11 @@ def claim_problems(pages, cycles):
                 found.append(f"{rel}: says the {cyc.group(1) if cyc else '?'} search was completed, but neither evidence/watermarks.json nor PAST_CYCLES records that cycle")
             elif day and day.group(1) != cycles[cyc.group(1)]:
                 found.append(f"{rel}: gives {day.group(1)} as the day the {cyc.group(1)} search was completed; the record gives {cycles[cyc.group(1)]}")
+        for tag, cyc, inner in re.findall(r'<(\w+)[^>]*data-claim="cycle-complete:(\d{4}-\d{2})"[^>]*>(.*?)</\1>', text, re.S):
+            month = MONTHS[int(cyc[5:]) - 1]
+            words = re.sub(r"<[^>]+>", "", inner)
+            if month not in words:
+                found.append(f"{rel}: the words marked as the {cyc} search's result ({words!r}) do not name {month}")
     return found
 
 
@@ -165,7 +194,7 @@ def problems(pages, figures, groups, group_pages, cycles=None):
         found.append(f"{BANK}: the topic cards are {got}, but the data and the plain names give {want}")
     for g in groups:
         if g not in TOPICS:
-            found.append(f"the question bank has a topic {g!r} with no plain name in tools/check_plain_pages.py")
+            found.append(f"the question bank has a topic {g!r} with no plain name in tools/site_data.py QB_TOPICS")
         else:
             parts = group_parts(group_pages.get(g, ""))
             rel = f"question-bank/group-{g}.html"
@@ -174,19 +203,25 @@ def problems(pages, figures, groups, group_pages, cycles=None):
             if not (parts["title"] or "").startswith(TOPICS[g] + ":"):
                 found.append(f"{rel}: the title is {parts['title']!r}; it should start with the topic's name {TOPICS[g]!r}")
             n, w = figures["topic-questions:" + g], figures["topic-wording:" + g]
-            call = parts["callout"] or ""
-            m = re.match(r"(\d+) items? catalogued in this domain(?:; (\d+) verified and rendered with wording\.)?", call)
-            if not m:
-                found.append(f"{rel}: the callout {call[:60]!r} does not state the topic's number of questions")
-            else:
-                if int(m.group(1)) != n:
-                    found.append(f"{rel}: the callout says {m.group(1)} items; the question bank holds {n}")
-                if m.group(2) is None and w:
-                    found.append(f"{rel}: the callout leaves out the {w} items with wording")
-                elif m.group(2) is not None and (int(m.group(2)) != w or w == 0):
-                    found.append(f"{rel}: the callout says {m.group(2)} with wording; " + ("a zero is never stated" if w == 0 else f"the question bank shows {w}"))
+            call = re.sub(r"<[^>]+>", "", parts["callout"] or "")
+            if call != CALLOUT(n, w):
+                found.append(f"{rel}: the callout reads {call!r}; the data gives {CALLOUT(n, w)!r}")
+            if w < n and figures.get("held-verified:" + g):
+                found.append(f"{rel}: the callout says the questions without wording haven't been checked against the original, "
+                             f"but {figures['held-verified:' + g]} of them are marked verified")
     for g in sorted(set(TOPICS) - set(groups)):
-        found.append(f"tools/check_plain_pages.py names a topic {g!r} that the question bank does not have")
+        found.append(f"tools/site_data.py QB_TOPICS names a topic {g!r} that the question bank does not have")
+    if DOMAINS in pages:
+        dcards = read(pages[DOMAINS]).cards
+        got = [(c["href"], c["name"]) for c in dcards]
+        if got != want:
+            found.append(f"{DOMAINS}: the topic cards are {got}, but the data and the plain names give {want}")
+        for c in dcards:
+            gid = c["href"][6:-5]
+            if gid in TOPIC_DESC and not (c.get("desc") or "").startswith(TOPIC_DESC[gid]):
+                found.append(f"{DOMAINS}: the card for {gid} is described as {c.get('desc')!r}; it should start {TOPIC_DESC[gid]!r}")
+    if figures.get("recheck-cells") != len(RECHECK):
+        found.append("How we grade names the Work Ability Score's and TIS-6's organisational grades, but the dataset does not have both cells")
     n = str(figures["survey-questions"])
     title = re.search(r"<title>(.*?)</title>", bank, re.S)
     desc = re.search(r'<meta name="description" content="([^"]*)"', bank)
@@ -206,7 +241,7 @@ def watermark_cycles(text=None):
 
 
 def load():
-    pages = {rel: (SITE / rel).read_text(encoding="utf-8") for rel in (METHODS, BANK, AUTOMATION)}
+    pages = {rel: (SITE / rel).read_text(encoding="utf-8") for rel in (METHODS, BANK, AUTOMATION, DOMAINS)}
     groups = {p.stem[6:]: p.read_text(encoding="utf-8") for p in sorted((SITE / "question-bank").glob("group-*.html"))}
     return pages, groups
 
@@ -215,7 +250,7 @@ def self_test():
     pages, gp = load()
     figures, groups = facts()
     cycles = watermark_cycles()
-    m, b, a = pages[METHODS], pages[BANK], pages[AUTOMATION]
+    m, b, a, d = pages[METHODS], pages[BANK], pages[AUTOMATION], pages[DOMAINS]
     beh = gp["behaviours"]
     more = dict(figures, **{"topic-questions:health": figures["topic-questions:health"] + 1})
     cases = [
@@ -229,8 +264,18 @@ def self_test():
         ("a missing card is refused", {"b": re.sub(r'<a href="group-money[^>]*>.*?</a>|<a href="group-financial\.html">.*?</a>', "", b, count=1, flags=re.S)}, True),
         ("a group page whose h1 keeps the old name is refused", {"gp": dict(gp, demands=gp["demands"].replace("<h1>Workload and pace</h1>", "<h1>Job demands and intensity</h1>", 1))}, True),
         ("a group page whose title keeps the old name is refused", {"gp": dict(gp, behaviours=re.sub(r"<title>[^:<]*:", "<title>Health behaviours:", beh, count=1))}, True),
-        ("a group callout that states a zero is refused", {"gp": dict(gp, behaviours=beh.replace("in this domain, all listed", "in this domain; 0 verified and rendered with wording.\nThe rest are listed", 1))}, True),
-        ("a group callout with the wrong number of questions is refused", {"gp": dict(gp, time=re.sub(r'(<div class="callout">)\d+', r"\g<1>70", gp["time"], count=1))}, True),
+        ("a group callout that states a zero is refused", {"gp": dict(gp, behaviours=beh.replace("We don't show the wording yet", "The wording is shown for 0 of them", 1))}, True),
+        ("a group callout with the wrong number of questions is refused", {"gp": dict(gp, time=re.sub(r'(data-count="topic-questions:time">)\d+', r"\g<1>70", gp["time"], count=1))}, True),
+        ("a group callout with the wrong number with wording is refused", {"gp": dict(gp, time=re.sub(r'(data-count="topic-wording:time">)\d+', r"\g<1>3", gp["time"], count=1))}, True),
+        ("a callout whose reason is untrue of the data is refused", {"figures": dict(figures, **{"held-verified:time": 1})}, True),
+        ("a changed review-due count is refused", {"m": re.sub(r'(data-count="review-due">)\d+', r"\g<1>99", m, count=1)}, True),
+        ("the two named cells missing from the dataset is refused", {"figures": dict(figures, **{"recheck-cells": 1})}, True),
+        ("a topics-page card under the dataset's old name is refused", {"d": d.replace('<span class="dn">Health habits</span>', '<span class="dn">Health behaviours</span>', 1)}, True),
+        ("a topics-page card with the old description is refused", {"d": d.replace('<span class="ds">Exercise and diet', '<span class="ds">Health-related behaviours', 1)}, True),
+        ("a topics-page zero count is refused",
+         {"d": d.replace('2</span> questions</span></a>', '2</span> questions, <span data-count="topic-wording:behaviours">0</span> with wording</span></a>', 1)}, True),
+        ("a changed month in How we grade's completed search is refused", {"m": m.replace("November's was completed", "October's was completed", 1)}, True),
+        ("a changed month in the maintenance page's completed search is refused", {"a": a.replace(">November 2026, on 19 November<", ">December 2026, on 19 December<", 1)}, True),
         ("a completed search with no record is refused", {"cycles": {}}, True),
         ("a past search still passes once a later one replaces it in the watermark file",
          {"cycles": watermark_cycles('{"entries": {"q": {"cycle_id": "2026-12", "advanced_on": "2026-12-20"}}}')}, False),
@@ -243,7 +288,8 @@ def self_test():
     ]
     failures = 0
     for label, change, expect in cases:
-        got = problems({METHODS: change.get("m", m), BANK: change.get("b", b), AUTOMATION: change.get("a", a)}, change.get("figures", figures), groups,
+        got = problems({METHODS: change.get("m", m), BANK: change.get("b", b), AUTOMATION: change.get("a", a), DOMAINS: change.get("d", d)},
+                       change.get("figures", figures), groups,
                        change.get("gp", gp), change.get("cycles", cycles))
         ok = bool(got) == expect
         failures += not ok
@@ -261,9 +307,9 @@ def main(argv):
     if found:
         print("PROBLEM " + "\nPROBLEM ".join(found))
         return 1
-    print("ok: every count on site/methods.html and site/question-bank/index.html matches the repository ("
+    print("ok: every count on site/methods.html and the question bank's front and topics pages matches the repository ("
           + ", ".join(f"{k} {v}" for k, v in figures.items() if ":" not in k)
-          + f"), as do the {len(groups)} topic cards, their names, the group pages' headings, titles and callouts,"
+          + f"), as do the {len(groups)} topic cards on both pages, their names and descriptions, the group pages' headings, titles and callouts,"
           + " and the completed search the pages state is on record")
     return 0
 

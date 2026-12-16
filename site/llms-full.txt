@@ -1535,7 +1535,7 @@ Outcome measures of how people rate their lives and their work overall (ONS pers
 - Positive outlook [oecd-positive-outlook] (wording not reproduced; licence: permission required; none requested; source: OECD Guidelines on Measuring Subjective Well-being).
 - Satisfaction with work-life balance [ess-wlb-satisfaction] (wording not reproduced; licence: ESS CC BY-NC-SA; non-commercial only; source: European Social Survey).
 
-## Health and functioning
+## Health
 URL: https://openworkplacehealth.org/question-bank/group-health.html
 Self-rated health, work-related ill health, and mental well-being state.
 
@@ -1551,14 +1551,14 @@ Self-rated health, work-related ill health, and mental well-being state.
 - Presenteeism: attending work while unwell [nhs-presenteeism] (wording not reproduced; licence: NHS; source: NHS Staff Survey).
 - Pressure to attend work while unwell [nhs-presenteeism-pressure] (wording not reproduced; licence: NHS; source: NHS Staff Survey).
 
-## Health behaviours
+## Health habits
 URL: https://openworkplacehealth.org/question-bank/group-behaviours.html
 Health-related behaviours such as physical activity and diet.
 
 - Physical activity days per week [us-physical-activity] (wording not reproduced; licence: permission required; none requested; source: Understanding Society (UK Household Longitudinal Study), Wave 9).
 - Fruit and vegetable consumption [us-diet] (wording not reproduced; licence: permission required; none requested; source: Understanding Society (UK Household Longitudinal Study), Wave 9).
 
-## Job demands and intensity
+## Workload and pace
 URL: https://openworkplacehealth.org/question-bank/group-demands.html
 Workload, pace, deadlines, emotional demand, unsocial or long hours, and physical load. Aligns to the HSE Management Standards Demands domain.
 
@@ -1571,7 +1571,7 @@ Workload, pace, deadlines, emotional demand, unsocial or long hours, and physica
 - Tiring or painful positions [ewcs-painful-positions] (wording verified verbatim; licence: Eurofound; source: European Working Conditions Survey 2015 (6th wave)). Wording: "Tiring or painful positions" Response scale: All of the time / Almost all of the time / Around ¾ of the time / Around half of the time / Around ¼ of the time / Almost never / Never
 - Repetitive hand or arm movements [ewcs-repetitive-movements] (wording verified verbatim; licence: Eurofound; source: European Working Conditions Survey 2015 (6th wave)). Wording: "Repetitive hand or arm movements" Response scale: All of the time / Almost all of the time / Around ¾ of the time / Around half of the time / Around ¼ of the time / Almost never / Never
 
-## Control, autonomy and skill use
+## Control and skills
 URL: https://openworkplacehealth.org/question-bank/group-control.html
 Discretion over work and the chance to learn and use skills. Aligns to the HSE Management Standards Control domain.
 
@@ -1586,7 +1586,7 @@ Discretion over work and the chance to learn and use skills. Aligns to the HSE M
 - Sufficiently challenged by work [csps-challenge] (wording verified verbatim; licence: OGL; source: Civil Service People Survey). Wording: "I am sufficiently challenged by my work" Response scale: Strongly agree / Agree / Neither agree nor disagree / Disagree / Strongly disagree
 - Opportunity to use knowledge and skills [ses-skills-use] (wording not reproduced; licence: permission required; none requested; source: Skills and Employment Survey 2017).
 
-## Support and relationships
+## Support
 URL: https://openworkplacehealth.org/question-bank/group-support.html
 Support from managers and colleagues, feedback, recognition and team working. Aligns to the HSE Management Standards Support and Relationships domains.
 
@@ -1600,14 +1600,14 @@ Support from managers and colleagues, feedback, recognition and team working. Al
 - Colleagues provide help and support [ewcs-colleague-support] (wording verified verbatim; licence: Eurofound; source: European Working Conditions Survey 2015 (6th wave)). Wording: "Your colleagues help and support you" Response scale: Always / Most of the time / Sometimes / Rarely / Never
 - Gets on well with colleagues [ewcs-colleague-relations] (wording verified verbatim; licence: Eurofound; source: European Working Conditions Survey 2015 (6th wave)). Wording: "I generally get on well with my work colleagues" Response scale: Strongly agree / Tend to agree / Neither agree nor disagree / Tend to disagree / Strongly disagree
 
-## Fair treatment and conduct
+## Fair treatment
 URL: https://openworkplacehealth.org/question-bank/group-fairness.html
 Fair treatment and freedom from bullying and harassment. Aligns to the HSE Management Standards Relationships domain.
 
 - Treated fairly at work [ewcs-fair-treatment] (wording verified verbatim; licence: Eurofound; source: European Working Conditions Survey 2015 (6th wave)). Wording: "You are treated fairly at your workplace" Response scale: Always / Most of the time / Sometimes / Rarely / Never
 - Experience of bullying or harassment [ewcs-bullying-harassment] (wording verified verbatim; licence: Eurofound; source: European Working Conditions Survey 2015 (6th wave)). Wording: "bullying / harassment" Response scale: Yes / No
 
-## Role, purpose and recognition
+## Role and purpose
 URL: https://openworkplacehealth.org/question-bank/group-role.html
 Role clarity, meaning, contribution, direction and recognition. Aligns to the HSE Management Standards Role domain.
 
@@ -1624,7 +1624,7 @@ Role clarity, meaning, contribution, direction and recognition. Aligns to the HS
 - Opportunity to help others [oecd-help-others] (wording not reproduced; licence: permission required; none requested; source: OECD Guidelines on Measuring Subjective Well-being).
 - Absorption and engagement in work [perma-absorption] (wording not reproduced; licence: permission required; none requested; source: PERMA-Profiler).
 
-## Job security and change
+## Change and job security
 URL: https://openworkplacehealth.org/question-bank/group-change.html
 Security of the job, prospects, and how change is handled. Aligns to the HSE Management Standards Change domain.
 
@@ -1633,7 +1633,7 @@ Security of the job, prospects, and how change is handled. Aligns to the HSE Man
 - Expecting an undesirable change at work [oecd-undesirable-change] (wording not reproduced; licence: permission required; none requested; source: OECD Guidelines on Measuring Subjective Well-being).
 - Change is managed well [csps-change-managed] (wording verified verbatim; licence: OGL; source: Civil Service People Survey). Wording: "I feel that change is managed well in [my organisation]" Response scale: Strongly agree / Agree / Neither agree nor disagree / Disagree / Strongly disagree
 
-## Working time and the work-home boundary
+## Working time
 URL: https://openworkplacehealth.org/question-bank/group-time.html
 Scheduling, flexibility, recovery and detachment from work outside hours.
 
@@ -1645,14 +1645,14 @@ Scheduling, flexibility, recovery and detachment from work outside hours.
 - Difficulty unwinding after work [ses-unwinding] (wording not reproduced; licence: permission required; none requested; source: Skills and Employment Survey 2017).
 - Too tired after work for home tasks [ess-fatigue-home] (wording not reproduced; licence: ESS CC BY-NC-SA; non-commercial only; source: European Social Survey).
 
-## Physical environment and resources
+## Tools and surroundings
 URL: https://openworkplacehealth.org/question-bank/group-environment.html
 The adequacy of tools, equipment and facilities for the job.
 
 - Has the tools needed for the job [csps-tools] (wording verified verbatim; licence: OGL; source: Civil Service People Survey). Wording: "I have the tools I need to do my job effectively" Response scale: Strongly agree / Agree / Neither agree nor disagree / Disagree / Strongly disagree
 - Adequate facilities for health and well-being [oecd-facilities] (wording not reproduced; licence: permission required; none requested; source: OECD Guidelines on Measuring Subjective Well-being).
 
-## Financial security
+## Money
 URL: https://openworkplacehealth.org/question-bank/group-financial.html
 Pay adequacy, financial security and resilience.
 
@@ -1661,7 +1661,7 @@ Pay adequacy, financial security and resilience.
 - Managing financially [us-managing-financially] (wording not reproduced; licence: permission required; none requested; source: Understanding Society (UK Household Longitudinal Study), Wave 9).
 - Resilience to an unexpected bill [fincap-resilience] (wording not reproduced; licence: MaPS CC BY-NC-ND; permission required, none requested; source: Financial Capability Survey).
 
-## Organisational health culture and policy
+## Health culture
 URL: https://openworkplacehealth.org/question-bank/group-culture.html
 Whether the organisation acts on, signposts and normalises support for health and well-being.
 

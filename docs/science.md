@@ -19,15 +19,15 @@ Not every record has been rechecked with this in mind yet.
 
 A cut-off score tells you who might need a closer look. It doesn't tell you what is normal.
 
-## Two scores on the same scale are not the same thing
+## Two scores out of 100 may not be comparable
 
-Turning both into a number out of 100 doesn't make them comparable.
+Turning two questionnaires' scores into numbers out of 100 doesn't make them measure the same thing.
 
 ## Predicting absence is not preventing it
 
 A study may show that low scores come before absence. That doesn't show that sending out the questionnaire helps anyone. You need evidence on the support you offer for that.
 
-Look at how the outcome was recorded, too. In [this study](https://www.sjweh.fi/show_abstract.php?abstract_id=3428&fullText=1), construction workers reported their own disability pensions.
+Look at how the outcome was recorded, too. [This study](https://doi.org/10.5271/sjweh.3428) of construction workers looked at who went on to receive a disability pension, not at absence, and the workers reported their pensions themselves.
 
 ## Passing the check says nothing about the science
 

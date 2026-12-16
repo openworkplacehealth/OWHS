@@ -90,6 +90,31 @@ def load_bank(site=None):
     return json.loads((site / "question-bank" / "question-bank.json").read_text(encoding="utf-8"))
 
 
+# The question bank's topics as the site names and describes them. The dataset (question-bank.json, its CSV and PDF) keeps
+# its own group names; the pages, their titles and structured data, the search index and llms-full.txt use these.
+# tools/check_plain_pages.py fails when a topic in the dataset has no entry here, or the other way round.
+QB_TOPICS = {
+    "outcomes": ("Wellbeing and satisfaction", "How people rate their lives and their work overall"),
+    "health": ("Health", "General health, mental wellbeing and illness caused by work"),
+    "behaviours": ("Health habits", "Exercise and diet"),
+    "demands": ("Workload and pace", "Deadlines, emotional strain, long hours and physical work"),
+    "control": ("Control and skills", "How much say people have, and the chance to learn"),
+    "support": ("Support", "Help, feedback and recognition from managers and colleagues"),
+    "fairness": ("Fair treatment", "Being treated fairly, and bullying and harassment"),
+    "role": ("Role and purpose", "Knowing what is expected, and feeling the work matters"),
+    "change": ("Change and job security", "How safe the job feels, and how change is handled"),
+    "time": ("Working time", "Flexible working, rest and switching off"),
+    "environment": ("Tools and surroundings", "Having what you need to do the job"),
+    "financial": ("Money", "Pay and financial security"),
+    "culture": ("Health culture", "Whether the employer takes health seriously"),
+}
+
+
+def qb_topic(group):
+    """(name, description) for a question bank group dict, the site's plain wording where it has one."""
+    return QB_TOPICS.get(group["id"], (group["name"], group.get("scope", "")))
+
+
 def short_name(rec):
     rid = rec["instrument_id"]
     if rid in SHORT_NAMES:

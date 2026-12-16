@@ -10,7 +10,8 @@ docs/*.md file that is not listed fails it too. The first heading of the markdow
 `<!-- meta: ... -->` at the top supplies the grey meta line; a line `<!-- description: ... -->` supplies the description
 tag. A page with `<!-- layout: plain -->` is laid out as a plain page instead: a main landmark, the `<!-- lede: ... -->` line as
 its opening paragraph, and no footer lines of its own; on such a page the h2 sections between `<!-- cards -->` and
-`<!-- /cards -->` are shown as a grid of cards. Local links are parsed as URLs: a relative or root-relative href must name a file under site/ (a directory resolves
+`<!-- /cards -->` are shown as a grid of cards. Each marker stands on a line of its own between blank lines; markers out of
+order, nested, left open or on a page without the plain layout stop the build. Local links are parsed as URLs: a relative or root-relative href must name a file under site/ (a directory resolves
 to its index.html; a query string is not part of the file name), and a fragment on a local link must name an id in
 the target page. Links with a scheme are not fetched.
 """
@@ -47,6 +48,37 @@ FOOT = ('  <p>The Open Workplace Health Standard (OWHS) · early open specificat
         'survey-item wording remains with its source. <a href="legal.html">Legal</a></p>\n')
 
 
+OPEN_MARK, CLOSE_MARK = "<!-- cards -->", "<!-- /cards -->"
+
+
+def marker_problems(md_text: str, plain: bool) -> list:
+    """The cards markers in a markdown source, in the order and form the renderer accepts: each on a line of its own with a
+    blank line (or the start or end of the file) on either side, opened before it is closed, never nested, never left open,
+    and only on a page with the plain layout."""
+    out = []
+    lines = md_text.split("\n")
+    seq = []
+    for i, line in enumerate(lines):
+        for mark in (OPEN_MARK, CLOSE_MARK):
+            if mark in line:
+                if line.strip() != mark:
+                    out.append(f"line {i + 1}: {mark} shares its line with other text")
+                elif (i > 0 and lines[i - 1].strip()) or (i + 1 < len(lines) and lines[i + 1].strip()):
+                    out.append(f"line {i + 1}: {mark} needs a blank line before and after it, or it joins a paragraph")
+                seq.append((i + 1, mark))
+    depth = 0
+    for n, mark in seq:
+        if mark == OPEN_MARK:
+            if depth: out.append(f"line {n}: a cards region opened inside another")
+            depth += 1
+        else:
+            if not depth: out.append(f"line {n}: {CLOSE_MARK} before any {OPEN_MARK}")
+            depth = max(depth - 1, 0)
+    if depth: out.append(f"{OPEN_MARK} is never closed")
+    if seq and not plain: out.append("cards markers on a page without <!-- layout: plain -->")
+    return out
+
+
 def cards(body: str) -> str:
     """On a plain page, the part between `<!-- cards -->` and `<!-- /cards -->` becomes a grid of cards, one per h2 and
     what follows it (styled by .points and .point in site/assets/owhs.css). A marker without its partner is an error."""
@@ -72,6 +104,8 @@ def render(md_path: Path) -> str:
     text = re.sub(r"<!-- (meta|description|lede): .*? -->\n?|<!-- layout: plain -->\n?", "", text)
     title = re.search(r"^# (.*)$", text, re.M).group(1).strip()
     body_md = re.sub(r"^# .*\n", "", text, count=1)
+    bad = marker_problems(body_md, bool(plain))
+    if bad: raise ValueError(f"{md_path.name}: " + "; ".join(bad))
     body = markdown.markdown(body_md, extensions=["tables", "sane_lists"], output_format="html5")
     tpl = TEMPLATE.read_text(encoding="utf-8")
     if plain:
@@ -174,10 +208,20 @@ def self_test():
         try: fn()
         except ValueError: return True
         return False
+    def md_refused(src, plain=True):
+        return bool(marker_problems(src, plain))
+    two = "## A\n\ntext\n\n## B\n\ntext\n"
+    good = f"{OPEN_MARK}\n\n{two}\n{CLOSE_MARK}\n"
     for label, ok in (("a plain page has a main landmark, a lede and no meta line", '<main id="main" class="plain">' in sci and '<p class="lede">' in sci and 'class="meta"' not in sci),
                       ("a plain page carries no footer lines of its own", "early open specification" not in sci),
                       ("a plain page shows its marked h2 sections as cards", sci.count('<div class="card point">') == 6 and "<!-- cards -->" not in sci),
                       ("a cards marker without its partner is refused", _refuses(lambda: cards("<!-- cards -->\n<h2>x</h2>"))),
+                      ("well-formed markers are accepted", not md_refused(good)),
+                      ("a closing marker before its opening one is refused", md_refused(f"{CLOSE_MARK}\n\n{two}\n{OPEN_MARK}\n")),
+                      ("a cards region inside another is refused", md_refused(f"{OPEN_MARK}\n\n{OPEN_MARK}\n\n{two}\n{CLOSE_MARK}\n\n{CLOSE_MARK}\n")),
+                      ("a marker sharing its line with text is refused", md_refused(f"Some words {OPEN_MARK}\n\n{two}\n{CLOSE_MARK}\n")),
+                      ("a marker joined to a paragraph is refused", md_refused(f"{OPEN_MARK}\nSome words\n\n{two}\n{CLOSE_MARK}\n")),
+                      ("markers on a page without the plain layout are refused", md_refused(good, plain=False)),
                       ("a default page keeps its article, meta line and footer lines", "<article>" in rev and 'class="meta"' in rev and FOOT in rev)):
         print(("ok  " if ok else "FAIL"), label); failures += not ok
     print(f"{'all' if not failures else failures} probes {'as expected' if not failures else 'FAILED'}")

@@ -157,7 +157,7 @@ def question_section(q):
     groups = {g["id"]: g for g in q["groups"]}
     for gid, g in groups.items():
         items = [i for i in q["items"] if i["group"] == gid]
-        out += [f"## {g['name']}", f"URL: {BASE}question-bank/group-{gid}.html", g["scope"], ""]
+        out += [f"## {sd.qb_topic(g)[0]}", f"URL: {BASE}question-bank/group-{gid}.html", g["scope"], ""]
         for i in items:
             if i.get("render") and i.get("wording"):
                 out.append(f"- {i['topic']} [{i['id']}] (wording verified verbatim; licence: {i['copyright_status']}; source: {i['source_survey']}). "

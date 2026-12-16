@@ -17,7 +17,7 @@ Two things, one project. The standard says what a workplace-health record is: en
 - https://openworkplacehealth.org/entity-graph-validation.html : the optional checker for a supplied bundle of v0.2 records, what it checks and what a pass does not establish
 - https://openworkplacehealth.org/check/ : check one v0.2 record or an entity-graph bundle in the browser: the reference validator runs on the page, unchanged, and the file is not uploaded or sent anywhere; a pass means structurally conformant at Level 1, and Level 2 and Level 3 are not checked
 - https://openworkplacehealth.org/science.html : how to read the evidence: six things to keep in mind before using a grade to choose a questionnaire, including what a reference and the format check do and do not establish
-- https://openworkplacehealth.org/why.html : why workplace health needs a shared standard: what exists already, what is missing, and why OWHS is open
+- https://openworkplacehealth.org/why.html : why workplace health needs a shared standard: what already exists, what it leaves out, and why OWHS is open
 - https://openworkplacehealth.org/design.html : design decisions and deliberately open questions
 - https://openworkplacehealth.org/governance.html : who runs OWHS, how the conflict of interest is handled, how decisions are made, and when control would move to a wider group
 - https://openworkplacehealth.org/contribute.html : take part: find the mistake, find what's missing, try it on your own data; the call for two independent specialists to check the grades; the interest declaration
