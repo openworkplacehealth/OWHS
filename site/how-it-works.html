@@ -18,7 +18,7 @@
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Open Workplace Health Standard: an open data standard for UK workplace health">
+<meta property="og:image:alt" content="One shared way to record workplace health. The Open Workplace Health Standard, openworkplacehealth.org">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
@@ -78,15 +78,6 @@ section.band{padding:44px 0;border-top:1px solid var(--line)}
 .quote p{font-size:15px;color:var(--ink);font-weight:500;margin:0}
 .quote p span{display:block;font-weight:400;color:var(--body);font-size:14px;margin-top:4px}
 
-.fig{border:1px solid var(--line);border-radius:8px;background:var(--paper);overflow:hidden}
-.fig .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line);background:var(--wash);font-family:var(--mono);font-size:11.5px;color:var(--muted)}
-.fig .cap b{color:var(--accent);font-weight:500}
-.fig svg{width:100%;height:auto;display:block;padding:14px 12px 6px}
-.legend{display:flex;gap:18px;flex-wrap:wrap;padding:10px 18px 12px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--accent)}
-.legend i.s{background:var(--accent-soft);border:1px solid var(--accent-mid)}
-.legend i.o{background:var(--paper);border:1.5px solid var(--ink)}
-
 .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
 .rule{background:var(--wash);border-radius:8px;padding:14px 16px;font-size:13.5px;line-height:1.5}
 .rule b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
@@ -100,7 +91,6 @@ footer .mark{font-size:15px;margin-bottom:10px}
 .foot-links{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12.5px;text-align:right}
 
 @media (max-width:900px){.band-grid{gap:16px}.band-grid>div:first-child{grid-template-columns:1fr}.three,.rules{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stat{border-bottom:1px solid var(--line)}.stat:nth-child(2n){border-right:0}.stat:last-child{grid-column:1/-1}footer .fgrid{grid-template-columns:1fr}.foot-links{text-align:left}.quote{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:no-preference){.loop-dash{stroke-dasharray:6 8;animation:march 14s linear infinite}@keyframes march{to{stroke-dashoffset:-280}}}
 @media print{header,.nav-links{display:none}.hero{padding-top:12px}section.band{break-inside:avoid;padding:24px 0}body{font-size:12.5px}}
 </style>
 <!-- theme -->
@@ -171,181 +161,117 @@ footer .mark{font-size:15px;margin-bottom:10px}
 </div></section>
 
 <!-- BAND 2 -->
-<section class="band"><div class="wrap band-grid">
-  <div>
-    <span class="tag">how it works</span>
-    <h2>A record goes in. Only a safe aggregate comes out.</h2>
-    <p class="why">The same shape whether it comes from an HR system, an OH provider, a survey tool or a spreadsheet. The privacy rules sit in the schema, not in a policy document.</p>
+<svg class="flow-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="flow-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" markerUnits="strokeWidth" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b1a4a"/></marker>
+    <marker id="flow-ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" markerUnits="strokeWidth" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5c4568"/></marker>
+  </defs>
+</svg>
+<section class="band flow-band" aria-labelledby="f1h"><div class="wrap flow-wrap">
+  <div class="band-head">
+    <h2 id="f1h">From one record to a group figure</h2>
+    <p>Every record follows the same path, whether it starts in an HR system, with an occupational health provider, in a survey tool or in a spreadsheet.</p>
   </div>
-  <div>
-    <div class="fig">
-      <div class="cap"><span><b>figure 1</b> · the path of one record</span><span>left to right · any size of employer · no data team required</span></div>
-      <svg viewBox="0 0 1000 268" role="img" aria-label="Flow: records from HR, OH, survey and benefits systems become OWHS entities, pass a conformance check that refuses identifiers and clinical content and pseudonymises the rest, are aggregated with a floor of five, and leave as an aggregate report carrying its completion rate and suppression record.">
-        <defs>
-          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--accent-mid)"/></marker>
-        </defs>
-        <g font-family="Inter,system-ui,sans-serif" font-size="12.5">
-          <!-- sources -->
-          <text x="80" y="18" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono,monospace" font-size="11">sources</text>
-          <g fill="var(--paper)" stroke="var(--line)">
-            <rect x="8" y="30" width="144" height="36" rx="18"/>
-            <rect x="8" y="76" width="144" height="36" rx="18"/>
-            <rect x="8" y="122" width="144" height="36" rx="18"/>
-            <rect x="8" y="168" width="144" height="36" rx="18"/>
-          </g>
-          <g fill="var(--ink)" font-weight="500">
-            <text x="80" y="52.5" text-anchor="middle">HR or payroll</text>
-            <text x="80" y="98.5" text-anchor="middle">OH provider</text>
-            <text x="80" y="144.5" text-anchor="middle">Survey tool</text>
-            <text x="80" y="190.5" text-anchor="middle">Benefits, insurer</text>
-          </g>
-          <g stroke="var(--accent-mid)" stroke-width="1.5" fill="none" marker-end="url(#ar)">
-            <path d="M152,48 C 200,48 190,117 232,117"/>
-            <path d="M152,94 C 200,94 190,117 232,117"/>
-            <path d="M152,140 C 200,140 190,117 232,117"/>
-            <path d="M152,186 C 200,186 190,117 232,117"/>
-          </g>
-
-          <!-- entities -->
-          <g>
-            <rect x="236" y="62" width="200" height="110" rx="8" fill="var(--paper)" stroke="var(--accent-mid)"/>
-            <path d="M236,70 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v20 h-200 z" fill="var(--accent)"/>
-            <text x="336" y="81" text-anchor="middle" fill="var(--on-accent)" font-family="IBM Plex Mono,monospace" font-size="11">OWHS entities</text>
-            <g fill="var(--ink)" font-family="IBM Plex Mono,monospace" font-size="11.5">
-              <text x="336" y="110" text-anchor="middle">AbsenceEpisode</text>
-              <text x="336" y="128" text-anchor="middle">ReturnToWorkOutcome</text>
-              <text x="336" y="146" text-anchor="middle">InstrumentAdministration</text>
-              <text x="336" y="164" text-anchor="middle" fill="var(--muted)">+ 13 more</text>
-            </g>
-            <text x="336" y="196" text-anchor="middle" fill="var(--muted)" font-size="11.5">one shape · versioned · code lists pinned</text>
-          </g>
-          <path d="M436,117 L478,117" stroke="var(--accent-mid)" stroke-width="1.5" marker-end="url(#ar)"/>
-
-          <!-- conformance check -->
-          <g>
-            <rect x="482" y="48" width="190" height="138" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="1.5"/>
-            <path d="M482,56 a8,8 0 0 1 8,-8 h174 a8,8 0 0 1 8,8 v20 h-190 z" fill="var(--ink)"/>
-            <text x="577" y="67" text-anchor="middle" fill="var(--paper)" font-family="IBM Plex Mono,monospace" font-size="11">conformance check</text>
-            <g fill="var(--ink)">
-              <text x="577" y="98" text-anchor="middle">refuses names, IDs,</text>
-              <text x="577" y="115" text-anchor="middle">free text, diagnoses</text>
-              <text x="577" y="142" text-anchor="middle">pseudonymises the rest</text>
-              <text x="577" y="159" text-anchor="middle" fill="var(--muted)" font-size="11.5">keyed HMAC, banded ages</text>
-            </g>
-            <path d="M577,186 L577,214" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#ar)"/>
-            <rect x="460" y="218" width="234" height="28" rx="14" fill="var(--wash)" stroke="var(--line)"/>
-            <text x="577" y="236" text-anchor="middle" fill="var(--muted)" font-size="11.5">non-conformant: refused, not hidden</text>
-          </g>
-          <path d="M672,117 L714,117" stroke="var(--accent-mid)" stroke-width="1.5" marker-end="url(#ar)"/>
-
-          <!-- aggregate -->
-          <g>
-            <rect x="718" y="62" width="166" height="110" rx="8" fill="var(--accent-tint)" stroke="var(--accent-mid)"/>
-            <path d="M718,70 a8,8 0 0 1 8,-8 h150 a8,8 0 0 1 8,8 v20 h-166 z" fill="var(--accent)"/>
-            <text x="801" y="81" text-anchor="middle" fill="var(--on-accent)" font-family="IBM Plex Mono,monospace" font-size="11">aggregate</text>
-            <g fill="var(--ink)">
-              <text x="801" y="108" text-anchor="middle">groups of 5 or more</text>
-              <text x="801" y="125" text-anchor="middle">10 or more for distress</text>
-              <text x="801" y="148" text-anchor="middle">safeguarding signals</text>
-              <text x="801" y="165" text-anchor="middle">excluded at any size</text>
-            </g>
-          </g>
-          <path d="M884,117 L916,117" stroke="var(--accent-mid)" stroke-width="1.5" marker-end="url(#ar)"/>
-
-          <!-- output -->
-          <g>
-            <rect x="920" y="70" width="76" height="94" rx="8" fill="var(--accent)"/>
-            <g fill="var(--on-accent)" font-weight="600" font-size="12.5">
-              <text x="958" y="104" text-anchor="middle">Aggregate</text>
-              <text x="958" y="120" text-anchor="middle">report</text>
-            </g>
-            <text x="958" y="140" text-anchor="middle" fill="var(--on-accent)" font-size="10.5" opacity=".85">+ completion</text>
-            <text x="958" y="153" text-anchor="middle" fill="var(--on-accent)" font-size="10.5" opacity=".85">rate</text>
-            <text x="958" y="186" text-anchor="middle" fill="var(--muted)" font-size="11.5">what is not</text>
-            <text x="958" y="200" text-anchor="middle" fill="var(--muted)" font-size="11.5">said, stated</text>
-          </g>
-        </g>
-      </svg>
-      <div class="legend"><span><i></i>standard-defined step</span><span><i class="o"></i>where a record can fail</span><span><i class="s"></i>aggregate reporting output</span></div>
+  <figure class="flowfig f1" aria-labelledby="f1h">
+    <div class="track">
+      <ol class="steps" role="list">
+        <li>
+          <div class="box"><p class="t"><span class="n" aria-hidden="true">1</span>Where it starts</p>
+            <ul class="tags"><li>HR or payroll</li><li>Occupational health</li><li>Survey tool</li><li>Benefits or insurer</li></ul>
+            <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
+          <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
+        </li>
+        <li>
+          <div class="box"><p class="t"><span class="n" aria-hidden="true">2</span>Names come off</p>
+            <p>The organisation holding the data swaps each name for a code and puts ages into bands.</p>
+            <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
+          <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
+        </li>
+        <li>
+          <div class="box"><p class="t"><span class="n" aria-hidden="true">3</span>It takes a set shape</p>
+            <p>There are 16 record types, such as an absence, a return to work or a completed survey.</p>
+            <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
+          <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
+        </li>
+        <li class="s4">
+          <div class="box"><p class="t"><span class="n" aria-hidden="true">4</span>It is checked</p>
+            <p>The check refuses a record with missing fields, fields it doesn't know or dates in the wrong order.</p>
+            <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
+          <p class="side branch"><svg class="c" aria-hidden="true" focusable="false"><line class="v dash" x1="50%" y1="0" x2="50%" y2="100%" marker-end="url(#flow-ahm)"/></svg>Refused, with the reason</p>
+          <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
+        </li>
+        <li>
+          <div class="box lead"><p class="t"><span class="n" aria-hidden="true">5</span>It becomes a group figure</p>
+            <p>Groups of five or more, or ten for severe distress. It shows how many people took part and says when a figure is held back.</p></div>
+        </li>
+      </ol>
     </div>
-    <div class="rules">
-      <div class="rule"><b>If you implement systems</b>Adopt one entity or one code list; that is a real test. Map an export you already produce and report where it broke. A failed mapping is worth as much as a clean one. To see where a mapped record fails, paste it into <a href="check/">Check a file</a>, which runs the reference validator in your browser and sends nothing anywhere.</div>
-      <div class="rule"><b>If you are an employer</b>You never see an individual's survey answers. What you may see about one person is a short list of fields, such as absence dates and a fitness-for-work opinion. They are held against a code, only where you have a separate legal basis, and the standard lists each one. You see rates, counts above the floor, and the completion rate that tells you how much the number can bear.</div>
-      <div class="rule"><b>If you set national definitions</b>Built to be overwritten: a namespace is reserved for official definitions, so when they arrive they slot in rather than start over.</div>
+    <div class="notes">
+      <p class="fnote"><b>What the check can't do.</b> It can't spot a name typed inside a field that is allowed.</p>
+      <p class="fnote"><b>What an employer can hold about one person.</b> A short list of fields, such as absence dates, held against a code and only with a separate legal basis. An employer never sees one person's survey answers.</p>
     </div>
+  </figure>
+  <div class="rules">
+    <div class="rule"><b>If you implement systems</b>Adopt one entity or one code list; that is a real test. Map an export you already produce and report where it broke. A failed mapping is worth as much as a clean one. To see where a mapped record fails, paste it into <a href="check/">Check a file</a>, which runs the reference validator in your browser and sends nothing anywhere.</div>
+    <div class="rule"><b>If you are an employer</b>You never see an individual's survey answers. What you may see about one person is a short list of fields, such as absence dates and a fitness-for-work opinion. They are held against a code, only where you have a separate legal basis, and the standard lists each one. You see rates, counts above the floor, and the completion rate that tells you how much the number can bear.</div>
+    <div class="rule"><b>If you set national definitions</b>Built to be overwritten: a namespace is reserved for official definitions, so when they arrive they slot in rather than start over.</div>
   </div>
 </div></section>
 
 <!-- BAND 3 -->
-<section class="band"><div class="wrap band-grid">
-  <div>
-    <span class="tag">how it stays current</span>
-    <h2>A monthly loop that files itself, and a human who signs every change</h2>
-    <p class="why">Most standards die of maintenance. This one is built so that the maintenance is the cheap part and the judgement is the visible part.</p>
+<section class="band flow-band" aria-labelledby="f2h"><div class="wrap flow-wrap">
+  <div class="band-head">
+    <h2 id="f2h">How the evidence is kept up to date</h2>
+    <p>A monthly search finds new papers. A person decides what changes.</p>
   </div>
-  <div>
-    <div class="fig">
-      <div class="cap"><span><b>figure 2</b> · the maintenance cycle</span><span>the designed cycle · scheduled monthly · steps 1 and 5 not yet automated · <a href="automation.html">what has run and what is planned</a></span></div>
-      <svg viewBox="0 0 1000 262" role="img" aria-label="Monthly cycle in six numbered steps: an automated evidence sweep; proposed changes filed publicly; a named human rater reviews and merges; the dataset and changelog are versioned; the site and sweep report regenerate; and corrections of fact are accepted any day and take priority. Automation never moves a grade.">
-        <g font-family="Inter,system-ui,sans-serif" font-size="12.5">
-          <!-- racetrack -->
-          <path class="loop-dash" d="M150,53 H850 a34,34 0 0 1 34,34 V167 a34,34 0 0 1 -34,34 H150 a34,34 0 0 1 -34,-34 V87 a34,34 0 0 1 34,-34 z" fill="none" stroke="var(--accent-mid)" stroke-width="2"/>
-          <!-- direction ticks -->
-          <g fill="var(--accent-mid)">
-            <path d="M354,47 l11,6 l-11,6 z"/><path d="M634,47 l11,6 l-11,6 z"/>
-            <path d="M646,207 l-11,-6 l11,-6 z"/><path d="M366,207 l-11,-6 l11,-6 z"/>
-          </g>
-          <g>
-            <rect x="90" y="30" width="260" height="46" rx="8" fill="var(--paper)" stroke="var(--line)"/>
-            <circle cx="112" cy="53" r="11" fill="var(--accent)"/><text x="112" y="57" text-anchor="middle" fill="var(--on-accent)" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="500">1</text>
-            <text x="132" y="49" fill="var(--ink)" font-weight="600">Evidence sweep runs</text>
-            <text x="132" y="66" fill="var(--muted)" font-size="11">Europe PMC and OpenAlex; Crossref for DOI checks</text>
-          </g>
-          <g>
-            <rect x="370" y="30" width="260" height="46" rx="8" fill="var(--paper)" stroke="var(--line)"/>
-            <circle cx="392" cy="53" r="11" fill="var(--accent)"/><text x="392" y="57" text-anchor="middle" fill="var(--on-accent)" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="500">2</text>
-            <text x="412" y="49" fill="var(--ink)" font-weight="600">Changes proposed in public</text>
-            <text x="412" y="66" fill="var(--muted)" font-size="11">as a pull request anyone can read</text>
-          </g>
-          <g>
-            <rect x="650" y="30" width="260" height="46" rx="8" fill="var(--accent)"/>
-            <circle cx="672" cy="53" r="11" fill="var(--paper)"/><text x="672" y="57" text-anchor="middle" fill="var(--accent)" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="500">3</text>
-            <text x="692" y="49" fill="var(--on-accent)" font-weight="600">A named rater reviews, merges</text>
-            <text x="692" y="66" fill="var(--on-accent)" font-size="11" opacity=".85">the only step that can change data</text>
-          </g>
-          <g>
-            <rect x="650" y="178" width="260" height="46" rx="8" fill="var(--paper)" stroke="var(--line)"/>
-            <circle cx="672" cy="201" r="11" fill="var(--accent)"/><text x="672" y="205" text-anchor="middle" fill="var(--on-accent)" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="500">4</text>
-            <text x="692" y="197" fill="var(--ink)" font-weight="600">Dataset + changelog versioned</text>
-            <text x="692" y="214" fill="var(--muted)" font-size="11">each cell keeps its rubric and dates</text>
-          </g>
-          <g>
-            <rect x="370" y="178" width="260" height="46" rx="8" fill="var(--paper)" stroke="var(--line)"/>
-            <circle cx="392" cy="201" r="11" fill="var(--accent)"/><text x="392" y="205" text-anchor="middle" fill="var(--on-accent)" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="500">5</text>
-            <text x="412" y="197" fill="var(--ink)" font-weight="600">Site + sweep report regenerated</text>
-            <text x="412" y="214" fill="var(--muted)" font-size="11">run by hand today; failures published</text>
-          </g>
-          <g>
-            <rect x="90" y="178" width="260" height="46" rx="8" fill="var(--paper)" stroke="var(--line)"/>
-            <circle cx="112" cy="201" r="11" fill="var(--accent)"/><text x="112" y="205" text-anchor="middle" fill="var(--on-accent)" font-family="IBM Plex Mono,monospace" font-size="11" font-weight="500">6</text>
-            <text x="132" y="197" fill="var(--ink)" font-weight="600">Corrections, any day</text>
-            <text x="132" y="214" fill="var(--muted)" font-size="11">errors of fact jump the queue</text>
-          </g>
-
-          <!-- centre statement -->
-          <rect x="250" y="101" width="500" height="52" rx="8" fill="var(--accent-soft)"/>
-          <text x="500" y="123" text-anchor="middle" fill="var(--ink)" font-size="14.5" font-weight="600">Automation adds citations and flags cells for review.</text>
-          <text x="500" y="142" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-family="IBM Plex Mono,monospace">it never moves a grade</text>
-
-          <text x="500" y="252" text-anchor="middle" fill="var(--muted)" font-size="11.5">a month with citations added and no grade moved is a good month</text>
-        </g>
-      </svg>
+  <figure class="flowfig f2" aria-labelledby="f2h">
+    <div class="track">
+      <ol class="steps" role="list">
+        <li>
+          <div class="box"><p class="t"><span class="n" aria-hidden="true">1</span>Search</p>
+            <p class="ftag">On a schedule</p>
+            <p>On the first of each month, Europe PMC and OpenAlex are searched for new papers. Crossref is used to check their references.</p>
+            <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
+          <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
+        </li>
+        <li>
+          <div class="box"><p class="t"><span class="n" aria-hidden="true">2</span>Sort</p>
+            <p class="ftag">By hand</p>
+            <p>The papers found are read and sorted.</p>
+            <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
+          <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%"/></svg></span>
+        </li>
+        <li class="s3">
+          <div class="box"><p class="t"><span class="n" aria-hidden="true">3</span>Propose</p>
+            <p class="ftag">By hand</p>
+            <p>Any change is written up in public, where anyone can read it.</p>
+            <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
+          <p class="side entry"><b>Spotted a mistake?</b> <a href="instrument-registry/corrections.html">Report it</a> on any day. It doesn't wait for the monthly search.<svg class="c" aria-hidden="true" focusable="false"><line class="v dash" x1="50%" y1="0" x2="50%" y2="100%" marker-end="url(#flow-ahm)"/></svg></p>
+          <span class="rail rail-in" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
+          <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
+        </li>
+        <li>
+          <div class="box lead"><p class="t"><span class="n" aria-hidden="true">4</span>Decide</p>
+            <p class="ftag">By hand</p>
+            <p>A named person accepts it or turns it down. Nothing changes without this step.</p>
+            <svg class="c" aria-hidden="true" focusable="false"><line class="h" x1="0" y1="50%" x2="100%" y2="50%" marker-end="url(#flow-ah)"/></svg></div>
+          <span class="rail" aria-hidden="true"><svg><line x1="32" y1="0" x2="32" y2="100%" marker-end="url(#flow-ah)"/></svg></span>
+        </li>
+        <li>
+          <div class="box"><p class="t"><span class="n" aria-hidden="true">5</span>Publish</p>
+            <p class="ftag">By hand</p>
+            <p>The dataset and the changelog are updated, and the pages are rebuilt.</p></div>
+        </li>
+      </ol>
+      <div class="loop-rail"><svg aria-hidden="true" focusable="false"><line x1="0" y1="8" x2="100%" y2="8" marker-end="url(#flow-ah)"/></svg><span>Next month</span></div>
+      <div class="loop-row"><svg aria-hidden="true" focusable="false"><line x1="8" y1="100%" x2="8" y2="2" marker-end="url(#flow-ah)"/></svg><span>Next month</span></div>
     </div>
-    <div class="rules">
-      <div class="rule stated"><b>Stated on every page</b>All grades were assigned by one rater, employed by the steward. Grades are frozen from first publication until two named psychometric raters who are not steward employees have joined.</div>
-      <div class="rule"><b>Reproducible by design</b>Every graded cell names the rubric version, the date its literature was last searched, and the date a human last confirmed it. The rubric is published so anyone can redo a cell, or argue with it.</div>
-      <div class="rule"><b>Correctable in public</b>Errata are listed. Instrument authors have a right of reply, published beside their record, dated and unedited. If stewardship fails, the licences let anyone fork and continue.</div>
-    </div>
+    <p class="under">The search has had problems, and we publish them. <a href="automation.html">See what has run so far</a></p>
+  </figure>
+  <div class="rules">
+    <div class="rule stated"><b>Stated on every page</b>All grades were assigned by one rater, employed by the steward. Grades are frozen from first publication until two named psychometric raters who are not steward employees have joined.</div>
+    <div class="rule"><b>Reproducible by design</b>Every graded cell names the rubric version, the date its literature was last searched, and the date a human last confirmed it. The rubric is published so anyone can redo a cell, or argue with it.</div>
+    <div class="rule"><b>Correctable in public</b>Errata are listed. Instrument authors have a right of reply, published beside their record, dated and unedited. If stewardship fails, the licences let anyone fork and continue.</div>
   </div>
 </div></section>
 

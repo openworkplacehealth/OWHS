@@ -21,6 +21,13 @@ RFC 0003 and the RFC index linked to a placeholder issue that does not exist. Bo
 hello@openworkplacehealth.org, and that a public comment thread will be linked when it opens. A CI step,
 `tools/check_placeholders.py`, now fails if `ISSUE_NUMBER` or `_TBC` appears anywhere under `site/`, `docs/` or `rfcs/`.
 
+## 16 December 2026
+
+### Corrected: the entity map caption described grey boxes
+
+The caption under the entity map in the specification said grey boxes were the shared definitions. The redrawn map
+has no grey boxes. The caption now describes the boxes as they are drawn. No rule, field, schema or code list changed.
+
 ## 25 November 2026
 
 ### Opened: RFC 0003 for comment

@@ -319,7 +319,7 @@ pre.bib, .rubric code, table.ref td.id, table.ref td.code, .report pre, .item .i
 .fig .cap b, .card .cap b { color: var(--ink); font-weight: 700; }
 .card .lic { font-family: var(--font-body); font-size: 0.8125rem; color: var(--muted); border-top: 2px dashed var(--wash); }
 .legend { color: var(--muted); border-top-color: var(--wash); }
-/* text inside the hand-drawn figures named the old faces; the entity map keeps its own until it is redrawn */
+/* text inside the older hand-drawn figures named the old faces; the entity map drawing now names the site's own faces first */
 svg text[font-family^="IBM Plex Mono,"], svg text[font-family^="Inter,"], svg [font-family^="IBM Plex Mono,"] text, svg [font-family^="Inter,"] text { font-family: var(--font-body); }
 .quote .big { font-family: var(--font-display); font-weight: 800; color: var(--ink); }
 .quote .big small { font-family: var(--font-body); }
@@ -327,6 +327,113 @@ svg text[font-family^="IBM Plex Mono,"], svg text[font-family^="Inter,"], svg [f
 .rules .rule.stated { background: var(--wash); border: var(--edge); border-left: 6px solid var(--ink); }
 .rules .rule b, .rules .rule.stated b { font-family: var(--font-display); color: var(--ink); }
 .three > div { background: var(--paper); border: var(--edge); }
+/* How it works, figures 1 and 2 (.flowfig): each figure is one ordered list of real HTML boxes. From 1200px the steps run in a row
+   with arrows between; below that they stack with the arrows on a rail at the left. The connectors are small inline SVGs (and CSS
+   lines for the loop), hidden from screen readers, so one set of words serves every width and every reader. No script.
+   The page's older inline rules (.wrap, .band h2, section.band) are more specific in places, so these repeat their selectors. */
+.flow-defs { position: absolute; }
+.wrap.flow-wrap { max-width: 1280px; margin: 0 auto; }
+section.band.flow-band { padding: clamp(40px, 6vw, 88px) 0; }
+.flow-band .band-head { display: grid; gap: 14px 56px; margin-bottom: 28px; align-items: end; }
+.flow-band .band-head h2 { font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.05; letter-spacing: -0.02em; max-width: 20ch; margin: 0; }
+.flow-band .band-head p { color: var(--muted); font-size: 1.125rem; line-height: 1.5; max-width: 65ch; }
+@media (min-width: 1024px) { .flow-band .band-head { grid-template-columns: 1fr 1fr; } }
+.flow-band .rules { margin-top: 28px; }
+.flowfig { --gap: 40px; --rail: 64px; margin: 0; background: var(--paper); border: var(--edge); border-radius: var(--r-m); padding: 28px 20px; color: var(--ink); line-height: 1.5; }
+@media (min-width: 700px) { .flowfig { padding: 36px 32px; } }
+.flowfig p { margin: 0; max-width: 65ch; }
+.flowfig a { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.flowfig a:hover { text-decoration-color: var(--action); }
+
+/* steps: shared */
+.flowfig .track { position: relative; }
+.flowfig .steps { list-style: none; margin: 0; padding: 0; }
+.flowfig .steps > li { max-width: none; }
+.flowfig .box { position: relative; background: var(--paper); border: var(--edge); border-radius: var(--r-s); padding: 14px 16px 16px; font-size: 1.0625rem; }
+.flowfig .box p + p, .flowfig .box p + ul, .flowfig .box ul + p { margin-top: 8px; }
+.flowfig .box.lead { background: var(--ink); color: var(--paper); }
+.flowfig .t { display: flex; align-items: flex-start; gap: 10px; font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; line-height: 1.15; margin-bottom: 8px; }
+.flowfig .n { display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-weight: 800; font-size: 1rem; }
+.flowfig .lead .n { background: var(--paper); color: var(--ink); }
+.flowfig .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.flowfig .tags li { border: var(--edge); border-radius: 10px; padding: 2px 10px; font-size: 1rem; line-height: 1.4; }
+.flowfig .ftag { display: inline-block; border: var(--edge); border-radius: 999px; padding: 1px 12px; font-size: 1rem; line-height: 1.4; margin-bottom: 8px; }
+.flowfig .lead .ftag { border-color: var(--paper); }
+.flowfig .side { position: relative; background: var(--paper); border: 2px dashed var(--ink); border-radius: var(--r-s); padding: 10px 14px; font-size: 1.0625rem; }
+.flowfig .side b { font-family: var(--font-display); font-weight: 800; }
+
+/* connectors: SVG with percentage geometry, so arrowheads keep their size */
+.flowfig svg.c { position: absolute; overflow: visible; pointer-events: none; max-width: none; }
+.flowfig svg.c line { stroke: var(--ink); stroke-width: 2; }
+.flowfig svg.c .dash { stroke: var(--muted); stroke-dasharray: 6 5; }
+.flowfig svg.c .h, .flowfig svg.c .v { display: none; }
+
+/* stacked layout (below 1200px) */
+.flowfig .steps > li { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); }
+.flowfig .steps .box { grid-column: 1 / -1; }
+.flowfig .rail { grid-column: 1; position: relative; min-height: 40px; }
+.flowfig .rail svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.flowfig .rail line, .flowfig .loop-rail line, .flowfig .loop-row line { stroke: var(--ink); stroke-width: 2; }
+.flowfig .side { grid-column: 2; margin: 18px 0 18px 8px; }
+.flowfig .side svg.c { left: 34px; width: 14px; }
+.flowfig .branch svg.c { top: -18px; height: 16px; }
+.flowfig .entry svg.c { bottom: -18px; height: 16px; }
+.flowfig .box svg.c { display: none; }
+/* figure 1, step 4: the refused branch sits under its box, with the rail running past it */
+.flowfig.f1 .s4 .branch, .flowfig.f1 .s4 .rail { grid-row: 2; }
+/* figure 2, step 3: the entry sits above its box, with the rail running past it */
+.flowfig.f2 .s3 .entry { grid-row: 1; }
+.flowfig.f2 .s3 .rail-in { grid-row: 1; grid-column: 1; }
+.flowfig.f2 .s3 .box { grid-row: 2; }
+.flowfig.f2 .s3 .rail:not(.rail-in) { grid-row: 3; }
+/* figure 2 loop on the left: from step 5 back up into step 1 */
+.flowfig.f2 .track { padding-left: 40px; }
+.flowfig .loop-rail { position: absolute; left: 6px; width: 36px; top: 34px; bottom: 34px; border: var(--edge); border-right: 0; border-radius: 16px 0 0 16px; }
+.flowfig .loop-rail svg { position: absolute; right: -2px; top: -8px; width: 12px; height: 14px; overflow: visible; }
+.flowfig .loop-rail span, .flowfig .loop-row span { position: absolute; background: var(--paper); color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.2; white-space: nowrap; }
+.flowfig .loop-rail span { left: -14px; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; padding: 8px 2px; }
+.flowfig .loop-row { display: none; }
+
+/* notes and the line under figure 2 */
+.flowfig .notes { display: grid; gap: 14px; margin-top: 28px; }
+.flowfig .fnote { background: var(--wash); border: var(--edge); border-radius: var(--r-s); padding: 14px 16px; font-size: 1.0625rem; color: var(--ink); max-width: none; }
+.flowfig .fnote b { font-family: var(--font-display); font-weight: 800; }
+.flowfig .under { margin-top: 28px; font-size: 1.0625rem; }
+@media (min-width: 700px) {
+  .flowfig .notes { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .flowfig .steps { max-width: 720px; }
+  .flowfig.f2 .track { max-width: 760px; }
+}
+
+/* row layout (1200px and wider) */
+@media (min-width: 1200px) {
+  .flowfig .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: var(--gap); grid-template-rows: auto auto; }
+  .flowfig .steps, .flowfig.f2 .track { max-width: none; }
+  .flowfig .steps > li { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 2; }
+  .flowfig .rail, .flowfig .rail-in { display: none; }
+  .flowfig .steps .box { grid-column: 1; }
+  .flowfig .side { grid-column: 1; margin: 0; }
+  .flowfig .side svg.c { left: calc(50% - 7px); }
+  /* figure 1: boxes on row 1, the refused branch on row 2 under step 4 */
+  .flowfig.f1 .box { grid-row: 1; }
+  .flowfig.f1 .branch { grid-row: 2; margin-top: 40px; align-self: start; }
+  .flowfig .branch svg.c { top: -42px; height: 40px; }
+  /* figure 2: the mistake entry on row 1 above step 3, boxes on row 2 */
+  .flowfig.f2 .track { padding-left: 0; }
+  .flowfig.f2 .box, .flowfig.f2 .s3 .box { grid-row: 2; }
+  .flowfig.f2 .s3 .entry { grid-row: 1; margin: 0 calc(-50% - var(--gap) / 2) 40px; align-self: end; }
+  .flowfig .entry svg.c { bottom: -42px; height: 40px; }
+  /* arrows between boxes */
+  .flowfig .box svg.c { display: block; left: calc(100% + 2px); top: calc(50% - 7px); width: calc(var(--gap) - 4px); height: 14px; }
+  .flowfig .box svg.c .h { display: inline; }
+  /* the loop under the row: from the middle of step 5 back to the middle of step 1 */
+  .flowfig .loop-rail { display: none; }
+  .flowfig .loop-row { display: block; position: relative; height: 56px; margin: 0 calc((100% - 4 * var(--gap)) / 10); border: var(--edge); border-top: 0; border-radius: 0 0 18px 18px; }
+  .flowfig .loop-row svg { position: absolute; left: -8px; top: -2px; width: 16px; height: 30px; overflow: visible; }
+  .flowfig .loop-row span { left: 50%; bottom: -12px; transform: translateX(-50%); padding: 0 12px; }
+  .flowfig.f2 .under { margin-top: 40px; }
+}
+.flowfig .side svg.c .v { display: inline; }
 
 /* ---------- Inside the standard: the code samples ---------- */
 pre .c { color: var(--muted); }
@@ -500,14 +607,30 @@ table.ref td.id { overflow-wrap: anywhere; }
 }
 .fig > p { padding: 0 18px 14px; margin: 0; }
 td:first-child { font-size: 0.9375rem; }
-/* The entity map keeps its old colours until it is redrawn (tools/build_erd.py); its key keeps them too, so the two still match */
-svg[aria-labelledby^="erd-title"] ~ .legend i { background: #0b6e5f; }
-svg[aria-labelledby^="erd-title"] ~ .legend i.s { background: #e6f2f0; border-color: #6fb0a4; }
-svg[aria-labelledby^="erd-title"] ~ .legend i.o { background: #ffffff; border-color: #33393f; }
-svg[aria-labelledby^="erd-title"] ~ .legend i.d { background: #f6f7f8; border-color: #b9c0c6; }
-svg[aria-labelledby^="erd-title"] ~ .legend i.r { background: #ffffff; border-color: #9aa3ab; }
-svg[aria-labelledby^="erd-title"] ~ .legend .ln { border-top-color: #6fb0a4; }
-svg[aria-labelledby^="erd-title"] ~ .legend .ln.agg { border-top-color: #0b6e5f; }
+/* The entity map drawing on Inside the standard (tools/build_erd.py) links to the interactive map; its key matches the drawing's
+   boxes by shape and edge as well as fill. The figure takes up to 1200px, wider than the text column, so the drawing's smallest words
+   are 11px or more at 1440; on a phone the drawing would be unreadable, so the link to the interactive map stands in its place. */
+.fig:has(> a.erd-open) {
+  margin-left: calc(50% - max(50%, min(600px, 50vw - var(--gutter) - 10px)));
+  margin-right: calc(50% - max(50%, min(600px, 50vw - var(--gutter) - 10px)));
+}
+a.erd-open { display: block; text-decoration: none; }
+a.erd-open:hover svg, a.erd-open:focus-visible svg { outline: 3px solid var(--ink); outline-offset: -3px; }
+a.erd-open ~ .legend i { width: 20px; height: 13px; vertical-align: -2px; border-radius: 2px; background: var(--ink); border: 2px solid var(--ink); }
+a.erd-open ~ .legend i.o { background: var(--paper); }
+a.erd-open ~ .legend i.s { background: var(--wash); border-width: 2.5px; border-radius: 7px; }
+a.erd-open ~ .legend i.d { background: var(--paper); border-left-width: 7px; border-radius: 4px; }
+a.erd-open ~ .legend i.r { background: var(--paper); border: 2px dashed var(--muted); border-radius: 4px; }
+@media (max-width: 759.98px) {
+  .fig:has(> a.erd-open) > a.erd-open, .fig:has(> a.erd-open) > .legend { display: none; }
+  .fig:has(> a.erd-open) > p { padding-top: 14px; }
+  .fig:has(> a.erd-open) .cap a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: var(--edge); border-radius: 12px;
+    background: var(--action); color: var(--ink); font: 700 1rem/1.3 var(--font-body); text-decoration: none;
+  }
+}
+a.erd-open ~ .legend .ln { border-top: 2px solid var(--ink); }
+a.erd-open ~ .legend .ln.agg { border-top: 2px dotted var(--ink); }
 table.matrix td { border-right: 2px solid var(--paper); }
 td.g-high .due, td.g-mod .due, td.g-low .due { color: var(--paper); }
 

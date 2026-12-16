@@ -1,0 +1,226 @@
+/* The entity map page (/erd.html). The stamp tool puts /assets/owhs.css after this file, so every rule here is scoped under .erdmap
+   (or .erd-js) and outranks the shared rules by specificity, not by order.
+
+   The map is a calm, ruled drawing on white paper with a panel beside it (from 1400px) or under it (1024 to 1399px); the text list
+   underneath is the source of everything, written by tools/build_erd.py. /assets/erd.js adds the class erd-js to <html> and builds
+   the drawing, the panel, the stepper and the phone cards from that list. Without it the list and the story are the page.
+   The site's shared rules for button, details, .tag and p, li are reset here where they would change the drawing. The one rule
+   outside .erdmap is the body margin, which other pages reset in their own inline styles. */
+
+/* The page carries no inline reset of its own, so the body's default margin goes here; the header and footer reach the edges */
+body { margin: 0; }
+.erdmap .wrap { max-width: 1400px; margin: 0 auto; }
+.erdmap p { margin: 0; max-width: 65ch; }
+.erdmap li { max-width: none; }
+.erdmap h1, .erdmap h2, .erdmap h3, .erdmap h4 { margin: 0; }
+.erdmap .crumbs { margin-bottom: 18px; }
+
+/* Title */
+.erdmap .title-block { padding: clamp(32px, 5vw, 56px) 0 clamp(28px, 3vw, 40px); }
+.erdmap .title-block h1 { font-size: clamp(2.5rem, 5.4vw, 4.75rem); line-height: 0.98; letter-spacing: -0.035em; max-width: 17ch; }
+.erdmap .title-line { margin-top: 18px; font-size: clamp(1.1875rem, 1.6vw, 1.375rem); line-height: 1.5; max-width: 52ch; }
+.erdmap .erd-left-out { margin-top: 18px; font-size: 1rem; line-height: 1.55; max-width: 80ch; }
+.erdmap .erd-visibility { margin-top: 12px; font-size: 1rem; line-height: 1.55; color: var(--muted); max-width: 80ch; }
+
+/* Sections */
+.erdmap .sec { padding-top: clamp(48px, 6vw, 88px); }
+.erdmap .sec-head { margin-bottom: 28px; }
+.erdmap .sec-head h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+.erdmap .sec-head p { margin-top: 12px; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); }
+
+/* Text list of record types (also the phone cards) */
+.erdmap .groups { display: grid; gap: 20px; }
+.erdmap .group { background: var(--paper); border: var(--edge); border-radius: var(--r-m); padding: 22px clamp(18px, 3vw, 32px) 6px; }
+.erdmap .group > h3 { font-size: clamp(1.375rem, 2vw, 1.75rem); padding-bottom: 14px; border-bottom: var(--edge); display: flex; align-items: center; gap: 12px; }
+.erdmap .recs { list-style: none; margin: 0; padding: 0; }
+.erdmap .rec { padding: 16px 0 18px; border-bottom: 2px solid var(--wash); display: grid; gap: 6px 28px; scroll-margin-top: calc(var(--head-h) + 20px); }
+.erdmap .rec:last-child { border-bottom: 0; }
+.erdmap .rec-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.erdmap .rec-name h4 { font-weight: 700; font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.01em; }
+.erdmap .tag { display: inline-block; font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.4; color: var(--muted); background: var(--paper); border: 2px solid var(--wash); border-radius: 8px; padding: 1px 8px; overflow-wrap: anywhere; font-weight: 400; letter-spacing: 0; }
+.erdmap .joins-label { font-weight: 700; margin-top: 8px; }
+.erdmap .joins { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.erdmap .joins a, .erdmap .chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border: var(--edge); border-radius: 12px;
+  background: var(--paper); color: var(--ink); font: 400 1rem/1.3 var(--font-body); text-decoration: none; text-align: left; cursor: pointer;
+}
+.erdmap .joins a:hover, .erdmap .chip:hover { background: var(--wash); }
+.erdmap .fields { margin-top: 14px; }
+@media (min-width: 760px) {
+  .erdmap .rec { grid-template-columns: 15.5rem 1fr; }
+  .erdmap .rec-name { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+
+/* Story as a numbered list (scripts off) */
+.erdmap .story { margin: 0; padding: 0 0 0 1.6em; display: grid; gap: 14px; max-width: 70ch; }
+.erdmap .story li { padding-left: 6px; }
+.erdmap .story li::marker { font-family: var(--font-display); font-weight: 800; }
+.erdmap .story strong { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; }
+
+/* ================= Enhanced (script on) ================= */
+.erdmap .mapfig { display: none; }
+.erd-js .erdmap .mapfig { display: grid; gap: 24px; }
+.erdmap .map-card { display: none; margin: 0; background: var(--paper); border: var(--edge); border-radius: var(--r-l); padding: 6px 6px 14px; min-width: 0; }
+.erdmap .map-card svg { display: block; width: 100%; max-width: none; height: auto; overflow: visible; }
+.erdmap .map-hint { margin: 6px 10px 0; font-size: 1rem; color: var(--muted); }
+
+/* Group regions: one wash per group, its name at the top left inside it */
+.erdmap .reg { fill: var(--wash); }
+.erdmap .glabel { font: 700 17px var(--font-display); fill: var(--muted); letter-spacing: 0; }
+
+/* Lines: thin and quiet at rest. A record's own lines, and their verbs, come forward when it is picked, focused or named in the story. */
+.erdmap .edge path.ln { fill: none; stroke: #7a6587; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.erdmap .edge path.hd { fill: #7a6587; stroke: none; }
+.erdmap .edge.hid { display: none; }
+.erdmap .edge.on, .erdmap .edge.pv { display: inline; }
+.erdmap .edge.on path.ln, .erdmap .edge.pv path.ln { stroke: var(--ink); stroke-width: 3; }
+.erdmap .edge.on path.hd, .erdmap .edge.pv path.hd { fill: var(--ink); }
+.erdmap .elabel { display: none; font: 700 16.5px var(--font-body); fill: var(--ink); stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
+.erdmap .elabel.on, .erdmap .elabel.pv { display: inline; }
+
+/* Boxes: real buttons. In the drawing the button sits 7px inside its slot so the focus ring is never clipped. */
+.erdmap .box {
+  all: unset; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  width: calc(100% - 14px); height: calc(100% - 14px); margin: 7px; padding: 6px 8px 6px 10px;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink); cursor: pointer; text-align: left;
+}
+.erdmap .box .nm { font: 700 19.5px/1.12 var(--font-display); letter-spacing: -0.01em; }
+.erdmap .box .tg { font: 400 16.5px/1.25 var(--font-body); color: var(--muted); white-space: nowrap; }
+.erdmap .box:hover { background: var(--wash); }
+.erdmap .box:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.erdmap .box.g-employer { border-radius: 4px; }
+.erdmap .box.g-person { border-radius: 22px; padding-left: 14px; }
+.erdmap .box.g-out { border: 6px double var(--ink); border-radius: 6px; padding-left: 8px; }
+.erdmap .box.g-shared { border-left-width: 9px; border-radius: 12px; }
+.erdmap .box.g-reserved { border-style: dashed; background: transparent; border-radius: 12px; }
+.erdmap .box[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.erdmap .box[aria-pressed="true"] .tg { color: var(--wash); }
+.erdmap .has-sel .box:not(.on) { background: transparent; border-color: #7a6587; color: #6f5a7c; }
+.erdmap .has-sel .box:not(.on) .tg { color: #6f5a7c; }
+.erdmap .has-sel .box.on:not([aria-pressed="true"]) { border-width: 3px; }
+.erdmap .has-sel .box.g-out.on:not([aria-pressed="true"]) { border-width: 6px; }
+.erdmap .has-sel .box.g-shared.on:not([aria-pressed="true"]) { border-left-width: 9px; }
+
+/* The strip of records with no joins yet (erd.js sets one column per record) */
+.erdmap .strip { margin: 12px 8px 0; background: var(--wash); border-radius: 16px; padding: 12px 14px 14px; }
+.erdmap .strip-head { font: 700 17px/1.3 var(--font-display); color: var(--muted); margin: 0 0 8px; }
+.erdmap .strip-boxes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.erdmap .strip .box { width: calc(100% - 8px); height: auto; min-height: 76px; margin: 4px; }
+.erdmap .strip .box .nm { font-size: 17px; }
+.erdmap .strip .box .tg { font-size: 14.5px; white-space: normal; overflow-wrap: anywhere; }
+
+/* Panel */
+.erdmap .panel { background: var(--paper); border: var(--edge); border-radius: var(--r-m); padding: 20px 20px 22px; }
+.erdmap .panel .p-hint strong { font-family: var(--font-display); font-weight: 700; font-size: 1.1875rem; }
+.erdmap .panel h3 { font-size: 1.5rem; line-height: 1.1; }
+.erdmap .panel .tag { margin-top: 8px; }
+.erdmap .panel .p-desc { margin-top: 12px; }
+.erdmap .panel h4 { font-family: var(--font-body); font-weight: 700; font-size: 1rem; letter-spacing: 0; margin-top: 16px; }
+.erdmap .panel .chips { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.erdmap .panel .go { display: inline-block; margin-top: 18px; }
+
+/* Story: its own band under the map */
+.erd-js .erdmap #story-sec { padding-top: 28px; }
+.erdmap .stepper { background: var(--paper); border: var(--edge); border-radius: var(--r-m); padding: 22px clamp(18px, 3vw, 32px) 24px; display: grid; gap: 14px 48px; }
+.erdmap .stepper .sec-head { margin-bottom: 0; }
+.erdmap .stepper .sec-head h2 { font-size: clamp(1.625rem, 2.4vw, 2.125rem); }
+.erdmap .stepper .sec-head p { font-size: 1.0625rem; margin-top: 8px; color: var(--muted); }
+.erd-js .erdmap .story { padding-left: 1.6em; min-height: 6.4em; }
+.erd-js .erdmap .story > li { display: none; }
+.erd-js .erdmap .story > li.cur { display: list-item; }
+.erdmap .step-chips { list-style: none; margin: 10px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.erdmap .step-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+.erdmap .step-btn { min-height: 48px; padding: 8px 20px; border-radius: 14px; border: var(--edge); background: var(--action); color: var(--ink); font: 700 1.0625rem var(--font-display); cursor: pointer; }
+.erdmap .step-btn:hover { background: var(--action); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.erdmap .step-btn[disabled] { background: var(--paper); color: #6f5a7c; border-color: #9884a5; cursor: default; text-decoration: none; }
+.erdmap .step-count { font-weight: 700; margin-left: 4px; }
+
+/* The full list folds away on wide screens (the map carries it there); it opens for print */
+.erdmap .list-details { background: none; border: 0; border-radius: 0; }
+.erdmap .list-details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px; background: var(--paper); border: var(--edge); border-radius: var(--r-m); padding: 18px clamp(18px, 3vw, 32px); font-family: var(--font-body); font-weight: 400; }
+.erdmap .list-details > summary::-webkit-details-marker { display: none; }
+.erdmap .list-details > summary:hover { background: var(--wash); }
+.erdmap .list-details > summary .sec-head { margin: 0; }
+.erdmap .list-details .chev { flex: none; width: 44px; height: 44px; border: var(--edge); border-radius: 12px; display: grid; place-items: center; background: var(--paper); }
+.erdmap .list-details .chev svg { transition: transform .2s; }
+.erdmap .list-details[open] .chev svg { transform: rotate(180deg); }
+.erdmap .list-details[open] > summary { margin-bottom: 20px; }
+
+/* Desktop: map from 1024px, panel under it until 1400px, then beside it */
+@media (min-width: 1024px) {
+  .erd-js .erdmap .mapfig .map-card { display: block; }
+  .erdmap .step-chips { display: none; }
+  .erdmap .stepper { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); align-items: start; }
+  .erdmap .stepper .story { margin-top: 4px; }
+  .erdmap .panel { min-height: 240px; }
+  /* under the map: the record on the left, its joins on the right with the chips in two columns;
+     erd.js sizes the panel to its tallest record, so nothing below it moves on a pick */
+  .erdmap .panel .p-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0 32px; align-items: start; }
+  .erdmap .panel .p-joins > div:first-child h4 { margin-top: 0; }
+  .erdmap .panel .p-joins .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .erdmap .panel .p-joins .chip { width: 100%; }
+}
+@media (min-width: 1400px) {
+  .erd-js .erdmap .mapfig { grid-template-columns: minmax(0, 1fr) 300px; align-items: stretch; }
+  /* beside the map: the map sets the height and the panel fills it; the chips are compact so the longest record fits whole */
+  .erdmap .mapfig > .panel { min-height: 0; overflow: auto; contain: size; padding: 18px 18px 20px; }
+  .erdmap .panel .p-cols { display: block; }
+  .erdmap .panel .p-joins > div:first-child h4 { margin-top: 16px; }
+  .erdmap .panel .p-joins .chips { grid-template-columns: 1fr; gap: 6px; }
+  .erdmap .panel .chip { min-height: 38px; padding: 6px 12px; }
+  .erdmap .panel h3 { font-size: 1.375rem; }
+  .erdmap .panel .go { margin-top: 14px; }
+}
+
+/* Just over 1024px the map row uses most of the side gutter, so the smallest words in the drawing stay at 14px or more */
+@media (min-width: 1024px) and (max-width: 1149.98px) {
+  .erdmap #map-slot { padding-left: 12px; padding-right: 12px; }
+}
+
+/* Phone and tablet: headed stacks of cards */
+@media (max-width: 1023.98px) {
+  .erd-js .erdmap .groups { gap: 28px; }
+  .erd-js .erdmap .group { background: none; border: 0; padding: 0; }
+  .erd-js .erdmap .group > h3 { border-bottom: 0; padding-bottom: 12px; }
+  .erd-js .erdmap .recs { display: grid; gap: 12px; }
+  .erd-js .erdmap .rec { background: var(--paper); border: var(--edge); padding: 16px 16px 18px; grid-template-columns: 1fr; border-radius: 4px; }
+  .erd-js .erdmap .rec:last-child { border-bottom: var(--edge); }
+  .erd-js .erdmap [data-group="person"] .rec { border-radius: 22px; padding-left: 20px; }
+  .erd-js .erdmap [data-group="out"] .rec { border: 6px double var(--ink); border-radius: 8px; }
+  .erd-js .erdmap [data-group="shared"] .rec { border-left-width: 9px; border-radius: 12px; }
+  .erd-js .erdmap [data-group="reserved"] .rec { border-style: dashed; background: transparent; border-radius: 12px; }
+  .erd-js .erdmap .rec-name { flex-direction: row; align-items: baseline; }
+  .erd-js .erdmap .rec.flash { outline: 4px solid var(--ink); outline-offset: 4px; animation: erd-flash 1.6s ease-out; }
+  .erd-js .erdmap .rec.is-sel { background: var(--wash); }
+  .erd-js .erdmap .rec .panel { margin-top: 12px; padding: 14px 16px 16px; }
+  .erdmap .rec .panel .chips { grid-template-columns: 1fr; }
+}
+@keyframes erd-flash { 0% { outline-offset: 12px; } 30% { outline-offset: 4px; } 100% { outline-offset: 4px; } }
+.erdmap .card-sel { all: unset; cursor: pointer; border-radius: 6px; }
+.erdmap .card-sel:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.erdmap .gshape { flex: none; display: inline-block; width: 26px; height: 18px; background: var(--paper); border: 2px solid var(--ink); }
+.erdmap .gshape.g-employer { border-radius: 3px; }
+.erdmap .gshape.g-person { border-radius: 9px; }
+.erdmap .gshape.g-out { border: 5px double var(--ink); border-radius: 3px; }
+.erdmap .gshape.g-shared { border-left-width: 7px; border-radius: 6px; }
+.erdmap .gshape.g-reserved { border-style: dashed; background: transparent; border-radius: 6px; }
+/* On a phone the panel sits inside the card, which already shows the name, sentence, Joins to and the fields link; the panel adds
+   the joins that end at the record, so the card's own copy of them (written for scripts off) is hidden there */
+.erdmap .rec #panel .dup, .erdmap .rec #panel .p-main { display: none; }
+.erdmap .rec #panel .p-from h4 { margin-top: 0; }
+.erdmap .rec #panel.no-from { display: none; }
+@media screen and (max-width: 1023.98px) {
+  .erd-js .erdmap .in-joins { display: none; }
+}
+
+@media print {
+  .erdmap .list-details .chev, .erdmap .step-ctl, .erdmap .step-chips, .erdmap .map-hint, .erdmap .panel:has(.p-hint) { display: none; }
+  .erd-js .erdmap .story > li { display: list-item; }
+  .erd-js .erdmap .story { min-height: 0; }
+  .erdmap .list-details::details-content { content-visibility: visible !important; display: block !important; }
+  .erdmap .rec { break-inside: avoid; }
+  .erdmap .sec-head, .erdmap .group > h3, .erdmap .joins-label { break-after: avoid; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .erdmap *, .erdmap *::before, .erdmap *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}

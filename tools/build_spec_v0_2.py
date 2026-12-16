@@ -81,9 +81,9 @@ HONESTY_6 = ("6. **Closed core objects.** Rejecting undeclared properties preven
              "preserve the producer's P1 obligation and define its validation boundary explicitly.")
 HONESTY_5 = ("5. **Mapping to the ONS reason categories.** The v0.2 code list maps to the ten substantive categories and separate non-disclosure response in the ONS 2025 workbook; the former six-code list is archived. The categories describe reported reasons, not clinical diagnoses. This alignment supports consistent labels, but does not establish comparability between employer episode records and weighted population-survey estimates. Other, non-disclosure and missing data remain distinct. A richer employer taxonomy needs an explicit, reviewed mapping rather than an assumed equivalent rate.")
 RESERVED_NOTE = "Reserved, no fields in v0.1 or v0.2"
-FIGURE_CAPTION = ("*Figure, the OWHS entity map as drawn for v0.1. Version 0.2 adds no entity and removes none; the field-level references are in the section 4 tables. "
-                  "White boxes are organisation-level entities; tinted boxes are individual-level records held against the pseudonym; filled boxes are the outputs that leave; "
-                  "grey boxes are shared definitions; dashed outlines are reserved names.*")
+FIGURE_CAPTION = ("*Figure, the OWHS entity map. Version 0.2 adds no entity and removes none; the field-level references are in the section 4 tables. "
+                  "White square-cornered boxes are organisation-level entities; lavender boxes with round ends are individual-level records held against the pseudonym; "
+                  "filled boxes are the outputs that leave; boxes with a thick left edge are shared definitions; dashed outlines are reserved names.*")
 # statements true of v0.1 that the carried text must not make about v0.2
 NEVER_CARRIED = ("not yet implemented by the three schemas", "additionalProperties:false` everywhere", "Worked JSON Schemas", "only three", "Reserved, no fields in v0.1 |")
 
@@ -222,7 +222,7 @@ def compose():
     assert n2r == 2, "the two reserved-name rows were not found"
     s2, n2f = re.subn(r"\*Figure, the OWHS v0\.1 entity map\..*?reserved names\.\*", FIGURE_CAPTION, s2, count=1, flags=re.S)
     assert n2f == 1, "the figure caption was not found"
-    s2 = s2.replace("![OWHS v0.1 entity-relationship diagram](../site/owhs-erd-v0.1.svg)", "![OWHS entity-relationship diagram, drawn for v0.1 and unchanged in v0.2](../site/owhs-erd-current.svg)")
+    s2 = s2.replace("![OWHS v0.1 entity-relationship diagram](../site/owhs-erd-v0.1.svg)", "![OWHS entity-relationship diagram, the same entities in v0.1 and v0.2](../site/owhs-erd-current.svg)")
     s3 = secs["3. The privacy profile (normative)"]
     # the v0.1 bullet's account of what the schemas enforce is replaced by the v0.2 statement (sixteen executable schemas; closed cores; recursive named-key rule in extensions)
     s3, n_sub = re.subn(r"What is enforced in schema \(§2d\):.*?No schema keyword detects it\.", P1_NEW, s3, count=1, flags=re.S)
@@ -320,7 +320,7 @@ def self_test():
 PUBLISH_RULES = [
     ("The full table is in [`domain_routing_v0.1.csv`](codelists/domain_routing_v0.1.csv); the reasoning", "The full routing table is not included in this release; the reasoning"),
     ("The Mermaid source is [`erd.mmd`](erd.mmd)", "The Mermaid source is [`owhs_erd_v0.1.mmd`](diagrams/owhs_erd_v0.1.mmd)"),
-    ("![OWHS entity-relationship diagram, drawn for v0.1 and unchanged in v0.2](../site/owhs-erd-current.svg)", "![OWHS entity-relationship diagram, drawn for v0.1 and unchanged in v0.2](../owhs-erd-current.svg)"),
+    ("![OWHS entity-relationship diagram, the same entities in v0.1 and v0.2](../site/owhs-erd-current.svg)", "![OWHS entity-relationship diagram, the same entities in v0.1 and v0.2](../owhs-erd-current.svg)"),
     ("Files: [codelists/](codelists/).", "Files: every list is in the download bundle (`owhs-v0.2-bundle.zip`) under `codelists/`."),
     ("Schemas: [`schemas/v0.2/`](schemas/v0.2/) (sixteen entity types)", "Schemas: `schemas/v0.2/` (sixteen entity types, in the bundle and under this page's `schemas/` directory)"),
     ("Examples: [`examples/v0.2/`](examples/v0.2/).", "Examples: `examples/v0.2/` (in the bundle and under this page's `examples/` directory)."),

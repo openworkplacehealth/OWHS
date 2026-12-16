@@ -138,9 +138,9 @@ Sixteen entities in five clusters, plus two reserved names and one code-list-bac
 
 The Mermaid source is [`erd.mmd`](erd.mmd) (renders natively in GitHub/Markdown); a static render is below. Solid lines are structural references; dotted lines are the aggregation flow into `AggregateReport`; dashed outlines are reserved names.
 
-![OWHS entity-relationship diagram, drawn for v0.1 and unchanged in v0.2](../site/owhs-erd-current.svg)
+![OWHS entity-relationship diagram, the same entities in v0.1 and v0.2](../site/owhs-erd-current.svg)
 
-*Figure, the OWHS entity map as drawn for v0.1. Version 0.2 adds no entity and removes none; the field-level references are in the section 4 tables. White boxes are organisation-level entities; tinted boxes are individual-level records held against the pseudonym; filled boxes are the outputs that leave; grey boxes are shared definitions; dashed outlines are reserved names.*
+*Figure, the OWHS entity map. Version 0.2 adds no entity and removes none; the field-level references are in the section 4 tables. White square-cornered boxes are organisation-level entities; lavender boxes with round ends are individual-level records held against the pseudonym; filled boxes are the outputs that leave; boxes with a thick left edge are shared definitions; dashed outlines are reserved names.*
 
 ## 3. The privacy profile (normative)
 

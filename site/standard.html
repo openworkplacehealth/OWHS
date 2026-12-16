@@ -17,7 +17,7 @@
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The Open Workplace Health Standard: an open data standard for UK workplace health">
+<meta property="og:image:alt" content="One shared way to record workplace health. The Open Workplace Health Standard, openworkplacehealth.org">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
@@ -127,124 +127,111 @@ ul,ol{max-width:760px}
 
 
   <h2 id="entity-map">The entity map</h2>
-  <p>The same model as a picture: how the seventeen entities relate, which flows aggregate, and where the
+  <p>The same model as a picture: how the entities relate, which flows aggregate, and where the
   reserved shapes sit. Drawn from the specification's data model.</p>
   <div class="fig">
-    <div class="cap"><span><b>figure</b> · the entity map, drawn for v0.1 and unchanged in v0.2</span><span><a href="erd.html">open full size</a></span></div>
+    <div class="cap"><span><b>figure</b> · the entity map, the same entities in v0.1 and v0.2</span><span><a href="erd.html">open the interactive map</a></span></div>
 <!-- erd -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="erd-title erd-desc" font-family="Inter, system-ui, -apple-system, sans-serif">
-<title id="erd-title">OWHS entity map, drawn for v0.1 and unchanged in v0.2</title>
+<a class="erd-open" href="erd.html">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" role="img" aria-labelledby="erd-title erd-desc" font-family="'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', Verdana, 'Segoe UI', system-ui, sans-serif">
+<title id="erd-title">OWHS entity map, the same entities in v0.1 and v0.2</title>
 <desc id="erd-desc">Nineteen boxes on a grid: organisation-level entities across the top, the worker pseudonym and its individual-level records in the middle, the shared definitions along the bottom, the aggregate report and benchmark release on the right, and two reserved names. Solid lines are structural references, dotted lines are the aggregation flow into the report, dashed lines mark reserved names.</desc>
-<defs><marker id="erd-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#6fb0a4"/></marker><marker id="erd-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0b6e5f"/></marker></defs>
-<rect x="0" y="0" width="960" height="540" fill="#ffffff"/>
-<path d="M 190 63 L 258 63" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 105 86 L 105 140" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 280 86 C 280 113 176 113 176 140" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 20 63 L 8 63 L 8 363 L 20 363" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 105 40 L 105 20 L 581 20 L 581 40" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 666 63 L 734 63" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 190 163 L 212 163 L 212 363 L 258 363" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 212 163 L 258 163" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 212 263 L 258 263" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 212 313 L 581 313 L 581 286" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 581 313 L 581 340" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 428 163 L 496 163" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 428 263 L 496 263" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 410 240 C 410 213 516 213 516 186" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 631 240 L 631 186" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 343 386 L 343 412 L 819 412 L 819 440" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 581 386 L 581 440" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 641 40 L 641 8 L 936 8 L 936 522 L 616 522 L 616 486" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 343 140 L 343 126 L 700 126 L 700 263 L 734 263" fill="none" stroke="#0b6e5f" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#erd-ag)"/>
-<path d="M 666 163 L 700 163" fill="none" stroke="#0b6e5f" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 666 363 L 700 363 L 700 263" fill="none" stroke="#0b6e5f" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 819 86 L 819 240" fill="none" stroke="#0b6e5f" stroke-width="1.3" stroke-dasharray="2 4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#erd-ag)"/>
-<path d="M 819 340 L 819 286" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 758 240 L 758 100 L 378 100 L 378 86" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 904 275 L 920 275 L 920 463 L 904 463" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 428 463 L 496 463" fill="none" stroke="#6fb0a4" stroke-width="1.3" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
-<path d="M 105 240 L 105 186" fill="none" stroke="#9aa3ab" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-<path d="M 105 486 L 105 508 L 581 508 L 581 486" fill="none" stroke="#9aa3ab" stroke-width="1.2" stroke-dasharray="5 4" stroke-linejoin="round"/>
-<text x="224" y="57" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">has</text>
-<text x="112" y="118" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">scopes</text>
-<text x="264" y="118" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">groups</text>
-<text x="14" y="226" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">reports</text>
-<text x="343" y="15" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">provides</text>
-<text x="700" y="57" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">used via</text>
-<text x="218" y="236" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">subject of</text>
-<text x="462" y="157" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">resolved by</text>
-<text x="462" y="257" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">recommends</text>
-<text x="418" y="216" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">informs</text>
-<text x="637" y="216" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">enacted in</text>
-<text x="587" y="428" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">measures, scores</text>
-<text x="813" y="428" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">produced under</text>
-<text x="946" y="300" transform="rotate(-90 946 300)" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">tagged with</text>
-<text x="825" y="166" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#0b6e5f" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">aggregated into</text>
-<text x="694" y="236" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#0b6e5f" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">aggregated into</text>
-<text x="825" y="318" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">composed from</text>
-<text x="492" y="95" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">scoped to</text>
-<text x="929" y="380" transform="rotate(-90 929 380)" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">references</text>
-<text x="462" y="457" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#5c646c" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">maps</text>
-<text x="112" y="216" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#9aa3ab" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">reserved</text>
-<text x="343" y="503" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="9.5" fill="#9aa3ab" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">reserved</text>
-<g><rect x="20" y="40" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="105" y="60" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">Organisation</text>
-<text x="105" y="75" text-anchor="middle" font-size="9.5" fill="#5c646c">the employer, outer boundary</text></g>
-<g><rect x="258" y="40" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="343" y="60" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">OrgUnit</text>
-<text x="343" y="75" text-anchor="middle" font-size="9.5" fill="#5c646c">team; smallest unit reported</text></g>
-<g><rect x="496" y="40" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="581" y="60" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">BenefitEntitlement</text>
-<text x="581" y="75" text-anchor="middle" font-size="9.5" fill="#5c646c">what support the workforce has</text></g>
-<g><rect x="734" y="40" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="819" y="60" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">BenefitUtilisation</text>
-<text x="819" y="75" text-anchor="middle" font-size="9.5" fill="#5c646c">counts per service per period</text></g>
-<g><rect x="20" y="140" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="105" y="160" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">WorkerPseudonym</text>
-<text x="105" y="175" text-anchor="middle" font-size="9.5" fill="#5c646c">opaque, per employer, banded</text></g>
-<g><rect x="258" y="140" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="343" y="160" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">AbsenceEpisode</text>
-<text x="343" y="175" text-anchor="middle" font-size="9.5" fill="#5c646c">one sickness absence</text></g>
-<g><rect x="496" y="140" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="581" y="160" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">ReturnToWorkOutcome</text>
-<text x="581" y="175" text-anchor="middle" font-size="9.5" fill="#5c646c">what happened after</text></g>
-<g><rect x="20" y="240" width="170" height="46" rx="6" fill="none" stroke="#9aa3ab" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="105" y="260" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#5c646c">WorkplaceIncident</text>
-<text x="105" y="275" text-anchor="middle" font-size="9.5" fill="#5c646c">reserved, no fields yet</text></g>
-<g><rect x="258" y="240" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="343" y="260" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">OHEpisode</text>
-<text x="343" y="275" text-anchor="middle" font-size="9.5" fill="#5c646c">referral to fitness opinion</text></g>
-<g><rect x="496" y="240" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="581" y="260" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">ReasonableAdjustment</text>
-<text x="581" y="275" text-anchor="middle" font-size="9.5" fill="#5c646c">Equality Act s.20 adjustment</text></g>
-<g><rect x="734" y="240" width="170" height="46" rx="6" fill="#0b6e5f" stroke="#0b6e5f" stroke-width="1.2"/>
-<text x="819" y="260" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#ffffff">AggregateReport</text>
-<text x="819" y="275" text-anchor="middle" font-size="9.5" fill="#cfe5e0">aggregate results for release</text></g>
-<g><rect x="20" y="340" width="170" height="46" rx="6" fill="#ffffff" stroke="#33393f" stroke-width="1.4"/>
-<text x="105" y="360" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">DisabilityParticipation</text>
-<text x="105" y="375" text-anchor="middle" font-size="9.5" fill="#5c646c">org level, banded, n at least 10</text></g>
-<g><rect x="258" y="340" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="343" y="360" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">InstrumentAdministration</text>
-<text x="343" y="375" text-anchor="middle" font-size="9.5" fill="#5c646c">scores and band, never items</text></g>
-<g><rect x="496" y="340" width="170" height="46" rx="6" fill="#e6f2f0" stroke="#6fb0a4" stroke-width="1.2"/>
-<text x="581" y="360" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">WellbeingObservation</text>
-<text x="581" y="375" text-anchor="middle" font-size="9.5" fill="#5c646c">one item, one occasion</text></g>
-<g><rect x="734" y="340" width="170" height="46" rx="6" fill="#0b6e5f" stroke="#0b6e5f" stroke-width="1.2"/>
-<text x="819" y="360" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#ffffff">BenchmarkRelease</text>
-<text x="819" y="375" text-anchor="middle" font-size="9.5" fill="#cfe5e0">comparison set, composition shown</text></g>
-<g><rect x="20" y="440" width="170" height="46" rx="6" fill="none" stroke="#9aa3ab" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="105" y="460" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#5c646c">RiskAssessment</text>
-<text x="105" y="475" text-anchor="middle" font-size="9.5" fill="#5c646c">reserved, no fields yet</text></g>
-<g><rect x="258" y="440" width="170" height="46" rx="6" fill="#f6f7f8" stroke="#b9c0c6" stroke-width="1.2"/>
-<text x="343" y="460" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">Crosswalk</text>
-<text x="343" y="475" text-anchor="middle" font-size="9.5" fill="#5c646c">to HSE MS, ISO 45003, whiu:</text></g>
-<g><rect x="496" y="440" width="170" height="46" rx="6" fill="#f6f7f8" stroke="#b9c0c6" stroke-width="1.2"/>
-<text x="581" y="460" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">ConstructDomain</text>
-<text x="581" y="475" text-anchor="middle" font-size="9.5" fill="#5c646c">one health-domain vocabulary</text></g>
-<g><rect x="734" y="440" width="170" height="46" rx="6" fill="#f6f7f8" stroke="#b9c0c6" stroke-width="1.2"/>
-<text x="819" y="460" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, Menlo, monospace" font-size="10.5" font-weight="500" fill="#101418">MeasurementContext</text>
-<text x="819" y="475" text-anchor="middle" font-size="9.5" fill="#5c646c">what makes scores comparable</text></g>
+<defs><marker id="erd-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3b1a4a"/></marker><marker id="erd-ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3b1a4a"/></marker></defs>
+<rect x="0" y="0" width="1040" height="540" fill="#ffffff"/>
+<path d="M 204 63 L 280 63" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 112 86 L 112 140" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 302 86 C 302 113 190 113 190 140" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 20 63 L 8 63 L 8 363 L 20 363" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 112 40 L 112 20 L 632 20 L 632 40" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 724 63 L 800 63" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 204 163 L 226 163 L 226 363 L 280 363" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 226 163 L 280 163" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 226 263 L 280 263" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 226 313 L 632 313 L 632 286" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 632 313 L 632 340" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 464 163 L 540 163" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 464 263 L 540 263" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 446 240 C 446 213 560 213 560 186" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 689 240 L 689 186" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 372 386 L 372 412 L 892 412 L 892 440" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 632 386 L 632 440" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 692 40 L 692 8 L 1016 8 L 1016 522 L 667 522 L 667 486" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 372 140 L 372 126 L 762 126 L 762 263 L 800 263" fill="none" stroke="#3b1a4a" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#erd-ag)"/>
+<path d="M 724 163 L 762 163" fill="none" stroke="#3b1a4a" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 724 363 L 762 363 L 762 263" fill="none" stroke="#3b1a4a" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 892 86 L 892 240" fill="none" stroke="#3b1a4a" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#erd-ag)"/>
+<path d="M 892 340 L 892 286" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 824 240 L 824 100 L 407 100 L 407 86" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 984 275 L 1000 275 L 1000 463 L 984 463" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 464 463 L 540 463" fill="none" stroke="#3b1a4a" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#erd-ar)"/>
+<path d="M 112 240 L 112 186" fill="none" stroke="#5c4568" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M 112 486 L 112 508 L 632 508 L 632 486" fill="none" stroke="#5c4568" stroke-width="1.3" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<circle cx="632" cy="412" r="3.5" fill="#3b1a4a"/>
+<text x="242" y="57" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">has</text>
+<text x="119" y="118" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">scopes</text>
+<text x="286" y="118" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">groups</text>
+<text x="14" y="226" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">reports</text>
+<text x="372" y="15" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">provides</text>
+<text x="762" y="57" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">used via</text>
+<text x="232" y="236" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">subject of</text>
+<text x="502" y="157" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">resolved by</text>
+<text x="502" y="257" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">recommends</text>
+<text x="454" y="216" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">informs</text>
+<text x="695" y="216" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">enacted in</text>
+<text x="638" y="428" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">measures, scores</text>
+<text x="886" y="428" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">produced under</text>
+<text x="1026" y="300" transform="rotate(-90 1026 300)" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">tagged with</text>
+<text x="898" y="166" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#3b1a4a" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">aggregated into</text>
+<text x="756" y="236" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#3b1a4a" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">aggregated into</text>
+<text x="898" y="318" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">composed from</text>
+<text x="532" y="95" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">scoped to</text>
+<text x="1009" y="380" transform="rotate(-90 1009 380)" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">references</text>
+<text x="502" y="457" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">maps</text>
+<text x="119" y="216" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">reserved</text>
+<text x="372" y="503" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="10.5" fill="#5c4568" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">reserved</text>
+<g><rect x="20" y="40" width="184" height="46" rx="3" fill="#ffffff" stroke="#3b1a4a" stroke-width="1.5"/>
+<text x="112" y="67" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">Organisation</text></g>
+<g><rect x="280" y="40" width="184" height="46" rx="3" fill="#ffffff" stroke="#3b1a4a" stroke-width="1.5"/>
+<text x="372" y="67" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">OrgUnit</text></g>
+<g><rect x="540" y="40" width="184" height="46" rx="3" fill="#ffffff" stroke="#3b1a4a" stroke-width="1.5"/>
+<text x="632" y="67" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">BenefitEntitlement</text></g>
+<g><rect x="800" y="40" width="184" height="46" rx="3" fill="#ffffff" stroke="#3b1a4a" stroke-width="1.5"/>
+<text x="892" y="67" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">BenefitUtilisation</text></g>
+<g><rect x="20" y="140" width="184" height="46" rx="23" fill="#e9dff4" stroke="#3b1a4a" stroke-width="2.5"/>
+<text x="112" y="167" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">WorkerPseudonym</text></g>
+<g><rect x="280" y="140" width="184" height="46" rx="23" fill="#e9dff4" stroke="#3b1a4a" stroke-width="2.5"/>
+<text x="372" y="167" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">AbsenceEpisode</text></g>
+<g><rect x="540" y="140" width="184" height="46" rx="23" fill="#e9dff4" stroke="#3b1a4a" stroke-width="2.5"/>
+<text x="632" y="167" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">ReturnToWorkOutcome</text></g>
+<g><rect x="20" y="240" width="184" height="46" rx="10" fill="none" stroke="#5c4568" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="112" y="267" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#5c4568">WorkplaceIncident</text></g>
+<g><rect x="280" y="240" width="184" height="46" rx="23" fill="#e9dff4" stroke="#3b1a4a" stroke-width="2.5"/>
+<text x="372" y="267" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">OHEpisode</text></g>
+<g><rect x="540" y="240" width="184" height="46" rx="23" fill="#e9dff4" stroke="#3b1a4a" stroke-width="2.5"/>
+<text x="632" y="267" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">ReasonableAdjustment</text></g>
+<g><rect x="800" y="240" width="184" height="46" rx="3" fill="#3b1a4a" stroke="#3b1a4a" stroke-width="1.5"/>
+<text x="892" y="267" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#ffffff">AggregateReport</text></g>
+<g><rect x="20" y="340" width="184" height="46" rx="3" fill="#ffffff" stroke="#3b1a4a" stroke-width="1.5"/>
+<text x="112" y="367" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">DisabilityParticipation</text></g>
+<g><rect x="280" y="340" width="184" height="46" rx="23" fill="#e9dff4" stroke="#3b1a4a" stroke-width="2.5"/>
+<text x="372" y="367" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">InstrumentAdministration</text></g>
+<g><rect x="540" y="340" width="184" height="46" rx="23" fill="#e9dff4" stroke="#3b1a4a" stroke-width="2.5"/>
+<text x="632" y="367" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">WellbeingObservation</text></g>
+<g><rect x="800" y="340" width="184" height="46" rx="3" fill="#3b1a4a" stroke="#3b1a4a" stroke-width="1.5"/>
+<text x="892" y="367" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#ffffff">BenchmarkRelease</text></g>
+<g><rect x="20" y="440" width="184" height="46" rx="10" fill="none" stroke="#5c4568" stroke-width="1.3" stroke-dasharray="5 4"/>
+<text x="112" y="467" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#5c4568">RiskAssessment</text></g>
+<g><rect x="280" y="440" width="184" height="46" rx="8" fill="#ffffff" stroke="#3b1a4a" stroke-width="1.5"/>
+<path d="M 289 440 H 288 A 8 8 0 0 0 280 448 V 478 A 8 8 0 0 0 288 486 H 289 Z" fill="#3b1a4a"/>
+<text x="376" y="467" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">Crosswalk</text></g>
+<g><rect x="540" y="440" width="184" height="46" rx="8" fill="#ffffff" stroke="#3b1a4a" stroke-width="1.5"/>
+<path d="M 549 440 H 548 A 8 8 0 0 0 540 448 V 478 A 8 8 0 0 0 548 486 H 549 Z" fill="#3b1a4a"/>
+<text x="636" y="467" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">ConstructDomain</text></g>
+<g><rect x="800" y="440" width="184" height="46" rx="8" fill="#ffffff" stroke="#3b1a4a" stroke-width="1.5"/>
+<path d="M 809 440 H 808 A 8 8 0 0 0 800 448 V 478 A 8 8 0 0 0 808 486 H 809 Z" fill="#3b1a4a"/>
+<text x="896" y="467" text-anchor="middle" font-family="ui-monospace, 'Cascadia Mono', 'Segoe UI Mono', Consolas, 'Liberation Mono', Menlo, monospace" font-size="11.5" font-weight="700" fill="#3b1a4a">MeasurementContext</text></g>
 </svg>
+</a>
 <!-- /erd -->
     <div class="legend">
       <span><i class="o"></i>organisation level</span>

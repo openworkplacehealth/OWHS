@@ -1,0 +1,6 @@
+{
+ "tab": "site",
+ "date": "2026-12-18",
+ "shown": "18 December 2026",
+ "html": "<strong>The drawings, redrawn, and two figures corrected.</strong> The entity map page is now interactive: pick a record to see what it is and what it joins to. Every record type is also written out as a list. Two links that the specification describes but no field records yet are named under the map, not drawn. The entity map on Inside the standard is redrawn in the site's colours and links to that page. Corrected: two figures on How it works were wrong. One said the conformance check replaces names with codes; the organisation holding the data does that. The other described the evidence updates as a loop that files itself; only the searches and checks run on a schedule, and a person sorts, proposes, decides and publishes every change. The question bank PDF is now built from the dataset, in the site's colours; its wording is unchanged apart from four doubled full stops, now single. Links to the site now share a new image."
+}
