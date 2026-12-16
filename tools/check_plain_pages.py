@@ -4,8 +4,8 @@
 Usage:
   python tools/check_plain_pages.py             check site/methods.html, site/automation.html, the question bank's front page, its topics
                                                 page and its group pages
-  python tools/check_plain_pages.py --self-test the check refuses a wrong count, a missing marker, a zero, a renamed topic, a data change
-                                                and a completed search the watermark file does not record
+  python tools/check_plain_pages.py --self-test the check refuses a wrong count, a missing marker, a zero, a renamed topic, a data change,
+                                                a completed search the watermark file does not record and a nobody-read line the reports don't support
 
 1. Counts. Every element carrying data-count on How we grade (site/methods.html) and on the question bank's front page shows the
    figure the repository gives now: questionnaires (top-level records in the current registry dataset), being-checked (those whose
@@ -14,7 +14,8 @@ Usage:
    confirmed, leaving out the two cells How we grade names separately, RECHECK), survey-questions and shown-wording (the question
    bank's items, and those whose wording it shows), and for each topic topic-questions:<id> and topic-wording:<id>. Each page must
    carry the counts its copy uses, so removing a marker fails too. A topic with no wording shown carries no wording count at all:
-   no card says zero. The question bank's topics page (question-bank/domains.html) carries the same topic counts.
+   no card says zero. The question bank's topics page (question-bank/domains.html) carries the same topic counts, and its lede the
+   number of questions (survey-questions) and of topics (topics, the question bank's groups).
 2. Topic names. The question bank's topics keep their ids and order from site/question-bank/question-bank.json, but the pages use
    plainer names and descriptions, held in tools/site_data.py QB_TOPICS (the dataset keeps its own). Every topic in the data has one
    card on the front page and one on the topics page, linking to its group page, under that name (on the topics page with that
@@ -28,6 +29,12 @@ Usage:
    below: the watermark file keeps only the latest cycle of each query, so a cycle a page still names is copied to PAST_CYCLES
    from the committed watermark file before a later one replaces it. Where the file has the cycle, the file decides.
    Both pages must carry the marker, and the marked words must name the cycle's month ("November's was completed").
+5. Reading. On the maintenance page, words saying nobody has read what a month's search listed are marked data-claim="unread:YYYY-MM",
+   and words saying we're behind on reading the latest list are marked data-claim="unread-latest:YYYY-MM". Each holds only while that
+   month's own sweep report (site/sweeps/YYYY-MM.html, its "Reading done" line, read by tools/build_status.py) says no title, abstract or
+   full text was read; "unread-latest" also needs that month to be the latest complete search in evidence/watermarks.json. The page
+   must carry both markers, so the words can't go stale unchecked: once reading is recorded, or a later month is, the check fails
+   until the words change.
 """
 import json
 import pathlib
@@ -113,7 +120,7 @@ def facts():
     org = [(r.get("criterion_validity_organisational") or {}).get("grade") for r in top]
     f = {"questionnaires": len(top), "being-checked": sum(1 for r in top if sd.on_hold(r)),
          "org-absent": org.count("Absent"), "org-low": org.count("Low") + org.count("Very low"),
-         "survey-questions": len(bank["items"]), "shown-wording": sum(1 for i in bank["items"] if i.get("render")),
+         "survey-questions": len(bank["items"]), "shown-wording": sum(1 for i in bank["items"] if i.get("render")), "topics": len(bank["groups"]),
          "review-due": sum(1 for r in sd.load_dataset()["records"] for c, o in r.items()
                            if isinstance(o, dict) and o.get("review_due") is True and (r["instrument_id"], c) not in RECHECK),
          "recheck-cells": sum(1 for r in sd.load_dataset()["records"] for c in r if (r["instrument_id"], c) in RECHECK)}
@@ -127,7 +134,8 @@ def facts():
 def needs(figures, groups):
     bank = {"survey-questions", "shown-wording"} | {"topic-questions:" + g for g in groups}
     bank |= {"topic-wording:" + g for g in groups if figures["topic-wording:" + g]}
-    return {METHODS: {"questionnaires", "being-checked", "org-absent", "org-low", "review-due"}, BANK: bank, DOMAINS: set(bank) - {"survey-questions", "shown-wording"}}
+    return {METHODS: {"questionnaires", "being-checked", "org-absent", "org-low", "review-due"}, BANK: bank,
+            DOMAINS: (set(bank) - {"shown-wording"}) | {"topics"}}
 
 
 def CALLOUT(n, w):
@@ -171,8 +179,29 @@ def claim_problems(pages, cycles):
     return found
 
 
-def problems(pages, figures, groups, group_pages, cycles=None):
-    """pages: {rel: text}; group_pages: {group id: text of its page}; cycles: {cycle_id: advanced_on}."""
+def reading_state():
+    """({month: True when its report says nothing was read, False when it says some was, None when it gives no reading line}, the latest
+    complete cycle in the watermark file)."""
+    import build_status as bs
+    return {r["month"]: r["unread"] for r in bs.sweep_reports()}, bs.watermark_cycle()
+
+
+def unread_problems(rel, text, reading, latest):
+    found = []
+    marks = re.findall(r'data-claim="(unread|unread-latest):(\d{4}-\d{2})"', text)
+    for kind in ("unread", "unread-latest"):
+        if kind not in {k for k, _ in marks}:
+            found.append(f"{rel}: no element carries data-claim=\"{kind}:...\"; the reading it states is unchecked")
+    for kind, cyc in marks:
+        if reading.get(cyc) is not True:
+            found.append(f"{rel}: says nobody has read what the {cyc} search listed, but site/sweeps/{cyc}.html does not say that nothing was read")
+        if kind == "unread-latest" and cyc != latest:
+            found.append(f"{rel}: says we're behind on reading the latest list ({cyc}), but the latest complete search on record is {latest}")
+    return found
+
+
+def problems(pages, figures, groups, group_pages, cycles=None, reading=None, latest=None):
+    """pages: {rel: text}; group_pages: {group id: text of its page}; cycles: {cycle_id: advanced_on}; reading and latest from reading_state()."""
     found = []
     for rel, text in pages.items():
         seen = set()
@@ -231,6 +260,8 @@ def problems(pages, figures, groups, group_pages, cycles=None):
             found.append(f"{BANK}: the {label} gives {nums}, but the question bank holds {n} questions")
     if cycles is not None:
         found += claim_problems({rel: pages[rel] for rel in (METHODS, AUTOMATION) if rel in pages}, cycles)
+    if reading is not None and AUTOMATION in pages:
+        found += unread_problems(AUTOMATION, pages[AUTOMATION], reading, latest)
     return found
 
 
@@ -250,6 +281,7 @@ def self_test():
     pages, gp = load()
     figures, groups = facts()
     cycles = watermark_cycles()
+    reading, latest = reading_state()
     m, b, a, d = pages[METHODS], pages[BANK], pages[AUTOMATION], pages[DOMAINS]
     beh = gp["behaviours"]
     more = dict(figures, **{"topic-questions:health": figures["topic-questions:health"] + 1})
@@ -272,10 +304,12 @@ def self_test():
         ("the two named cells missing from the dataset is refused", {"figures": dict(figures, **{"recheck-cells": 1})}, True),
         ("a topics-page card under the dataset's old name is refused", {"d": d.replace('<span class="dn">Health habits</span>', '<span class="dn">Health behaviours</span>', 1)}, True),
         ("a topics-page card with the old description is refused", {"d": d.replace('<span class="ds">Exercise and diet', '<span class="ds">Health-related behaviours', 1)}, True),
+        ("a changed number of topics on the topics page is refused", {"d": re.sub(r'(data-count="topics">)\d+<', r"\g<1>12<", d, count=1)}, True),
+        ("a removed question count on the topics page is refused", {"d": d.replace('data-count="survey-questions"', 'data-was="survey-questions"', 1)}, True),
         ("a topics-page zero count is refused",
          {"d": d.replace('2</span> questions</span></a>', '2</span> questions, <span data-count="topic-wording:behaviours">0</span> with wording</span></a>', 1)}, True),
         ("a changed month in How we grade's completed search is refused", {"m": m.replace("November's was completed", "October's was completed", 1)}, True),
-        ("a changed month in the maintenance page's completed search is refused", {"a": a.replace(">November 2026, on 19 November<", ">December 2026, on 19 December<", 1)}, True),
+        ("a changed month in the maintenance page's completed search is refused", {"a": a.replace(">The second was completed on 19 November<", ">The second was completed on 19 December<", 1)}, True),
         ("a completed search with no record is refused", {"cycles": {}}, True),
         ("a past search still passes once a later one replaces it in the watermark file",
          {"cycles": watermark_cycles('{"entries": {"q": {"cycle_id": "2026-12", "advanced_on": "2026-12-20"}}}')}, False),
@@ -285,12 +319,17 @@ def self_test():
         ("a removed completed-search marker is refused", {"m": m.replace('data-claim="cycle-complete:2026-11"', 'data-was="x"', 1)}, True),
         ("a title that states another number of questions is refused", {"b": b.replace("<title>Question bank: 85", "<title>Question bank: 86", 1)}, True),
         ("one more question in a topic than the page says is refused", {"figures": more}, True),
+        ("a nobody-read line once the November report records reading is refused", {"reading": dict(reading, **{"2026-11": False})}, True),
+        ("a nobody-read line whose report gives no reading line is refused", {"reading": dict(reading, **{"2026-11": None})}, True),
+        ("the behind-on-reading line once a later month is the latest is refused", {"latest": "2026-12"}, True),
+        ("a removed nobody-read marker is refused", {"a": a.replace('data-claim="unread:2026-11"', 'data-was="x"', 1)}, True),
+        ("a removed behind-on-reading marker is refused", {"a": a.replace('data-claim="unread-latest:2026-11"', 'data-was="x"', 1)}, True),
     ]
     failures = 0
     for label, change, expect in cases:
         got = problems({METHODS: change.get("m", m), BANK: change.get("b", b), AUTOMATION: change.get("a", a), DOMAINS: change.get("d", d)},
                        change.get("figures", figures), groups,
-                       change.get("gp", gp), change.get("cycles", cycles))
+                       change.get("gp", gp), change.get("cycles", cycles), change.get("reading", reading), change.get("latest", latest))
         ok = bool(got) == expect
         failures += not ok
         print(("ok  " if ok else "FAIL"), label, "" if ok else got)
@@ -303,14 +342,15 @@ def main(argv):
         return self_test()
     pages, gp = load()
     figures, groups = facts()
-    found = problems(pages, figures, groups, gp, watermark_cycles())
+    reading, latest = reading_state()
+    found = problems(pages, figures, groups, gp, watermark_cycles(), reading, latest)
     if found:
         print("PROBLEM " + "\nPROBLEM ".join(found))
         return 1
     print("ok: every count on site/methods.html and the question bank's front and topics pages matches the repository ("
           + ", ".join(f"{k} {v}" for k, v in figures.items() if ":" not in k)
           + f"), as do the {len(groups)} topic cards on both pages, their names and descriptions, the group pages' headings, titles and callouts,"
-          + " and the completed search the pages state is on record")
+          + " the completed search the pages state is on record, and the maintenance page's nobody-read words match the reports")
     return 0
 
 

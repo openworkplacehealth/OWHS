@@ -8,7 +8,7 @@
 
 Every HTML page under site/ is listed except the 404 page. lastmod is the date the page's content last changed, and that is recorded, not
 guessed. tools/sitemap-lastmod.json holds, for each page, a fingerprint of what a reader sees (the title, the description and the body, with the
-managed footer line, the visit-counting script, the structured-data block and the search page's index removed) and the date that fingerprint first
+managed footer line, the visit-counting script, the structured-data block, the main landmark the stamp tool adds and the search page's index removed) and the date that fingerprint first
 appeared. When a page's fingerprint differs from the ledger's, the page changed: its date becomes the date the tool runs, so the date is the day the change
 was made, not the day of any later commit or merge. --check recomputes every fingerprint and needs no clock and no git history, so it gives the same
 answer on any machine and on CI. A page whose words did not change keeps its date, whatever else is regenerated around it.
@@ -45,6 +45,8 @@ def fingerprint(text):
     for pat in (r"<!-- theme -->.*?<!-- /theme -->", r"<!-- mark -->.*?<!-- /mark -->", r"<!-- analytics -->.*?<!-- /analytics -->",
                 r"<!-- jsonld -->.*?<!-- /jsonld -->", r"const IDX=\[.*?\];\n"):
         body = re.sub(pat, "", body, flags=re.S)
+    # the main landmark the stamp tool adds (a wrapper, or an id on a page's own <main>) is shell too
+    body = body.replace('<!-- main --><main id="main">', "").replace("</main><!-- /main -->", "").replace('<!-- main-id --><main id="main"', "<main")
     blob = "\n".join([title.group(1) if title else "", desc.group(1) if desc else "", body])
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
 
@@ -166,6 +168,11 @@ def self_test():
         t("a page's own header, which the managed header replaces, does not move a date", not problems(site, led), str(problems(site, led)))
         t("a later <header> in a page's content still counts", fingerprint("<body><header>a</header>x<header>b</header></body>") != fingerprint("<body><header>a</header>x<header>c</header></body>")
           and fingerprint("<body><!-- header --><header>m</header><!-- /header -->x<header>b</header></body>") != fingerprint("<body><!-- header --><header>m</header><!-- /header -->x<header>c</header></body>"))
+        (site / "index.html").write_text((site / "index.html").read_text().replace("<body>", '<body><!-- main --><main id="main">').replace("</body>", "</main><!-- /main --></body>"), encoding="utf-8")
+        t("the managed main landmark does not move a date", not problems(site, led), str(problems(site, led)))
+        t("a page's own <main> given the id by the stamp tool keeps its fingerprint",
+          fingerprint('<body><main class="x">a</main></body>') == fingerprint('<body><!-- main-id --><main id="main" class="x">a</main></body>')
+          and fingerprint('<body><main class="x">a</main></body>') != fingerprint('<body><main id="main" class="x">a</main></body>'))
         page("index.html", "home", extra="")
         (site / "index.html").write_text((site / "index.html").read_text().replace("<title>T</title>", "<title>New title</title>"), encoding="utf-8")
         t("a changed title is a changed page", any("index.html" in p for p in problems(site, led)))

@@ -6,13 +6,16 @@
     python tools/build_status.py --self-test
 
 Everything the page states is read from the repository: the schedules from .github/workflows/*.yml (the cron lines, turned into words), the last
-verified month from evidence/watermarks.json, the reports and the missed month from the sweep report pages under site/sweeps/, and the feed
-addresses from tools/build_feeds.py. Nothing is dated "today", so the page changes only when those files do. If the watermark file is empty the
-page says that no month has yet been recorded as verified; it never infers a verified month from a report.
+month with a complete search on record from evidence/watermarks.json (its cycle and last_complete_to, the last day of publication it covered), the
+reports and the missed months from the sweep report pages under site/sweeps/, how much of what the latest complete search listed has been read from
+that month's report (its "Reading done" line), any earlier report that says nothing it listed was read, and the feed addresses from
+tools/build_feeds.py. Nothing is dated "today", so the page changes only when those files do. If the watermark file is empty the page says that no
+month has a complete search on record; it never infers one from a report. When a later month is recorded, the page names it, links its report and
+says what that report says about reading: nothing read, the titles of N of M read (only when the report gives both numbers), or no record of reading.
 
-One small inline script is progressive enhancement. It asks GitHub's public API (api.github.com, nothing else) for the latest run of each workflow
-and writes "last run: date, result" beside the job. It sends no token, stores nothing, and on any failure leaves the page exactly as generated.
-The privacy page says so; --check fails if this page contacts GitHub and the privacy page does not say it.
+One small external script, site/assets/status.js, is progressive enhancement. It asks GitHub's public API (api.github.com, nothing else) for the
+latest run of each workflow and writes "Last run: 2 December 2026, finished" (or "didn't finish", "still running") beside the job. It sends no token, stores nothing, and on any failure leaves the
+page exactly as generated. The privacy page says so; --check fails if this page contacts GitHub and the privacy page does not say it.
 """
 import html, json, re, sys
 from pathlib import Path
@@ -25,27 +28,26 @@ import site_pages as sp
 import build_feeds as bf
 
 GITHUB = "https://github.com/openworkplacehealth/OWHS"
-API = "https://api.github.com/repos/openworkplacehealth/OWHS/actions/workflows/{file}/runs?per_page=1&branch=main"
 ORD = {1: "1st", 2: "2nd", 3: "3rd"}
 DAYS = {"0": "Sundays", "1": "Mondays", "2": "Tuesdays", "3": "Wednesdays", "4": "Thursdays", "5": "Fridays", "6": "Saturdays", "7": "Sundays"}
 
 # What each scheduled job is for, in the words of the workflow's own header comment. The keys must be exactly the workflows that have a schedule
 # (the self-test refuses a new scheduled workflow with no entry here, and an entry for a workflow that no longer has one). "issues" is the
-# open-issues filter that shows what the job raised; the self-test checks that a label named there is still used by the workflow.
+# open-issues filter that shows what the job raised (a label, or words of the issue title the workflow writes); the self-test checks that the
+# workflow still uses it.
 JOBS = {
-    "harvest.yml": {"name": "Evidence search", "what": "Searches the open scholarly indexes for new psychometric literature on every instrument in the registry and opens one issue for the month. "
-                    "It lists candidate works to be read. It changes no dataset, no grade and no page.",
+    "harvest.yml": {"name": "New research", "what": "Looks for new papers on every questionnaire in the library and lists them for someone to read. It can't change a grade.",
                     "issues": ("label", "evidence-sweep")},
-    "retraction-watch.yml": {"name": "Corrections and retractions check", "what": "Checks every DOI the registry cites for correction, expression of concern, retraction or withdrawal notices, "
-                             "and opens an issue naming the work and the records that cite it if it finds one. Nothing is removed or regraded automatically.",
+    "retraction-watch.yml": {"name": "Corrections and retractions", "what": "Checks whether any paper we cite has been corrected or withdrawn.",
                              "issues": ("title", "Retraction watch")},
-    "tripwire.yml": {"name": "Monthly verification", "what": "Checks that the month's evidence search really happened and finished. If it did not, it opens one issue for the month "
-                     "that names the month and the one action needed, so a missed month is noticed rather than silent.",
-                     "issues": ("label", "maintenance")},
-    "licence-watch.yml": {"name": "Licence check", "what": "Fetches every licence page the registry cites and compares it with the recorded baseline. It reports a change, or a page it could "
-                          "not check, in one standing issue. It never edits a licence class; a person reads the page.",
+    "tripwire.yml": {"name": "Did the search finish?", "what": "Checks that the month's search finished. If it didn't, it raises a public issue.",
+                     "issues": ("title", "No verified evidence sweep for")},
+    "licence-watch.yml": {"name": "Licences", "what": "Checks whether the terms for using a questionnaire have changed. A person then has to read any change.",
                           "issues": ("label", "licence")},
 }
+# The feeds in the words the page uses, keyed by build_feeds' tab (None is the feed of everything). The self-test refuses a feed with no word here.
+FEED_WORDS = {None: "everything", "registry": "evidence library", "specification": "standard", "site": "website", "sweeps": "monthly reports"}
+COUNT_WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
 
 
 def cron_words(cron):
@@ -63,6 +65,11 @@ def cron_words(cron):
     if dow != "*" and dom == "*":
         return f"Weekly, on {DAYS[dow]}, from {clock}"
     raise SystemExit(f"tool error: cron {cron!r} mixes day of month and day of week")
+
+
+def when_words(cron):
+    """'0 6 1 * *' -> 'Monthly, on the 1st'; the planned day only, as the page gives it (the time of day is in cron_words)."""
+    return cron_words(cron).split(", from ")[0]
 
 
 def schedules(root=ROOT):
@@ -85,12 +92,6 @@ def order_key(item):
     return (0, int(cron[2])) if cron[2] != "*" else (1, int(cron[4]))
 
 
-def watermark_state(root=ROOT):
-    w = json.loads((root / "evidence" / "watermarks.json").read_text(encoding="utf-8"))
-    dates = sorted(e["last_complete_to"] for e in (w.get("entries") or {}).values() if isinstance(e, dict) and e.get("last_complete_to"))
-    return dates
-
-
 def watermark_cycle(root=ROOT):
     """The cycle id (for example 2026-11) of the entry with the latest date, when it records one in the form YYYY-MM."""
     w = json.loads((root / "evidence" / "watermarks.json").read_text(encoding="utf-8"))
@@ -98,6 +99,18 @@ def watermark_cycle(root=ROOT):
     if not es: return None
     c = max(es, key=lambda e: e["last_complete_to"]).get("cycle_id")
     return c if isinstance(c, str) and re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", c) else None
+
+
+def watermark_latest(root=ROOT):
+    """The entry with the latest date searched up to, or None when the file has none."""
+    w = json.loads((root / "evidence" / "watermarks.json").read_text(encoding="utf-8"))
+    es = [e for e in (w.get("entries") or {}).values() if isinstance(e, dict) and e.get("last_complete_to")]
+    return max(es, key=lambda e: e["last_complete_to"]) if es else None
+
+
+READING = re.compile(r"Titles read for ([\d,]+)\. Abstracts read for ([\d,]+)\. Full texts read for ([\d,]+)\.")
+# the number listed, only where the reading line gives it as one figure ("Listed 3,812 candidates."); a line that splits it across runs gives none
+LISTED = re.compile(r"Reading done:\s*Listed ([\d,]+) candidates\.")
 
 
 def sweep_reports(root=ROOT):
@@ -109,7 +122,16 @@ def sweep_reports(root=ROOT):
         meta = re.search(r'<p class="meta">(.*?)</p>', t, re.S)
         meta = " ".join(html.unescape(re.sub(r"<[^>]+>", "", meta.group(1))).split()) if meta else ""
         issue = re.search(r'href="(https://github\.com/openworkplacehealth/OWHS/issues/\d+)"[^>]*>(?:issue )?(#\d+)', t)
-        out.append({"file": f.name, "month": f.stem, "title": title.replace("Evidence sweep, ", ""), "meta": meta, "missed": "no verified sweep" in meta, "issue": issue.groups() if issue else None})
+        filed = re.search(r"filed (\d{1,2} [A-Z][a-z]+ \d{4})", meta)
+        plain = " ".join(re.sub(r"<[^>]+>", "", t).split())
+        read = READING.search(plain)
+        listed = LISTED.search(plain)
+        num = lambda s: int(s.replace(",", ""))
+        out.append({"file": f.name, "month": f.stem, "title": title.replace("Evidence sweep, ", ""), "meta": meta, "missed": "no verified sweep" in meta,
+                    "issue": issue.groups() if issue else None, "filed": filed.group(1) if filed else None,
+                    # None when the report gives no reading line; True when it says no title, abstract or full text was read
+                    "unread": (all(num(n) == 0 for n in read.groups()) if read else None),
+                    "titles": num(read.group(1)) if read else None, "listed": num(listed.group(1)) if listed else None})
     return out
 
 
@@ -124,124 +146,168 @@ def long_date(iso):
     return f"{int(d)} {month_name(iso[:7]).split()[0]} {y}"
 
 
-SCRIPT = """<script>
-/* Progressive enhancement. Asks GitHub's public API for the latest run of each job and writes it beside the job. Nothing is stored; on any failure the page stays as it was. */
-(function(){
-  if(!window.fetch){return;}
-  var API="%s";
-  document.querySelectorAll("[data-wf]").forEach(function(el){
-    var f=el.getAttribute("data-wf");
-    fetch(API.replace("{file}",f),{headers:{"Accept":"application/vnd.github+json"}})
-      .then(function(r){return r.ok?r.json():null;})
-      .then(function(j){
-        var run=j&&j.workflow_runs&&j.workflow_runs[0];
-        if(!run||!run.created_at){return;}
-        var result=run.status==="completed"?(run.conclusion||"finished"):run.status;
-        el.textContent="Last run on GitHub: "+run.created_at.slice(0,10)+", "+String(result).replace(/_/g," ")+".";
-      })
-      .catch(function(){});
-  });
-})();
-</script>""" % API
+def day_month(iso, cycle):
+    """'19 November' when the day falls in the cycle's year, else the full date."""
+    return long_date(iso) if not cycle or iso[:4] != cycle[:4] else long_date(iso).rsplit(" ", 1)[0]
+
+
+SCRIPT_FILE = "assets/status.js"
+SCRIPT_TAG = '<script src="/assets/status.js" defer></script>'
+
+CSS = """
+main.plain .qcard .when{font-size:.9375rem;color:var(--muted)}
+main.plain .qcard .live{font-size:.9375rem;color:var(--muted)}
+main.plain .qcard .live:empty{display:none}
+@media (min-width:900px){main.plain .qcards.jobs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+main.plain details.small-print{margin:28px 0 0;padding:14px 18px;max-width:760px}
+main.plain details.small-print summary{cursor:pointer;min-height:24px}
+main.plain details.small-print p{font-size:.9375rem;margin:10px 0 0}"""
+
+
+def reading_state(cycle, reports):
+    """The report for the cycle, and whether it says nobody has read what the search listed (None: no report, or no reading line)."""
+    rep = next((r for r in reports if r["month"] == cycle), None) if cycle else None
+    return rep, (rep["unread"] if rep else None)
+
+
+def reading_line(rep):
+    """What the latest month's report says about reading, in the page's words; None when it gives some reading but not both numbers."""
+    if not rep or rep["unread"] is None:
+        return "There's no record yet of anyone reading the papers it listed."
+    if rep["unread"]:
+        return "Nobody has read the papers it listed yet."
+    if rep["titles"] and rep["listed"]:
+        return f"People have read the titles of {rep['titles']:,} of the {rep['listed']:,} papers it listed."
+    return None
+
+
+def earlier_unread(cycle, reports):
+    """Earlier months whose own report says nothing it listed was read, oldest first."""
+    return [r for r in reports if cycle and r["month"] < cycle and r["unread"] is True]
+
+
+def months_words(names):
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
 def render_body(root=ROOT):
     sched = schedules(root)
     reports = sweep_reports(root)
-    marks = watermark_state(root)
+    latest = watermark_latest(root)
+    cycle = watermark_cycle(root)
+    rep, unread = reading_state(cycle, reports)
+    n = COUNT_WORDS.get(len(sched), str(len(sched)))
+    lede = f"{n} automatic checks run on a schedule. They find things for a person to read. This page shows what has run, what was missed and what still needs reading."
     jobs = []
     for f, cron in sorted(sched.items(), key=order_key):
         j = JOBS[f]
         kind, val = j["issues"]
-        q = f"label%3A{val}" if kind == "label" else f"%22{val.replace(' ', '+')}%22+in%3Atitle"
+        q = f"label%3A{val}" if kind == "label" else f"%22{val.replace(' ', '+')}%22+in%3Atitle"   # the title words, quoted
         issues = f"{GITHUB}/issues?q=is%3Aissue+is%3Aopen+{q}"
-        issue_text = f"open issues labelled {val}" if kind == "label" else f"open issues titled {val}"
-        jobs.append(f"""<div class="job">
+        jobs.append(f"""<div class="card qcard">
   <h3>{sp.esc(j['name'])}</h3>
-  <p class="when">{sp.esc(cron_words(cron))}</p>
+  <p class="when">{sp.esc(when_words(cron))}</p>
   <p>{sp.esc(j['what'])}</p>
   <p class="live" data-wf="{f}"></p>
-  <p class="links"><a href="{GITHUB}/actions/workflows/{f}">Run history on GitHub</a> · <a href="{issues}">{sp.esc(issue_text[0].upper() + issue_text[1:])}</a></p>
+  <p class="qlinks"><a href="{GITHUB}/actions/workflows/{f}">Run history on GitHub</a><span aria-hidden="true"> · </span><a href="{issues}">Open issues it raised</a></p>
 </div>""")
-    latest = reports[-1]
-    if marks:
-        cyc = watermark_cycle(root)
-        lead = (f"<p>The most recent month recorded as verified is <strong>{month_name(cyc)}</strong>. " if cyc else "<p>")
-        verified = (f"{lead}The watermark file records a complete, accepted full-inventory search up to <strong>{long_date(marks[-1])}</strong>. "
-                    "A month is recorded as verified only when the monthly verification accepts a complete search of the whole inventory and the record is committed through a reviewed pull request.</p>")
+    if latest and cycle:
+        day = latest["last_complete_to"]
+        link = f' <a href="sweeps/{rep["file"]}">Read the report</a>' if rep else ""
+        full = (f'<p>The last month with a complete search on record is <strong>{month_name(cycle)}</strong>, covering papers up to {day_month(day, cycle)}.{link}</p>')
+        line = reading_line(rep)
+        if line:
+            full += f"\n<p>{line}</p>"
+        older = earlier_unread(cycle, reports)
+        if older:
+            full += f"\n<p>Papers from {months_words([month_name(r['month']) for r in older])} are still unread too.</p>"
+    elif latest:
+        full = f"<p>A complete search is on record up to {long_date(latest['last_complete_to'])}.</p>"
     else:
-        verified = ("<p><strong>No month has yet been recorded as verified.</strong> The repository's watermark file (<code>evidence/watermarks.json</code>) is empty. "
-                    "It advances only after a complete search of the whole inventory that the monthly verification accepts, and the change is committed through a reviewed pull request. "
-                    "Until then this site does not claim a verified month.</p>")
-    verified += (f'<p>The most recent report is <a href="sweeps/{latest["file"]}">{sp.esc(latest["title"])}</a>. Its own summary line reads: '
-                 f'<em>{sp.esc(latest["meta"])}</em>. Read the report for what that run did and did not cover.</p>')
+        full = "<p>No month has a complete search on record yet.</p>"
     missed = [r for r in reports if r["missed"]]
+    missed_html = ""
     if missed:
         items = []
         for r in missed:
-            extra = f' The check that noticed it opened <a href="{r["issue"][0]}">issue {sp.esc(r["issue"][1])}</a>.' if r["issue"] else ""
-            items.append(f'<li><strong>{month_name(r["month"])}.</strong> The planned search did not complete, so there is no verified search for the month. '
-                         f'Read the <a href="sweeps/{r["file"]}">note on what happened</a>.{extra}</li>')
-        missed_html = "<ul>" + "".join(items) + "</ul>"
-    else:
-        missed_html = "<p>No report in the repository records a missed month.</p>"
-    report_items = "".join(f'<li><a href="sweeps/{r["file"]}">{sp.esc(month_name(r["month"]))}</a>: {sp.esc(r["meta"])}</li>' for r in reversed(reports))
-    feeds = "".join(f'<li><a href="{f["file"]}">{sp.esc(f["label"])}</a> <span class="meta">({sp.esc(f["file"])})</span></li>' for f in bf.FEEDS)
-    return f"""<span class="status-chip">status · generated from the repository</span>
-<h1>Is this project maintained?</h1>
-<p class="lede">The registry is kept up by four scheduled jobs in the public repository. This page says when each runs, what the repository records about the last months, where to see live results, and how to follow changes. It states only what the committed files show.</p>
+            extra = f'<span aria-hidden="true"> · </span><a href="{r["issue"][0]}">The issue it raised</a>' if r["issue"] else ""
+            items.append(f'<li><strong>{month_name(r["month"])}.</strong> The search didn\'t finish. <a href="sweeps/{r["file"]}">What happened</a>{extra}</li>')
+        missed_html = f"""
+<section>
+<h2 id="missed">What was missed</h2>
+<ul>{"".join(items)}</ul>
+<p>A missed month means we didn't search properly. It doesn't mean nothing was published.</p>
+<p>A missed month is listed here once its report is written.</p>
+</section>
+"""
+    report_items = "".join(f'<li><a href="sweeps/{r["file"]}">{sp.esc(month_name(r["month"]))}</a>{", filed " + sp.esc(r["filed"]) if r["filed"] else ""}</li>' for r in reversed(reports))
+    feeds = '<span aria-hidden="true"> · </span>'.join(f'<a href="{f["file"]}">{sp.esc(FEED_WORDS[f["tab"]])}</a>' for f in bf.FEEDS)
+    return f"""<h1>Is it maintained?</h1>
+<p class="lede">{lede}</p>
 
-<h2 id="what-runs">What runs and when</h2>
-<p>Times are as the schedule is written in the workflow files. GitHub can start a scheduled job late, and a job can fail; the sections below say what the record shows, not what was meant to happen.</p>
+<section>
+<h2 id="last-verified">The latest full month</h2>
+{full}
+</section>
+
+<section>
+<h2 id="what-runs">What runs, and when</h2>
+<div class="qcards jobs">
 {"".join(jobs)}
-
-<h2 id="last-verified">The last verified month</h2>
-{verified}
-
-<h2 id="missed">Months that were missed</h2>
+</div>
+<p class="small">These are the planned days. GitHub sometimes starts a check late.</p>
+</section>
 {missed_html}
-<p>A missed month is a month without a verified search. It does not mean nothing was published in that field that month; it means the registry did not search for it systematically, and the note for the month says what was done instead.</p>
+<section>
+<h2 id="reports">Every report</h2>
+<ul class="reports">{report_items}</ul>
+</section>
 
-<h2 id="reports">Reports so far</h2>
-<ul>{report_items}</ul>
-<p>Registry and specification changes are in the <a href="changelog.html">changelog</a>. How the evidence search works, and what it may not do, is on the <a href="automation.html">maintenance page</a>.</p>
-
-<h2 id="live">Where to see live results</h2>
+<section>
+<h2 id="follow">Follow what changes</h2>
+<p>There's no email list. You can:</p>
 <ul>
-  <li><a href="{GITHUB}/actions">All workflow runs</a> on GitHub, newest first.</li>
-  <li>Open issues the jobs raise: <a href="{GITHUB}/issues?q=is%3Aissue+is%3Aopen+label%3Aevidence-sweep">evidence-sweep</a>, <a href="{GITHUB}/issues?q=is%3Aissue+is%3Aopen+label%3Amaintenance">maintenance</a>, <a href="{GITHUB}/issues?q=is%3Aissue+is%3Aopen+label%3Alicence">licence</a>.</li>
+  <li>read <a href="changelog.html">what's new</a></li>
+  <li>follow a feed, if you use a feed reader: {feeds}</li>
+  <li>watch <a href="{GITHUB}">the project on GitHub</a></li>
 </ul>
-<p>The grey "last run" lines above come from GitHub's public API. When you open this page, your browser asks api.github.com for the latest run of each job; GitHub receives your IP address as any site you visit does, and nothing is sent or stored by us. If your browser blocks the request or GitHub does not answer, the lines do not appear and the rest of the page is unchanged. They show the latest run of any kind, including one started by hand, so read them with the run history. See the <a href="privacy.html">privacy page</a>.</p>
-
-<h2 id="follow">Follow</h2>
-<p>There is no email sign-up and this site collects no addresses. Ways to follow without one:</p>
-<ul>
-  <li><strong>Feeds</strong> (Atom, for a feed reader). Each entry carries the date the changelog or report gives it.
-    <ul>{feeds}</ul></li>
-  <li><strong>The changelog</strong> on this site: <a href="changelog.html">every change to the registry, the specification and the site</a>, newest first.</li>
-  <li><strong>On GitHub, for developers:</strong> open the <a href="{GITHUB}">repository</a>, choose Watch, then Custom, then Releases, to be told when a tagged release is published. Choose Issues or Pull requests as well to follow discussion. Tagged releases are listed on the <a href="{GITHUB}/releases">releases page</a>.</li>
-</ul>
-{SCRIPT}"""
+<details class="small-print" id="live"><summary>How the last-run dates get here</summary>
+<p>When you open this page, your browser asks GitHub for the date of each check's last run. GitHub sees your IP address, as any website you visit does. We don't send or store anything. If GitHub doesn't answer, the dates don't appear. A last run may be one someone started by hand. <a href="privacy.html">Privacy</a></p>
+</details>
+<p><a href="automation.html">How the search works, and what went wrong</a></p>
+</section>"""
 
 
 def build(root=ROOT):
-    return sp.shell("Status: is OWHS maintained? | OWHS",
-                    "What runs and when, the last month recorded as verified, the months that were missed, where to see live results, and how to follow OWHS, all from the repository's own files.",
-                    render_body(root))
+    return sp.plain_shell("Is it maintained? | OWHS",
+                          "Automatic checks look after the evidence library. What has run, the last month with a complete search on record, what was missed and how to follow changes.",
+                          render_body(root), css=CSS, tail=SCRIPT_TAG + "\n")
 
 
 def privacy_problems(root=ROOT):
     page = (root / "site" / "status.html").read_text(encoding="utf-8") if (root / "site" / "status.html").exists() else build(root)
+    return privacy_problems_of(page, root)
+
+
+def privacy_problems_of(page, root=ROOT):
     priv = (root / "site" / "privacy.html").read_text(encoding="utf-8")
+    js_path = root / "site" / SCRIPT_FILE
+    js = js_path.read_text(encoding="utf-8") if js_path.exists() else ""
     out = []
-    if "api.github.com" in page and "api.github.com" not in priv:
+    if SCRIPT_TAG not in page:
+        return out + [f"the status page does not load {SCRIPT_FILE}"]
+    if not js:
+        return out + [f"site/{SCRIPT_FILE} is missing"]
+    if "api.github.com" in js and "api.github.com" not in priv:
         out.append("the status page contacts api.github.com and the privacy page does not say so")
-    mine = [x for x in re.findall(r"<script>(.*?)</script>", page, re.S) if "data-wf" in x]   # the page's own script, not the managed visit-counting one
-    if len(mine) != 1:
-        return out + [f"expected exactly one status script, found {len(mine)}"]
-    hosts = set(re.findall(r"https?://([a-z0-9.-]+)", mine[0]))
-    if hosts - {"api.github.com"}:
-        out.append(f"the status page's script names a host other than api.github.com: {sorted(hosts - {'api.github.com'})}")
+    inline = [x for x in re.findall(r"<script>(.*?)</script>", page, re.S) if "data-wf" in x or "fetch(" in x]   # not the managed visit-counting one
+    if inline:
+        out.append("the status page carries an inline script of its own; it belongs in " + SCRIPT_FILE)
+    hosts = set(re.findall(r"https?://([a-z0-9.-]+)", js))
+    if hosts != {"api.github.com"}:
+        out.append(f"the status script names hosts {sorted(hosts)}; it may name api.github.com and nothing else")
+    if "data-wf" not in js:
+        out.append("the status script does not read the jobs' data-wf lines")
     vj = json.loads((root / "vercel.json").read_text(encoding="utf-8"))
     for h in vj.get("headers", []):
         for kv in h.get("headers", []):
@@ -286,27 +352,69 @@ def self_test():
         kind, val = j["issues"]
         text = (ROOT / ".github" / "workflows" / f).read_text(encoding="utf-8")
         t(f"{f}: the issue filter names something the workflow uses", (f"--label {val}" in text) if kind == "label" else (val in text), val)
+    t("every feed has a word on the page", all(f["tab"] in FEED_WORDS for f in bf.FEEDS), [f["tab"] for f in bf.FEEDS])
     page = build()
-    t("the page has one script and it names no host but api.github.com", page.count("<script>") == 1 and not privacy_problems(), privacy_problems())
+    t("the page loads its one script from site/assets and it names no host but api.github.com", page.count("<script") == 1 and SCRIPT_TAG in page and not privacy_problems(), privacy_problems())
+    t("an inline copy of the script is refused", any("inline script" in x for x in privacy_problems_of(page.replace(SCRIPT_TAG, SCRIPT_TAG + '<script>fetch("https://api.github.com/x")</script>'))))
     t("the page has no form and sends no credentials", "<form" not in page and "Authorization" not in page and "token" not in page.lower())
     t("every job has a live line and a link to its run history", all(f'data-wf="{f}"' in page and f"/actions/workflows/{f}" in page for f in JOBS))
-    t("with an empty watermark file the page says no month is recorded as verified", bool(watermark_state()) or "No month has yet been recorded as verified" in page)
-    t("the missed month is found from its report and linked", any(r["missed"] and r["month"] == "2026-10" for r in sweep_reports()) and "sweeps/2026-10.html" in page)
+    t("the planned days read as the copy gives them", [when_words(c) for _, c in sorted(sched.items(), key=order_key)] == ["Monthly, on the 1st", "Monthly, on the 2nd", "Monthly, on the 3rd", "Weekly, on Mondays"])
+    t("the missed month is found from its report and linked with its issue", any(r["missed"] and r["month"] == "2026-10" for r in sweep_reports()) and "sweeps/2026-10.html" in page and "/issues/63" in page)
+    t("every report is listed with its filing date", all(f'href="sweeps/{r["file"]}"' in page and (r["filed"] is None or f", filed {r['filed']}" in page) for r in sweep_reports()))
     t("the page names no em dash", "—" not in page and "–" not in page)
-    t("the page does not promise an email sign-up", "There is no email sign-up" in page and "subscribe" not in page.lower())
-    # a populated watermark changes the wording; an unreadable one is refused
+    t("the page does not promise an email sign-up", "There's no email list" in page and "subscribe" not in page.lower())
+    reps = {r["month"]: r for r in sweep_reports()}
+    if watermark_cycle() == "2026-11":
+        t("the committed record names November, the last day its search covered and its report",
+          "<strong>November 2026</strong>, covering papers up to 19 November." in page and 'href="sweeps/2026-11.html">Read the report' in page)
+        t("the nobody-read line follows the November report's own count", reps["2026-11"]["unread"] is True and "Nobody has read the papers it listed yet." in page)
+    t("the lede is the one sentence set, with no plain yes", "They find things for a person to read. This page shows what has run, what was missed and what still needs reading." in page
+      and "Yes." not in page and "people read what they find" not in page)
+    t("the tripwire's issues are found by the title it writes", "%22No+verified+evidence+sweep+for%22+in%3Atitle" in page and "label%3Amaintenance" not in page)
+    t("a missed month is said to be listed once its report is written", "A missed month is listed here once its report is written." in page)
+    # the page moves on by itself when a later month is recorded; the nobody-read line comes from that month's report, never fixed text
     import tempfile, shutil
+    def report(root, month, reading):
+        (root / "site" / "sweeps" / f"{month}.html").write_text(
+            f'<html><head><title>Evidence sweep, {month_name(month)} | OWHS</title></head><body><p class="meta">cycle {month} · filed 20 December 2026</p>'
+            f'{reading}</body></html>', encoding="utf-8")
     with tempfile.TemporaryDirectory() as tmp:
         r2 = Path(tmp)
         for d in (".github/workflows", "evidence", "site/sweeps"):
             shutil.copytree(ROOT / d, r2 / d)
         shutil.copy(ROOT / "vercel.json", r2 / "vercel.json")
-        (r2 / "evidence" / "watermarks.json").write_text(json.dumps({"entries": {"a" * 64: {"last_complete_to": "2026-12-01"}}}), encoding="utf-8")
+        wm = r2 / "evidence" / "watermarks.json"
+        wm.write_text(json.dumps({"entries": {}}), encoding="utf-8")
         body = render_body(r2)
-        t("a recorded watermark is stated with its date and the no-month sentence disappears", "1 December 2026" in body and "No month has yet been recorded" not in body and "most recent month recorded as verified" not in body)
-        (r2 / "evidence" / "watermarks.json").write_text(json.dumps({"entries": {"a" * 64: {"last_complete_to": "2026-12-01", "cycle_id": "2026-12"}, "b" * 64: {"last_complete_to": "2026-11-19", "cycle_id": "2026-11"}}}), encoding="utf-8")
+        t("an empty watermark file: no month is named and nobody-read is not claimed", "No month has a complete search on record yet." in body and "Nobody has read" not in body and "<strong>November 2026</strong>" not in body)
+        wm.write_text(json.dumps({"entries": {"a" * 64: {"last_complete_to": "2026-12-20", "cycle_id": "2026-12", "advanced_on": "2026-12-20"}}}), encoding="utf-8")
         body = render_body(r2)
-        t("a recorded cycle is named as the verified month beside the date searched up to", "most recent month recorded as verified is <strong>December 2026</strong>" in body and "1 December 2026" in body)
+        nov_unread = reps.get("2026-11", {}).get("unread") is True
+        still = "Papers from November 2026 are still unread too."
+        t("December recorded with no report yet: December is named, with no report link, no record of reading, and November still unread if its report says so",
+          "<strong>December 2026</strong>, covering papers up to 20 December." in body and "sweeps/2026-12.html" not in body and "Nobody has read" not in body
+          and "There's no record yet of anyone reading the papers it listed." in body and "<strong>November 2026</strong>" not in body and ((still in body) == nov_unread))
+        report(r2, "2026-12", "<p><strong>Reading done:</strong> Listed 3,000 candidates. Titles read for 0. Abstracts read for 0. Full texts read for 0. Not read: all of them.</p>")
+        body = render_body(r2)
+        t("December's report says nothing was read: the line and the link follow it", "Nobody has read the papers it listed yet." in body and 'href="sweeps/2026-12.html">Read the report' in body
+          and "There's no record yet" not in body and ((still in body) == nov_unread))
+        report(r2, "2026-12", "<p><strong>Reading done:</strong> Listed 3,000 candidates. Titles read for 1,204. Abstracts read for 300. Full texts read for 0.</p>")
+        body = render_body(r2)
+        t("December's report gives titles read and the number listed: the line says both", "People have read the titles of 1,204 of the 3,000 papers it listed." in body
+          and "Nobody has read" not in body and "There's no record yet" not in body and "Yes." not in body)
+        report(r2, "2026-12", "<p><strong>Reading done:</strong> Listed 1,000 candidates in one run and 2,000 in another. Titles read for 1,204. Abstracts read for 300. Full texts read for 0.</p>")
+        body = render_body(r2)
+        t("titles read but no single number listed: no reading line is claimed", "People have read" not in body and "Nobody has read" not in body and "There's no record yet" not in body)
+        report(r2, "2026-12", "<p>No reading line in this report.</p>")
+        body = render_body(r2)
+        t("a report without a reading line: no record of reading, and nobody-read is not claimed", "Nobody has read" not in body and "There's no record yet of anyone reading the papers it listed." in body)
+        report(r2, "2026-11", "<p>No reading line in this report.</p>")
+        t("an earlier report with no reading line is not called unread", "still unread too" not in render_body(r2))
+        report(r2, "2026-09", "<p><strong>Reading done:</strong> Titles read for 0. Abstracts read for 0. Full texts read for 0.</p>")
+        report(r2, "2026-11", "<p><strong>Reading done:</strong> Titles read for 0. Abstracts read for 0. Full texts read for 0.</p>")
+        t("two earlier unread months are named together", "Papers from September 2026 and November 2026 are still unread too." in render_body(r2))
+        wm.write_text(json.dumps({"entries": {"a" * 64: {"last_complete_to": "2027-01-03", "cycle_id": "2026-12", "advanced_on": "2027-01-05"}}}), encoding="utf-8")
+        t("the day given is the last day searched, not the day recorded, with the year when it differs", "covering papers up to 3 January 2027." in render_body(r2))
         (r2 / ".github" / "workflows" / "harvest.yml").write_text("on:\n  schedule:\n    - cron: '0 6 1 * *'\n    - cron: '0 6 2 * *'\n", encoding="utf-8")
         try:
             schedules(r2); t("a workflow with two schedules is refused", False)
@@ -314,7 +422,9 @@ def self_test():
             pass
     if fails:
         print("self-test FAILED:\n  " + "\n  ".join(fails)); sys.exit(1)
-    print("self-test ok: 16 cases (cron wording, job table matches the workflows, no host but api.github.com, no form, watermark wording, missed month, no sign-up promise)")
+    print("self-test ok: cron wording, the jobs match the workflows, one external script naming no host but api.github.com, no form, one lede, the latest complete"
+          " month and its reading line from the data (now, with an empty record, and when December is recorded with and without its report: nothing read, titles"
+          " read, no single number listed, no reading line), earlier unread months, the missed month, every report, no sign-up promise")
 
 
 if __name__ == "__main__":

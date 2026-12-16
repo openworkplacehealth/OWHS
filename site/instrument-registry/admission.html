@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Workplace Health Standard">
 <meta property="og:url" content="https://openworkplacehealth.org/instrument-registry/admission.html">
-<meta property="og:title" content="How an instrument enters this registry | OWHS">
-<meta property="og:description" content="The registry's admission rule: three doors, what a proposal must contain, the clerical check, watchlist, queue, decline reasons, conflict of interest.">
+<meta property="og:title" content="How a questionnaire gets into the library | OWHS">
+<meta property="og:description" content="Anyone can suggest a questionnaire, from any country and in any language. Getting in says nothing about how good it is. The short version, then the full rule.">
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
-<title>How an instrument enters this registry | OWHS</title>
-<meta name="description" content="The registry's admission rule: three doors, what a proposal must contain, the clerical check, watchlist, queue, decline reasons, conflict of interest.">
+<title>How a questionnaire gets into the library | OWHS</title>
+<meta name="description" content="Anyone can suggest a questionnaire, from any country and in any language. Getting in says nothing about how good it is. The short version, then the full rule.">
 <style>
 :root{--ink:#101418;--body:#33393f;--muted:#5c646c;--line:#e3e6e9;--accent:#0b6e5f;--accent-soft:#e6f2f0;--paper:#ffffff;--wash:#f6f7f8;--mono:'IBM Plex Mono',monospace;--amber:#8a6d1f;--amber-soft:#f4f0e6;--red:#8a2b2b;--red-soft:#f6ecec}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -139,6 +139,34 @@ footer.owhs p{max-width:800px}
 .subnav a:hover,.subnav a.here{color:var(--accent);font-weight:600}
 .banklink{background:var(--accent-soft);border-radius:6px;padding:10px 14px;font-size:14px;max-width:780px;margin:12px 0}
 @media (max-width:640px){ body{font-size:15.5px} .wrap{padding:0 16px 24px} }
+
+.steps-plain{margin:14px 0 14px 22px}
+.steps-plain li{margin:8px 0}
+.actions-plain{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 8px}
+.actions-plain .small{font-size:15px}
+.entry{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:18px 0;margin:0;max-width:880px}
+.entry h3{margin:0 0 6px}
+.entry .prophead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.entry .prophead h3{margin:0}
+.entry .plain{margin:6px 0 0;font-size:16px}
+.entry details{margin-top:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.entry details summary{cursor:pointer;font-family:var(--font-body);font-size:16px;font-weight:700;min-height:24px}
+.entry .prop{border:0;border-radius:0;background:none;box-shadow:none;padding:4px 0 0;margin:0}
+.entry .prop .findings{margin:8px 0}
+.dl-list li{margin:8px 0;font-size:16px}
+.small-print{font-size:15px;color:var(--muted)}
+details.policy{margin:14px 0;padding:12px 16px;max-width:880px}
+details.policy summary{cursor:pointer;font-size:16px}
+details.policy p{font-size:16px}
+.entry details .findings{font-size:16px}
+.entry details .meta{font-size:15px}
+.who{margin:18px 0}
+.freeze{font-size:15px}
+.dl-table{max-width:880px}
+.dl-table td,.dl-table th,.dl-table td:first-child{font-size:16px}
+details.older{margin:12px 0;padding:12px 16px;max-width:880px}
+details.older summary{cursor:pointer;font-size:16px}
+@media print{.entry details::details-content,details.older::details-content,details.policy::details-content{content-visibility:visible;display:block}}
 </style>
 <script src="/assets/evidence.js" defer></script>
 <!-- theme -->
@@ -148,21 +176,29 @@ footer.owhs p{max-width:800px}
 <link rel="stylesheet" href="/assets/owhs.css">
 <!-- /theme -->
 <!-- mobile --><style>@media (max-width:640px){.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}table:not(.matrix){display:block;max-width:100%;overflow-x:auto}p,li,dd,a,:not(pre)>code{overflow-wrap:anywhere}td p,td li,td a,td code,th a{overflow-wrap:normal}}</style><!-- /mobile -->
-<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://openworkplacehealth.org/instrument-registry/admission.html","url":"https://openworkplacehealth.org/instrument-registry/admission.html","name":"How an instrument enters this registry","description":"The registry's admission rule: three doors, what a proposal must contain, the clerical check, watchlist, queue, decline reasons, conflict of interest.","inLanguage":"en-GB","isPartOf":{"@type":"Dataset","@id":"https://openworkplacehealth.org/instrument-registry/#dataset","name":"OWHS Instrument Evidence Base","url":"https://openworkplacehealth.org/instrument-registry/","version":"0.9.0"},"headline":"How an instrument enters this registry","version":"1.1","dateModified":"2026-09-02","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","@id":"https://openworkplacehealth.org/#project","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/instrument-registry/admission.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/instrument-registry/admission.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"Instrument registry","item":"https://openworkplacehealth.org/instrument-registry/"},{"@type":"ListItem","position":3,"name":"How an instrument enters this registry","item":"https://openworkplacehealth.org/instrument-registry/admission.html"}]}]}</script><!-- /jsonld -->
+<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","@id":"https://openworkplacehealth.org/instrument-registry/admission.html","url":"https://openworkplacehealth.org/instrument-registry/admission.html","name":"How a questionnaire gets into the library","description":"Anyone can suggest a questionnaire, from any country and in any language. Getting in says nothing about how good it is. The short version, then the full rule.","inLanguage":"en-GB","isPartOf":{"@type":"Dataset","@id":"https://openworkplacehealth.org/instrument-registry/#dataset","name":"OWHS Instrument Evidence Base","url":"https://openworkplacehealth.org/instrument-registry/","version":"0.9.0"},"headline":"How a questionnaire gets into the library","version":"1.1","dateModified":"2026-09-02","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","@id":"https://openworkplacehealth.org/#project","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/instrument-registry/admission.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/instrument-registry/admission.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"Instrument registry","item":"https://openworkplacehealth.org/instrument-registry/"},{"@type":"ListItem","position":3,"name":"How a questionnaire gets into the library","item":"https://openworkplacehealth.org/instrument-registry/admission.html"}]}]}</script><!-- /jsonld -->
 <!-- analytics --><script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_UBxs6DIFwK73c1QzudH8AWR6HHZtNAkqhpbz3lCcPfg',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',defaults:'2026-05-30',cookieless_mode:'always',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:true,disable_session_recording:true,capture_heatmaps:false,capture_performance:false,capture_dead_clicks:false,rageclick:false,disable_surveys:true});</script><!-- /analytics -->
 </head>
 <body>
-<!-- header --><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/" aria-current="true">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
-<div class="subnav reg-subnav"><div class="wrap"><a href="index.html">Overview</a><a href="how-to-read.html">How to read this registry</a><a href="single-items.html">Single-item measures</a><a href="admission.html" class="here">How an instrument enters</a><a href="rubric.html">Grading rubric v1.6</a><a href="corrections.html">Corrections, errata and right of reply</a><a href="downloads.html">Downloads</a></div></div>
+<!-- header --><a class="skip-link" href="#main">Skip to content</a><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/" aria-current="true">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
+<!-- main --><main id="main"><div class="subnav reg-subnav"><div class="wrap"><a href="index.html">Overview</a><a href="how-to-read.html">How to read a record</a><a href="single-items.html">Single questions</a><a href="admission.html" class="here">How one gets in</a><a href="rubric.html">Grading rules</a><a href="corrections.html">Corrections</a><a href="downloads.html">Downloads</a></div></div>
 <article><div class="wrap">
 
-<h1>How an instrument enters this registry</h1>
+<h1>How a questionnaire gets into the library</h1>
+<p class="lede">Anyone can suggest one, from any country and in any language. Getting in says nothing about how good it is. That is what the grades are for.</p>
+<h2 id="short-version">The short version</h2>
+<ol class="steps-plain">
+<li>You fill in a <a target="_blank" rel="noopener" href="https://github.com/openworkplacehealth/OWHS/issues/new?template=5-registry-instrument-proposal.yml">public form</a>. Give the questionnaire's name, what it measures, two published studies that tested it on people of working age, its licence and any interest you have in it.</li>
+<li>We check that the studies are real and tested what you say, and that we can tell what the licence is. We don't judge quality at this point.</li>
+<li>It goes on a waiting list with nothing graded.</li>
+<li>It isn't graded until two outside specialists have joined and its turn comes.</li>
+</ol>
+<p>Two other ways in: a questionnaire whose questions are in our question bank gets a record automatically, and the monthly search can put one forward for the same checks.</p>
+<p>If we say no, we publish the reason. Questionnaires that Alltoogether's products use are graded last in their group.</p>
+<h2 id="the-full-rule">The full rule</h2>
+<nav class="toc onpage" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#stages">Stages</a></li><li><a href="#three-doors">Three doors</a></li><li><a href="#what-a-proposal-must-contain">What a proposal must contain</a></li><li><a href="#what-we-check-and-what-we-do-not">What we check, and what we do not</a></li><li><a href="#from-proposal-to-graded-record">From proposal to graded record</a></li><li><a href="#counting">Counting</a></li><li><a href="#capacity">Capacity</a></li><li><a href="#proposals-we-decline">Proposals we decline</a></li><li><a href="#conflict-of-interest">Conflict of interest</a></li><li><a href="#what-the-registry-is-and-is-not-seeking">What the registry is, and is not, seeking</a></li></ol></nav>
 <div class="callout"><b>Clarification, 7 September 2026.</b> The stage-one description below has been corrected. The initial set does not establish which instruments UK employers and vendors most often field or support a field-wide conclusion about measurement evidence. The <a href="ADMISSION-v1.1.md">dated policy source</a> is retained as published. Admission criteria, grading order and the independent-rater condition are unchanged.</div>
 <div class="callout"><b>Clarification, 18 December 2026.</b> This rule says it was drafted with external review. The reviewer was an AI system, Claude Science, run by the project. No person outside the project reviewed it.</div>
-<p class="lede">Who may propose an instrument, what a proposal must contain, what the registry checks before a record exists,
-and what happens to proposals it declines. Grading is a separate step under the <a href="rubric.html">rubric</a>; nothing here
-assigns a grade.</p>
-<nav class="toc onpage" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#stages">Stages</a></li><li><a href="#three-doors">Three doors</a></li><li><a href="#what-a-proposal-must-contain">What a proposal must contain</a></li><li><a href="#what-we-check-and-what-we-do-not">What we check, and what we do not</a></li><li><a href="#from-proposal-to-graded-record">From proposal to graded record</a></li><li><a href="#counting">Counting</a></li><li><a href="#capacity">Capacity</a></li><li><a href="#proposals-we-decline">Proposals we decline</a></li><li><a href="#conflict-of-interest">Conflict of interest</a></li><li><a href="#what-the-registry-is-and-is-not-seeking">What the registry is, and is not, seeking</a></li></ol></nav>
 <div class="freeze"><b>Who graded this.</b> Every grade in this registry was assigned by one rater employed by the steward (1 rater, 0 independent), with AI assistance in literature retrieval and drafting. Grades and statuses are single-rater and <b>frozen from first publication</b>; they will not move until two named psychometric raters who are not employees of the steward have joined. Until then, automated sweeps add citations and flag cells for review; corrections of fact are made in public; no grade changes. <a href="how-to-read.html#raters">Why, and how to volunteer</a>.</div>
 <div class="rubric"><p><i>Open Workplace Health Standard, instrument registry. Admission rule version 1.1, 2 September 2026, drafted with external review. Licence CC BY 4.0.</i></p>
 <p>The registry's scope is the whole field of workplace health and wellbeing measurement. An instrument is in scope when it measures a construct in the OWHS construct-domain code list and has published measurement-property evidence in working-age populations, in any country and any language. The registry is built one record at a time, each added properly or not at all, and this page states how an instrument gets in, who may propose one, and what happens to proposals we do not accept.</p>
@@ -205,7 +241,7 @@ assigns a grade.</p>
 Registry text; the construct-domain admission rule for the standard itself is decided by RFC under the
 <a href="../governance.html">governance page</a>, not here.</p>
 
-</div></article>
+</div></article></main><!-- /main -->
 <footer class="owhs"><div class="wrap">
   <p>OWHS Instrument Registry, dataset version 0.9.0 (schema 0.7), generated 2026-09-03;
   grades last confirmed 2026-09-03 under <a href="rubric.html">rubric v1.6</a>. A resource maintained under the

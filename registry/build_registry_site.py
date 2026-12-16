@@ -342,11 +342,11 @@ def page(title, body, desc="", here="", wide=False, css_extra=""):
         cls = ' class="here"' if key == here else ''
         return f'<a href="{href}"{cls}>{label}</a>'
     sub = "".join([lk("index.html", "Overview", "index"),
-                   lk("how-to-read.html", "How to read this registry", "how"),
-                   lk("single-items.html", "Single-item measures", "single"),
-                   lk("admission.html", "How an instrument enters", "admission"),
-                   lk("rubric.html", "Grading rubric v" + esc(D.get("rubric", {}).get("version", "1.0")), "rubric"),
-                   lk("corrections.html", "Corrections, errata and right of reply", "corrections"),
+                   lk("how-to-read.html", "How to read a record", "how"),
+                   lk("single-items.html", "Single questions", "single"),
+                   lk("admission.html", "How one gets in", "admission"),
+                   lk("rubric.html", "Grading rules", "rubric"),
+                   lk("corrections.html", "Corrections", "corrections"),
                    lk("downloads.html", "Downloads", "downloads")])
     return f"""<!DOCTYPE html>
 <html lang="en-GB">
@@ -1110,11 +1110,22 @@ def slug(text):
     t = html.unescape(re.sub(r"<[^>]+>", "", str(text))).lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-") or "section"
 
-def with_toc(body, extra=()):
+def with_toc(body, extra=(), after=None):
     """Give every h2 and h3 a stable id (an id already set is kept) and put an 'On this page' list of the h2s after the page's opening
-    paragraph. extra: further (id, label) entries for the end of the list, such as a closed section at the foot of the page."""
+    paragraph. extra: further (id, label) entries for the end of the list, such as a closed section at the foot of the page.
+    after: a marker in the body (such as the h2 that opens a page's full text); the list then holds only the h2s after it and sits
+    just after it."""
     used = set(re.findall(r'\bid="([^"]+)"', body))
     entries = []
+    if after is not None:
+        if body.count(after) != 1:
+            raise SystemExit(f"with_toc: the marker {after!r} is not in the body exactly once")
+        cut = body.index(after) + len(after)
+        head, tail = body[:cut], body[cut:]
+        head = re.sub(r"<h([23])((?:\s[^>]*)?)>(.*?)</h\1>", lambda m: m.group(0) if 'id="' in (m.group(2) or "") else
+                      f'<h{m.group(1)}{m.group(2) or ""} id="{slug(m.group(3))}">{m.group(3)}</h{m.group(1)}>', head, flags=re.S)
+        listed = with_toc("<h1></h1>" + tail, extra)
+        return head + listed[len("<h1></h1>"):]
     def fix(m):
         lvl, attrs, inner = m.group(1), m.group(2) or "", m.group(3)
         idm = re.search(r'\bid="([^"]+)"', attrs)
@@ -1426,9 +1437,108 @@ RATER_NOTE_WORDING = [("the second independent check", "the second review pass")
 DATASET_CHANGELOG_WORDING = [("external-review reconciliation", "review-pass reconciliation"),
                             (" per schema rule 7", ""), (" per schema v0.2 rule 4", "")]
 VERIFICATION_WORDING = [("performed at ingest by the maintaining thread", "performed at ingest by the maintainers")]
-REVIEWER_NOTE = ("The checks behind C-0005 to C-0009, and the reviewer they mention, were an AI system, Claude Science, run by the project in September 2026. "
-                 "It checked the dataset against the grading rules. It read no cited papers in the first check and only abstracts in "
-                 "the other four. The project's one human rater decided what to change. No person outside the project has reviewed the grades.")
+REVIEWER_NOTE = ("Corrections C-0005 to C-0009 came from checks by an AI system, Claude Science, which the project ran in September 2026. "
+                 "It read no cited papers in the first check and only abstracts in the other four. Where those entries mention a reviewer, they "
+                 "mean this AI system. Zak Fenton, who does the grading, decided what to change. No outside person has reviewed the grades.")
+# The erratum definition the corrections page has always printed, word for word (registry text, not in the dataset).
+ERRATUM_DEFINITION = ("An erratum is a statement of an error in a published version that could have misled a reader, filed here on discovery "
+                      "and linked from the correction that fixes it.")
+
+# The words for the evidence library's plain pages (admission, corrections, downloads): body text at 16px or more, captions at 15px.
+PLAIN_CSS = """
+.steps-plain{margin:14px 0 14px 22px}
+.steps-plain li{margin:8px 0}
+.actions-plain{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 8px}
+.actions-plain .small{font-size:15px}
+.entry{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding:18px 0;margin:0;max-width:880px}
+.entry h3{margin:0 0 6px}
+.entry .prophead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.entry .prophead h3{margin:0}
+.entry .plain{margin:6px 0 0;font-size:16px}
+.entry details{margin-top:8px;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.entry details summary{cursor:pointer;font-family:var(--font-body);font-size:16px;font-weight:700;min-height:24px}
+.entry .prop{border:0;border-radius:0;background:none;box-shadow:none;padding:4px 0 0;margin:0}
+.entry .prop .findings{margin:8px 0}
+.dl-list li{margin:8px 0;font-size:16px}
+.small-print{font-size:15px;color:var(--muted)}
+details.policy{margin:14px 0;padding:12px 16px;max-width:880px}
+details.policy summary{cursor:pointer;font-size:16px}
+details.policy p{font-size:16px}
+.entry details .findings{font-size:16px}
+.entry details .meta{font-size:15px}
+.who{margin:18px 0}
+.freeze{font-size:15px}
+.dl-table{max-width:880px}
+.dl-table td,.dl-table th,.dl-table td:first-child{font-size:16px}
+details.older{margin:12px 0;padding:12px 16px;max-width:880px}
+details.older summary{cursor:pointer;font-size:16px}
+@media print{.entry details::details-content,details.older::details-content,details.policy::details-content{content-visibility:visible;display:block}}
+"""
+
+PLAIN_SENTENCE_END = re.compile(r"\.\s+(?=\(\d+\)\s)")
+
+def entry_first_sentence(t):
+    """An entry's own first sentence, word for word. A numbered list item that follows a full stop ('... R5). (1) The six ...')
+    starts a new sentence too."""
+    first, _ = split_first(t)
+    m = PLAIN_SENTENCE_END.search(first)
+    return first[:m.start() + 1] if m else first
+
+GRADE_MOVES = re.compile(r"\b(\d+) grade (moves|move)\b(?! reversed)")
+
+def grades_moved(cid):
+    """The number of grades a correction moved, when the dataset's own log line for it gives one number ('11 grade moves'); else None.
+    A log line that gives none, or more than one (C-0005: '6 grade moves reversed, 6 High grades to Moderate'), gives None."""
+    line = next((c.get("summary", "") for c in D.get("corrections_log", []) if c.get("id") == cid), "") or ""
+    found = GRADE_MOVES.findall(line)
+    if len(found) != 1 or re.search(r"grade moves? reversed", line):
+        return None
+    return int(found[0][0])
+
+TICKET = re.compile(r"\s*\((?:[^()]*\b)?T-\d+\b[^()]*\)")   # an internal ticket code in brackets, "(T-283 step 1)"
+CODES_ONLY = re.compile(r"Rubric [\d.]+(?: and schema [\d.]+)?(?: \(C-\d{4}\))?(?:; schema [\d.]+ unchanged)?\.")
+
+def plain_sentence(text):
+    """An entry's first sentence for its plain line, without internal ticket codes; "" when it is only version and correction codes."""
+    s = TICKET.sub("", entry_first_sentence(text)).strip()
+    return "" if CODES_ONLY.fullmatch(s) else s
+
+def correction_by_id(cid):
+    log = next((c for c in D.get("corrections_log", []) if c.get("id") == cid), {}) or {}
+    full = next((c for c in D.get("corrections", []) if c.get("id") == cid), {}) or {}
+    return (log.get("summary") or ""), (full.get("description") or "")
+
+def plain_fixed(cid):
+    """The two corrections whose plain line is written out: C-0004's six moves, and C-0005 moving them back. Each line is checked
+    against both entries' own words; if the dataset ever says otherwise, the build stops rather than print it."""
+    s4, d4 = correction_by_id("C-0004")
+    s5, d5 = correction_by_id("C-0005")
+    ok = ("6 grade moves" in s4 and "6 grades moved" in d4 and "6 grade moves reversed" in s5 and "The six C-0004 grade moves are reversed" in d5
+          and "6 High grades to Moderate" in s5 and "6 drop to Moderate" in d5)
+    if cid in ("C-0004", "C-0005") and not ok:
+        raise SystemExit("corrections: C-0004 and C-0005 no longer say what their plain lines state; re-review the lines")
+    return {"C-0004": "6 grades moved. C-0005 moved them back.",
+            "C-0005": "The 6 grades moved in C-0004 were moved back. 6 other High grades went down to Moderate."}.get(cid)
+
+def plain_line(cid, text):
+    fixed = plain_fixed(cid) if cid else None
+    if fixed:
+        return fixed
+    n = grades_moved(cid) if cid else None
+    if n is not None and n > 0:
+        when = ", before first publication" if "before first publication" in text else ""
+        return f"{n} grade{'s' if n != 1 else ''} moved{when}."
+    return md(plain_sentence(text))
+
+def all_moves_before_publication():
+    """True when every correction that moved a grade says it came before first publication, the latest dataset entry says grades are frozen
+    from first publication, and no correction is dated after it."""
+    last = (D.get("changelog") or [{}])[-1]
+    moved = [c for c in D.get("corrections", []) if (grades_moved(c.get("id")) or 0) > 0 or c.get("id") in ("C-0004", "C-0005")]
+    dates = [c.get("date") or "" for c in D.get("corrections", [])] + [c.get("date") or "" for c in D.get("corrections_log", [])]
+    return (bool(moved) and all("before first publication" in (c.get("description") or "") for c in moved)
+            and "Grades frozen from first publication" in (last.get("change") or "") and last.get("version") == D.get("version")
+            and all(d <= (last.get("date") or "") for d in dates))
 
 def reworded(text, pairs, what):
     t = str(text)
@@ -1770,22 +1880,30 @@ def build_admission():
                          "the clarification below no longer matches and must be re-reviewed")
     text = text.replace(_before, '**Stage one, the initial instrument set.** The initial set contains 27 instruments, including measures represented in the OWHS question bank. It is a bounded selection of the field, not a survey of UK employer usage or a census of measurement evidence.', 1)
     body = f"""
-<h1>How an instrument enters this registry</h1>
+<h1>How a questionnaire gets into the library</h1>
+<p class="lede">Anyone can suggest one, from any country and in any language. Getting in says nothing about how good it is. That is what the grades are for.</p>
+<h2 id="short-version">The short version</h2>
+<ol class="steps-plain">
+<li>You fill in a <a href="https://github.com/openworkplacehealth/OWHS/issues/new?template=5-registry-instrument-proposal.yml">public form</a>. Give the questionnaire's name, what it measures, two published studies that tested it on people of working age, its licence and any interest you have in it.</li>
+<li>We check that the studies are real and tested what you say, and that we can tell what the licence is. We don't judge quality at this point.</li>
+<li>It goes on a waiting list with nothing graded.</li>
+<li>It isn't graded until two outside specialists have joined and its turn comes.</li>
+</ol>
+<p>Two other ways in: a questionnaire whose questions are in our question bank gets a record automatically, and the monthly search can put one forward for the same checks.</p>
+<p>If we say no, we publish the reason. Questionnaires that Alltoogether's products use are graded last in their group.</p>
+<h2 id="the-full-rule">The full rule</h2>
 <div class="callout"><b>Clarification, 7 September 2026.</b> The stage-one description below has been corrected. The initial set does not establish which instruments UK employers and vendors most often field or support a field-wide conclusion about measurement evidence. The <a href="ADMISSION-v1.1.md">dated policy source</a> is retained as published. Admission criteria, grading order and the independent-rater condition are unchanged.</div>
 <div class="callout"><b>Clarification, 18 December 2026.</b> This rule says it was drafted with external review. The reviewer was an AI system, Claude Science, run by the project. No person outside the project reviewed it.</div>
-<p class="lede">Who may propose an instrument, what a proposal must contain, what the registry checks before a record exists,
-and what happens to proposals it declines. Grading is a separate step under the <a href="rubric.html">rubric</a>; nothing here
-assigns a grade.</p>
 {freeze_banner()}
 <div class="rubric">{md_to_html(text)}</div>
 <p class="meta">Source: <a href="{esc(ADMISSION_MD.name)}">{esc(ADMISSION_MD.name)}</a> in the dataset bundle. CC BY 4.0.
 Registry text; the construct-domain admission rule for the standard itself is decided by RFC under the
 <a href="../governance.html">governance page</a>, not here.</p>
 """
-    body = with_toc(body)
-    (SITE / "admission.html").write_text(page("How an instrument enters this registry | OWHS", body,
-        "The registry's admission rule: three doors, what a proposal must contain, the clerical check, watchlist, queue, decline reasons, conflict of interest.",
-        here="admission"), encoding="utf-8")
+    body = with_toc(body, after='<h2 id="the-full-rule">The full rule</h2>')
+    (SITE / "admission.html").write_text(page("How a questionnaire gets into the library | OWHS", body,
+        "Anyone can suggest a questionnaire, from any country and in any language. Getting in says nothing about how good it is. The short version, then the full rule.",
+        here="admission", css_extra=PLAIN_CSS), encoding="utf-8")
 
 def build_corrections():
     # Two parallel arrays carry the same nine ids. corrections_log holds only id, date and summary for
@@ -1803,19 +1921,30 @@ def build_corrections():
     assert all(isinstance(i, str) and re.fullmatch(r"C-[0-9]{4}", i) for i in ids), f"correction ids malformed: {ids}"
     assert len(ids) == len(set(ids)), f"duplicate correction ids: {ids}"
     for c in sorted(merged.values(), key=lambda x: x.get("id", ""), reverse=True):
-        entries.append(f"""<div class="prop" id="{esc(c.get("id"))}">
-<h3>{esc(c.get("id"))} &middot; {(f'<a href="{esc(c.get("instrument_id"))}.html">{esc(BY_ID.get(c.get("instrument_id"), {}).get("display_name", c.get("instrument_id")))}</a>' if c.get("instrument_id") else "every record")}</h3>
+        # heading and one plain line on view; the entry itself, word for word, in a closed details. The correction's id sits inside the
+        # details, so a link to #C-0007 opens it in browsers that open a closed details for a link (and evidence.js does elsewhere).
+        when = f'<span class="meta">{timed(esc(c.get("date")))}</span>' if c.get("date") else ""
+        line = plain_line(c.get("id"), c.get("description", ""))
+        entries.append(f"""<div class="entry"><div class="prophead">
+<h3>{esc(c.get("id"))} &middot; {(f'<a href="{esc(c.get("instrument_id"))}.html">{esc(BY_ID.get(c.get("instrument_id"), {}).get("display_name", c.get("instrument_id")))}</a>' if c.get("instrument_id") else "every record")}</h3>{when}</div>
+{f'<p class="plain">{line}</p>' if line else ""}
+<details><summary>Full entry</summary><div class="prop" id="{esc(c.get("id"))}">
 <p class="findings">{md(c.get("description", ""))}</p>
 <p class="findings"><b>Was:</b> {md(c.get("old_value", ""))}</p>
 <p class="findings"><b>Now:</b> {md(c.get("new_value", ""))}</p>
 {f'<p class="meta">Source: {md(source_display(c.get("source","")))}</p>' if c.get("source") else ""}
+</div></details>
 </div>""")
     ver = []
     for v in D.get("verifications", []):
-        ver.append(f"""<div class="prop">
+        note = verification_note(v)
+        ver.append(f"""<div class="entry">
 <h3>{esc(v.get("id"))} &middot; <a href="{esc(v.get("record"))}.html">{esc(BY_ID.get(v.get("record"), {}).get("display_name", v.get("record")))}</a> <span class="meta">{esc(v.get("date",""))}</span></h3>
-<p class="findings">{md(verification_note(v))} Field: <code style="font-family:var(--mono);font-size:12px">{esc(v.get("field",""))}</code></p>
+{f'<p class="plain">{md(plain_sentence(note))}</p>' if plain_sentence(note) else ""}
+<details><summary>Full entry</summary><div class="prop">
+<p class="findings">{md(note)} Field: <code style="font-family:var(--mono);font-size:12px">{esc(v.get("field",""))}</code></p>
 {f'<p class="meta">Source: {md(source_display(v.get("source","")))}</p>' if v.get("source") else ""}
+</div></details>
 </div>""")
     chg = []
     changes = [c.get("change", "") for c in D.get("changelog", [])]
@@ -1826,70 +1955,80 @@ def build_corrections():
         change = c.get("change", "")
         for old, new in DATASET_CHANGELOG_WORDING:
             change = change.replace(old, new)
-        chg.append(f'<div class="prop"><div class="prophead"><h3>Dataset {esc(c.get("version"))}</h3><span class="meta">{timed(esc(c.get("date")))}</span></div><p class="findings">{md(change)}</p></div>')
+        line = plain_sentence(change)
+        chg.append(f'<div class="entry"><div class="prophead"><h3>Dataset {esc(c.get("version"))}</h3><span class="meta">{timed(esc(c.get("date")))}</span></div>'
+                   + (f'<p class="plain">{md(line)}</p>' if line else "") +
+                   f'<details><summary>Full entry</summary><div class="prop"><p class="findings">{md(change)}</p></div></details></div>')
     errata = D.get("errata") or []
-    err = "".join(f'<div class="prop"><div class="prophead"><h3>{esc(e.get("id"))}</h3><span class="meta">{timed(esc(e.get("date","")))}</span></div><p class="findings">{md(e.get("description",""))}</p></div>' for e in errata) \
-          or '<p class="findings">No errata have been published for this dataset version. An erratum is a statement of an error in a published version that could have misled a reader, filed here on discovery and linked from the correction that fixes it.</p>'
+    err = "".join(f'<div class="entry"><div class="prophead"><h3>{esc(e.get("id"))}</h3><span class="meta">{timed(esc(e.get("date","")))}</span></div>'
+                  f'<p class="plain">{md(plain_sentence(e.get("description","")))}</p>'
+                  f'<details><summary>Full entry</summary><div class="prop"><p class="findings">{md(e.get("description",""))}</p></div></details></div>' for e in errata)
     ror = D.get("right_of_reply") or {}
     replies = ror.get("responses") or []
-    rr = "".join(f'<div class="prop"><h3><a href="{esc(x.get("instrument_id"))}.html">{esc(BY_ID.get(x.get("instrument_id"), {}).get("display_name", x.get("instrument_id")))}</a> <span class="meta">{esc(x.get("date",""))} &middot; from {esc(x.get("from",""))}</span></h3><p class="findings">{md(x.get("response",""))}</p><p class="findings"><b>Registry reply:</b> {md(x.get("registry_reply",""))}</p></div>' for x in replies) \
-         or '<p class="findings">No responses have been filed yet.</p>'
+    rr = "".join(f'<div class="entry"><h3><a href="{esc(x.get("instrument_id"))}.html">{esc(BY_ID.get(x.get("instrument_id"), {}).get("display_name", x.get("instrument_id")))}</a> <span class="meta">{esc(x.get("date",""))} &middot; from {esc(x.get("from",""))}</span></h3>'
+                 f'<p class="plain">{md(plain_sentence(x.get("response","")))}</p>'
+                 f'<details><summary>Full entry</summary><div class="prop"><p class="findings">{md(x.get("response",""))}</p><p class="findings"><b>Registry reply:</b> {md(x.get("registry_reply",""))}</p></div></details></div>' for x in replies)
+    policy = ror.get("policy") or ""
+    if not policy:
+        raise SystemExit("corrections: the dataset carries no right-of-reply policy to print")
+    err_html = f'<h2 id="errata-list">Errata</h2>\n{err}' if errata else ""
+    rr_html = f'<h2 id="replies">Replies</h2>\n{rr}' if replies else ""
+    reply_line = ('<p id="right-of-reply">If you own, look after or wrote a questionnaire in the library, you can '
+                  '<a href="https://github.com/openworkplacehealth/OWHS/issues/new?template=4-registry-correction.yml">reply to its record</a>. '
+                  'We publish replies unedited, next to the record.</p>\n'
+                  f'<details class="policy" id="errata"><summary>How replies and errata work</summary>\n<p>{esc(policy)}</p>\n<p>{esc(ERRATUM_DEFINITION)}</p>\n</details>')
     body = f"""
-<h1>Corrections, errata and right of reply</h1>
-<p class="lede">Every correction to a published record is logged here with the old value, the new value, and the source
-that settled it. This page is trust infrastructure: the registry expects to be wrong sometimes and corrects itself in
-public, newest first.</p>
-<div class="callout"><b>To submit a correction:</b> <a href="https://github.com/openworkplacehealth/OWHS/issues/new?template=4-registry-correction.yml">open a registry correction issue</a> or <a href="mailto:hello@openworkplacehealth.org">email hello@openworkplacehealth.org</a>. Identify the record, field, evidence and any financial or professional interest. Corrections of factual error take priority over other registry work. Grades and statuses remain frozen under the <a href="how-to-read.html#raters">published review policy</a>. Reporting a problem does not itself change a published grade, status or licence class.</div>
+<h1>Corrections</h1>
+<p class="lede">When a record is wrong, we change it and log the old value, the new value and the source here. Newest first.</p>
+<p class="actions-plain"><a class="btn primary" href="https://github.com/openworkplacehealth/OWHS/issues/new?template=4-registry-correction.yml">Report a mistake</a> <span class="small">or <a href="mailto:hello@openworkplacehealth.org">email us</a></span></p>
+<p>Mistakes of fact come before other work. Reporting one doesn't change a grade by itself, because the grades are frozen until two outside specialists join.</p>
 <h2 id="corrections">Corrections</h2>
-<p class="findings">{REVIEWER_NOTE}</p>
+<p class="who"><b>Who found C-0005 to C-0009.</b> {REVIEWER_NOTE}</p>
+{"<p>All the grade changes below were made before the grades were first published. None has moved since.</p>" if all_moves_before_publication() else ""}
 {''.join(entries)}
-<h2 id="errata">Errata</h2>
-{err}
-<h2 id="right-of-reply">Right of reply</h2>
-<p class="findings">{esc(ror.get("policy", ""))}</p>
-{rr}
+{err_html}
+{rr_html}
 <h2 id="verifications">Verifications</h2>
 {''.join(ver)}
 <h2 id="dataset-changes">Dataset changes</h2>
 {''.join(chg)}
+{reply_line}
 """
     body = with_toc(body)
-    (SITE / "corrections.html").write_text(page("Corrections, errata and right of reply | OWHS", body,
-        "The registry's public corrections log, errata and right-of-reply responses: old value, new value, and the source that settled it.",
-        here="corrections"), encoding="utf-8")
+    (SITE / "corrections.html").write_text(page("Corrections | OWHS", body,
+        "When a record in the evidence library is wrong, we change it and log the old value, the new value and the source. Newest first.",
+        here="corrections", css_extra=PLAIN_CSS), encoding="utf-8")
 
 def build_downloads():
+    rv = esc(D.get("rubric", {}).get("version", ""))
     body = f"""
-<h1>Downloads</h1>
-<p class="lede">The registry is published as a canonical JSON dataset, a grade-matrix CSV, and a printable PDF.</p>
-<ul>
-<li><a href="{DATASET}">{DATASET}</a>: the canonical dataset
-({len(RECORDS)} records at schema v{esc(D.get("schema_version",""))}: full findings, grades with evidence state, rubric version and review flags, provenance, licence classes with archived steward pages, citations, corrections, errata, right of reply).</li>
-<li><a href="instrument-evidence-matrix-full.csv">instrument-evidence-matrix-full.csv</a>: the {len(PARENTS)}-instrument
-grade matrix, generated from the dataset at each build, with the criterion split and each cell's indirectness flag or absence type.</li>
-<li><a href="RUBRIC-v{esc(D.get("rubric", {}).get("version", ""))}.md">RUBRIC-v{esc(D.get("rubric", {}).get("version", ""))}.md</a>: the grading rubric every cell cites.</li>
-<li><a href="{esc(ADMISSION_MD.name)}">{esc(ADMISSION_MD.name)}</a>: the admission rule, how an instrument gets a record at all.</li>
-<li><a href="instrument-registry.pdf">instrument-registry.pdf</a>: a printable export of the matrix and record summaries.</li>
+<h1>Download the evidence library</h1>
+<p class="lede">Everything in the library is free to download and reuse.</p>
+<ul class="dl-list">
+<li><a href="instrument-evidence-matrix-full.csv">Every grade in a spreadsheet</a> (CSV): one row for each questionnaire</li>
+<li><a href="instrument-registry.pdf">A printable summary</a> (PDF)</li>
+<li><a href="{DATASET}">The full data</a> (JSON), for software: every finding, study, licence and correction. It also records how questionnaires are related, such as a short form and its long form.</li>
+<li><a href="RUBRIC-v{rv}.md">The grading rules</a> (Markdown)</li>
+<li><a href="{esc(ADMISSION_MD.name)}">The rule for getting in</a> (Markdown)</li>
 </ul>
-<p>Relations between records (item-of, short-form-of, screens-for, corresponds-with, embeds) are in the dataset as <code>relations</code> on each
-record, forward only, each with the study it rests on; the <a href="single-items.html">single-item measures page</a> renders them.</p>
-<h2>Previous versions</h2>
-<p>Earlier dataset files stay at their URLs so that citations resolve: {", ".join(f'<a href="{v}">{v}</a>' for v in PREVIOUS)}.
-What changed between versions is on the <a href="corrections.html">corrections page</a> under dataset changes.</p>
-<h2 id="how-to-cite">How to cite</h2>
-<div class="callout">Open Workplace Health Standard, Instrument Registry, dataset v{esc(D["version"])} ({esc(REVIEW_DATE)}).
-Available at openworkplacehealth.org. Grades are editorial assessments of published evidence for a working-adult
-audience; see the methodology page for the grading conventions.</div>
-<p>Fuller citation text for the registry, the specification and the question bank, with BibTeX, is on the <a href="../cite.html">how to cite page</a>.</p>
-<h2>Licensing</h2>
-<p>Registry text is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the dataset structure is
+<p>One person gave these grades, and no outside specialist has checked them yet. Don't use them to rank questionnaires.</p>
+<h2 id="licensing">Using it</h2>
+<p>Our words are <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the data structure is <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. You can use both, including in something you sell, under their terms.</p>
+<p>The questionnaires themselves belong to their owners. Check each one's licence on its page.</p>
+<p class="small-print">Registry text is licensed <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the dataset structure is
 licensed <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Instrument item text is never reproduced in
 this registry; each instrument's own licence status is recorded on its page, verified against the steward's current terms
 where possible.</p>
+<p id="how-to-cite"><a href="../cite.html">How to cite it</a></p>
+<h2 id="previous-versions">Older versions</h2>
+<details class="older"><summary>Earlier dataset files</summary>
+<p>Earlier dataset files stay at their URLs so that citations resolve: {", ".join(f'<a href="{v}">{v}</a>' for v in PREVIOUS)}.</p>
+</details>
+<p>What changed between versions is on the <a href="corrections.html">corrections page</a> under dataset changes.</p>
 """
-    body = with_toc(body)
-    (SITE / "downloads.html").write_text(page("Downloads | OWHS", body,
-        "Download the registry as JSON, CSV, or PDF.", here="downloads"), encoding="utf-8")
+    (SITE / "downloads.html").write_text(page("Download the evidence library | OWHS", body,
+        "Everything in the evidence library is free to download and reuse: a spreadsheet of every grade, a printable summary and the full data.",
+        here="downloads", css_extra=PLAIN_CSS), encoding="utf-8")
 
 def build_pdf():
     from reportlab.lib.pagesizes import A4, landscape

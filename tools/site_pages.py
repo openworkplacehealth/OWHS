@@ -73,6 +73,32 @@ def shell(title, desc, body, extra_head=""):
 """
 
 
+def plain_shell(title, desc, body, css="", tail=""):
+    """The plain page layout (main.plain in site/assets/owhs.css, as on How we grade): one main landmark holding the page's own words,
+    a small stylesheet of the page's own, and a footer with no lines of its own (the stamp tool adds the managed footer). tail: markup
+    after the main landmark, such as an external script."""
+    return f"""<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<style>
+*{{box-sizing:border-box;margin:0;padding:0}}{css}
+</style>
+</head>
+<body>
+<header class="owhs"></header>
+<main id="main" class="plain"><div class="wrap">
+{body}
+</div></main>
+{tail}<footer><div class="wrap">
+</div></footer>
+</body></html>
+"""
+
+
 def check_built(script, rels, label):
     """Regenerate with `script` into a temporary copy of site/, stamp the copy, and compare each page in rels with the committed one."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -95,7 +121,12 @@ def self_test():
           and all(f'href="{h}"' in page for h, _ in NAV) and 'name="robots"' in page)
     if not ok:
         print("self-test FAILED: the shell is missing a title, an escaped description, the one footer end the stamp tool needs, the navigation or a robots meta"); sys.exit(1)
-    print("self-test ok: shell carries title, escaped description, navigation, robots meta and one footer end")
+    plain = plain_shell("Test | OWHS", "A <test>", "<h1>x</h1>")
+    ok = ('<title>Test | OWHS</title>' in plain and 'content="A &lt;test&gt;"' in plain and plain.count("</div></footer>") == 1
+          and plain.count('<main id="main" class="plain">') == 1 and "<header" in plain and 'name="robots"' in plain and "<script>" not in plain)
+    if not ok:
+        print("self-test FAILED: the plain shell is missing a title, an escaped description, its main landmark, the header the stamp tool replaces, the footer end or a robots meta, or carries an inline script"); sys.exit(1)
+    print("self-test ok: both shells carry title, escaped description, robots meta and one footer end; the old one its navigation, the plain one its main landmark and no inline script")
 
 
 if __name__ == "__main__":

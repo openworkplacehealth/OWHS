@@ -8,9 +8,9 @@ and licence, and the no-cookies line) as the last element of every page footer, 
 script before </head>, so every generator shares them. Also adds the Atom feed links (tools/build_feeds.py) to every page head, and one line of project links (status, follow, feed, how to cite, who uses OWHS, who maintains this) to the managed footer lines. Also places the one managed structured-data block (schema.org JSON-LD, built
 by tools/jsonld.py from repository data only) before the visit-counting script. The pages in NO_COUNTING get no counting script and a
 footer line that says so. Also places the shared look: one managed <!-- theme --> block in every head (the two font families and
-/assets/owhs.css; on the browser checker the stylesheet alone), one managed <!-- header --> block in place of each page's <header> (the
+/assets/owhs.css; on the browser checker the stylesheet alone), one managed <!-- header --> block (a skip link, then the header) in place of each page's <header> (the
 wordmark and the five-link menu, with /assets/menu.js for the phone Menu button), and the managed footer as three labelled columns of
-links above the trade mark and no-cookies lines. Idempotent. Run before any deploy."""
+links above the trade mark and no-cookies lines, and one main landmark (id main, the skip link's target) on every page. Idempotent. Run before any deploy."""
 import os, re, sys, pathlib
 BASE = "https://openworkplacehealth.org/"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -109,6 +109,8 @@ LOGO = ('<svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" 
         '<path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/>'
         '<path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>')
 
+SKIP = '<a class="skip-link" href="#main">Skip to content</a>'
+
 def header_block(rel):
     here = "/" + rel
     items = []
@@ -117,7 +119,7 @@ def header_block(rel):
         state = nav_current(href, here)
         cur = f' aria-current="{state}"' if state else ""
         items.append(f'<li><a{cls} href="{href}"{cur}>{label}</a></li>')
-    return ('<!-- header --><header class="site-head"><div class="site-head-row">'
+    return (f'<!-- header -->{SKIP}<header class="site-head"><div class="site-head-row">'
             f'<a class="site-mark" href="/"><span class="site-mark-word">{LOGO}OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a>'
             '<button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>'
             '<nav class="site-nav" id="site-nav" aria-label="Main"><ul>' + "".join(items) + '</ul></nav>'
@@ -129,6 +131,30 @@ def body_header(t, rel):
     if "<!-- header -->" in t:
         return re.sub(r"<!-- header -->.*?<!-- /header -->", lambda m: block, t, count=1, flags=re.S)
     return re.sub(r"<header\b[^>]*>.*?</header>", lambda m: block, t, count=1, flags=re.S)
+
+MAIN_OPEN, MAIN_CLOSE = '<!-- main --><main id="main">', '</main><!-- /main -->'
+MAIN_ID = '<!-- main-id --><main id="main"'   # an existing <main> given the id, marked for the same reason
+
+def body_main(t):
+    """Every page has one main landmark with id="main", the skip link's target. A page that already has a <main> keeps it (given the id
+    if it has none); on any other page everything between the managed header and the first <footer> is wrapped in a managed <main>
+    (marked so that tools/build_sitemap.py does not count the wrapper as a change to the page's words)."""
+    if MAIN_OPEN in t:
+        return t
+    m = re.search(r"<main\b([^>]*)>", t)
+    if m:
+        if re.search(r'\bid="', m.group(1)):
+            return t
+        return t[:m.start()] + MAIN_ID + m.group(1) + ">" + t[m.end():]
+    start = t.find("<!-- /header -->")
+    end = t.find("<footer", start)
+    if start < 0 or end < 0:
+        return t
+    start += len("<!-- /header -->")
+    inner = t[start:end]
+    lead = inner[:len(inner) - len(inner.lstrip())]
+    trail = inner[len(inner.rstrip()):]
+    return t[:start] + lead + MAIN_OPEN + inner.strip() + MAIN_CLOSE + trail + t[end:]
 
 def head_jsonld(t, rel):
     """One managed structured-data block before </head> (before the visit-counting script when that is present); rebuilt on every run."""
@@ -165,7 +191,7 @@ for p in sorted(SITE.rglob("*.html")):
     rel = p.relative_to(SITE).as_posix()
     if rel == "404.html":
         orig = p.read_text(encoding="utf-8")   # always noindex, never canonical; shared look, header, footer lines and counting only
-        t2 = head_theme(head_analytics(footer_mark(body_header(orig, rel))), rel)
+        t2 = head_theme(head_analytics(footer_mark(body_main(body_header(orig, rel)))), rel)
         if t2 != orig:
             p.write_text(t2, encoding="utf-8"); n += 1
         continue
@@ -202,7 +228,7 @@ for p in sorted(SITE.rglob("*.html")):
     else:
         t2 = t2.replace(tag, tag + "\n" + block, 1)
     counting = rel not in NO_COUNTING
-    t2 = head_theme(head_jsonld(head_mobile(head_analytics(footer_mark(body_header(t2, rel), counting), counting)), rel), rel)
+    t2 = head_theme(head_jsonld(head_mobile(head_analytics(footer_mark(body_main(body_header(t2, rel)), counting), counting)), rel), rel)
     if t2 != orig:
         p.write_text(t2, encoding="utf-8"); n += 1
 print(f"canonical stamped or refreshed on {n} pages; robots policy {POLICY} applied")
