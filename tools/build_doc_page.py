@@ -9,7 +9,8 @@ The manifest is the expected set: a listed source that is absent fails the check
 docs/*.md file that is not listed fails it too. The first heading of the markdown is the page title. A line
 `<!-- meta: ... -->` at the top supplies the grey meta line; a line `<!-- description: ... -->` supplies the description
 tag. A page with `<!-- layout: plain -->` is laid out as a plain page instead: a main landmark, the `<!-- lede: ... -->` line as
-its opening paragraph, and no footer lines of its own. Local links are parsed as URLs: a relative or root-relative href must name a file under site/ (a directory resolves
+its opening paragraph, and no footer lines of its own; on such a page the h2 sections between `<!-- cards -->` and
+`<!-- /cards -->` are shown as a grid of cards. Local links are parsed as URLs: a relative or root-relative href must name a file under site/ (a directory resolves
 to its index.html; a query string is not part of the file name), and a fragment on a local link must name an id in
 the target page. Links with a scheme are not fetched.
 """
@@ -46,6 +47,20 @@ FOOT = ('  <p>The Open Workplace Health Standard (OWHS) · early open specificat
         'survey-item wording remains with its source. <a href="legal.html">Legal</a></p>\n')
 
 
+def cards(body: str) -> str:
+    """On a plain page, the part between `<!-- cards -->` and `<!-- /cards -->` becomes a grid of cards, one per h2 and
+    what follows it (styled by .points and .point in site/assets/owhs.css). A marker without its partner is an error."""
+    if body.count("<!-- cards -->") != body.count("<!-- /cards -->"):
+        raise ValueError("a <!-- cards --> marker without its <!-- /cards --> partner")
+
+    def wrap(m):
+        parts = [p.strip() for p in re.split(r"(?=<h2[ >])", m.group(1)) if p.strip()]
+        if not parts or not all(p.startswith("<h2") for p in parts):
+            raise ValueError("a cards region must hold only h2 sections")
+        return '<div class="points">\n' + "\n".join(f'<div class="card point">\n{p}\n</div>' for p in parts) + "\n</div>"
+    return re.sub(r"<!-- cards -->\n?(.*?)<!-- /cards -->", wrap, body, flags=re.S)
+
+
 def render(md_path: Path) -> str:
     """A page in one of two layouts. The default: an article with a grey meta line and the two footer lines above. With
     `<!-- layout: plain -->`: a main landmark (class plain, styled by site/assets/owhs.css), a lede paragraph from
@@ -61,6 +76,7 @@ def render(md_path: Path) -> str:
     tpl = TEMPLATE.read_text(encoding="utf-8")
     if plain:
         if not lede: raise ValueError(f"{md_path.name}: a plain page needs a <!-- lede: ... --> line")
+        body = cards(body)
         parts = {"{{OPEN}}": '<main id="main" class="plain"><div class="wrap">', "{{CLOSE}}": "</div></main>",
                  "{{INTRO}}": f'  <p class="lede">{lede.group(1)}</p>', "{{FOOT}}": ""}
     else:
@@ -154,8 +170,14 @@ def self_test():
     probe("a changed lede in a plain page's source is detected as drift", lede_change, "differs from a fresh render")
     # the two layouts: science.md is plain (main landmark, lede, no footer lines of its own); review.md keeps the article layout
     sci, rev = render(ROOT / "docs" / "science.md"), render(ROOT / "docs" / "open-review.md")
+    def _refuses(fn):
+        try: fn()
+        except ValueError: return True
+        return False
     for label, ok in (("a plain page has a main landmark, a lede and no meta line", '<main id="main" class="plain">' in sci and '<p class="lede">' in sci and 'class="meta"' not in sci),
                       ("a plain page carries no footer lines of its own", "early open specification" not in sci),
+                      ("a plain page shows its marked h2 sections as cards", sci.count('<div class="card point">') == 6 and "<!-- cards -->" not in sci),
+                      ("a cards marker without its partner is refused", _refuses(lambda: cards("<!-- cards -->\n<h2>x</h2>"))),
                       ("a default page keeps its article, meta line and footer lines", "<article>" in rev and 'class="meta"' in rev and FOOT in rev)):
         print(("ok  " if ok else "FAIL"), label); failures += not ok
     print(f"{'all' if not failures else failures} probes {'as expected' if not failures else 'FAILED'}")

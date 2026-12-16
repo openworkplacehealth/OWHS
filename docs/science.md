@@ -3,6 +3,8 @@
 <!-- description: Six things to keep in mind before you use a grade to choose a workplace questionnaire. -->
 <!-- layout: plain -->
 
+<!-- cards -->
+
 ## A grade is about one thing
 
 A questionnaire can be High for giving steady answers and Absent for predicting absence. Look at the question you care about.
@@ -11,7 +13,7 @@ A questionnaire can be High for giving steady answers and Absent for predicting 
 
 A result from hospital patients, or from a translated or shorter version, may not hold for your staff.
 
-These distinctions inform the review method; they do not mean that every existing record has already been reassessed.
+Not every record has been rechecked with this in mind yet.
 
 ## A cut-off is not an average
 
@@ -31,12 +33,14 @@ Look at how the outcome was recorded, too. In [this study](https://www.sjweh.fi/
 
 The OWHS check looks at the format of a record. It doesn't tell you that a questionnaire is sound, that you have permission to use it, or that nobody could be identified. [The ICO's guidance](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/how-do-we-ensure-anonymisation-is-effective/) covers that last one.
 
-Minimum group sizes are only one part of disclosure control. Recipients and information available from other sources also matter.
+A minimum group size helps, but it isn't enough on its own. It also matters who gets the figures and what else they already know.
+
+<!-- /cards -->
 
 ## If you think we've got something wrong
 
 A reference lets you check a claim. It doesn't prove we read it right. Tell us the exact sentence, the study and who it applies to. [Report a correction](instrument-registry/corrections.html) · [See what's being questioned now](review.html)
 
-Publication is an invitation to scrutiny, not evidence that the standard itself has been independently validated.
+The standard itself hasn't been independently tested either.
 
 More: [How we grade](methods.html) · [The COSMIN guide to reviewing questionnaires](https://cosmin.nl/wp-content/uploads/COSMIN-manual-V2_final.pdf)
