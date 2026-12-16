@@ -53,6 +53,10 @@ jobs:
         run: python tools/check_site_examples.py
       - name: site-example check behaves as documented (refuses a wrong verdict, a wrong checker line, a missing change and a count that no longer matches)
         run: python tools/check_site_examples.py --self-test
+      - name: the counts on How we grade and the question bank's front page, and the question bank's topic names, match the repository
+        run: python tools/check_plain_pages.py
+      - name: plain-page check behaves as documented (refuses a wrong count, a missing marker, a zero, a renamed topic and a data change)
+        run: python tools/check_plain_pages.py --self-test
       - name: specification page is rendered from its markdown
         run: python tools/build_spec_page.py --check
       - name: the search index is generated from the pages, the registry dataset and the question bank
@@ -83,6 +87,8 @@ jobs:
         run: python tools/check_proposal_allowlist.py --self-test
       - name: document pages are rendered from docs/ and their local links resolve
         run: python tools/build_doc_page.py --check
+      - name: document page check behaves as documented (refuses drift, a broken link or fragment, and keeps the two layouts apart)
+        run: python tools/build_doc_page.py --self-test
       - name: no unfilled placeholder (ISSUE_NUMBER or _TBC) anywhere under site/, docs/ or rfcs/
         run: python tools/check_placeholders.py
       - name: placeholder check behaves as documented

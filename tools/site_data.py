@@ -391,8 +391,11 @@ def self_test():
     p = people()
     t("the creator and steward are named as GOVERNANCE.md and README.md name them", (p["creator"], p["steward"], p["steward_legal"]) == ("Zak Fenton", "Alltoogether", "All Toogether Ltd"), p)
     gov = (ROOT / "site" / "governance.html").read_text(encoding="utf-8")
-    m = re.search(r'<h2 id="maintainers">Who maintains this</h2>\s*<p>(.*?)</p>', gov, re.S)
-    t("the governance page's maintainers passage names the creator and steward as GOVERNANCE.md does", bool(m) and p["creator"] in m.group(1) and p["steward_legal"] in m.group(1) and f"trading as {p['steward']}" in m.group(1))
+    m = re.search(r'<h2 id="maintainers">Who looks after it</h2>\s*<p>(.*?)</p>', gov, re.S)
+    lede = re.search(r'<h1>[^<]*</h1>\s*<p class="lede">(.*?)</p>', gov, re.S)
+    t("the governance page names the creator and steward as GOVERNANCE.md does: the creator and steward in its opening, the steward's legal name in the maintainers passage",
+      bool(m) and bool(lede) and p["creator"] in lede.group(1) and p["steward"] in lede.group(1)
+      and p["steward_legal"] in m.group(1) and f"trading as {p['steward']}" in m.group(1))
     c = cite_works()
     t("every citable work has a version, an ISO date, an address and a licence", all(w["version"] and ISO.match(w["date"]) and w["url"].startswith(BASE) and w["licence"] for w in c.values()), c)
     t("the registry citation carries the single-rater caveat from the dataset", "one rater" in c["registry"]["caveat"] and "frozen" in c["registry"]["caveat"])

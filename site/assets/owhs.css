@@ -1033,3 +1033,31 @@ body:has(.wrap.wide > .evlib) .reg-subnav .wrap { max-width: 1360px; }
   .evlib .stamp { font-size: 0.9375rem; margin-bottom: 10px; }
   .evlib .key { padding-top: 12px; gap: 8px; }
 }
+
+/* ---------- Plain pages: Take part, the case for a standard, who runs OWHS, how we grade, how to read the evidence and the
+   question bank's front page (main.plain). One column with one left edge; prose stops at 68ch, cards and tables use the column.
+   Sections are spaced by their own padding; a page without sections (how to read the evidence, built from markdown) spaces its h2s. */
+main.plain { display: block; padding: 48px 0 64px; }
+main.plain > .wrap { max-width: 1120px; margin: 0 auto; }
+main.plain h1 { margin: 0 0 18px; max-width: 24ch; }
+main.plain h1 + .meta { margin: -4px 0 28px; }
+main.plain .lede { margin: 0; max-width: 62ch; }
+main.plain section { padding-top: clamp(40px, 5vw, 60px); }
+main.plain h2 { margin: 0 0 14px; max-width: 34ch; }
+main.plain > .wrap > h2 { margin-top: clamp(40px, 5vw, 60px); }
+main.plain p { margin: 14px 0; }
+main.plain h2 + p, main.plain h3 + p { margin-top: 0; }
+main.plain ul, main.plain ol { margin: 14px 0; padding-left: 1.4em; }
+main.plain li { margin: 8px 0; padding-left: 4px; }
+main.plain p.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; max-width: none; }
+main.plain table { width: 100%; max-width: 980px; margin: 20px 0; }
+main.plain table.stack tbody th { font-family: var(--font-body); font-weight: 700; border-bottom: 2px solid var(--wash); }
+@media (max-width: 640px) {
+  main.plain table.stack, main.plain table.stack thead, main.plain table.stack tbody, main.plain table.stack tr,
+  main.plain table.stack th, main.plain table.stack td { display: block; width: auto; max-width: 100%; overflow: visible; }
+  main.plain table.stack thead { display: none; }
+  main.plain table.stack tbody tr { padding: 12px 0; border-bottom: 2px solid var(--wash); }
+  main.plain table.stack tbody th, main.plain table.stack tbody td { border: 0; padding: 0; }
+  main.plain table.stack td { margin-top: 6px; }
+  main.plain table.stack td[data-label]::before { content: attr(data-label); display: block; font-size: 0.9375rem; font-weight: 700; color: var(--muted); }
+}
