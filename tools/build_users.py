@@ -5,7 +5,7 @@
     python tools/build_users.py --check    fail if the committed page differs from a fresh build (stamped like every page), or the data file is invalid
     python tools/build_users.py --self-test
 
-The register is empty today and the page says so in its first line. An entry is a declaration by the organisation: it is not certification, not an
+The register is empty today and the page says so under its lede. An entry is a declaration by the organisation: it is not certification, not an
 endorsement by the project of the organisation or by the organisation of the project, and the project has not tested it unless the entry links a public
 result. Each entry must carry a declared interest (the repository's rule in GOVERNANCE.md is that contributors declare financial or professional interests
 and that those declarations are public). To be added, an organisation opens the "Add my organisation" issue form or emails the address the site already uses.
@@ -90,40 +90,48 @@ def body(doc):
     orgs = doc["organisations"]
     esc = sp.esc
     if orgs:
-        lead = f"{len(orgs)} organisation{'s are' if len(orgs) != 1 else ' is'} listed. Each entry is what that organisation declares."
-        items = "".join(f"""<div class="job"><h3><a href="{esc(e['url'])}">{esc(e['name'])}</a></h3>
+        lede = "These organisations say they use OWHS or have fitted their data to it."
+        items = "".join(f"""<div class="card qcard"><h3><a href="{esc(e['url'])}">{esc(e['name'])}</a></h3>
   <p>{esc(e['what'])}</p>
   <p class="when">{esc('; '.join(e['uses']))} · listed {long_date(e['listed_on'])}</p>
   <p><strong>Interest declared:</strong> {esc(e['declared_interest'])}</p>
 </div>""" for e in sorted(orgs, key=lambda e: e["name"].lower()))
-        listing = f'<h2 id="listed">Listed organisations</h2>\n{items}'
+        listing = f'\n<section>\n<h2 id="listed">Listed organisations</h2>\n<div class="qcards">\n{items}\n</div>\n</section>\n'
     else:
-        lead = "No organisation is listed yet."
+        lede = ("We're looking for the first organisations to try it. If you've used OWHS, or tried fitting your data to it, you can be listed here.</p>\n"
+                '<p class="none-yet">Nobody is on the list yet.')
         listing = ""
-    return f"""<span class="status-chip">register · generated from the repository</span>
-<h1>Who uses OWHS</h1>
-<p class="lede">{lead} This is the public register of organisations that say they use, or have mapped data to, the Open Workplace Health Standard.</p>
+    return f"""<h1>Who uses OWHS</h1>
+<p class="lede">{lede}</p>
 {listing}
+<section>
 <h2 id="meaning">What being listed means</h2>
 <ul>
-  <li><strong>It is a declaration by the organisation</strong> that it uses, or has mapped to, a named part of the standard, the registry or the question bank.</li>
-  <li><strong>It is not certification.</strong> A listing does not say that an organisation conforms at any level. An entry can link a public result, such as a validation report; the register shows the link and does not treat it as a test of the claim.</li>
-  <li><strong>It is not an endorsement</strong> by the project of the organisation, or by the organisation of the project.</li>
-  <li><strong>Interests are declared in public.</strong> Contributors to OWHS are asked to declare any financial or professional interest, and those declarations are public (see <a href="governance.html">governance</a>). Every entry carries one, including an organisation that sells a product implementing OWHS.</li>
+  <li>You say which part you use. We publish what you say, with any interest you declare.</li>
+  <li>It isn't a certificate, and nobody has tested the claim.</li>
+  <li>It doesn't mean OWHS endorses you, or that you endorse OWHS.</li>
 </ul>
-<p>Independent use is also one of the evidence points the project's <a href="governance.html">governance page</a> names for moving to multi-stakeholder governance, which is one reason to keep an honest register: an empty one is more useful than an inflated one.</p>
+</section>
 
-<h2 id="add">How to be added</h2>
-<ul>
-  <li>Open the <a href="{FORM}">Add my organisation</a> form on GitHub. It asks for the name, a website, what you use and a declaration of interest. The issue is public.</li>
-  <li>Or email <a href="mailto:{EMAIL}">{EMAIL}</a> if you would rather not raise it in public.</li>
-</ul>
-<p>Do not send real records or personal data. If you tried a mapping and it failed, a <a href="contribute.html">mapping report</a> is worth as much as a listing.</p>
-"""
+<section>
+<h2 id="add">Get listed</h2>
+<p class="actions"><a class="btn primary" href="{FORM}">Add my organisation</a></p>
+<p>The form is public. If you'd rather not use it, <a href="mailto:{EMAIL}">email us</a>.</p>
+<p>Don't send real records. If you tried and it didn't work, <a href="contribute.html">tell us about that</a> too.</p>
+</section>"""
+
+
+CSS = """
+main.plain p.none-yet{margin-top:14px}
+main.plain .qcard .when{font-size:.9375rem;color:var(--muted)}"""
 
 
 def build():
-    return sp.shell("Who uses OWHS | OWHS", "The public register of organisations that say they use or map to OWHS: what a listing means, how to be added, and who is listed. No organisation is listed yet.", body(load()))
+    doc = load()
+    desc = ("Organisations that say they use OWHS or have fitted their data to it, what being listed means and how to be added."
+            if doc["organisations"] else
+            "We're looking for the first organisations to try OWHS. What being listed means and how to be added. Nobody is on the list yet.")
+    return sp.plain_shell("Who uses OWHS | OWHS", desc, body(doc), css=CSS)
 
 
 def write():
@@ -147,13 +155,14 @@ def self_test():
     doc = json.loads(DATA.read_text(encoding="utf-8"))
     t("the committed register is valid and empty", not problems(doc) and doc["organisations"] == [], problems(doc))
     page = body(doc)
-    t("an empty register says so first and lists nothing", "No organisation is listed yet." in page and "Listed organisations" not in page)
-    t("the page says what listing is not", "not certification" in page.lower() and "not an endorsement" in page.lower() and "declaration by the organisation" in page)
+    t("an empty register says so in the lede and lists nothing", "Nobody is on the list yet." in page and "looking for the first organisations" in page and "Listed organisations" not in page)
+    t("the page says what listing is not", "isn't a certificate" in page and "nobody has tested the claim" in page and "doesn't mean OWHS endorses you" in page and "We publish what you say" in page)
     t("the page names both ways to be added", FORM in page and f"mailto:{EMAIL}" in page)
     t("the issue form named on the page exists with the interest declaration the other forms carry", "Declaration of interest" in (ROOT / ".github" / "ISSUE_TEMPLATE" / "6-add-my-organisation.yml").read_text(encoding="utf-8"))
     ok = {"name": "Example Ltd", "url": "https://example.org/", "uses": [USES[0]], "what": "Maps absence exports.", "declared_interest": "None.", "listed_on": "2026-12-01", "request": GITHUB + "/issues/1"}
     full = {**doc, "organisations": [ok]}
-    t("a valid entry passes and is rendered with its interest and date", not problems(full) and "Interest declared:" in body(full) and "1 December 2026" in body(full) and "1 organisation is listed" in body(full))
+    t("a valid entry passes and is rendered with its interest and date, under the lede for a register with entries", not problems(full) and "Interest declared:" in body(full) and "1 December 2026" in body(full)
+      and "These organisations say they use OWHS" in body(full) and "Nobody is on the list yet." not in body(full) and "looking for the first" not in body(full))
     for label, bad in (("a missing declared interest", {k: v for k, v in ok.items() if k != "declared_interest"}), ("an unknown key", {**ok, "logo": "x"}), ("an http address", {**ok, "url": "http://example.org/"}),
                        ("an unknown use", {**ok, "uses": ["certified"]}), ("a prose date", {**ok, "listed_on": "1 Dec 2026"}), ("a request that is not an issue or email", {**ok, "request": "a friend"}),
                        ("an em dash", {**ok, "what": "a — b"}), ("an empty name", {**ok, "name": " "})):

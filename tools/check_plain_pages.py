@@ -14,7 +14,8 @@ Usage:
    confirmed, leaving out the two cells How we grade names separately, RECHECK), survey-questions and shown-wording (the question
    bank's items, and those whose wording it shows), and for each topic topic-questions:<id> and topic-wording:<id>. Each page must
    carry the counts its copy uses, so removing a marker fails too. A topic with no wording shown carries no wording count at all:
-   no card says zero. The question bank's topics page (question-bank/domains.html) carries the same topic counts.
+   no card says zero. The question bank's topics page (question-bank/domains.html) carries the same topic counts, and its lede the
+   number of questions (survey-questions) and of topics (topics, the question bank's groups).
 2. Topic names. The question bank's topics keep their ids and order from site/question-bank/question-bank.json, but the pages use
    plainer names and descriptions, held in tools/site_data.py QB_TOPICS (the dataset keeps its own). Every topic in the data has one
    card on the front page and one on the topics page, linking to its group page, under that name (on the topics page with that
@@ -113,7 +114,7 @@ def facts():
     org = [(r.get("criterion_validity_organisational") or {}).get("grade") for r in top]
     f = {"questionnaires": len(top), "being-checked": sum(1 for r in top if sd.on_hold(r)),
          "org-absent": org.count("Absent"), "org-low": org.count("Low") + org.count("Very low"),
-         "survey-questions": len(bank["items"]), "shown-wording": sum(1 for i in bank["items"] if i.get("render")),
+         "survey-questions": len(bank["items"]), "shown-wording": sum(1 for i in bank["items"] if i.get("render")), "topics": len(bank["groups"]),
          "review-due": sum(1 for r in sd.load_dataset()["records"] for c, o in r.items()
                            if isinstance(o, dict) and o.get("review_due") is True and (r["instrument_id"], c) not in RECHECK),
          "recheck-cells": sum(1 for r in sd.load_dataset()["records"] for c in r if (r["instrument_id"], c) in RECHECK)}
@@ -127,7 +128,8 @@ def facts():
 def needs(figures, groups):
     bank = {"survey-questions", "shown-wording"} | {"topic-questions:" + g for g in groups}
     bank |= {"topic-wording:" + g for g in groups if figures["topic-wording:" + g]}
-    return {METHODS: {"questionnaires", "being-checked", "org-absent", "org-low", "review-due"}, BANK: bank, DOMAINS: set(bank) - {"survey-questions", "shown-wording"}}
+    return {METHODS: {"questionnaires", "being-checked", "org-absent", "org-low", "review-due"}, BANK: bank,
+            DOMAINS: (set(bank) - {"shown-wording"}) | {"topics"}}
 
 
 def CALLOUT(n, w):
@@ -272,10 +274,12 @@ def self_test():
         ("the two named cells missing from the dataset is refused", {"figures": dict(figures, **{"recheck-cells": 1})}, True),
         ("a topics-page card under the dataset's old name is refused", {"d": d.replace('<span class="dn">Health habits</span>', '<span class="dn">Health behaviours</span>', 1)}, True),
         ("a topics-page card with the old description is refused", {"d": d.replace('<span class="ds">Exercise and diet', '<span class="ds">Health-related behaviours', 1)}, True),
+        ("a changed number of topics on the topics page is refused", {"d": re.sub(r'(data-count="topics">)\d+<', r"\g<1>12<", d, count=1)}, True),
+        ("a removed question count on the topics page is refused", {"d": d.replace('data-count="survey-questions"', 'data-was="survey-questions"', 1)}, True),
         ("a topics-page zero count is refused",
          {"d": d.replace('2</span> questions</span></a>', '2</span> questions, <span data-count="topic-wording:behaviours">0</span> with wording</span></a>', 1)}, True),
         ("a changed month in How we grade's completed search is refused", {"m": m.replace("November's was completed", "October's was completed", 1)}, True),
-        ("a changed month in the maintenance page's completed search is refused", {"a": a.replace(">November 2026, on 19 November<", ">December 2026, on 19 December<", 1)}, True),
+        ("a changed month in the maintenance page's completed search is refused", {"a": a.replace(">The second was completed on 19 November<", ">The second was completed on 19 December<", 1)}, True),
         ("a completed search with no record is refused", {"cycles": {}}, True),
         ("a past search still passes once a later one replaces it in the watermark file",
          {"cycles": watermark_cycles('{"entries": {"q": {"cycle_id": "2026-12", "advanced_on": "2026-12-20"}}}')}, False),

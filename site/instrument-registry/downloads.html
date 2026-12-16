@@ -11,8 +11,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Workplace Health Standard">
 <meta property="og:url" content="https://openworkplacehealth.org/instrument-registry/downloads.html">
-<meta property="og:title" content="Downloads | OWHS">
-<meta property="og:description" content="Download the registry as JSON, CSV, or PDF.">
+<meta property="og:title" content="Download the evidence library | OWHS">
+<meta property="og:description" content="Everything in the evidence library is free to download and reuse: a spreadsheet of every grade, a printable summary and the full data.">
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,8 +20,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
-<title>Downloads | OWHS</title>
-<meta name="description" content="Download the registry as JSON, CSV, or PDF.">
+<title>Download the evidence library | OWHS</title>
+<meta name="description" content="Everything in the evidence library is free to download and reuse: a spreadsheet of every grade, a printable summary and the full data.">
 <style>
 :root{--ink:#101418;--body:#33393f;--muted:#5c646c;--line:#e3e6e9;--accent:#0b6e5f;--accent-soft:#e6f2f0;--paper:#ffffff;--wash:#f6f7f8;--mono:'IBM Plex Mono',monospace;--amber:#8a6d1f;--amber-soft:#f4f0e6;--red:#8a2b2b;--red-soft:#f6ecec}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -139,6 +139,26 @@ footer.owhs p{max-width:800px}
 .subnav a:hover,.subnav a.here{color:var(--accent);font-weight:600}
 .banklink{background:var(--accent-soft);border-radius:6px;padding:10px 14px;font-size:14px;max-width:780px;margin:12px 0}
 @media (max-width:640px){ body{font-size:15.5px} .wrap{padding:0 16px 24px} }
+
+.steps-plain{margin:14px 0 14px 22px}
+.steps-plain li{margin:8px 0}
+.actions-plain{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:22px 0 8px}
+.actions-plain .small{font-size:15px}
+.entry{border:var(--edge);border-radius:var(--r-m);background:var(--paper);padding:16px 20px;margin:14px 0;max-width:880px}
+.entry h3{margin:0 0 6px}
+.entry .prophead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.entry .plain{margin:6px 0 0;font-size:16px}
+.entry details{margin-top:12px;padding:10px 14px}
+.entry details summary{cursor:pointer;font-size:16px;min-height:24px}
+.entry details .findings{font-size:16px}
+.entry details .meta{font-size:15px}
+.who{margin:18px 0}
+.freeze{font-size:15px}
+.dl-table{max-width:880px}
+.dl-table td,.dl-table th,.dl-table td:first-child{font-size:16px}
+details.older{margin:12px 0;padding:12px 16px;max-width:880px}
+details.older summary{cursor:pointer;font-size:16px}
+@media print{.entry details::details-content,details.older::details-content{content-visibility:visible;display:block}}
 </style>
 <script src="/assets/evidence.js" defer></script>
 <!-- theme -->
@@ -148,43 +168,39 @@ footer.owhs p{max-width:800px}
 <link rel="stylesheet" href="/assets/owhs.css">
 <!-- /theme -->
 <!-- mobile --><style>@media (max-width:640px){.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}table:not(.matrix){display:block;max-width:100%;overflow-x:auto}p,li,dd,a,:not(pre)>code{overflow-wrap:anywhere}td p,td li,td a,td code,th a{overflow-wrap:normal}}</style><!-- /mobile -->
-<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/instrument-registry/downloads.html","url":"https://openworkplacehealth.org/instrument-registry/downloads.html","name":"Downloads","description":"Download the registry as JSON, CSV, or PDF.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"about":{"@id":"https://openworkplacehealth.org/instrument-registry/#dataset"},"mainEntity":{"@id":"https://openworkplacehealth.org/instrument-registry/#dataset"},"breadcrumb":{"@id":"https://openworkplacehealth.org/instrument-registry/downloads.html#breadcrumb"}},{"@type":"Dataset","@id":"https://openworkplacehealth.org/instrument-registry/#dataset","name":"OWHS Instrument Evidence Base","alternateName":"OWHS instrument registry dataset","description":"Graded evidence on 27 instruments used to measure workplace health and wellbeing (31 records), with licence class, provenance and citations for each. Dataset version 0.9.0, schema 0.7, rubric 1.6. Grades are single-rater. The registry describes instruments and never reproduces their items.","url":"https://openworkplacehealth.org/instrument-registry/","version":"0.9.0","dateModified":"2026-12-18","inLanguage":"en-GB","license":["https://creativecommons.org/licenses/by/4.0/","https://www.apache.org/licenses/LICENSE-2.0"],"isAccessibleForFree":true,"creator":{"@type":"Organization","@id":"https://openworkplacehealth.org/#project","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"publisher":{"@type":"Organization","@id":"https://openworkplacehealth.org/#project","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"distribution":[{"@type":"DataDownload","name":"Instrument evidence base v0.9.0 (JSON, schema 0.7)","contentUrl":"https://openworkplacehealth.org/instrument-registry/instrument-evidence-base-v0.9.0.json","encodingFormat":"application/json"},{"@type":"DataDownload","name":"Instrument evidence matrix with licence class and citation counts (CSV)","contentUrl":"https://openworkplacehealth.org/instrument-registry/instrument-evidence-matrix-full.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","name":"Instrument registry matrix and records (PDF)","contentUrl":"https://openworkplacehealth.org/instrument-registry/instrument-registry.pdf","encodingFormat":"application/pdf"}]},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/instrument-registry/downloads.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"Instrument registry","item":"https://openworkplacehealth.org/instrument-registry/"},{"@type":"ListItem","position":3,"name":"Downloads","item":"https://openworkplacehealth.org/instrument-registry/downloads.html"}]}]}</script><!-- /jsonld -->
+<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/instrument-registry/downloads.html","url":"https://openworkplacehealth.org/instrument-registry/downloads.html","name":"Download the evidence library","description":"Everything in the evidence library is free to download and reuse: a spreadsheet of every grade, a printable summary and the full data.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"about":{"@id":"https://openworkplacehealth.org/instrument-registry/#dataset"},"mainEntity":{"@id":"https://openworkplacehealth.org/instrument-registry/#dataset"},"breadcrumb":{"@id":"https://openworkplacehealth.org/instrument-registry/downloads.html#breadcrumb"}},{"@type":"Dataset","@id":"https://openworkplacehealth.org/instrument-registry/#dataset","name":"OWHS Instrument Evidence Base","alternateName":"OWHS instrument registry dataset","description":"Graded evidence on 27 instruments used to measure workplace health and wellbeing (31 records), with licence class, provenance and citations for each. Dataset version 0.9.0, schema 0.7, rubric 1.6. Grades are single-rater. The registry describes instruments and never reproduces their items.","url":"https://openworkplacehealth.org/instrument-registry/","version":"0.9.0","dateModified":"2026-12-18","inLanguage":"en-GB","license":["https://creativecommons.org/licenses/by/4.0/","https://www.apache.org/licenses/LICENSE-2.0"],"isAccessibleForFree":true,"creator":{"@type":"Organization","@id":"https://openworkplacehealth.org/#project","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"publisher":{"@type":"Organization","@id":"https://openworkplacehealth.org/#project","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"distribution":[{"@type":"DataDownload","name":"Instrument evidence base v0.9.0 (JSON, schema 0.7)","contentUrl":"https://openworkplacehealth.org/instrument-registry/instrument-evidence-base-v0.9.0.json","encodingFormat":"application/json"},{"@type":"DataDownload","name":"Instrument evidence matrix with licence class and citation counts (CSV)","contentUrl":"https://openworkplacehealth.org/instrument-registry/instrument-evidence-matrix-full.csv","encodingFormat":"text/csv"},{"@type":"DataDownload","name":"Instrument registry matrix and records (PDF)","contentUrl":"https://openworkplacehealth.org/instrument-registry/instrument-registry.pdf","encodingFormat":"application/pdf"}]},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/instrument-registry/downloads.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"Instrument registry","item":"https://openworkplacehealth.org/instrument-registry/"},{"@type":"ListItem","position":3,"name":"Download the evidence library","item":"https://openworkplacehealth.org/instrument-registry/downloads.html"}]}]}</script><!-- /jsonld -->
 <!-- analytics --><script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_UBxs6DIFwK73c1QzudH8AWR6HHZtNAkqhpbz3lCcPfg',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',defaults:'2026-05-30',cookieless_mode:'always',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:true,disable_session_recording:true,capture_heatmaps:false,capture_performance:false,capture_dead_clicks:false,rageclick:false,disable_surveys:true});</script><!-- /analytics -->
 </head>
 <body>
-<!-- header --><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/" aria-current="true">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
-<div class="subnav reg-subnav"><div class="wrap"><a href="index.html">Overview</a><a href="how-to-read.html">How to read this registry</a><a href="single-items.html">Single-item measures</a><a href="admission.html">How an instrument enters</a><a href="rubric.html">Grading rubric v1.6</a><a href="corrections.html">Corrections, errata and right of reply</a><a href="downloads.html" class="here">Downloads</a></div></div>
+<!-- header --><a class="skip-link" href="#main">Skip to content</a><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/" aria-current="true">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
+<!-- main --><main id="main"><div class="subnav reg-subnav"><div class="wrap"><a href="index.html">Overview</a><a href="how-to-read.html">How to read this registry</a><a href="single-items.html">Single-item measures</a><a href="admission.html">How an instrument enters</a><a href="rubric.html">Grading rubric v1.6</a><a href="corrections.html">Corrections, errata and right of reply</a><a href="downloads.html" class="here">Downloads</a></div></div>
 <article><div class="wrap">
 
-<h1>Downloads</h1>
-<p class="lede">The registry is published as a canonical JSON dataset, a grade-matrix CSV, and a printable PDF.</p>
-<nav class="toc onpage" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#previous-versions">Previous versions</a></li><li><a href="#how-to-cite">How to cite</a></li><li><a href="#licensing">Licensing</a></li></ol></nav>
-<ul>
-<li><a href="instrument-evidence-base-v0.9.0.json">instrument-evidence-base-v0.9.0.json</a>: the canonical dataset
-(31 records at schema v0.7: full findings, grades with evidence state, rubric version and review flags, provenance, licence classes with archived steward pages, citations, corrections, errata, right of reply).</li>
-<li><a href="instrument-evidence-matrix-full.csv">instrument-evidence-matrix-full.csv</a>: the 27-instrument
-grade matrix, generated from the dataset at each build, with the criterion split and each cell's indirectness flag or absence type.</li>
-<li><a href="RUBRIC-v1.6.md">RUBRIC-v1.6.md</a>: the grading rubric every cell cites.</li>
-<li><a href="ADMISSION-v1.1.md">ADMISSION-v1.1.md</a>: the admission rule, how an instrument gets a record at all.</li>
-<li><a href="instrument-registry.pdf">instrument-registry.pdf</a>: a printable export of the matrix and record summaries.</li>
-</ul>
-<p>Relations between records (item-of, short-form-of, screens-for, corresponds-with, embeds) are in the dataset as <code>relations</code> on each
-record, forward only, each with the study it rests on; the <a href="single-items.html">single-item measures page</a> renders them.</p>
-<h2 id="previous-versions">Previous versions</h2>
-<p>Earlier dataset files stay at their URLs so that citations resolve: <a href="instrument-evidence-base-v0.8.0.json">instrument-evidence-base-v0.8.0.json</a>, <a href="instrument-evidence-base-v0.7.0.json">instrument-evidence-base-v0.7.0.json</a>, <a href="instrument-evidence-base-v0.6.0.json">instrument-evidence-base-v0.6.0.json</a>, <a href="instrument-evidence-base-v0.5.0.json">instrument-evidence-base-v0.5.0.json</a>, <a href="instrument-evidence-base-v0.4.0.json">instrument-evidence-base-v0.4.0.json</a>, <a href="instrument-evidence-base-v0.3.0.json">instrument-evidence-base-v0.3.0.json</a>, <a href="instrument-evidence-base-v0.2.json">instrument-evidence-base-v0.2.json</a>, <a href="instrument-evidence-base-v0.2.2.json">instrument-evidence-base-v0.2.2.json</a>, <a href="instrument-evidence-base-v0.2.1.json">instrument-evidence-base-v0.2.1.json</a>, <a href="instrument-evidence-base-v0.1.json">instrument-evidence-base-v0.1.json</a>.
-What changed between versions is on the <a href="corrections.html">corrections page</a> under dataset changes.</p>
-<h2 id="how-to-cite">How to cite</h2>
-<div class="callout">Open Workplace Health Standard, Instrument Registry, dataset v0.9.0 (2026-09-03).
-Available at openworkplacehealth.org. Grades are editorial assessments of published evidence for a working-adult
-audience; see the methodology page for the grading conventions.</div>
-<p>Fuller citation text for the registry, the specification and the question bank, with BibTeX, is on the <a href="../cite.html">how to cite page</a>.</p>
-<h2 id="licensing">Licensing</h2>
-<p>Registry text is licensed <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; the dataset structure is
-licensed <a target="_blank" rel="noopener" href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. Instrument item text is never reproduced in
-this registry; each instrument's own licence status is recorded on its page, verified against the steward's current terms
-where possible.</p>
+<h1>Download the evidence library</h1>
+<p class="lede">Everything in the library is free to download and reuse.</p>
+<nav class="toc onpage" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li><a href="#licensing">Using it</a></li><li><a href="#previous-versions">Older versions</a></li></ol></nav>
+<table class="dl-table">
+<thead><tr><th scope="col">What it is</th><th scope="col">File</th></tr></thead>
+<tbody>
+<tr><td><strong>Every grade in a spreadsheet</strong> (CSV): one row for each questionnaire</td><td><a href="instrument-evidence-matrix-full.csv">instrument-evidence-matrix-full.csv</a></td></tr>
+<tr><td><strong>A printable summary</strong> (PDF)</td><td><a href="instrument-registry.pdf">instrument-registry.pdf</a></td></tr>
+<tr><td><strong>The full data</strong> (JSON), for software: every finding, study, licence and correction. It also records how questionnaires are related, such as a short form and its long form.</td><td><a href="instrument-evidence-base-v0.9.0.json">instrument-evidence-base-v0.9.0.json</a></td></tr>
+<tr><td><strong>The grading rules</strong></td><td><a href="RUBRIC-v1.6.md">RUBRIC-v1.6.md</a></td></tr>
+<tr><td><strong>The rule for getting in</strong></td><td><a href="ADMISSION-v1.1.md">ADMISSION-v1.1.md</a></td></tr>
+</tbody>
+</table>
+<p>One person gave these grades, and no outside specialist has checked them yet. Don't use them to rank questionnaires.</p>
+<h2 id="licensing">Using it</h2>
+<p>Our words are <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> and the data structure is <a target="_blank" rel="noopener" href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a>. You can use both, including in something you sell, under their terms.</p>
+<p>The questionnaires themselves belong to their owners. Check each one's licence on its page.</p>
+<p id="how-to-cite"><a href="../cite.html">How to cite it</a></p>
+<h2 id="previous-versions">Older versions</h2>
+<details class="older"><summary>Earlier dataset files</summary>
+<p>Earlier dataset files stay at their URLs so that citations resolve: <a href="instrument-evidence-base-v0.8.0.json">instrument-evidence-base-v0.8.0.json</a>, <a href="instrument-evidence-base-v0.7.0.json">instrument-evidence-base-v0.7.0.json</a>, <a href="instrument-evidence-base-v0.6.0.json">instrument-evidence-base-v0.6.0.json</a>, <a href="instrument-evidence-base-v0.5.0.json">instrument-evidence-base-v0.5.0.json</a>, <a href="instrument-evidence-base-v0.4.0.json">instrument-evidence-base-v0.4.0.json</a>, <a href="instrument-evidence-base-v0.3.0.json">instrument-evidence-base-v0.3.0.json</a>, <a href="instrument-evidence-base-v0.2.json">instrument-evidence-base-v0.2.json</a>, <a href="instrument-evidence-base-v0.2.2.json">instrument-evidence-base-v0.2.2.json</a>, <a href="instrument-evidence-base-v0.2.1.json">instrument-evidence-base-v0.2.1.json</a>, <a href="instrument-evidence-base-v0.1.json">instrument-evidence-base-v0.1.json</a>.</p>
+</details>
+<p>What changed between versions is on the <a href="corrections.html">corrections page</a> under dataset changes.</p>
 
-</div></article>
+</div></article></main><!-- /main -->
 <footer class="owhs"><div class="wrap">
   <p>OWHS Instrument Registry, dataset version 0.9.0 (schema 0.7), generated 2026-09-03;
   grades last confirmed 2026-09-03 under <a href="rubric.html">rubric v1.6</a>. A resource maintained under the

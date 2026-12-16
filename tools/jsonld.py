@@ -297,7 +297,7 @@ def blocks_for(rel, text, site):
             name = f"Draft specification v{ver}" + ("" if v2 else " (archived)")
             node["name"] = first
     elif sec == "sweeps":
-        parents = (("Evidence maintenance", "automation.html"),)
+        parents = (("How we keep the evidence up to date", "automation.html"),)
         m = re.search(r"filed (\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})", text)
         node.update({"@type": "Report", "about": {"@id": REG_DATASET_ID}, "creator": {"@id": PROJECT_ID}})
         if m:

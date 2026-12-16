@@ -202,8 +202,8 @@ def self_test():
     def lede_change(r):
         p = r / "docs" / "science.md"; p.write_text(p.read_text().replace("<!-- lede: ", "<!-- lede: Changed: ", 1))
     probe("a changed lede in a plain page's source is detected as drift", lede_change, "differs from a fresh render")
-    # the two layouts: science.md is plain (main landmark, lede, no footer lines of its own); review.md keeps the article layout
-    sci, rev = render(ROOT / "docs" / "science.md"), render(ROOT / "docs" / "open-review.md")
+    # the two layouts: science.md is plain (main landmark, lede, no footer lines of its own); the entity-graph guide keeps the article layout
+    sci, rev = render(ROOT / "docs" / "science.md"), render(ROOT / "docs" / "entity-graph-validation-v0.2.md")
     def _refuses(fn):
         try: fn()
         except ValueError: return True

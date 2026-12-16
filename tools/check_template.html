@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Check a file | OWHS</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Check an OWHS v0.2 record or bundle against the standard's Level 1 structural rules in your browser, with each failure explained. The file is not uploaded or sent anywhere.">
+<meta name="description" content="Paste in one OWHS record, or a set of linked records, and see whether it follows the format. It is checked in your browser and isn't uploaded or sent anywhere.">
 <style>
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(/check/vendor/fonts/inter-latin.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(/check/vendor/fonts/plexmono-400-latin.woff2) format('woff2')}
@@ -35,7 +35,6 @@ header{border-bottom:1px solid var(--line);padding:18px 0}
 .nav-links a:hover,.nav-links a[aria-current]{color:var(--accent)}
 
 .hero{padding:44px 0 26px}
-.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--accent);background:var(--accent-soft);padding:5px 12px;border-radius:4px;margin-bottom:18px}
 .hero h1{color:var(--ink);font-size:clamp(30px,4.6vw,44px);font-weight:700;letter-spacing:-0.02em;line-height:1.12;max-width:760px;text-wrap:balance}
 .hero .lede{font-size:18px;margin-top:16px;max-width:680px}
 
@@ -110,11 +109,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible
 .report pre{margin-top:10px;background:var(--wash);border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-family:var(--mono);font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto}
 .report summary{cursor:pointer;margin-top:12px;font-size:14px;color:var(--accent)}
 
-.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.two ul{margin:10px 0 0 18px;font-size:14.5px}
-.two li{margin-top:6px}
 .note{font-size:14px;color:var(--muted)}
-.two .note{margin-top:12px}
 
 footer{padding:34px 0 52px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line)}
 footer .fgrid{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:start}
@@ -123,9 +118,22 @@ footer .mark{font-size:15px;margin-bottom:10px}
 .foot-links{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:12.5px;text-align:right}
 footer .fgrid>.tm{grid-column:1/-1}
 
-@media (max-width:760px){.two,.samples ul{grid-template-columns:1fr}footer .fgrid{grid-template-columns:1fr}.foot-links{text-align:left}.finding dl{grid-template-columns:1fr;gap:2px}.finding dd{margin-bottom:6px}.hero{padding-top:32px}}
+@media (max-width:760px){.samples ul{grid-template-columns:1fr}footer .fgrid{grid-template-columns:1fr}.foot-links{text-align:left}.finding dl{grid-template-columns:1fr;gap:2px}.finding dd{margin-bottom:6px}.hero{padding-top:32px}}
 @media (prefers-reduced-motion:no-preference){.verdict{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
-@media print{header,.nav-links,.tool,.samples,.report .actions{display:none}}
+.hero .for-whom{margin-top:14px;max-width:680px}
+.privacy ul{font-size:16px}
+.plain-words h2+p,.plain-words h2+ul{margin-top:12px}
+.plain-words p,.plain-words li{font-size:16px;max-width:68ch}
+.plain-words ul{margin:12px 0 0 20px}
+.plain-words li{margin-top:6px}
+.plain-words p+p{margin-top:10px}
+.plain-words ul+p{margin-top:14px}
+.plain-words p+h2,.plain-words ul+h2{margin-top:34px}
+details.tech{margin-top:30px;padding:14px 18px}
+details.tech summary{cursor:pointer;font-size:17px;min-height:24px}
+details.tech h3{margin-top:18px}
+details.tech .note{font-size:15px;margin-top:10px}
+@media print{header,.nav-links,.tool,.samples,.report .actions{display:none}details.tech::details-content{content-visibility:visible;display:block}}
 </style>
 <script type="module" src="/check/check.js"></script>
 </head>
@@ -148,18 +156,18 @@ footer .fgrid>.tm{grid-column:1/-1}
 
 <main>
 <section class="hero"><div class="wrap">
-  <span class="status">OWHS v{{SCHEMA_VERSION}} · Level 1 structural check · runs in your browser</span>
-  <h1>Check a file against the standard</h1>
-  <p class="lede">Paste or drop one OWHS v{{SCHEMA_VERSION}} record, or an entity-graph bundle of records. The repository's reference validator runs on this page and tells you whether the file is structurally conformant (Level 1) and, where it is not, which field broke which rule.</p>
+  <h1>Check a file</h1>
+  <p class="lede">Paste in one OWHS record, or a set of linked records, and see whether it follows the format. If it doesn't, the page says which field is wrong and why.</p>
+  <p class="for-whom">This page is for whoever handles your data files. New to OWHS? <a href="/how-it-works.html">Start with how it works</a></p>
 </div></section>
 
 <section class="band first"><div class="wrap">
   <div class="privacy" role="note" aria-labelledby="privacy-title">
-    <h2 id="privacy-title">Your file stays in this browser</h2>
+    <h2 id="privacy-title">Your file stays with you</h2>
     <ul>
-      <li>The file is read and checked on this page. It is not uploaded, stored or sent anywhere, and this page has no visit counter.</li>
-      <li>The page's security policy lets it fetch only from openworkplacehealth.org, and the only things it fetches are its own files: the page itself, then the checker the first time you press Check. After that it makes no requests at all, so it keeps working with your connection switched off. Your browser's network panel will show this.</li>
-      <li>Even so, use synthetic or test records. Do not paste real personal data.</li>
+      <li>It is checked in your browser. It isn't uploaded, stored or sent anywhere, and we don't count visits to this page.</li>
+      <li>The page downloads the checker from this site the first time you press Check. After that it works with your connection off.</li>
+      <li>Please still use made-up records. Never paste in real people's data.</li>
     </ul>
   </div>
 
@@ -191,7 +199,7 @@ footer .fgrid>.tm{grid-column:1/-1}
   </div>
 
   <div class="samples">
-    <h3>Or try a synthetic example</h3>
+    <h3>Or try a made-up example</h3>
     <ul>
 {{SAMPLES}}
     </ul>
@@ -221,9 +229,22 @@ footer .fgrid>.tm{grid-column:1/-1}
   </div>
 </div></section>
 
-<section class="band"><div class="wrap two">
-  <div>
-    <h2>What a pass means</h2>
+<section class="band plain-words"><div class="wrap">
+  <h2>What a pass means</h2>
+  <p>The file has the right fields, in the right format, and follows the rules that tie those fields together. That is level 1 of the standard's three levels.</p>
+  <p>It isn't a certificate, and it doesn't mean the data is safe to share.</p>
+
+  <h2>What it can't tell you</h2>
+  <ul>
+    <li>Whether the terms used are in the current lists. That is level 2.</li>
+    <li>Whether the privacy rules have been followed. That is level 3, and no tool can tell that from a file alone.</li>
+    <li>Whether a name or something sensitive is hidden inside a field that allows text.</li>
+    <li>Whether the figures are true.</li>
+  </ul>
+  <p><a href="/spec/#the-privacy-profile-normative">Read the privacy rules</a></p>
+
+  <details class="tech"><summary>The technical detail</summary>
+    <h3>What a pass means</h3>
     <p>A pass means the file is <strong>structurally conformant</strong>: it meets <a href="/spec/#level-1-schema-valid">Level 1</a> of the specification's three conformance levels. It is not a compliance finding, a certificate or a privacy assessment. For one record the check is:</p>
     <ul>
       <li>the record against its v{{SCHEMA_VERSION}} JSON Schema: required fields, types, patterns, code values written into the schema, and no field the schema does not declare;</li>
@@ -232,9 +253,7 @@ footer .fgrid>.tm{grid-column:1/-1}
       <li>the named within-record rules <a href="/spec/#named-within-record-rules">C1 to C18</a> that apply to its type.</li>
     </ul>
     <p class="note">For a bundle, the entity-graph checker runs the same checks on every record, then the relationship checks G01 to G10 and the measurement checks described in the <a href="/entity-graph-validation.html">entity-graph guide</a>, and lists what it could not establish.</p>
-  </div>
-  <div>
-    <h2>What it does not check</h2>
+    <h3>What it does not check</h3>
     <ul>
       <li><a href="/spec/#level-2-code-lists">Level 2</a>: whether each coded value resolves to a current code-list version.</li>
       <li><a href="/spec/#level-3-privacy-profile">Level 3</a>: the privacy obligations. Whether an output is safe to disclose, whether a declared count is true, whether a value withheld by omission should have been suppressed, and whether a field reaches only the people its visibility class allows. The specification says plainly that no tool can verify these from a file alone.</li>
@@ -242,13 +261,10 @@ footer .fgrid>.tm{grid-column:1/-1}
       <li>References to records that are not in the file, and what an extension profile requires when no profile is supplied.</li>
     </ul>
     <p class="note">The <a href="/spec/#the-privacy-profile-normative">privacy profile</a> sets out the obligations a producer carries whatever this page says.</p>
-  </div>
-</div></section>
-
-<section class="band"><div class="wrap">
-  <h2>The same code as the reference validator</h2>
+  <h3>The same code as the reference validator</h3>
   <p>This page does not reimplement the rules. It runs <code>tools/validate.py</code> and <code>tools/check_entity_graph.py</code> from the repository, unchanged, in Python {{PYTHON_VERSION}} compiled to WebAssembly (Pyodide {{PYODIDE_VERSION}}) with jsonschema {{JSONSCHEMA_VERSION}}. The Python tools are the reference; this page is a way to run them without installing anything. A test in the repository runs all {{ALL_FIXTURES}} example files ({{RECORD_FIXTURES}} single records and {{BUNDLE_FIXTURES}} bundles) through the command-line tools and through this page in a headless browser, and fails on any difference in the verdict or in the rules reported.</p>
   <p>To run the same check on your own machine: <code>python tools/validate.py schemas/v0.2/AbsenceEpisode.json your-file.json</code>. Every file this page loads, with its source and licence, is listed in <a href="/check/vendor/MANIFEST.json">the vendor manifest</a>. Reference validator SHA-256 begins <code>{{VALIDATE_SHA}}</code>.</p>
+  </details>
 </div></section>
 </main>
 

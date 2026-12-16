@@ -23,6 +23,14 @@
     <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;The registry PDF in the site&#x27;s colours.&lt;/strong&gt; The PDF of the grades and record summaries now uses the site&#x27;s colours. No grade, citation or record data changed.&lt;/p&gt;</content>
   </entry>
   <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-registry-plain-words-pages</id>
+    <title>Registry Page generator (v0.9.0 unchanged): Three evidence library pages reworded: How a questionnaire gets into the library, Corrections, and Download ...</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Three evidence library pages reworded:&lt;/strong&gt; How a questionnaire gets into the library, Corrections, and Download the evidence library. Only the words changed. No grade, status or citation changed.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-registry-record-pages-notes-and-grade-meaning</id>
     <title>Registry Page generator (v0.9.0 unchanged): Record pages: working notes removed, grade meaning added.</title>
     <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>

@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Open Workplace Health Standard">
 <meta property="og:url" content="https://openworkplacehealth.org/automation.html">
-<meta property="og:title" content="Evidence maintenance | OWHS">
-<meta property="og:description" content="How the OWHS registry stays current: the monthly sweep, the human-merge rule, the failure alarms, and what the automation may never do.">
+<meta property="og:title" content="How we keep the evidence up to date | OWHS">
+<meta property="og:description" content="Computers look for new research. People decide what it means. How that works, what has gone wrong and what we could still miss.">
 <meta property="og:image" content="https://openworkplacehealth.org/owhs-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,42 +21,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://openworkplacehealth.org/owhs-card.png">
 <!-- /auto -->
-<title>Evidence maintenance | OWHS</title>
-<meta name="description" content="How the OWHS registry stays current: the monthly sweep, the human-merge rule, the failure alarms, and what the automation may never do.">
+<title>How we keep the evidence up to date | OWHS</title>
+<meta name="description" content="Computers look for new research. People decide what it means. How that works, what has gone wrong and what we could still miss.">
 <style>
-:root{--ink:#101418;--body:#33393f;--muted:#5c646c;--line:#e3e6e9;--accent:#0b6e5f;--accent-soft:#e6f2f0;--paper:#ffffff;--wash:#f6f7f8;--mono:'IBM Plex Mono',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,sans-serif;color:var(--body);background:var(--paper);line-height:1.7;font-size:17px}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
-a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-a:hover{color:var(--ink)}
-h1,h2,h3{color:var(--ink);line-height:1.25}
-h1{font-size:clamp(28px,4.5vw,40px);font-weight:700;letter-spacing:-0.02em;margin-bottom:10px}
-h2{font-size:22px;font-weight:700;margin:40px 0 12px}
-h3{font-size:17px;font-weight:600;margin:24px 0 6px}
-p{margin:14px 0;max-width:760px}
-ul,ol{margin:14px 0 14px 22px}
-li{margin:7px 0}
-header{border-bottom:1px solid var(--line);padding:18px 0}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;max-width:1160px;margin:0 auto;padding:0 24px}
-.mark{font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
-.mark .dot{width:12px;height:12px;border-radius:50%;background:var(--accent);display:inline-block}
-.nav-links{display:flex;gap:22px;font-size:15px;flex-wrap:wrap}
-.nav-links a{text-decoration:none;color:var(--body)}
-.nav-links a:hover{color:var(--accent)}
-.meta{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:34px}
-article{padding:56px 0 30px}
-.quote{background:var(--wash);border-left:4px solid var(--accent);padding:22px 26px;margin:26px 0}
-.quote p{font-size:17px;color:var(--ink);font-weight:500;margin:0 0 8px}
-.quote p:last-child{margin-bottom:0}
-.callout{background:var(--accent-soft);border-radius:8px;padding:20px 24px;margin:24px 0}
-.callout p{margin:8px 0}
-table{border-collapse:collapse;width:100%;margin:18px 0;font-size:15px}
-th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
-th{background:var(--wash);color:var(--ink);font-weight:600}
-.mono{font-family:var(--mono);font-size:13.5px}
-footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:14px;color:var(--muted)}
-.small{font-size:14px;color:var(--muted)}
+main table.may{max-width:880px}
+main table.may td{font-size:1rem}
+@media (min-width:641px){main table.may td{width:50%}}
 </style>
 <!-- theme -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -65,48 +36,74 @@ footer{border-top:1px solid var(--line);padding:30px 0 56px;font-size:14px;color
 <link rel="stylesheet" href="/assets/owhs.css">
 <!-- /theme -->
 <!-- mobile --><style>@media (max-width:640px){.subnav .wrap{column-gap:16px;row-gap:2px}.subnav a{padding:4px 0}table:not(.matrix){display:block;max-width:100%;overflow-x:auto}p,li,dd,a,:not(pre)>code{overflow-wrap:anywhere}td p,td li,td a,td code,th a{overflow-wrap:normal}}</style><!-- /mobile -->
-<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/automation.html","url":"https://openworkplacehealth.org/automation.html","name":"Evidence maintenance","description":"How the OWHS registry stays current: the monthly sweep, the human-merge rule, the failure alarms, and what the automation may never do.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/automation.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/automation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"Evidence maintenance","item":"https://openworkplacehealth.org/automation.html"}]}]}</script><!-- /jsonld -->
+<!-- jsonld --><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://openworkplacehealth.org/automation.html","url":"https://openworkplacehealth.org/automation.html","name":"How we keep the evidence up to date","description":"Computers look for new research. People decide what it means. How that works, what has gone wrong and what we could still miss.","inLanguage":"en-GB","isPartOf":{"@type":"WebSite","@id":"https://openworkplacehealth.org/#website","name":"Open Workplace Health Standard","url":"https://openworkplacehealth.org/"},"breadcrumb":{"@id":"https://openworkplacehealth.org/automation.html#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://openworkplacehealth.org/automation.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://openworkplacehealth.org/"},{"@type":"ListItem","position":2,"name":"How we keep the evidence up to date","item":"https://openworkplacehealth.org/automation.html"}]}]}</script><!-- /jsonld -->
 <!-- analytics --><script>!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);posthog.init('phc_UBxs6DIFwK73c1QzudH8AWR6HHZtNAkqhpbz3lCcPfg',{api_host:'https://eu.i.posthog.com',ui_host:'https://eu.posthog.com',defaults:'2026-05-30',cookieless_mode:'always',person_profiles:'never',autocapture:false,capture_pageview:true,capture_pageleave:true,disable_session_recording:true,capture_heatmaps:false,capture_performance:false,capture_dead_clicks:false,rageclick:false,disable_surveys:true});</script><!-- /analytics -->
 </head>
 <body>
 
-<!-- header --><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
+<!-- header --><a class="skip-link" href="#main">Skip to content</a><header class="site-head"><div class="site-head-row"><a class="site-mark" href="/"><span class="site-mark-word"><svg class="site-mark-logo" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><path d="M15 2c7 0 13 5 12.5 12.5S21 28 14.5 28 2 23 2.5 15 8 2 15 2z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M9 15.5c2 3 4 4.5 6 4.5s4-1.5 6-4.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>OWHS</span><span class="site-mark-full">Open Workplace Health Standard</span></a><button class="site-menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button><nav class="site-nav" id="site-nav" aria-label="Main"><ul><li><a href="/how-it-works.html">What it is</a></li><li><a href="/standard.html">The standard</a></li><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a class="site-nav-action" href="/contribute.html">Take part</a></li><li><a href="/search.html">Search</a></li></ul></nav></div></header><script src="/assets/menu.js" defer></script><!-- /header -->
 
-<article><div class="wrap">
-  <h1>Evidence maintenance: current process and planned automation</h1>
-  <p class="meta">the maintenance engine · updated 16 December 2026</p>
+<main id="main" class="plain"><div class="wrap">
+  <h1>How we keep the evidence up to date</h1>
+  <p class="lede">Computers look for new research. People decide what it means. This page says how that works, what has gone wrong and what we could still miss.</p>
 
-  <p>This page distinguishes the evidence-maintenance process used so far from the automation still to be implemented. Reports and proposed changes are open to inspection. An automated search is not a judgement about an instrument, and finding no new evidence does not establish that none exists.</p>
+  <section>
+    <h2>How a month works</h2>
+    <ol>
+      <li>On the 1st, a search looks for new papers in Europe PMC, OpenAlex and Crossref, three public indexes of research.</li>
+      <li>It lists what it found in a public issue on GitHub.</li>
+      <li>A person reads the list and proposes any change in public.</li>
+      <li>Accepted changes appear in <a href="changelog.html">what's new</a>.</li>
+    </ol>
+    <p>Other checks look for papers that have been corrected or withdrawn, and for changes to licences. <a href="status.html">See what has run</a></p>
+  </section>
 
-  <h2>Current process</h2>
-  <p>The September 2026 sweep used web search because its execution environment blocked direct access to PubMed, Europe PMC, Crossref and publisher pages. It produced a report and a proposal that was reviewed and merged. The registry pages were then regenerated by hand. The <a href="sweeps/2026-09.html">September report</a> records the published results. The proposal itself was not in the public repository, and this cycle does not establish a running public end-to-end update pipeline.</p>
-  <p>Four scheduled workflows now run in the <a href="https://github.com/openworkplacehealth/OWHS">public repository</a> and query the open indexes directly: a licence-source watcher, weekly since 7 September 2026, and since October a monthly harvest of candidate literature from Europe PMC, OpenAlex and Crossref, a monthly retraction watcher and a monthly tripwire that checks the harvest ran and completed. Their run logs are public, and what each may write is set out in the <a href="https://github.com/openworkplacehealth/OWHS/blob/main/evidence/README.md">evidence README</a>. The first cycle to be verified complete was <span data-claim="cycle-complete:2026-11" data-date="2026-11-19">November 2026, on 19 November</span>. Before that, the 1 October run had reached GitHub's six-hour limit and was cancelled with nothing written. The first November run, on 1 November, had finished in 29 minutes but ended partial, because OpenAlex, used without a key, refused to page past the first page of results for the two citation searches with more than 200 results.</p>
-  <p>Citations and review flags may be proposed for human review. Grades and statuses remain frozen, and licence classifications require source verification and a recorded decision. The public <a href="changelog.html">changelog</a> records accepted changes. Regeneration of the registry pages on merge is not yet automatic.</p>
+  <section>
+    <h2>What a computer may and may not do</h2>
+    <table class="stack may">
+      <thead><tr><th scope="col">It may suggest</th><th scope="col">It may never</th></tr></thead>
+      <tbody>
+        <tr><td data-label="It may suggest">Adding a study, and marking a grade to be looked at</td><td data-label="It may never">Change a grade</td></tr>
+        <tr><td data-label="It may suggest">Recording that a search was done</td><td data-label="It may never">Count a search as someone checking a grade</td></tr>
+        <tr><td data-label="It may suggest">That a licence page has changed</td><td data-label="It may never">Decide what a licence allows</td></tr>
+        <tr><td data-label="It may suggest">A questionnaire to consider</td><td data-label="It may never">Add a questionnaire without the published checks</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-  <h2>What the automation may and may not do</h2>
-  <table>
-    <tr><th>Permitted proposals</th><th>Prohibited automated changes</th></tr>
-    <tr><td>Add a citation with its source and flag the relevant cell for review</td><td>Change a grade, status, evidence form or population judgement</td></tr>
-    <tr><td>Record the scope and date of a completed search</td><td>Treat a search run as human confirmation of a grade</td></tr>
-    <tr><td>Flag a change to a licence source</td><td>Change a licence classification</td></tr>
-    <tr><td>Suggest an instrument for consideration</td><td>Admit an instrument without the published review process</td></tr>
-  </table>
-  <p>A search run does not authorise a grade change. New evidence is reviewed through the public corrections process. Findings that could affect a grade, status or licence classification are referred for human review through the public corrections process; automated sweeps do not apply these changes.</p>
+  <section>
+    <h2>What has gone wrong</h2>
+    <ul>
+      <li><strong>Earlier in 2026:</strong> an early version failed for a month and nobody noticed. There is now a separate check on the 3rd.</li>
+      <li><strong>September:</strong> the search tool couldn't reach the research indexes, so general web search was used. The proposal it led to wasn't in public. <a href="sweeps/2026-09.html">Report</a></li>
+      <li><strong>October:</strong> the first scheduled search ran into GitHub's six-hour limit and saved nothing. The warning went unread for weeks. Warnings now email a person. <a href="sweeps/2026-10.html">What happened</a></li>
+      <li><strong>November:</strong> the first try, on 1 November, stopped early because one index refused to give all its results. <span data-claim="cycle-complete:2026-11" data-date="2026-11-19">The second was completed on 19 November</span>. Nobody has read the papers it listed yet. <a href="sweeps/2026-11.html">Report</a></li>
+    </ul>
+  </section>
 
-  <h2>When it fails</h2>
-  <p>The failure mode this design guards hardest against is silence: an early version of the sweep failed silently for a month in 2026, and nobody noticed until the next run. The tripwire now runs on the third of each month and opens an issue when it cannot verify that month's harvest. An issue alone was not enough: the October and November ones went unread for weeks. The tripwire's issue, and the harvest's own issue when a cycle is not complete, is now assigned to the steward on GitHub with a mention, so GitHub emails a person. Its title names the month and the one action needed, and it says until when the month can be recovered; once that date has passed, it says the month can no longer be recovered.</p>
-  <p>The harvester prints its progress channel by channel and works to a time budget inside GitHub's limit, so a long run stops, writes what it found and says what it did not reach, instead of being cancelled with nothing. A missing or partial report must be treated as an incomplete maintenance cycle, not as a month with no new evidence. A replay fixture using saved source responses is not yet built.</p>
-  <p>The watchers say what they could not check. The licence watcher reports each page as changed, unchanged or not checked. Six pages refuse automated requests every week; they are listed as needing a person on every run and in a monthly reminder, and are never reported as unchanged. The retraction watcher names, on every run, the two cited DOIs that are registered with DataCite rather than Crossref and so cannot be checked at Crossref.</p>
+  <section>
+    <h2>What we could still miss</h2>
+    <ul>
+      <li>Papers that aren't in those three indexes, or that use words we don't search for.</li>
+      <li>Work in other languages, and manuals or reports that aren't public.</li>
+      <li>Six licence pages that block automatic checks. A person has to read those.</li>
+      <li>Two cited studies that can't be checked for corrections in the usual place, because they are registered somewhere else.</li>
+    </ul>
+    <p>Finding nothing new doesn't mean there is nothing new.</p>
+  </section>
 
-  <h2>Planned, and stated as planned</h2>
-  <p>Planned work comprises a measured historical retrieval check, automatic proposal creation, registry regeneration on merge and a saved-response regression fixture. The quarterly full-history search also needs a decision on how it should run: under the current plan it does not fit in one run, and its largest searches return more results than a run collects. Each capability will be described as running only after its workflow and run log are available here. Search coverage will remain limited by the sources, queries and access available.</p>
-
-  <h2>The blind spots, stated</h2>
-  <p>Web search and scholarly indexes have different coverage. Relevant work may be missed because of indexing, terminology, language, access restrictions or unavailable manuals and technical reports. Source failures and uncompleted searches must be reported separately from completed searches that found no candidates.</p>
-</div></article>
+  <section>
+    <h2>What isn't built yet</h2>
+    <ul>
+      <li>A test of how many known papers the search finds.</li>
+      <li>Turning accepted findings into proposals, and updating the pages, without someone doing it by hand.</li>
+      <li>A full search of older research every three months. It is too big for one run as things stand.</li>
+    </ul>
+    <p>The technical detail is in the <a href="https://github.com/openworkplacehealth/OWHS/blob/main/evidence/README.md">evidence folder's guide</a>.</p>
+  </section>
+</div></main>
 
 <footer><div class="wrap">
-  <p>The Open Workplace Health Standard (OWHS) · early open specification · prose CC-BY 4.0, schemas and data Apache 2.0 · <a href="index.html">openworkplacehealth.org</a></p>
 <!-- mark --><div class="site-foot"><div class="site-foot-cols"><nav class="site-foot-col" aria-labelledby="site-foot-standard"><p class="site-foot-head" id="site-foot-standard">The standard</p><ul><li><a href="/how-it-works.html">How it works</a></li><li><a href="/standard.html">Inside the standard</a></li><li><a href="/schemas/">Schemas</a></li><li><a href="/codelists/">Code lists</a></li><li><a href="/check/">Check a file</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-evidence"><p class="site-foot-head" id="site-foot-evidence">The evidence</p><ul><li><a href="/instrument-registry/">Evidence library</a></li><li><a href="/question-bank/">Question bank</a></li><li><a href="/methods.html">How we grade</a></li><li><a href="/science.html">How to read the evidence</a></li></ul></nav><nav class="site-foot-col" aria-labelledby="site-foot-project"><p class="site-foot-head" id="site-foot-project">The project</p><ul><li><a href="/changelog.html">What's new</a></li><li><a href="/why.html">The case for a standard</a></li><li><a href="/governance.html">Governance</a></li><li><a href="/governance.html#maintainers">Who maintains this</a></li><li><a href="/review.html">Open review</a></li><li><a href="/status.html">Is it maintained?</a></li><li><a href="/cite.html">How to cite</a></li><li><a href="/status.html#follow">Follow</a></li><li><a href="/feed.xml">Feed</a></li><li><a href="/legal.html">Legal</a></li><li><a href="/privacy.html">Privacy</a></li></ul></nav></div><p class="tm site-foot-contact">Contact: <a href="mailto:hello@openworkplacehealth.org">hello@openworkplacehealth.org</a></p><p class="tm">OWHS® is a registered trade mark of All Toogether Ltd (UK00004439888). For licences and third-party wording, see the <a href="/legal.html">legal page</a>.</p><p class="tm">No cookies, no advertising, no marketing. Visits are counted without identifying anyone. <a href="/privacy.html">Privacy</a> · <a href="/legal.html">Legal</a></p></div><!-- /mark -->
 </div></footer>
 </body>

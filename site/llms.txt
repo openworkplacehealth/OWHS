@@ -22,11 +22,11 @@ Two things, one project. The standard says what a workplace-health record is: en
 - https://openworkplacehealth.org/governance.html : who runs OWHS, how the conflict of interest is handled, how decisions are made, and when control would move to a wider group
 - https://openworkplacehealth.org/contribute.html : take part: find the mistake, find what's missing, try it on your own data; the call for two independent specialists to check the grades; the interest declaration
 - https://openworkplacehealth.org/changelog.html : every version of the registry and the specification, dated
-- https://openworkplacehealth.org/automation.html : what the monthly evidence sweep may and may not do
+- https://openworkplacehealth.org/automation.html : how we keep the evidence up to date: computers look for new research, people decide what it means; what a computer may and may not do, what has gone wrong and what we could still miss
 - https://openworkplacehealth.org/search.html : site search
 - https://openworkplacehealth.org/schemas/ : every JSON Schema with its identifier, the raw JSON and the specification section that defines it
 - https://openworkplacehealth.org/codelists/ : every code list with its version, its source and its codes
-- https://openworkplacehealth.org/status.html : what runs and when, the last month recorded as verified (none yet), the months that were missed, where to see live results, and how to follow changes
+- https://openworkplacehealth.org/status.html : is it maintained? What runs and when, the last month with a complete search on record, the months that were missed, and how to follow changes
 - https://openworkplacehealth.org/cite.html : how to cite the specification, the registry dataset and the question bank, by version number and address; no DOI has been issued
 - https://openworkplacehealth.org/using-owhs.html : the public register of organisations that say they use or map to OWHS, with what a listing means; empty today
 
@@ -35,7 +35,7 @@ Two things, one project. The standard says what a workplace-health record is: en
 - https://openworkplacehealth.org/instrument-registry/how-to-read.html : explainer, how to read a registry record and what a grade does and does not mean
 - https://openworkplacehealth.org/methods.html : how we grade: how far to trust the grades, what the evidence library looks at, and what each grade means
 - https://openworkplacehealth.org/instrument-registry/single-items.html : single-item measures, each linked to the multi-item instrument it was validated against, with the cited study
-- https://openworkplacehealth.org/instrument-registry/admission.html : how an instrument enters the registry
+- https://openworkplacehealth.org/instrument-registry/admission.html : how a questionnaire gets into the library: the short version and the full rule
 - https://openworkplacehealth.org/instrument-registry/rubric.html : grading rubric v1.6 (grade scale, evidence states, evidence forms, three-value indirectness flag defined by population type and never by country or language with its population-naming basis stated on every cell, the High precondition of two cited studies with a sample size and a named statistic of the property graded, listed per property, the population-sensitive list, absence types, how a cell is derived, the freeze, the inter-rater procedure)
 - https://openworkplacehealth.org/instrument-registry/corrections.html : corrections process, errata, right of reply
 - https://openworkplacehealth.org/sweeps/2026-11.html : evidence sweep report, november 2026, the latest
@@ -44,7 +44,7 @@ Two things, one project. The standard says what a workplace-health record is: en
 
 ## The catalogue: question bank
 - https://openworkplacehealth.org/question-bank/ : the Workplace Wellbeing Question Bank v0.2.0, a provenance-tracked catalogue of public survey items for measuring wellbeing at work: 13 topic groups, 85 items, 46 carrying wording verified verbatim against the primary source and openly licensed for redistribution; the rest catalogued with full provenance and the reason wording is held. Nothing is paraphrased. Successor to the archived 2020 bank of the What Works Centre for Wellbeing, which informed coverage only, not arrangement.
-- https://openworkplacehealth.org/question-bank/domains.html : the items by topic group
+- https://openworkplacehealth.org/question-bank/domains.html : the questions sorted into topics
 - https://openworkplacehealth.org/question-bank/verification.html : the per-item verification table, the wording of record, and the source documents matched against (URL and SHA-256)
 - https://openworkplacehealth.org/question-bank/rights.html : the rebuild-not-republish protocol, the per-source licence audit, and the content policy
 
