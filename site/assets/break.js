@@ -7,8 +7,10 @@
 
    With scripts off, or printed, the page shows the record and then all seven changes with their results as a list. With scripts on
    this file adds the class brk-js to <html>, builds one set of real radio buttons from the list, and shows one result at a time in a
-   polite live region. Every result and every changed record is also laid, hidden, in the same grid cell as the one on show, so the
-   boxes are always as tall as their tallest state and nothing on the page moves when the choice changes. */
+   polite live region. Every changed record is also laid, hidden, in the same grid cell as the one on show, and so is every result,
+   so each box is as tall as its tallest state. break.css uses that to keep things still: on a computer nothing moves when the
+   choice changes; on a phone the result drops its reserved height, so only what is below it (the record) moves, never the choices.
+   The "Check a file" line moves in beside the choices. */
 (function () {
   'use strict';
   var list = document.getElementById('brk-list');
@@ -146,5 +148,7 @@
 
   pick(0);                 /* filled before it is in the page, so nothing is announced on load */
   slot.appendChild(fs);
-  slot.appendChild(outWrap);
+  var more = document.getElementById('brk-more');
+  if (more) slot.appendChild(more);
+  slot.parentNode.insertBefore(outWrap, slot.nextSibling);
 })();

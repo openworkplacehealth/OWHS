@@ -30,6 +30,7 @@ main .wrap{max-width:1120px;margin:0 auto}
 .std-head{max-width:880px}
 .std-head h1{margin-bottom:12px}
 main section{padding-top:clamp(52px,6vw,80px)}
+main section#try{padding-top:clamp(26px,3vw,40px)}
 main h2{margin:0 0 14px}
 main p{margin:14px 0}
 main h2 + p{margin-top:0}
@@ -53,6 +54,7 @@ main h2 + p{margin-top:0}
 .levels li::before{content:counter(lv);position:absolute;left:18px;top:13px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--paper);font-family:var(--font-display);font-weight:800}
 .more-links{margin:6px 0 0 1.3em}
 .more-links li{margin:6px 0}
+@media (max-width:759.98px){main .fig:has(> a.erd-open) > p{display:none}main .fig:has(> a.erd-open) > .cap{border-bottom:0}}
 @media (max-width:640px){
   main table.recs-table,main table.recs-table thead,main table.recs-table tbody,main table.recs-table tr,main table.recs-table th,main table.recs-table td,
   main table.vis-table,main table.vis-table thead,main table.vis-table tbody,main table.vis-table tr,main table.vis-table th,main table.vis-table td{display:block;width:auto;max-width:100%;overflow:visible}
@@ -87,7 +89,7 @@ main h2 + p{margin-top:0}
 <div class="std-head">
   <h1>Inside the standard</h1>
   <p class="meta">Version 0.2, draft · <a href="spec/">Read the full specification</a></p>
-  <p class="lede">This page shows you the standard itself: the records it covers, a real example you can try to break, and the rules on who sees what. The specification has every field and every rule.</p>
+  <p class="lede">This page shows you the standard itself: the records it covers, a worked example you can try to break, and the rules on who sees what. The specification has every field and every rule.</p>
 </div>
 
 <section class="brk" id="try" aria-labelledby="try-h">
@@ -97,7 +99,7 @@ main h2 + p{margin-top:0}
        them. Every checker line is the reference validator's own output, proven by tools/check_site_examples.py. -->
   <div class="brk-body" id="brk">
     <div class="brk-slot" id="brk-slot"></div>
-<pre class="brk-rec" id="brk-rec"><span class="ln">{</span><span class="ln" data-key="episodeId">  <span class="k">"episodeId"</span>: <span class="v">"abs-2026-000123"</span>,</span><span class="ln" data-key="pseudonymId">  <span class="k">"pseudonymId"</span>: <span class="v">"owhs:pseudo:a1b2c3d4e5f60718"</span>,<span class="c">// keyed hash; no name, ever</span></span><span class="ln" data-key="reasonCode">  <span class="k">"reasonCode"</span>: <span class="v">"musculoskeletal"</span>,<span class="c">// ONS reason taxonomy</span></span><span class="ln" data-key="startDate">  <span class="k">"startDate"</span>: <span class="v">"2026-03-02"</span>,</span><span class="ln" data-key="endDate">  <span class="k">"endDate"</span>: <span class="v">"2026-03-13"</span>,</span><span class="ln" data-key="workingDaysLost">  <span class="k">"workingDaysLost"</span>: <span class="v">9</span>,<span class="c">// ONS 7.5-hour day unit</span></span><span class="ln" data-key="fitNoteFlag">  <span class="k">"fitNoteFlag"</span>: <span class="v">true</span>,</span><span class="ln" data-key="workRelatedFlag">  <span class="k">"workRelatedFlag"</span>: <span class="v">false</span>,</span><span class="ln" data-key="sourceProvenance">  <span class="k">"sourceProvenance"</span>: <span class="v">{ <span class="k">"sourceType"</span>: "hris" }</span></span><span class="ln">}</span></pre>
+<pre class="brk-rec" id="brk-rec"><span class="ln">{</span><span class="ln" data-key="episodeId">  <span class="k">"episodeId"</span>: <span class="v">"abs-2026-000123"</span>,</span><span class="ln" data-key="pseudonymId">  <span class="k">"pseudonymId"</span>: <span class="v">"owhs:pseudo:a1b2c3d4e5f60718"</span>,<span class="c">// a code, not a name</span></span><span class="ln" data-key="reasonCode">  <span class="k">"reasonCode"</span>: <span class="v">"musculoskeletal"</span>,<span class="c">// from the agreed list</span></span><span class="ln" data-key="startDate">  <span class="k">"startDate"</span>: <span class="v">"2026-03-02"</span>,</span><span class="ln" data-key="endDate">  <span class="k">"endDate"</span>: <span class="v">"2026-03-13"</span>,</span><span class="ln" data-key="workingDaysLost">  <span class="k">"workingDaysLost"</span>: <span class="v">9</span>,<span class="c">// a working day is 7.5 hours</span></span><span class="ln" data-key="fitNoteFlag">  <span class="k">"fitNoteFlag"</span>: <span class="v">true</span>,</span><span class="ln" data-key="workRelatedFlag">  <span class="k">"workRelatedFlag"</span>: <span class="v">false</span>,</span><span class="ln" data-key="sourceProvenance">  <span class="k">"sourceProvenance"</span>: <span class="v">{ <span class="k">"sourceType"</span>: "hris" }</span></span><span class="ln">}</span></pre>
     <div class="brk-static" id="brk-static">
       <p class="brk-q" id="brk-q">What would you change?</p>
       <ol class="brk-list" id="brk-list" aria-labelledby="brk-q">
@@ -183,8 +185,8 @@ main h2 + p{margin-top:0}
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#absenceepisode"><code>AbsenceEpisode</code></a></span><span class="plain">A sickness absence</span></th><td>One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note.</td></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#returntoworkoutcome"><code>ReturnToWorkOutcome</code></a></span><span class="plain">The return to work</span></th><td>What happened next: whether the person came back in full, on a phased return or not at all, and whether the return lasted.</td></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#ohepisode"><code>OHEpisode</code></a></span><span class="plain">An occupational health case</span></th><td>A referral to occupational health and the opinion given to the manager. There is no field for a diagnosis or clinical notes.</td></tr>
-<tr><th scope="row"><span class="tech"><a href="spec/index.html#reasonableadjustment-new-in-v0.2"><code>ReasonableAdjustment</code></a></span><span class="plain">An adjustment</span></th><td>An Equality Act adjustment: category, status, review date. One of the few things lawfully individual and employer-visible, and enumerated as such.</td></tr>
-<tr><th scope="row"><span class="tech"><a href="spec/index.html#instrumentadministration"><code>InstrumentAdministration</code></a></span><span class="plain">A survey taken</span></th><td>One completed questionnaire: which one, which version and the score. The questions themselves are not copied in.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#reasonableadjustment-new-in-v0.2"><code>ReasonableAdjustment</code></a></span><span class="plain">An adjustment</span></th><td>A change made under the Equality Act: what kind, where it has got to and the dates it runs.</td></tr>
+<tr><th scope="row"><span class="tech"><a href="spec/index.html#instrumentadministration"><code>InstrumentAdministration</code></a></span><span class="plain">A survey taken</span></th><td>A questionnaire someone was given: which one, which version, whether they finished it and the score. The questions themselves are not copied in.</td></tr>
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#wellbeingobservation"><code>WellbeingObservation</code></a></span><span class="plain">A single question answered</span></th><td>The answer to a single wellbeing question, and how the question was asked.</td></tr>
 </tbody>
 <tbody data-group="out">
@@ -199,7 +201,7 @@ main h2 + p{margin-top:0}
 <tr><th scope="row"><span class="tech"><a href="spec/index.html#crosswalk-new-in-v0.2"><code>Crosswalk</code></a></span><span class="plain">Links to other frameworks</span></th><td>How OWHS terms line up with the HSE Management Standards and ISO 45003.</td></tr>
 </tbody>
 <tbody data-group="reserved">
-<tr class="grp"><th scope="rowgroup" colspan="2">Reserved for later</th></tr>
+<tr class="grp"><th scope="rowgroup" colspan="2">Names held for later</th></tr>
 <tr><th scope="row"><span class="tech"><code>RiskAssessment</code></span><span class="plain">A risk assessment</span><span class="tech"><code>WorkplaceIncident</code></span><span class="plain">A workplace incident</span></th><td>Names held for a later version. They have no fields yet.</td></tr>
 </tbody>
 </table>

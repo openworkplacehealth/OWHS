@@ -5,16 +5,18 @@
    an action that goes anywhere.
 
    Scripts off, and in print: the record, then the seven changes and their results as a numbered list.
-   Scripts on (html.brk-js): the choices and the result above the record on a phone; from 900px the record on the left and the
-   choices and the result on the right. Each of the record and the result shares one grid cell with every other state of itself,
-   laid hidden, so it is always as tall as its tallest state and nothing below it moves when the choice changes. */
+   Scripts on (html.brk-js): on a phone the choices, then the result, then the record, then the "Check a file" line; the result
+   is only as tall as its own words, so the record below it may move but the choices never do. From 900px the record on the left
+   with the result straight under it, and the choices and the "Check a file" line on the right. The record shares one grid cell
+   with every other state of itself, laid hidden, so it is always as tall as its tallest state; from 900px the result does too,
+   so nothing on the page moves when the choice changes. */
 
 .brk .brk-body { margin-top: 22px; }
 
 /* The record */
 .brk pre.brk-rec {
-  margin: 0; padding: 16px 18px; background: var(--paper); color: var(--ink); border: var(--edge); border-radius: var(--r-m);
-  font-family: var(--font-code); font-size: 0.875rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; max-width: 100%;
+  margin: 0; padding: 12px 16px; background: var(--paper); color: var(--ink); border: var(--edge); border-radius: var(--r-m);
+  font-family: var(--font-code); font-size: 0.875rem; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; overflow-x: visible; max-width: 100%;
 }
 .brk pre.brk-rec .ln { display: block; padding: 0 8px; margin: 0 -8px; border-left: 4px solid transparent; border-radius: 4px; }
 .brk pre.brk-rec .ln.is-added, .brk pre.brk-rec .ln.is-changed { background: var(--wash); border-left-color: var(--ink); }
@@ -50,14 +52,20 @@
 
 /* Scripts on */
 .brk-js .brk .brk-static { display: none; }
-.brk-js .brk .brk-body { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tool" "more" "rec"; align-items: start; }
-.brk-js .brk .brk-slot { grid-area: tool; min-width: 0; }
+.brk-js .brk .brk-body { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "tool" "res" "rec" "more"; align-items: start; }
+.brk-js .brk .brk-slot { display: contents; }
+.brk-js .brk .brk-choose { grid-area: tool; }
+.brk-js .brk .brk-outwrap { grid-area: res; min-width: 0; }
 .brk-js .brk .brk-recwrap { grid-area: rec; display: grid; min-width: 0; }
 .brk-js .brk .brk-recwrap > pre { grid-area: 1 / 1; }
 .brk-js .brk .brk-more { grid-area: more; margin: 0; }
 .brk .brk-sizer { visibility: hidden; }
+.brk .brk-outwrap > .brk-sizer { display: none; }
 @media (min-width: 900px) {
-  .brk-js .brk .brk-body { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-areas: "rec tool" "rec more"; grid-template-rows: auto 1fr; column-gap: 32px; row-gap: 18px; }
+  .brk-js .brk .brk-body { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); grid-template-areas: "rec tool" "res tool"; grid-template-rows: auto 1fr; column-gap: 32px; row-gap: 16px; }
+  .brk-js .brk .brk-slot { display: block; grid-area: tool; min-width: 0; }
+  .brk-js .brk .brk-more { margin: 16px 0 0; }
+  .brk .brk-outwrap > .brk-sizer { display: block; }
 }
 
 /* The choices: real radio buttons, each label at least 48px tall */
@@ -74,7 +82,7 @@
 .brk .brk-opt:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
 
 /* The result on show, and its hidden twins */
-.brk .brk-outwrap { display: grid; margin-top: 16px; }
+.brk .brk-outwrap { display: grid; }
 .brk .brk-outwrap > .brk-result { grid-area: 1 / 1; }
 .brk .brk-result { background: var(--paper); color: var(--ink); border: var(--edge); border-left-width: 8px; border-radius: var(--r-m); padding: 14px 18px 16px; }
 .brk .brk-result[data-verdict="refused"] { background: var(--bad-soft); border-color: var(--bad); }
@@ -82,9 +90,11 @@
 .brk .brk-result .brk-word { display: block; font-size: 1.375rem; line-height: 1.2; margin-bottom: 6px; }
 
 @media print {
-  .brk-js .brk .brk-body { display: block; }
-  .brk-js .brk .brk-slot, .brk-js .brk .brk-recwrap > pre { display: none; }
-  .brk-js .brk .brk-recwrap { display: block; }
+  .brk-js .brk .brk-body { display: flex; flex-direction: column; align-items: stretch; }
+  .brk-js .brk .brk-recwrap { order: 1; display: block; }
+  .brk-js .brk .brk-static { order: 2; }
+  .brk-js .brk .brk-slot { order: 3; display: block; }
+  .brk-js .brk .brk-choose, .brk-js .brk .brk-outwrap, .brk-js .brk .brk-recwrap > pre { display: none; }
   .brk-js .brk .brk-recwrap > pre.brk-base { display: block; visibility: visible; }
   .brk-js .brk .brk-static { display: block; }
   .brk .brk-more { margin-top: 18px; }

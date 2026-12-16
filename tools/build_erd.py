@@ -53,7 +53,7 @@ GROUPS = [
     ("person", "One person, without a name"),
     ("out", "What comes out"),
     ("shared", "Shared lists"),
-    ("reserved", "Reserved for later"),
+    ("reserved", "Names held for later"),
 ]
 
 # technical name, group, plain name, one or two sentences
@@ -135,9 +135,8 @@ STORY = [
 ]
 
 # The record table on Inside the standard: one row per record type (the two reserved names share one), shown in the map's groups and
-# order with the map's plain name under the technical name. The sentences are that page's approved copy. ReasonableAdjustment keeps
-# its earlier sentence: the approved one said the record holds when the adjustment will be looked at again, and its schema in
-# schemas/v0.2/ has no such field.
+# order with the map's plain name under the technical name. The sentences are that page's approved copy, checked against
+# schemas/v0.2/ (ReasonableAdjustment: adjustmentCategory, status, startDate and endDate; InstrumentAdministration: completionStatus).
 STANDARD_HEAD = ("Record", "What it holds")
 STANDARD_ROWS = [
     (("Organisation",), "The employer, with its Companies House number, industry code and size band."),
@@ -149,8 +148,8 @@ STANDARD_ROWS = [
     (("AbsenceEpisode",), "One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note."),
     (("ReturnToWorkOutcome",), "What happened next: whether the person came back in full, on a phased return or not at all, and whether the return lasted."),
     (("OHEpisode",), "A referral to occupational health and the opinion given to the manager. There is no field for a diagnosis or clinical notes."),
-    (("ReasonableAdjustment",), "An Equality Act adjustment: category, status, review date. One of the few things lawfully individual and employer-visible, and enumerated as such."),
-    (("InstrumentAdministration",), "One completed questionnaire: which one, which version and the score. The questions themselves are not copied in."),
+    (("ReasonableAdjustment",), "A change made under the Equality Act: what kind, where it has got to and the dates it runs."),
+    (("InstrumentAdministration",), "A questionnaire someone was given: which one, which version, whether they finished it and the score. The questions themselves are not copied in."),
     (("WellbeingObservation",), "The answer to a single wellbeing question, and how the question was asked."),
     (("AggregateReport",), "A figure for a group: how many people it covers, how many took part and what was held back."),
     (("BenchmarkRelease",), "A set of figures to compare against, showing which kinds of employer went into it and how many."),
