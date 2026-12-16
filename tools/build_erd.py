@@ -232,7 +232,7 @@ BOXES = [
 # neutral labels the current pages use.
 LABELS = {
     "v0.1": {"title": "OWHS v0.1 entity map", "reserved": "reserved, no fields in v0.1", "AggregateReport": "the only way results leave"},
-    "current": {"title": "OWHS entity map, drawn for v0.1 and unchanged in v0.2", "reserved": "reserved, no fields yet", "AggregateReport": "aggregate results for release"},
+    "current": {"title": "OWHS entity map, the same entities in v0.1 and v0.2", "reserved": "reserved, no fields yet", "AggregateReport": "aggregate results for release"},
 }
 OUTPUTS = {"v0.1": "owhs-erd-v0.1.svg", "current": "owhs-erd-current.svg"}
 MAP_PAGE, FIGURE_PAGE = "erd.html", "standard.html"
