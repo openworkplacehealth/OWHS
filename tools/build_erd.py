@@ -147,7 +147,7 @@ STANDARD_ROWS = [
     (("BenefitUtilisation",), "How many times a service was used in a period. Counts only, never who used it."),
     (("DisabilityParticipation",), "A few counts for the whole employer, kept small until there is a national definition. They can't be published as a comparison yet."),
     (("WorkerPseudonym",), "A code that stands in for a person, with broad bands such as age group. There is no field for a name, an email address or a date of birth."),
-    (("AbsenceEpisode",), "One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note. A medical code can be added by those licensed to use one. The employer never sees it."),
+    (("AbsenceEpisode",), "One sickness absence: the dates, the reason from the Office for National Statistics' list, the working days lost and whether there was a fit note. A medical code can be added by those licensed to use one. The employer never sees one person's."),
     (("ReturnToWorkOutcome",), "What happened next: whether the person came back in full, on a phased return, with changes to the job or not at all, and whether the return lasted."),
     (("OHEpisode",), "A referral to occupational health and the opinion given to the manager. There is no field for a diagnosis or clinical notes."),
     (("ReasonableAdjustment",), "A change made so that someone can do their job, such as those the Equality Act asks for: what kind, where it has got to and the dates it runs."),
