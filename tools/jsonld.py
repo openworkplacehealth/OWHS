@@ -296,6 +296,10 @@ def blocks_for(rel, text, site):
                 parents = ()
             name = f"Draft specification v{ver}" + ("" if v2 else " (archived)")
             node["name"] = first
+    elif sec == "maps":
+        parents = (("Evidence library", "instrument-registry/index.html"),)
+        if rel != "maps/index.html":
+            parents = parents + (("Outcomes map", "maps/index.html"),)
     elif sec == "sweeps":
         parents = (("How we keep the evidence up to date", "automation.html"),)
         m = re.search(r"filed (\d{1,2}) (" + "|".join(MONTHS) + r") (\d{4})", text)

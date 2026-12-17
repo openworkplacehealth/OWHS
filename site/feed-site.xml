@@ -47,6 +47,14 @@
     <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;The evidence library now uses dataset v0.9.2.&lt;/strong&gt; The record pages, downloads, citation details, search and the files for AI assistants are built from it. The nine corrected records say so at the top and link to their correction. Three grades are marked for review because we read a cited paper in full, and their pages give that reason. How we grade counts them separately from the grades marked because a new study was added. The downloads page lists v0.9.1 with the earlier versions.&lt;/p&gt;</content>
   </entry>
   <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-site-outcomes-map</id>
+    <title>Site: Two maps of the research, as a first version.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-18T00:00:00Z</published>
+    <updated>2026-12-18T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;18 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;Two maps of the research, as a first version.&lt;/strong&gt; The &lt;a href=&quot;https://openworkplacehealth.org/maps/&quot;&gt;outcomes map&lt;/a&gt; starts from sickness absence, people leaving and six other outcomes. It shows what studies found came before each one, and what has been tried. The &lt;a href=&quot;https://openworkplacehealth.org/maps/work-ability.html&quot;&gt;work ability map&lt;/a&gt; shows how studies of the Work Ability Index and the Work Ability Score cite each other. AI did the search and wrote the summaries, and no person has checked them yet. Both pages say so. The maps carry no grades and change none.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-18-site-plain-words-how-it-works-and-standard</id>
     <title>Site: How it works and Inside the standard, in plainer words.</title>
     <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>

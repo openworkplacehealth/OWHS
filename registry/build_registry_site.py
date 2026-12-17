@@ -1342,6 +1342,7 @@ def build_index():
 <p class="stamp">Data version {esc(D["version"])}</p>
 <h1>Evidence library</h1>
 <p class="title-line">{len(GRADED)} surveys and measures, each graded on eight things. Pick one to see the studies behind its grades.</p>
+<p style="margin-top:10px"><a class="go" href="/maps/">See what comes before sickness absence, people leaving and other outcomes</a></p>
 <div class="filters">
 <div class="filter-row" role="group" aria-labelledby="f-lic-label"><span class="f-label" id="f-lic-label">Show:</span>
 <input type="radio" name="lic" id="l-all" checked><label for="l-all">All</label>
