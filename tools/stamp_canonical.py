@@ -27,7 +27,7 @@ ROBOTS = '<meta name="robots" content="noindex, nofollow">' if POLICY == "noinde
 FOOT_COLUMNS = [
     ("standard", "The standard", [("/how-it-works.html", "How it works"), ("/standard.html", "Inside the standard"), ("/schemas/", "Schemas"),
                                   ("/codelists/", "Code lists"), ("/check/", "Check a file")]),
-    ("evidence", "The evidence", [("/instrument-registry/", "Evidence library"), ("/question-bank/", "Question bank"), ("/methods.html", "How we grade"),
+    ("evidence", "The evidence", [("/instrument-registry/", "Evidence library"), ("/maps/", "Outcomes map"), ("/question-bank/", "Question bank"), ("/methods.html", "How we grade"),
                                   ("/science.html", "How to read the evidence")]),
     ("project", "The project", [("/changelog.html", "What's new"), ("/why.html", "The case for a standard"), ("/governance.html", "Governance"), ("/governance.html#maintainers", "Who maintains this"), ("/review.html", "Open review"), ("/status.html", "Is it maintained?"),
                                 ("/cite.html", "How to cite"), ("/status.html#follow", "Follow"), ("/feed.xml", "Feed"), ("/legal.html", "Legal"),

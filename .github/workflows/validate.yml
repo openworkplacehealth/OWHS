@@ -151,6 +151,10 @@ jobs:
         run: python tools/build_cite.py --check
       - name: citation generator behaves as documented (no DOI claimed, creators as the repository names them)
         run: python tools/build_cite.py --self-test
+      - name: the maps are a fresh build of their sources
+        run: python tools/build_maps.py --check
+      - name: the map generator behaves as documented (links join things that exist, the not-yet-checked notice is there)
+        run: python tools/build_maps.py --self-test
       - name: the register of users is a fresh build of its data file, which is schema-checked
         run: python tools/build_users.py --check
       - name: register generator behaves as documented

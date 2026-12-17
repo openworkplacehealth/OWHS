@@ -31,6 +31,8 @@ Two things, one project. The standard says what a workplace-health record is: en
 - https://openworkplacehealth.org/using-owhs.html : the public register of organisations that say they use or map to OWHS, with what a listing means; empty today
 
 ## The catalogue: instrument registry
+- https://openworkplacehealth.org/maps/ : outcomes map, first version: what studies found came before sickness absence, people leaving and six other outcomes, and what has been tried; AI did the search, no person has checked it yet, and it carries no grades
+- https://openworkplacehealth.org/maps/work-ability.html : work ability map, first version: how studies of the Work Ability Index and the Work Ability Score cite each other, 1991 to 2025; a line means one paper cites another, not that they agree
 - https://openworkplacehealth.org/instrument-registry/ : the instrument evidence registry, the open synthesis of the published evidence on instruments used to measure workplace health and wellbeing, scope the whole field by construct (27 instruments graded so far, 31 records, stage one, across eight psychometric evidence properties in the matrix, with a ninth (populations, languages and norms) on each record, cited, versioned, licence class tracked with archived source pages; single-item measures linked in the data to the instruments they screen for). Dataset v0.9.2, schema 0.7, rubric 1.6.
 - https://openworkplacehealth.org/instrument-registry/how-to-read.html : explainer, how to read a registry record and what a grade does and does not mean
 - https://openworkplacehealth.org/methods.html : how we grade: how far to trust the grades, what the evidence library looks at, and what each grade means

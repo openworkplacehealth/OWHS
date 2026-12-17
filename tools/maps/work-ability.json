@@ -1,0 +1,1846 @@
+{
+ "nodes": [
+  {
+   "id": "10.1093/occmed/52.4.177",
+   "lane": "steady",
+   "t": "Asked again after four weeks",
+   "f": "The group average barely moved. Two in three people (66%) landed in the same category both times.",
+   "who": "97 construction workers aged 40 and over, Netherlands",
+   "y": 2002,
+   "au": "de Zwart B",
+   "title": "Test-retest reliability of the Work Ability Index questionnaire",
+   "url": "https://doi.org/10.1093/occmed/52.4.177",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 13
+  },
+  {
+   "id": "10.5271/sjweh.979",
+   "lane": "predict",
+   "t": "Young workers in Finland",
+   "f": "Low scores went with higher odds of long-term sick leave in the following year, for men and for women.",
+   "who": "3,725 employees aged 31, Finland",
+   "y": 2006,
+   "au": "Kujala V",
+   "title": "Work ability index of young employees and their sickness absence during the following year",
+   "url": "https://doi.org/10.5271/sjweh.979",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 7
+  },
+  {
+   "id": "10.1093/occmed/kqn148",
+   "lane": "predict",
+   "t": "Builders over 40",
+   "f": "Moderate and poor scores went with a higher risk of later disability.",
+   "who": "850 construction workers aged 40 and over",
+   "y": 2009,
+   "au": "Alavinia S",
+   "title": "Determinants of work ability and its predictive value for disability",
+   "url": "https://doi.org/10.1093/occmed/kqn148",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 13
+  },
+  {
+   "id": "10.1093/occmed/kqq093",
+   "lane": "fit",
+   "t": "One score or two?",
+   "f": "The questions fell into two linked groups, not one. Only five of the seven parts fitted clearly.",
+   "who": "324 workers, Germany",
+   "y": 2010,
+   "au": "Martus P",
+   "title": "A comparative analysis of the Work Ability Index",
+   "url": "https://doi.org/10.1093/occmed/kqq093",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 9
+  },
+  {
+   "id": "10.1007/s10926-012-9355-3",
+   "lane": "fit",
+   "t": "Persian version",
+   "f": "Answers were consistent and steady when repeated. The questions fell into three groups.",
+   "who": "Health care workers, Iran",
+   "y": 2012,
+   "au": "Abdolalizadeh M",
+   "title": "The psychometric properties of an Iranian translation of the Work Ability Index (WAI) questionnaire",
+   "url": "https://doi.org/10.1007/s10926-012-9355-3",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 10
+  },
+  {
+   "id": "10.1016/j.apmr.2013.05.003",
+   "lane": "predict",
+   "t": "People with back pain",
+   "f": "After medical rehabilitation, people with very low scores were more likely to apply for a disability pension. The study was small, so the figures are uncertain.",
+   "who": "294 patients with chronic back pain",
+   "y": 2013,
+   "au": "Bethge M",
+   "title": "Work Ability Index predicts application for disability pension after work-related medical rehabilitation for chronic back pain",
+   "url": "https://doi.org/10.1016/j.apmr.2013.05.003",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 2
+  },
+  {
+   "id": "10.5271/sjweh.3428",
+   "lane": "one",
+   "t": "One question against seven parts",
+   "f": "The full index was clearly better at telling who would go on to a disability pension. The authors recommended the full index for screening.",
+   "who": "11,537 male construction workers",
+   "y": 2014,
+   "au": "Roelen C",
+   "title": "Work ability as prognostic risk marker of disability pension: single-item work ability score versus multi-item work ability index",
+   "url": "https://doi.org/10.5271/sjweh.3428",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index",
+    "Work Ability Score"
+   ],
+   "mk": [
+    "wai",
+    "was"
+   ],
+   "n": 8
+  },
+  {
+   "id": "10.1093/occmed/kqv052",
+   "lane": "predict",
+   "t": "Frequent or long sick leave",
+   "f": "Higher scores went with less sick leave, both frequent and long-term.",
+   "who": "3,660 employees",
+   "y": 2015,
+   "au": "Notenbomer A",
+   "title": "Associations of work ability with frequent and long-term sickness absence",
+   "url": "https://doi.org/10.1093/occmed/kqv052",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 1
+  },
+  {
+   "id": "10.1371/journal.pone.0126969",
+   "lane": "predict",
+   "t": "Office workers",
+   "f": "Poorer scores went with more sick days over the next year. But the cut-off for poor work ability found only 7.5% of the people who had 15 or more sick days.",
+   "who": "1,331 office workers, Netherlands",
+   "y": 2015,
+   "au": "Reeuwijk K",
+   "title": "The Prognostic Value of the Work Ability Index for Sickness Absence among Office Workers",
+   "url": "https://doi.org/10.1371/journal.pone.0126969",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 4
+  },
+  {
+   "id": "10.5271/sjweh.3598",
+   "lane": "predict",
+   "t": "Council staff in Finland",
+   "f": "People with poor scores were more likely to go on to a disability pension. The full index separated the groups more than a single question did.",
+   "who": "5,251 municipal employees, Finland",
+   "y": 2016,
+   "au": "Jääskeläinen A",
+   "title": "Work ability index and perceived work ability as predictors of disability pension: a prospective study among Finnish municipal employees",
+   "url": "https://doi.org/10.5271/sjweh.3598",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index",
+    "Work Ability Score"
+   ],
+   "mk": [
+    "wai",
+    "was"
+   ],
+   "n": 5
+  },
+  {
+   "id": "10.1177/1403494817702759",
+   "lane": "predict",
+   "t": "The Swedish public",
+   "f": "The full index was better than any of its single questions at telling who would have long-term sick leave over four years.",
+   "who": "1,786 employed people, Sweden",
+   "y": 2017,
+   "au": "Lundin A",
+   "title": "Predictive validity of the Work Ability Index and its individual items in the general population",
+   "url": "https://doi.org/10.1177/1403494817702759",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index",
+    "Work Ability Score"
+   ],
+   "mk": [
+    "wai",
+    "was"
+   ],
+   "n": 6
+  },
+  {
+   "id": "10.1007/s10926-018-9803-9",
+   "lane": "fit",
+   "t": "A check across Germany",
+   "f": "Two linked groups fitted better than one: how able people feel, and their health.",
+   "who": "3,968 employees, Germany",
+   "y": 2018,
+   "au": "Freyer M",
+   "title": "Factorial Validity of the Work Ability Index Among Employees in Germany",
+   "url": "https://doi.org/10.1007/s10926-018-9803-9",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 7
+  },
+  {
+   "id": "10.1002/1348-9585.12028",
+   "lane": "fit",
+   "t": "Factory workers in Iran",
+   "f": "All seven parts gave fairly steady answers when repeated.",
+   "who": "750 petrochemical and car workers, Iran",
+   "y": 2019,
+   "au": "Adel M",
+   "title": "Validity and reliability of work ability index (WAI) questionnaire among Iranian workers; a study in petrochemical and car manufacturing industries",
+   "url": "https://doi.org/10.1002/1348-9585.12028",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 6
+  },
+  {
+   "id": "10.1093/occmed/kqz083",
+   "lane": "predict",
+   "t": "Ten years on",
+   "f": "Two of the index's questions, on physical and mental work ability, predicted long-term sick leave over ten years.",
+   "who": "Sweden. Our record has no number of people",
+   "y": 2019,
+   "au": "Palmlöf L",
+   "title": "Poor work ability increases sickness absence over 10 years",
+   "url": "https://doi.org/10.1093/occmed/kqz083",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 1
+  },
+  {
+   "id": "10.1007/s10926-019-09871-0",
+   "lane": "fit",
+   "t": "Spanish version",
+   "f": "The questions fell into three groups. Scores went with general health.",
+   "who": "Working people who speak Spanish",
+   "y": 2020,
+   "au": "Bascour-Sandoval C",
+   "title": "Psychometric Properties of the Spanish Version of the Work Ability Index in Working Individuals",
+   "url": "https://doi.org/10.1007/s10926-019-09871-0",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 5
+  },
+  {
+   "id": "10.2478/sjph-2020-0008",
+   "lane": "fit",
+   "t": "Croatian version",
+   "f": "Answers were fairly consistent with each other.",
+   "who": "Nurses, Croatia",
+   "y": 2020,
+   "au": "Smrekar M",
+   "title": "Validation of the Croatian Version of Work Ability Index (WAI) in Population of Nurses on Transformed Item-Specific Scores",
+   "url": "https://doi.org/10.2478/sjph-2020-0008",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 0
+  },
+  {
+   "id": "10.1007/s00420-021-01740-9",
+   "lane": "one",
+   "t": "Quality of life",
+   "f": "The single question and the full index were almost equally linked to quality of life.",
+   "who": "Construction workers, Iran",
+   "y": 2021,
+   "au": "Mokarami H",
+   "title": "Comparison of the work ability index and the work ability score for predicting health-related quality of life",
+   "url": "https://doi.org/10.1007/s00420-021-01740-9",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index",
+    "Work Ability Score"
+   ],
+   "mk": [
+    "wai",
+    "was"
+   ],
+   "n": 0
+  },
+  {
+   "id": "10.3390/ijerph182412988",
+   "lane": "fit",
+   "t": "Health centres in Spain",
+   "f": "Two groups of questions fitted better than one.",
+   "who": "1,184 health centre workers, Spain",
+   "y": 2021,
+   "au": "Mateo Rodríguez I",
+   "title": "Psychometric Properties of the Work Ability Index in Health Centre Workers in Spain",
+   "url": "https://doi.org/10.3390/ijerph182412988",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 3
+  },
+  {
+   "id": "10.1097/jom.0000000000003032",
+   "lane": "predict",
+   "t": "Staying in work in Germany",
+   "f": "People with higher scores were less likely to be off sick long term, retire early or lose their job.",
+   "who": "2,426 people, Germany",
+   "y": 2023,
+   "au": "Conway P",
+   "title": "Work Ability and Work Nonparticipation: A Prospective Study of 2426 Participants in Germany",
+   "url": "https://doi.org/10.1097/jom.0000000000003032",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 0
+  },
+  {
+   "id": "10.1016/j.bjpt.2024.101060",
+   "lane": "one",
+   "t": "Online in Brazil",
+   "f": "The index split into two parts. The single question gave steady answers online.",
+   "who": "Brazil",
+   "y": 2024,
+   "au": "Pucci R",
+   "title": "Factorial analysis of the Brazilian-Portuguese version of the Work Ability Index, reproducibility and validity of the single item and the short version for online application",
+   "url": "https://doi.org/10.1016/j.bjpt.2024.101060",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index",
+    "Work Ability Score"
+   ],
+   "mk": [
+    "wai",
+    "was"
+   ],
+   "n": 1
+  },
+  {
+   "id": "10.1016/j.shaw.2023.12.001",
+   "lane": "fit",
+   "t": "Aircraft workers in Spain",
+   "f": "Two groups of questions fitted better than one. Scores went closely with how healthy people said they were.",
+   "who": "Aeronautical workers, Spain",
+   "y": 2024,
+   "au": "González-Domínguez M",
+   "title": "Work Ability Index: Psychometric Testing in Aeronautical Industry Workers",
+   "url": "https://doi.org/10.1016/j.shaw.2023.12.001",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 0
+  },
+  {
+   "id": "10.1590/1413-81232025309.07832024",
+   "lane": "fit",
+   "t": "Brazil, looked at again",
+   "f": "This large study treated the index as one score, but the fit was only marginal.",
+   "who": "3,051 nurses, Brazil",
+   "y": 2025,
+   "au": "Martinez M",
+   "title": "Validity and reliability of the Brazilian version of the Work Ability Index - WAI: a re-evaluation",
+   "url": "https://doi.org/10.1590/1413-81232025309.07832024",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Index"
+   ],
+   "mk": [
+    "wai"
+   ],
+   "n": 0
+  },
+  {
+   "id": "10.5271/sjweh.2917",
+   "lane": "one",
+   "t": "Women on long-term sick leave",
+   "f": "The single question and the full index agreed closely, and did about as well as each other at predicting sick leave.",
+   "who": "Women on long-term sick leave, Sweden",
+   "y": 2010,
+   "au": "Ahlstrom L",
+   "title": "The work ability index and single-item question: associations with sick leave, symptoms, and health--a prospective study of women on long-term sick leave",
+   "url": "https://doi.org/10.5271/sjweh.2917",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Score"
+   ],
+   "mk": [
+    "was"
+   ],
+   "n": 17
+  },
+  {
+   "id": "10.1186/1471-2458-13-305",
+   "lane": "one",
+   "t": "The single question gets a name",
+   "f": "The question on its own was called the Work Ability Score. It agreed moderately with the full index.",
+   "who": "12,389 workers",
+   "y": 2013,
+   "au": "El Fassi M",
+   "title": "Work ability assessment in a worker population: comparison and determinants of Work Ability Index and Work Ability score",
+   "url": "https://doi.org/10.1186/1471-2458-13-305",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Score"
+   ],
+   "mk": [
+    "was"
+   ],
+   "n": 9
+  },
+  {
+   "id": "10.3390/ijerph110505333",
+   "lane": "one",
+   "t": "Checked against heart rate",
+   "f": "Answers were moderately linked to measured heart rate in men, but not in women.",
+   "who": "Blue-collar workers",
+   "y": 2014,
+   "au": "Gupta N",
+   "title": "Face validity of the single work ability item: comparison with objectively measured heart rate reserve over several days",
+   "url": "https://doi.org/10.3390/ijerph110505333",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Score"
+   ],
+   "mk": [
+    "was"
+   ],
+   "n": 0
+  },
+  {
+   "id": "10.1177/1403494817745190",
+   "lane": "one",
+   "t": "Disability pensions in Finland",
+   "f": "People who rated their work ability as poor were far more likely to be on a disability pension within three years, and had more long sickness absence.",
+   "who": "About 11,100 employees, Finland",
+   "y": 2017,
+   "au": "Kinnunen U",
+   "title": "Work ability score and future work ability as predictors of register-based disability pension and long-term sickness absence: A three-year follow-up study",
+   "url": "https://doi.org/10.1177/1403494817745190",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Score"
+   ],
+   "mk": [
+    "was"
+   ],
+   "n": 3
+  },
+  {
+   "id": "10.1093/occmed/kqy010",
+   "lane": "steady",
+   "t": "Asked again after a week",
+   "f": "A close cousin of the single question gave only moderately steady answers.",
+   "who": "104 workers, Netherlands",
+   "y": 2018,
+   "au": "van Schaaijk A",
+   "title": "Reproducibility of work ability and work functioning instruments",
+   "url": "https://doi.org/10.1093/occmed/kqy010",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Score"
+   ],
+   "mk": [
+    "was"
+   ],
+   "n": 0
+  },
+  {
+   "id": "10.3390/ijerph16183386",
+   "lane": "one",
+   "t": "Nurses across Europe",
+   "f": "Short versions with one or two questions predicted burnout and wanting to leave nursing.",
+   "who": "Nurses in the European NEXT study",
+   "y": 2019,
+   "au": "Ebener M",
+   "title": "Validation of Short Measures of Work Ability for Research and Employee Surveys",
+   "url": "https://doi.org/10.3390/ijerph16183386",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Score"
+   ],
+   "mk": [
+    "was"
+   ],
+   "n": 4
+  },
+  {
+   "id": "10.1007/s10926-021-09982-7",
+   "lane": "steady",
+   "t": "Picking up change in rehab",
+   "f": "The single question picked up change during rehabilitation. A change of about 1.5 points mattered to people.",
+   "who": "Sick-listed workers with long-term pain, Netherlands",
+   "y": 2021,
+   "au": "Stienstra M",
+   "title": "Measurement Properties of the Work Ability Score in Sick-Listed Workers with Chronic Musculoskeletal Pain",
+   "url": "https://doi.org/10.1007/s10926-021-09982-7",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Score"
+   ],
+   "mk": [
+    "was"
+   ],
+   "n": 2
+  },
+  {
+   "id": "10.1007/s00586-022-07109-x",
+   "lane": "steady",
+   "t": "Low back pain",
+   "f": "The single question picked up change, but it didn't agree with other measures as well as expected.",
+   "who": "Patients with long-term low back pain",
+   "y": 2022,
+   "au": "Boekel I",
+   "title": "Validation of the work ability index-single item and the pain disability index-work item in patients with chronic low back pain",
+   "url": "https://doi.org/10.1007/s00586-022-07109-x",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Score"
+   ],
+   "mk": [
+    "was"
+   ],
+   "n": 0
+  },
+  {
+   "id": "10.1016/j.apmr.2024.10.018",
+   "lane": "steady",
+   "t": "People with physical disabilities",
+   "f": "Answers were steady over two to four weeks, in a very small group of 21.",
+   "who": "Rehabilitation patients, Netherlands",
+   "y": 2025,
+   "au": "van Dinter R",
+   "title": "Test-Retest Reliability and Agreement of the Work Ability Index-Single Item in Persons With Physical Disabilities",
+   "url": "https://doi.org/10.1016/j.apmr.2024.10.018",
+   "full": null,
+   "lib": true,
+   "m": [
+    "Work Ability Score"
+   ],
+   "mk": [
+    "was"
+   ],
+   "n": 0
+  },
+  {
+   "id": "https://openalex.org/W207821580",
+   "lane": "root",
+   "t": "Finnish studies of ageing workers",
+   "y": 1991,
+   "au": "Tuomi",
+   "title": "Prevalence and incidence rates of diseases and work ability in different work categories of municipal occupations",
+   "url": null,
+   "lib": false,
+   "n": 4,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W2471913145",
+   "lane": "root",
+   "t": "Own view against a clinical check",
+   "y": 1991,
+   "au": "Eskelinen",
+   "title": "Relationship between the self-assessment and clinical assessment of health status and work ability",
+   "url": null,
+   "lib": false,
+   "n": 5,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W1899188292",
+   "lane": "root",
+   "t": "Physical capacity and work ability",
+   "y": 1991,
+   "au": "Nygård",
+   "title": "Associations between functional capacity and work ability among elderly municipal employees",
+   "url": null,
+   "lib": false,
+   "n": 4,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W2185035581",
+   "lane": "root",
+   "t": "The Finnish project, 1981 to 1992",
+   "y": 1997,
+   "au": "Tuomi",
+   "title": "Summary of the Finnish research project (1981-1992) to promote the health and work ability of aging workers",
+   "url": null,
+   "lib": false,
+   "n": 8,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W2396722144",
+   "lane": "root",
+   "t": "Eleven years of change",
+   "y": 1997,
+   "au": "Ilmarinen",
+   "title": "Changes in the work ability of active employees over an 11-year period",
+   "url": null,
+   "lib": false,
+   "n": 5,
+   "full": null
+  },
+  {
+   "id": "guide",
+   "lane": "root",
+   "t": "Work Ability Index guide",
+   "y": 1998,
+   "au": "Tuomi",
+   "title": "Work Ability Index, 2nd revised edition. Finnish Institute of Occupational Health, Helsinki. First edition in English, 1994",
+   "url": null,
+   "lib": false,
+   "n": 14,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W2135422019",
+   "lane": "root",
+   "t": "A short guide for doctors",
+   "y": 2007,
+   "au": "Ilmarinen",
+   "title": "The Work Ability Index (WAI)",
+   "url": "https://doi.org/10.1093/occmed/kqm008",
+   "lib": false,
+   "n": 7,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W2117268873",
+   "lane": "root",
+   "t": "The idea of work ability",
+   "y": 2009,
+   "au": "Ilmarinen",
+   "title": "Work ability—a comprehensive concept for occupational health research and prevention",
+   "url": "https://doi.org/10.5271/sjweh.1304",
+   "lib": false,
+   "n": 14,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W2159512906",
+   "lane": "root",
+   "t": "What affects work ability",
+   "y": 2008,
+   "au": "Berg",
+   "title": "The effects of work-related and individual factors on the Work Ability Index: a systematic review",
+   "url": "https://doi.org/10.1136/oem.2008.039883",
+   "lib": false,
+   "n": 9,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W2060997588",
+   "lane": "predict",
+   "t": "Sick leave and early retirement",
+   "y": 2009,
+   "au": "Sell",
+   "title": "Predicting long-term sickness absence and early retirement pension from self-reported work ability",
+   "url": "https://doi.org/10.1007/s00420-009-0417-6",
+   "lib": false,
+   "n": 8,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W2008564028",
+   "lane": "fit",
+   "t": "Tested in a comparative survey",
+   "y": 2005,
+   "au": "Radkiewicz",
+   "title": "Psychometric properties of Work Ability Index in the light of comparative survey study",
+   "url": "https://doi.org/10.1016/j.ics.2005.02.089",
+   "lib": false,
+   "n": 18,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W1670900402",
+   "lane": "fit",
+   "t": "First Brazilian version",
+   "y": 2009,
+   "au": "Martínez",
+   "title": "Validade e confiabilidade da versão brasileira do Índice de Capacidade para o Trabalho",
+   "url": "https://doi.org/10.1590/s0034-89102009000300017",
+   "lib": false,
+   "n": 8,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W4231820250",
+   "lane": "fit",
+   "t": "Greek version",
+   "y": 2013,
+   "au": "Alexopoulos",
+   "title": "Work Ability Index: Validation of the Greek Version and Descriptive Data in Heavy Industry Employees",
+   "url": "https://doi.org/10.9734/bjmmr/2013/2552",
+   "lib": false,
+   "n": 8,
+   "full": null
+  },
+  {
+   "id": "https://openalex.org/W2079756427",
+   "lane": "fit",
+   "t": "Argentine version",
+   "y": 2008,
+   "au": "Peralta",
+   "title": "Validez y confiabilidad del Índice de Capacidad para el Trabajo en trabajadores del primer nivel de atención de salud en Argentina",
+   "url": "https://doi.org/10.18294/sc.2012.156",
+   "lib": false,
+   "n": 7,
+   "full": null
+  }
+ ],
+ "links": [
+  [
+   "10.1002/1348-9585.12028",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.1002/1348-9585.12028",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.1002/1348-9585.12028",
+   "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.1002/1348-9585.12028",
+   "guide"
+  ],
+  [
+   "10.1002/1348-9585.12028",
+   "https://openalex.org/W1670900402"
+  ],
+  [
+   "10.1002/1348-9585.12028",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1002/1348-9585.12028",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.1002/1348-9585.12028",
+   "https://openalex.org/W4231820250"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "10.1007/s10926-019-09871-0"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "10.1177/1403494817745190"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "10.1186/1471-2458-13-305"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "10.3390/ijerph16183386"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "10.5271/sjweh.3598"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "guide"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "https://openalex.org/W2135422019"
+  ],
+  [
+   "10.1007/s00420-021-01740-9",
+   "https://openalex.org/W2159512906"
+  ],
+  [
+   "10.1007/s00586-022-07109-x",
+   "10.1007/s10926-021-09982-7"
+  ],
+  [
+   "10.1007/s00586-022-07109-x",
+   "10.1186/1471-2458-13-305"
+  ],
+  [
+   "10.1007/s00586-022-07109-x",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1007/s00586-022-07109-x",
+   "10.5271/sjweh.3428"
+  ],
+  [
+   "10.1007/s00586-022-07109-x",
+   "guide"
+  ],
+  [
+   "10.1007/s10926-012-9355-3",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.1007/s10926-012-9355-3",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.1007/s10926-012-9355-3",
+   "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.1007/s10926-012-9355-3",
+   "https://openalex.org/W1670900402"
+  ],
+  [
+   "10.1007/s10926-012-9355-3",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1007/s10926-012-9355-3",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.1007/s10926-012-9355-3",
+   "https://openalex.org/W2471913145"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "guide"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "https://openalex.org/W1670900402"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "https://openalex.org/W2079756427"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "https://openalex.org/W2185035581"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "https://openalex.org/W2471913145"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "https://openalex.org/W4231820250"
+  ],
+  [
+   "10.1007/s10926-019-09871-0",
+   "10.1002/1348-9585.12028"
+  ],
+  [
+   "10.1007/s10926-019-09871-0",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.1007/s10926-019-09871-0",
+   "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.1007/s10926-019-09871-0",
+   "guide"
+  ],
+  [
+   "10.1007/s10926-019-09871-0",
+   "https://openalex.org/W1670900402"
+  ],
+  [
+   "10.1007/s10926-019-09871-0",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1007/s10926-019-09871-0",
+   "https://openalex.org/W2079756427"
+  ],
+  [
+   "10.1007/s10926-019-09871-0",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.1007/s10926-019-09871-0",
+   "https://openalex.org/W4231820250"
+  ],
+  [
+   "10.1007/s10926-021-09982-7",
+   "10.1002/1348-9585.12028"
+  ],
+  [
+   "10.1007/s10926-021-09982-7",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.1007/s10926-021-09982-7",
+   "10.1007/s10926-019-09871-0"
+  ],
+  [
+   "10.1007/s10926-021-09982-7",
+   "10.1186/1471-2458-13-305"
+  ],
+  [
+   "10.1007/s10926-021-09982-7",
+   "10.3390/ijerph16183386"
+  ],
+  [
+   "10.1007/s10926-021-09982-7",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1007/s10926-021-09982-7",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1007/s10926-021-09982-7",
+   "https://openalex.org/W2159512906"
+  ],
+  [
+   "10.1007/s10926-021-09982-7",
+   "https://openalex.org/W4231820250"
+  ],
+  [
+   "10.1016/j.apmr.2013.05.003",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.1016/j.apmr.2013.05.003",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1016/j.apmr.2013.05.003",
+   "https://openalex.org/W2060997588"
+  ],
+  [
+   "10.1016/j.apmr.2013.05.003",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.1016/j.apmr.2013.05.003",
+   "https://openalex.org/W2135422019"
+  ],
+  [
+   "10.1016/j.apmr.2024.10.018",
+   "10.1007/s10926-021-09982-7"
+  ],
+  [
+   "10.1016/j.apmr.2024.10.018",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.1016/j.apmr.2024.10.018",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1016/j.apmr.2024.10.018",
+   "10.5271/sjweh.3428"
+  ],
+  [
+   "10.1016/j.apmr.2024.10.018",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1016/j.apmr.2024.10.018",
+   "https://openalex.org/W2135422019"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "10.1007/s10926-018-9803-9"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "10.1177/1403494817745190"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "10.1186/1471-2458-13-305"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "10.3390/ijerph16183386"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "10.3390/ijerph182412988"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "guide"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "https://openalex.org/W1670900402"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "https://openalex.org/W2079756427"
+  ],
+  [
+   "10.1016/j.bjpt.2024.101060",
+   "https://openalex.org/W2135422019"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "10.1002/1348-9585.12028"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "10.1007/s10926-018-9803-9"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "10.1007/s10926-019-09871-0"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "10.1177/1403494817702759"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "10.3390/ijerph16183386"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "10.3390/ijerph182412988"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "https://openalex.org/W207821580"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "https://openalex.org/W2079756427"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "https://openalex.org/W2396722144"
+  ],
+  [
+   "10.1016/j.shaw.2023.12.001",
+   "https://openalex.org/W4231820250"
+  ],
+  [
+   "10.1093/occmed/52.4.177",
+   "https://openalex.org/W1899188292"
+  ],
+  [
+   "10.1093/occmed/52.4.177",
+   "https://openalex.org/W2185035581"
+  ],
+  [
+   "10.1093/occmed/52.4.177",
+   "https://openalex.org/W2396722144"
+  ],
+  [
+   "10.1093/occmed/52.4.177",
+   "https://openalex.org/W2471913145"
+  ],
+  [
+   "10.1093/occmed/kqn148",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.1093/occmed/kqq093",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.1093/occmed/kqq093",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1093/occmed/kqv052",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.1093/occmed/kqv052",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1093/occmed/kqv052",
+   "10.5271/sjweh.979"
+  ],
+  [
+   "10.1093/occmed/kqv052",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1093/occmed/kqv052",
+   "https://openalex.org/W2135422019"
+  ],
+  [
+   "10.1093/occmed/kqv052",
+   "https://openalex.org/W2159512906"
+  ],
+  [
+   "10.1093/occmed/kqy010",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.1093/occmed/kqy010",
+   "10.1186/1471-2458-13-305"
+  ],
+  [
+   "10.1093/occmed/kqy010",
+   "https://openalex.org/W2396722144"
+  ],
+  [
+   "10.1093/occmed/kqz083",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.1093/occmed/kqz083",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.1093/occmed/kqz083",
+   "10.1177/1403494817702759"
+  ],
+  [
+   "10.1093/occmed/kqz083",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1093/occmed/kqz083",
+   "10.5271/sjweh.3598"
+  ],
+  [
+   "10.1093/occmed/kqz083",
+   "guide"
+  ],
+  [
+   "10.1093/occmed/kqz083",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1097/jom.0000000000003032",
+   "10.1007/s10926-018-9803-9"
+  ],
+  [
+   "10.1097/jom.0000000000003032",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.1097/jom.0000000000003032",
+   "10.1093/occmed/kqz083"
+  ],
+  [
+   "10.1097/jom.0000000000003032",
+   "10.1177/1403494817745190"
+  ],
+  [
+   "10.1097/jom.0000000000003032",
+   "10.1371/journal.pone.0126969"
+  ],
+  [
+   "10.1097/jom.0000000000003032",
+   "10.5271/sjweh.3428"
+  ],
+  [
+   "10.1097/jom.0000000000003032",
+   "10.5271/sjweh.3598"
+  ],
+  [
+   "10.1097/jom.0000000000003032",
+   "10.5271/sjweh.979"
+  ],
+  [
+   "10.1097/jom.0000000000003032",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "10.1093/occmed/kqv052"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "10.1371/journal.pone.0126969"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "10.5271/sjweh.3428"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "10.5271/sjweh.979"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "guide"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "https://openalex.org/W2060997588"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.1177/1403494817702759",
+   "https://openalex.org/W2159512906"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "10.1177/1403494817702759"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "10.1186/1471-2458-13-305"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "10.1371/journal.pone.0126969"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "10.5271/sjweh.3428"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "10.5271/sjweh.3598"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "guide"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.1177/1403494817745190",
+   "https://openalex.org/W2159512906"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
+   "10.5271/sjweh.979"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
+   "guide"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
+   "https://openalex.org/W2135422019"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
+   "https://openalex.org/W2159512906"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
+   "https://openalex.org/W2185035581"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
+   "https://openalex.org/W2396722144"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "10.1016/j.apmr.2013.05.003"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "10.5271/sjweh.3428"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "10.5271/sjweh.979"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "guide"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "https://openalex.org/W2060997588"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "https://openalex.org/W207821580"
+  ],
+  [
+   "10.1371/journal.pone.0126969",
+   "https://openalex.org/W2159512906"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "10.1002/1348-9585.12028"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "10.1007/s10926-018-9803-9"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "10.1007/s10926-019-09871-0"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "10.1016/j.bjpt.2024.101060"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "10.1177/1403494817702759"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "10.1371/journal.pone.0126969"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "10.3390/ijerph182412988"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "https://openalex.org/W1670900402"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "https://openalex.org/W4231820250"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "10.1002/1348-9585.12028"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "10.1007/s10926-018-9803-9"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "guide"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "https://openalex.org/W1670900402"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "https://openalex.org/W2060997588"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "https://openalex.org/W2079756427"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "https://openalex.org/W4231820250"
+  ],
+  [
+   "10.3390/ijerph110505333",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.3390/ijerph110505333",
+   "https://openalex.org/W1899188292"
+  ],
+  [
+   "10.3390/ijerph110505333",
+   "https://openalex.org/W2060997588"
+  ],
+  [
+   "10.3390/ijerph110505333",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.3390/ijerph110505333",
+   "https://openalex.org/W2159512906"
+  ],
+  [
+   "10.3390/ijerph110505333",
+   "https://openalex.org/W2185035581"
+  ],
+  [
+   "10.3390/ijerph110505333",
+   "https://openalex.org/W2396722144"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.1007/s10926-018-9803-9"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.1177/1403494817702759"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.1186/1471-2458-13-305"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.5271/sjweh.3428"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.5271/sjweh.3598"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "10.5271/sjweh.979"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "guide"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "https://openalex.org/W1670900402"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "https://openalex.org/W2060997588"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "https://openalex.org/W2079756427"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "https://openalex.org/W2185035581"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "10.1002/1348-9585.12028"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "10.1007/s10926-012-9355-3"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "10.1007/s10926-018-9803-9"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "10.1007/s10926-019-09871-0"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "10.1177/1403494817702759"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "guide"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "https://openalex.org/W2060997588"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "https://openalex.org/W207821580"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "https://openalex.org/W2079756427"
+  ],
+  [
+   "10.3390/ijerph182412988",
+   "https://openalex.org/W4231820250"
+  ],
+  [
+   "10.5271/sjweh.2917",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.5271/sjweh.2917",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.5271/sjweh.2917",
+   "10.5271/sjweh.979"
+  ],
+  [
+   "10.5271/sjweh.2917",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.5271/sjweh.2917",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.5271/sjweh.2917",
+   "https://openalex.org/W2135422019"
+  ],
+  [
+   "10.5271/sjweh.2917",
+   "https://openalex.org/W2159512906"
+  ],
+  [
+   "10.5271/sjweh.2917",
+   "https://openalex.org/W2185035581"
+  ],
+  [
+   "10.5271/sjweh.3428",
+   "10.1016/j.apmr.2013.05.003"
+  ],
+  [
+   "10.5271/sjweh.3428",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.5271/sjweh.3428",
+   "10.1186/1471-2458-13-305"
+  ],
+  [
+   "10.5271/sjweh.3428",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.5271/sjweh.3428",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "10.1093/occmed/kqn148"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "10.1186/1471-2458-13-305"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "10.5271/sjweh.2917"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "10.5271/sjweh.3428"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "https://openalex.org/W1899188292"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "https://openalex.org/W2008564028"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "https://openalex.org/W2060997588"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "https://openalex.org/W2117268873"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "https://openalex.org/W2185035581"
+  ],
+  [
+   "10.5271/sjweh.3598",
+   "https://openalex.org/W2471913145"
+  ],
+  [
+   "10.5271/sjweh.979",
+   "10.1093/occmed/52.4.177"
+  ],
+  [
+   "10.5271/sjweh.979",
+   "https://openalex.org/W1899188292"
+  ],
+  [
+   "10.5271/sjweh.979",
+   "https://openalex.org/W207821580"
+  ],
+  [
+   "10.5271/sjweh.979",
+   "https://openalex.org/W2185035581"
+  ],
+  [
+   "10.5271/sjweh.979",
+   "https://openalex.org/W2471913145"
+  ]
+ ],
+ "lanes": [
+  [
+   "root",
+   "Where it started"
+  ],
+  [
+   "predict",
+   "Does it spot sick leave and pensions ahead?"
+  ],
+  [
+   "one",
+   "Can one question do the job?"
+  ],
+  [
+   "fit",
+   "Do the questions work together?"
+  ],
+  [
+   "steady",
+   "Does it hold steady and pick up change?"
+  ]
+ ]
+}
