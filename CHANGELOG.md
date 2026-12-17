@@ -9,6 +9,11 @@ Registry grade corrections are not here. They have their own numbered log at
 
 ## 18 December 2026
 
+### Changed: the README names registry dataset v0.9.2
+
+The README's table now gives the instrument registry dataset as v0.9.2, a release that corrects nine records. Nothing in the
+specification, schemas, code lists or examples changed.
+
 ### Changed: the README names registry dataset v0.9.1
 
 The README's table now gives the instrument registry dataset as v0.9.1, a release that changes wording only. Nothing in the

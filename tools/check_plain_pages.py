@@ -11,7 +11,8 @@ Usage:
    figure the repository gives now: questionnaires (top-level records in the current registry dataset), being-checked (those whose
    licence answer is held, tools/site_data.py), org-absent and org-low (records whose organisational criterion validity is Absent,
    or Low or Very low), review-due (graded cells whose review_due flag is set because a study was added after the grade was last
-   confirmed, leaving out the two cells How we grade names separately, RECHECK), survey-questions and shown-wording (the question
+   confirmed, leaving out the two cells How we grade names separately, RECHECK, and the cells that give another review_reason),
+   review-full-read (cells whose review_due flag is set with a review_reason, because a cited paper was read in full), survey-questions and shown-wording (the question
    bank's items, and those whose wording it shows), and for each topic topic-questions:<id> and topic-wording:<id>. Each page must
    carry the counts its copy uses, so removing a marker fails too. A topic with no wording shown carries no wording count at all:
    no card says zero. The question bank's topics page (question-bank/domains.html) carries the same topic counts, and its lede the
@@ -122,7 +123,9 @@ def facts():
          "org-absent": org.count("Absent"), "org-low": org.count("Low") + org.count("Very low"),
          "survey-questions": len(bank["items"]), "shown-wording": sum(1 for i in bank["items"] if i.get("render")), "topics": len(bank["groups"]),
          "review-due": sum(1 for r in sd.load_dataset()["records"] for c, o in r.items()
-                           if isinstance(o, dict) and o.get("review_due") is True and (r["instrument_id"], c) not in RECHECK),
+                           if isinstance(o, dict) and o.get("review_due") is True and not o.get("review_reason") and (r["instrument_id"], c) not in RECHECK),
+         "review-full-read": sum(1 for r in sd.load_dataset()["records"] for c, o in r.items()
+                                 if isinstance(o, dict) and o.get("review_due") is True and o.get("review_reason") and (r["instrument_id"], c) not in RECHECK),
          "recheck-cells": sum(1 for r in sd.load_dataset()["records"] for c in r if (r["instrument_id"], c) in RECHECK)}
     for g in bank["groups"]:
         f["topic-questions:" + g["id"]] = sum(1 for i in bank["items"] if i["group"] == g["id"])
@@ -134,7 +137,7 @@ def facts():
 def needs(figures, groups):
     bank = {"survey-questions", "shown-wording"} | {"topic-questions:" + g for g in groups}
     bank |= {"topic-wording:" + g for g in groups if figures["topic-wording:" + g]}
-    return {METHODS: {"questionnaires", "being-checked", "org-absent", "org-low", "review-due"}, BANK: bank,
+    return {METHODS: {"questionnaires", "being-checked", "org-absent", "org-low", "review-due", "review-full-read"}, BANK: bank,
             DOMAINS: (set(bank) - {"shown-wording"}) | {"topics"}}
 
 
@@ -301,6 +304,10 @@ def self_test():
         ("a group callout with the wrong number with wording is refused", {"gp": dict(gp, time=re.sub(r'(data-count="topic-wording:time">)\d+', r"\g<1>3", gp["time"], count=1))}, True),
         ("a callout whose reason is untrue of the data is refused", {"figures": dict(figures, **{"held-verified:time": 1})}, True),
         ("a changed review-due count is refused", {"m": re.sub(r'(data-count="review-due">)\d+', r"\g<1>99", m, count=1)}, True),
+        ("a changed read-in-full review count is refused", {"m": re.sub(r'(data-count="review-full-read">)\d+', r"\g<1>99", m, count=1)}, True),
+        ("a removed read-in-full review count marker is refused", {"m": m.replace('data-count="review-full-read"', 'data-was="review-full-read"', 1)}, True),
+        ("a cell given a review_reason moves from one review count to the other",
+         {"figures": dict(figures, **{"review-due": figures["review-due"] - 1, "review-full-read": figures["review-full-read"] + 1})}, True),
         ("the two named cells missing from the dataset is refused", {"figures": dict(figures, **{"recheck-cells": 1})}, True),
         ("a topics-page card under the dataset's old name is refused", {"d": d.replace('<span class="dn">Health habits</span>', '<span class="dn">Health behaviours</span>', 1)}, True),
         ("a topics-page card with the old description is refused", {"d": d.replace('<span class="ds">Exercise and diet', '<span class="ds">Health-related behaviours', 1)}, True),

@@ -18,7 +18,7 @@ OWHS is an open proposal for what standardised workplace-health data should look
 | `examples/` | A valid and a deliberately invalid instance per schema, with the validation report showing exactly which conformance errors the invalid ones raise. |
 | `codelists/` | 27 independently versioned code lists (ONS absence reasons, fit-note adjustment categories, HSE-anchored construct domains and HSE Management Standards domains, the provisional safeguarding-category list, the benefit layer, the release category, and more) plus the registry. The registry names the file for every released version of a list; superseded versions are kept byte-for-byte under `codelists/archive/`. `absence-reason@0.2.0` carries the ten ONS 2025 reason categories and the separate non-disclosure response, with the crosswalk from the six-code v0.1.0 list under `codelists/mappings/`; the v0.1 schema stays pinned to 0.1.0. |
 | `tools/` | The reference validator (Level 1, structural), `python tools/validate.py <schema> <instance>`; the measurement-bundle checker; the entity-graph checker for a supplied bundle of records (`python tools/check_entity_graph.py BUNDLE.json`, see `docs/entity-graph-validation-v0.2.md`); the generators and gates CI runs. |
-| `site/` | The project site: plain-language pages, the instrument evidence registry (dataset v0.9.1, schema 0.7, grading rubric v1.6), the question bank, search. |
+| `site/` | The project site: plain-language pages, the instrument evidence registry (dataset v0.9.2, schema 0.7, grading rubric v1.6), the question bank, search. |
 | `GOVERNANCE.md` | Stewardship, the progressive-governance model, licences, the change process. |
 | `DECISIONS.md` | The public decision log, running since before release. |
 

@@ -5,7 +5,7 @@ the HTML.
 
 | File | What it is |
 |---|---|
-| `instrument-evidence-base-v0.9.1.json` | The current dataset: 31 records (27 instruments, four ONS item records), 279 property cells, citations, licence positions, corrections log. Every earlier version is kept beside it at a stable name for citation; superseded versions are left as published. |
+| `instrument-evidence-base-v0.9.2.json` | The current dataset: 31 records (27 instruments, four ONS item records), 279 property cells, citations, licence positions, corrections log. Every earlier version is kept beside it at a stable name for citation; superseded versions are left as published. |
 | `RUBRIC-v1.6.md`, earlier rubrics | The grading rules the current dataset was graded under, and every earlier version, left as published. |
 | `ADMISSION-v1.1.md`, `ADMISSION-v1.0.md` | How an instrument enters the registry. |
 | `registry_gate.py` | The conformance gate: the structural and rule-precondition checks rubric section 10 enumerates. The build refuses to run if the dataset breaks one. |
@@ -61,3 +61,10 @@ v0.9.1 is a wording-only release made from the public copy of v0.9.0. It removes
 notes and was never shown on the pages, and takes working-note phrases such as "this session" out of the record text. No grade,
 status, licence position, citation, date or figure changed. Its `public_projection` block still names 0.9.0 as the scientific
 version it projects. v0.9.0 stays here, unchanged, beside the earlier versions.
+
+v0.9.2 is made from v0.9.1 and corrects nine records where the full text of a paper they already cite says something different
+(corrections C-0010 to C-0018). No grade, status or citation changed. One licence class changed: TIS-6, from open to unverified.
+In this version `review_due` is also set on three cells because a cited paper was read in full, not because a citation was added.
+Each of those cells has a `review_reason` field that gives the reason. Rubric 1.6 describes the flag only for added citations.
+Its `public_projection` block still names 0.9.0, and its note says what differs. v0.9.1 stays here, unchanged, beside the
+earlier versions.

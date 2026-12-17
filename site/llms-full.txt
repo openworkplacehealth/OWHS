@@ -876,7 +876,7 @@ Additional definitional anchors (form/statute, not exchange standards): Statemen
 
 # The instrument registry, record by record
 
-Dataset v0.9.1, schema 0.7, rubric 1.6. Each record below gives the plain-English summary exactly as its page prints it, the recorded licence position for employer or vendor use, and each property's grade as recorded in the dataset. Grades are single-rater and frozen; they are not comparable across instruments, and nothing here ranks or recommends an instrument. Licence positions are the registry's record of the steward's terms at the date stated, not legal advice.
+Dataset v0.9.2, schema 0.7, rubric 1.6. Each record below gives the plain-English summary exactly as its page prints it, the recorded licence position for employer or vendor use, and each property's grade as recorded in the dataset. Grades are single-rater and frozen; they are not comparable across instruments, and nothing here ranks or recommends an instrument. Licence positions are the registry's record of the steward's terms at the date stated, not legal advice.
 
 ## ONS-4 personal wellbeing questions
 URL: https://openworkplacehealth.org/instrument-registry/ons-4.html
@@ -1355,7 +1355,7 @@ Record type: multi-item-scale
 
 Licence for employer or vendor use: being checked. We are confirming the terms with the owner's own page.
 
-The published evidence is limited for structural validity, criterion validity against a reference standard, internal consistency, convergent and discriminant validity and measurement invariance. We found no published evidence for criterion validity against organisational outcomes (absence, turnover, performance), test-retest reliability and responsiveness to change. The web search was not systematic, so there may be studies we missed. Unless one turns up, this questionnaire has no evidence for those properties. 2 of the 5 graded properties rest on evidence from clinical, student or other non-working samples. Where it matters who was studied, that evidence cannot earn a High grade. Each cell below gives the reason. 3 of the 5 graded properties rest on samples of adults in general, not of working adults. The flag on each cell says so.
+The published evidence is limited for structural validity, criterion validity against a reference standard, internal consistency, convergent and discriminant validity and measurement invariance. We found no published evidence for criterion validity against organisational outcomes (absence, turnover, performance). The web search was not systematic, so there may be studies we missed. Unless one turns up, this questionnaire has no evidence for that property. For test-retest reliability and responsiveness to change, the grade is still Absent, but we have since found some evidence in a paper we already cited. Those grades are due for review. 2 of the 5 graded properties rest on evidence from clinical, student or other non-working samples. Where it matters who was studied, that evidence cannot earn a High grade. Each cell below gives the reason. 3 of the 5 graded properties rest on samples of adults in general, not of working adults. The flag on each cell says so.
 These grades are about the published evidence for this questionnaire only. Don't compare them with the grades of another one, and don't read them as a recommendation. Whether it suits your own staff is for you to judge. This summary is generated from the record's data.
 
 Graded by one person, who works for the project's steward, with AI used for searching, drafting and checking. No one outside the project has checked the grades yet. Grades are frozen until two outside raters join.
@@ -1682,7 +1682,7 @@ Open Workplace Health Standard (2026). Open Workplace Health Standard (OWHS) v0.
 Licence: CC BY 4.0 for the specification text; Apache 2.0 for the schemas, code lists, examples and tools.
 
 ## The instrument registry dataset
-Open Workplace Health Standard (2026). OWHS Instrument Evidence Base. Version 0.9.1, 18 December 2026. https://openworkplacehealth.org/instrument-registry/
+Open Workplace Health Standard (2026). OWHS Instrument Evidence Base. Version 0.9.2, 18 December 2026. https://openworkplacehealth.org/instrument-registry/
 Licence: CC BY 4.0 for the text; Apache 2.0 for the dataset structure.
 Every grade was assigned by one rater employed by the steward (1 rater, 0 independent raters), and grades and statuses are frozen until two named psychometric raters who are not employees of the steward have joined. Grades are not a recommendation and are not comparable across instruments.
 
