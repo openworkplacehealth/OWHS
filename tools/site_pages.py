@@ -19,7 +19,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import build_reference_pages as brp
 
 SITE_ROOT = Path(os.environ.get("OWHS_SITE_DIR", ROOT / "site"))
-NAV = [("how-it-works.html", "What it is"), ("standard.html", "The standard"), ("instrument-registry/", "Evidence library"),
+NAV = [("how-it-works.html", "What it is"), ("standard.html", "The standard"), ("instrument-registry/", "Evidence library"), ("maps/", "Maps"),
        ("question-bank/", "Question bank"), ("contribute.html", "Take part"), ("search.html", "Search")]
 
 EXTRA_CSS = """
