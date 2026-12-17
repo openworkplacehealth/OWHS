@@ -1,7 +1,7 @@
 {"note": "Fingerprint and date each page's content last changed; maintained by tools/build_sitemap.py, never by hand.",
 "pages": {
   "automation.html": ["e59aaad7ddc2ef16", "2026-12-18"],
-  "changelog.html": ["dd42da5a763e8b3f", "2026-12-18"],
+  "changelog.html": ["8a7644577199eca5", "2026-12-18"],
   "check/index.html": ["c5e648cc7c0a0179", "2026-12-18"],
   "cite.html": ["5cef4e53574f2915", "2026-12-18"],
   "codelists/index.html": ["d00f49516c60c60b", "2026-12-18"],

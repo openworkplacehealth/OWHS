@@ -144,7 +144,9 @@ a.site-mark:hover { color: var(--ink); }
 .site-menu-btn:hover { background: var(--wash); color: var(--ink); border-color: var(--ink); }
 .site-menu-btn[hidden] { display: none; }
 
-/* The full name beside the wordmark needs room the six links also need, so it shows only on wide screens. */
+/* The full name beside the wordmark needs room the seven links also need, so it shows only on wide screens. */
+/* Seven links on one line: slightly closer together. */
+@media (min-width: 1024px) { .site-nav ul { gap: 0; } .site-nav a { padding-left: 8px; padding-right: 8px; } .site-nav a.site-nav-action { padding: 7px 14px; margin: 0 4px; } }
 @media (min-width: 1240px) {
   .site-mark-full { display: block; }
 }

@@ -91,10 +91,10 @@ def head_theme(t, rel):
             return t.replace(anchor, block + "\n" + anchor, 1)
     return t
 
-# The one managed header: the wordmark (never an <h1>, which tools/jsonld.py reads) and six links, the current one marked (a link that
+# The one managed header: the wordmark (never an <h1>, which tools/jsonld.py reads) and seven links, the current one marked (a link that
 # ends in "/" is a section, current on every page under it). On narrow screens the links fold behind a Menu button that /assets/menu.js
 # shows and works; with scripts off the button stays hidden and the links simply show.
-NAV = [("/how-it-works.html", "What it is"), ("/standard.html", "The standard"), ("/instrument-registry/", "Evidence library"),
+NAV = [("/how-it-works.html", "What it is"), ("/standard.html", "The standard"), ("/instrument-registry/", "Evidence library"), ("/maps/", "Maps"),
        ("/question-bank/", "Question bank"), ("/contribute.html", "Take part"), ("/search.html", "Search")]
 ACTION = "/contribute.html"
 
