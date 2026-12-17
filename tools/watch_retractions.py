@@ -39,7 +39,7 @@ import argparse, json, re, sys, time, urllib.parse, urllib.request, urllib.error
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_DATASET = ROOT / "site" / "instrument-registry" / "instrument-evidence-base-v0.9.1.json"
+DEFAULT_DATASET = ROOT / "site" / "instrument-registry" / "instrument-evidence-base-v0.9.2.json"
 OUT = ROOT / "evidence" / "retraction-signals.json"
 MAILTO = "registry@openworkplacehealth.org"
 UA = f"OWHS-retraction-watch/0.2 (https://openworkplacehealth.org; mailto:{MAILTO})"

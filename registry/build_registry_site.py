@@ -18,7 +18,7 @@ import site_data as sd                              # shared wording of a licenc
 SITE_ROOT = Path(os.environ.get("OWHS_SITE_DIR", ROOT / "site"))   # overridable so --check can build into a copy
 SITE = SITE_ROOT / "instrument-registry"
 SITE.mkdir(parents=True, exist_ok=True)
-DATASET = "instrument-evidence-base-v0.9.1.json"
+DATASET = "instrument-evidence-base-v0.9.2.json"
 # Every earlier dataset, rubric and admission version is copied to the site unchanged, at a stable URL for citation.
 PREVIOUS = sorted((p.name for p in HERE.glob("instrument-evidence-base-v*.json") if p.name != DATASET), reverse=True)
 ARCHIVED_DOCS = sorted(p.name for p in list(HERE.glob("RUBRIC-v*.md")) + list(HERE.glob("ADMISSION-v*.md")))
@@ -52,8 +52,9 @@ TRT_HIGH = sum(1 for r in GRADED if _trt(r) == "High")
 TRT_WEAK = sum(1 for r in GRADED if _trt(r) in ("Absent", "Very low", "Low"))
 TRT_ABSENT = sum(1 for r in GRADED if _trt(r) == "Absent")
 GENERATED = D.get("generated", "2026-07-12")   # the date this dataset version was generated
-# The date the evidence was last reviewed: v0.9.0's generated date. v0.9.1 (generated 2026-12-18) changed wording only, so a record
-# without its own last_reviewed date, and the PDF's "reviewed" line, keep this date and never imply the evidence was re-read.
+# The date the evidence was last reviewed: v0.9.0's generated date. v0.9.1 (generated 2026-12-18) changed wording only, and v0.9.2
+# (generated 2026-12-18) corrected nine records against papers they already cite, with no new search and no grade re-confirmed, so a
+# record without its own last_reviewed date, and the PDF's "reviewed" line, keep this date and never imply a new search or review.
 REVIEW_DATE = "2026-09-03"
 CONFIRMED = "2026-09-03"   # grade_last_confirmed across the dataset (rubric 1.6 re-read before first publication)
 FROZEN = str(RATER.get("frozen_since", "from first publication"))
@@ -161,6 +162,12 @@ def md(s):
 
 GRADE_CLASS = {"High": "g-high", "Moderate": "g-mod", "Low": "g-low", "Very low": "g-vlow",
                "Absent": "g-absent", "Not-applicable": "g-na"}
+REVIEW_DUE_ADDED = "a citation was added after the grade was last confirmed"   # the reason rubric 1.6 gives for review_due
+
+def review_due_text(p):
+    """Why a cell is due for review: its own review_reason where the dataset gives one (v0.9.2 on), else an added citation."""
+    return f'{p.get("review_reason") or REVIEW_DUE_ADDED}; the grade is unchanged until a rater confirms it'
+
 def grade_cell(prop):
     g = prop.get("grade")
     state = prop.get("evidence_state")
@@ -170,10 +177,12 @@ def grade_cell(prop):
     if g == "Not-applicable":
         return f'<td class="{cls}"><span role="img" aria-label="Not applicable: a category difference, not a gap">n/a</span></td>'
     if g == "Absent":
-        return f'<td class="{cls}"><span role="img" aria-label="{esc(ABSENCE_LONG.get(prop.get("absence_type"), ABSENCE_LONG["population-general"]))}">Absent</span></td>'
+        due = f' <span class="due" title="review due: {esc(review_due_text(prop))}">&#9679;</span>' if prop.get("review_due") else ""
+        return f'<td class="{cls}"><span role="img" aria-label="{esc(ABSENCE_LONG.get(prop.get("absence_type"), ABSENCE_LONG["population-general"]))}">Absent</span>{due}</td>'
     st = prop.get("status") or ""
     mark = {"contested": " *", "thin": " ~"}.get(st, "")
-    due = ' <span class="due" title="citation added since the grade was last confirmed; review due">&#9679;</span>' if prop.get("review_due") else ""
+    due_title = f'review due: {esc(prop["review_reason"])}' if prop.get("review_reason") else "citation added since the grade was last confirmed; review due"
+    due = f' <span class="due" title="{due_title}">&#9679;</span>' if prop.get("review_due") else ""
     return f'<td class="{cls}"><span aria-label="grade {esc(g)}, status {esc(st)}">{esc(g)}{mark}</span>{due}</td>'
 
 def grade_chip(prop):
@@ -476,7 +485,7 @@ def prop_block(rec, key, label):
     if p.get("rubric_version"): meta.append(f'rubric v{esc(p["rubric_version"])}')
     if p.get("as_of"): meta.append(f'literature as of {esc(p["as_of"])}')
     if p.get("grade_last_confirmed"): meta.append(f'grade confirmed {esc(p["grade_last_confirmed"])}')
-    if p.get("review_due"): meta.append('<span class="rd">review due: a citation was added after the grade was last confirmed; the grade is unchanged until a rater confirms it</span>')
+    if p.get("review_due"): meta.append(f'<span class="rd">review due: {esc(review_due_text(p))}</span>')
     for line in previous_lines(p):
         meta.append(line)
     ind += f'<p class="cellmeta">{" &middot; ".join(meta)}</p>' if meta else ""
@@ -761,6 +770,10 @@ MARKS = [("contested", "*", "contested: credible published disagreement"),
          ("thin", "~", "thin: few studies, small samples, or narrow settings"),
          ("due", "&#9679;", "a sweep added a citation after the grade was last confirmed (review due, grade unchanged)")]
 
+def mark_meaning(key, meaning, p):
+    """A mark's meaning on one cell: a review-due mark on a cell that gives its own review_reason says that reason."""
+    return f"review due: {esc(review_due_text(p))}" if key == "due" and p.get("review_reason") else meaning
+
 def tile(p, short=False):
     """A grade as a tile: the word, the marks, and their meaning for a screen reader."""
     g = p.get("grade"); state = p.get("evidence_state")
@@ -775,21 +788,23 @@ def tile(p, short=False):
                 + esc(ABSENCE_SHORT["category-error"]) + ')</span></span>')
     if g == "Absent":
         return ('<span class="g g-abs"><span class="g-word">Absent</span><span class="visually-hidden">: '
-                + esc(ABSENCE_SHORT.get(p.get("absence_type"), ABSENCE_SHORT["population-general"])) + '</span></span>')
+                + esc(ABSENCE_SHORT.get(p.get("absence_type"), ABSENCE_SHORT["population-general"])) + '</span>'
+                + "".join(f'<span class="mk" aria-hidden="true">{sym}</span><span class="visually-hidden"> ({mark_meaning(key, meaning, p)})</span>'
+                          for key, sym, meaning in MARKS if key == "due" and p.get("review_due")) + '</span>')
     cls = GRADE_CLASS.get(g, "g-low")
     out = f'<span class="g {cls}"><span class="g-word">{esc(g)}</span>'
     st = p.get("status")
     for key, sym, meaning in MARKS:
         if (key == "due" and p.get("review_due")) or (key != "due" and st == key):
-            out += f'<span class="mk" aria-hidden="true">{sym}</span><span class="visually-hidden"> ({meaning})</span>'
+            out += f'<span class="mk" aria-hidden="true">{sym}</span><span class="visually-hidden"> ({mark_meaning(key, meaning, p)})</span>'
     return out + '</span>'
 
 def marks_used(props):
     used = []
     for key, sym, meaning in MARKS:
-        if any((key == "due" and p.get("review_due")) or (key != "due" and p.get("status") == key and p.get("grade") not in ("Absent", "Not-applicable", None))
-               for p in props):
-            used.append((sym, meaning))
+        hits = [p for p in props if (key == "due" and p.get("review_due")) or (key != "due" and p.get("status") == key and p.get("grade") not in ("Absent", "Not-applicable", None))]
+        for m in dict.fromkeys(mark_meaning(key, meaning, p) for p in hits):   # each distinct meaning once, in cell order
+            used.append((sym, m))
     return used
 
 def verdict_summary(rec):
@@ -801,7 +816,9 @@ def verdict_summary(rec):
     graded = [(k, p) for k, p in cols if p.get("grade") in ("High", "Moderate", "Low", "Very low")]
     indirect = [k for k, p in graded if ind_head(p.get("indirectness")) == "indirect"]
     general = [k for k, p in graded if ind_head(p.get("indirectness")) == "general"]
-    absent_pg = [LOWER[k] for k, p in cols if p.get("grade") == "Absent" and p.get("absence_type") in (None, "population-general")]
+    absent_pg = [LOWER[k] for k, p in cols if p.get("grade") == "Absent" and p.get("absence_type") in (None, "population-general") and not p.get("review_reason")]
+    # graded Absent before a cited paper was read in full: evidence has since been found, so the summary never says there is none
+    absent_rr = [LOWER[k] for k, p in cols if p.get("grade") == "Absent" and p.get("review_reason")]
     absent_ce = [LOWER[k] for k, p in cols if p.get("grade") == "Absent" and p.get("absence_type") == "category-error"]
     parts = []
     if high: parts.append(f'The published evidence is strongest for {join_list(high)}')
@@ -811,6 +828,9 @@ def verdict_summary(rec):
     p2 = "; ".join(parts) + "." if parts else "No property of this record has yet been graded on located evidence."
     if absent_pg:
         p2 += f' We found no published evidence for {join_list(absent_pg)}. The web search was not systematic, so there may be studies we missed. Unless one turns up, this questionnaire has no evidence for {"that property" if len(absent_pg) == 1 else "those properties"}.'
+    if absent_rr:
+        p2 += (f' For {join_list(absent_rr)}, the grade is still Absent, but we have since found some evidence in a paper we already cited. '
+               f'{"That grade is" if len(absent_rr) == 1 else "Those grades are"} due for review.')
     if absent_ce:
         p2 += f' {join_list(absent_ce)[0].upper() + join_list(absent_ce)[1:]} {"does" if len(absent_ce) == 1 else "do"} not apply here, because there is no reference standard for what this measures.'
     if contested:
@@ -981,7 +1001,7 @@ def prop_section(rec, key, label, refs, common, plain=None, pid=None, graded=Tru
         notes.append(f'<p class="row-note">Grade and flag inherited from the parent record '
                      f'<a href="{esc(p["inherited_from"])}.html">{esc(src["display_name"] if src else p["inherited_from"])}</a>; the evidence is the parent\'s.</p>')
     if p.get("review_due"):
-        notes.append('<p class="row-note rd"><b>Review due:</b> a citation was added after the grade was last confirmed; the grade is unchanged until a rater confirms it.</p>')
+        notes.append(f'<p class="row-note rd"><b>Review due:</b> {esc(review_due_text(p))}.</p>')
     row = f'<div class="prop-head">{heading(3, pid, inner_head, plain, "hd prop-hd")}'
     if graded:
         row += f'<div class="prop-grade">{tile(p)}</div>'
@@ -1349,7 +1369,7 @@ def build_index():
 <li><b>Does not apply</b> means the property can't apply to this questionnaire, or there is no trusted test to compare it with.</li>
 <li><b>*</b> means published studies disagree.</li>
 <li><b>~</b> means there are few studies, small samples or narrow settings.</li>
-<li><span class="due">&#9679;</span> means a search has added a study since the grade was last confirmed. The grade hasn't changed.</li>
+<li><span class="due">&#9679;</span> means a search has added a study, or a cited paper has been read in full, since the grade was last confirmed. The grade hasn't changed.</li>
 </ul>
 <p>A hatched cell would mean we hadn't searched yet. There are none in this version. On a small screen, scroll the grid sideways.</p>
 </details>
