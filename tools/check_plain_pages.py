@@ -323,14 +323,14 @@ def self_test():
         ("a watermark file that gives the past search another day is refused",
          {"cycles": watermark_cycles('{"entries": {"q": {"cycle_id": "2026-11", "advanced_on": "2026-11-20"}}}')}, True),
         ("a completion day that differs from the watermark file is refused", {"a": a.replace('data-date="2026-11-19"', 'data-date="2026-11-18"', 1)}, True),
-        ("a removed completed-search marker is refused", {"m": m.replace('data-claim="cycle-complete:2026-11"', 'data-was="x"', 1)}, True),
+        ("a removed completed-search marker is refused", {"m": re.sub(r'data-claim="cycle-complete:[^"]*"', 'data-was="x"', m)}, True),
         ("a title that states another number of questions is refused", {"b": b.replace("<title>Question bank: 85", "<title>Question bank: 86", 1)}, True),
         ("one more question in a topic than the page says is refused", {"figures": more}, True),
         ("a nobody-read line once the November report records reading is refused", {"reading": dict(reading, **{"2026-11": False})}, True),
         ("a nobody-read line whose report gives no reading line is refused", {"reading": dict(reading, **{"2026-11": None})}, True),
-        ("the behind-on-reading line once a later month is the latest is refused", {"latest": "2026-12"}, True),
+        ("the behind-on-reading line once a later month is the latest is refused", {"latest": "2099-01"}, True),
         ("a removed nobody-read marker is refused", {"a": a.replace('data-claim="unread:2026-11"', 'data-was="x"', 1)}, True),
-        ("a removed behind-on-reading marker is refused", {"a": a.replace('data-claim="unread-latest:2026-11"', 'data-was="x"', 1)}, True),
+        ("a removed behind-on-reading marker is refused", {"a": re.sub(r'data-claim="unread-latest:[^"]*"', 'data-was="x"', a)}, True),
     ]
     failures = 0
     for label, change, expect in cases:

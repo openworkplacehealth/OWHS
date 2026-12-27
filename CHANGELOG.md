@@ -7,17 +7,35 @@ behind it, the entry says so plainly rather than describing the fix as an improv
 Registry grade corrections are not here. They have their own numbered log at
 `site/instrument-registry/corrections.html`, and grades remain frozen.
 
-## 18 December 2026
+## 27 December 2026
+
+### Corrected: dates in this changelog, and a comment thread that does not exist
+
+Four entries here were dated 18 December 2026, before that day had come. They are now under the days the changes were
+published, 15, 16 and 17 December. The entry of 25 November said RFC 0003 had a numbered issue as its comment thread. No
+such issue exists, and comments on RFC 0003 are by email. Nothing in the specification, schemas, code lists or examples
+changed.
+
+## 17 December 2026
 
 ### Changed: the README names registry dataset v0.9.2
 
 The README's table now gives the instrument registry dataset as v0.9.2, a release that corrects nine records. Nothing in the
 specification, schemas, code lists or examples changed.
 
+## 16 December 2026
+
 ### Changed: the README names registry dataset v0.9.1
 
 The README's table now gives the instrument registry dataset as v0.9.1, a release that changes wording only. Nothing in the
 specification, schemas, code lists or examples changed.
+
+### Corrected: the entity map caption described grey boxes
+
+The caption under the entity map in the specification said grey boxes were the shared definitions. The redrawn map
+has no grey boxes. The caption now describes the boxes as they are drawn. No rule, field, schema or code list changed.
+
+## 15 December 2026
 
 ### Corrected: the README called OWHS independent and every grade conservative
 
@@ -31,20 +49,13 @@ RFC 0003 and the RFC index linked to a placeholder issue that does not exist. Bo
 hello@openworkplacehealth.org, and that a public comment thread will be linked when it opens. A CI step,
 `tools/check_placeholders.py`, now fails if `ISSUE_NUMBER` or `_TBC` appears anywhere under `site/`, `docs/` or `rfcs/`.
 
-## 16 December 2026
-
-### Corrected: the entity map caption described grey boxes
-
-The caption under the entity map in the specification said grey boxes were the shared definitions. The redrawn map
-has no grey boxes. The caption now describes the boxes as they are drawn. No rule, field, schema or code list changed.
-
 ## 25 November 2026
 
 ### Opened: RFC 0003 for comment
 
 RFC 0003 (a profile for the workforce health measures named by the UK government) read "Draft. Not yet
-opened for comment". It is now open, with a comment window of 30 November 2026 to 8 January 2027 and a
-numbered issue as the comment thread. It proposes three things that can be decided separately: a profile,
+opened for comment". It is now open, with a comment window of 30 November 2026 to 8 January 2027.
+It proposes three things that can be decided separately: a profile,
 `owhs-uk-measures` 0.1.0, with a definition for each measure; a named minimum group size rule, `owhs-mgs`
 0.1.0, which keeps the floors already in the specification and sets out how small numbers are withheld or
 merged; and two new record types, `CommitmentEvent` and `ProviderReturn`. Every proposed file stays under

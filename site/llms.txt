@@ -40,7 +40,8 @@ Two things, one project. The standard says what a workplace-health record is: en
 - https://openworkplacehealth.org/instrument-registry/admission.html : how a questionnaire gets into the library: the short version and the full rule
 - https://openworkplacehealth.org/instrument-registry/rubric.html : grading rubric v1.6 (grade scale, evidence states, evidence forms, three-value indirectness flag defined by population type and never by country or language with its population-naming basis stated on every cell, the High precondition of two cited studies with a sample size and a named statistic of the property graded, listed per property, the population-sensitive list, absence types, how a cell is derived, the freeze, the inter-rater procedure)
 - https://openworkplacehealth.org/instrument-registry/corrections.html : corrections process, errata, right of reply
-- https://openworkplacehealth.org/sweeps/2026-11.html : evidence sweep report, november 2026, the latest
+- https://openworkplacehealth.org/sweeps/2026-12.html : evidence sweep report, december 2026, the latest
+- https://openworkplacehealth.org/sweeps/2026-11.html : evidence sweep report, november 2026
 - https://openworkplacehealth.org/sweeps/2026-10.html : evidence sweep report, october 2026
 - https://openworkplacehealth.org/sweeps/2026-09.html : evidence sweep report, september 2026
 
