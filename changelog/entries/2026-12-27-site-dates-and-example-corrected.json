@@ -1,0 +1,6 @@
+{
+ "tab": "site",
+ "date": "2026-12-27",
+ "shown": "27 December 2026",
+ "html": "<strong>Four errors corrected.</strong> Twenty-one entries on this page carried dates that were too late: nineteen said 18 December, one said 17 December and one said 16 December. They now give the day each change was published, 15, 16 or 17 December. The entry of 25 November said RFC 0003 had an issue as its comment thread. There isn't one, and comments are by email. <a href=\"status.html\">Is it maintained?</a> gave November as the last month with a complete search on record. December's search finished on 2 December. It is now recorded, with <a href=\"sweeps/2026-12.html\">a report</a>, and nobody has read the papers it listed yet. The example absence on the home page and on <a href=\"standard.html\">Inside the standard</a> said 9 working days. Its dates cover 10, and it now says 10. No rule, field or code list changed."
+}

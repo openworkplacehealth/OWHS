@@ -383,6 +383,7 @@ def self_test():
         for d in (".github/workflows", "evidence", "site/sweeps"):
             shutil.copytree(ROOT / d, r2 / d)
         shutil.copy(ROOT / "vercel.json", r2 / "vercel.json")
+        (r2 / "site" / "sweeps" / "2026-12.html").unlink(missing_ok=True)   # the cases below write their own December report
         wm = r2 / "evidence" / "watermarks.json"
         wm.write_text(json.dumps({"entries": {}}), encoding="utf-8")
         body = render_body(r2)
