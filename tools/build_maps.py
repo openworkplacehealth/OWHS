@@ -3,6 +3,8 @@
 
 Each map has four source files: <name>.json (the words, findings, papers and links it shows), <name>.html (the page body, with {{DATA}} where the
 JSON goes), <name>.css and <name>.js. The page carries the data inline; the script is written to site/assets/map-<name>.js.
+The work ability map also has a list view ({{LIST}}) built from the same data, and two CSV downloads in site/maps/: the works on the map, and the
+works considered and left out (from tools/maps/work-ability-left-out.json).
 
 The maps show links between topics or citations between papers. They carry no grades and change none: grades live in the evidence library.
 
@@ -10,7 +12,7 @@ The maps show links between topics or citations between papers. They carry no gr
     python tools/build_maps.py --check      fail if the committed pages do not match a fresh build
     python tools/build_maps.py --self-test
 """
-import json, re, sys
+import csv, html, io, json, re, sys
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -23,8 +25,50 @@ PAGES = {
     "outcomes": ("maps/index.html", "What comes before the things that matter",
                  "Start with an outcome, such as sickness absence or people leaving, and see what studies found came before it and what has been tried."),
     "work-ability": ("maps/work-ability.html", "How research on work ability grew",
-                     "A map of studies of the Work Ability Index and the Work Ability Score, from their roots in Finland to 2025."),
+                     "A map of studies of the Work Ability Index and the Work Ability Score, from their roots in Finland to 2026."),
 }
+CSVS = ("maps/work-ability-works.csv", "maps/work-ability-left-out.csv")
+# taken off the work ability map in December 2026 after a second check; each is in the left-out list with its reason
+REMOVED = {"10.1186/s12889-020-08843-x", "10.1093/joccuh/uiaf051", "https://openalex.org/W2471913145", "https://openalex.org/W1899188292",
+           "https://openalex.org/W2185035581", "https://openalex.org/W2396722144",
+           "https://openalex.org/W2117268873"}
+
+
+def csv_text(header, rows):
+    """CSV with a byte order mark, so that spreadsheet programs read the accented letters correctly."""
+    out = io.StringIO()
+    w = csv.writer(out, lineterminator="\n")
+    w.writerow(header)
+    w.writerows(rows)
+    return "\ufeff" + out.getvalue()
+
+
+def csv_files(data, left):
+    lanes = dict(data["lanes"])
+    order = [i for i, _ in data["lanes"]]
+    works = []
+    for n in sorted(data["nodes"], key=lambda n: (order.index(n["lane"]), n["y"])):
+        how = "In our library" if n["lib"] else "Wider search, December 2026" if n.get("src") == "search" else "Cited by library studies"
+        works.append([n["id"], n["y"], n["au"], n["title"], n["url"] or "", lanes[n["lane"]], "yes" if n["lib"] else "no", how,
+                      "; ".join(data["reasons"][c] for c in n.get("why", [])), n.get("note", ""), "corrected" if n.get("corrected") else ""])
+    return {
+        CSVS[0]: csv_text(["id", "year", "first author", "title", "link", "lane", "in our library", "how it got on the map", "reasons", "note", "status"], works),
+        CSVS[1]: csv_text(["year", "authors", "title", "journal", "DOI or identifier", "reason", "checked"],
+                          [[r[k] or "" for k in ("y", "authors", "title", "journal", "doi", "reason", "checked")] for r in left]),
+    }
+
+
+def list_view(data):
+    """The list view: the same works as the map, lane by lane, oldest first."""
+    out = ""
+    for lane, label in data["lanes"]:
+        items = ""
+        for n in sorted([n for n in data["nodes"] if n["lane"] == lane], key=lambda n: n["y"]):
+            words = n["f"] if n["lib"] else "Not in our library. Found by the wider search." if n.get("src") == "search" else "Not in our library yet."
+            items += (f'<li><b>{n["y"]}</b> <button type="button" class="lk" data-id="{html.escape(n["id"])}">{html.escape(n["t"])}</button>'
+                      f'<span>{html.escape(words)}</span></li>')
+        out += f'<h3>{html.escape(label)}</h3><ul class="ml">{items}</ul>'
+    return out
 
 
 def problems(name, data):
@@ -42,6 +86,15 @@ def problems(name, data):
                     out.append(f"{rows}: {r['it']} to {r['o']} names no paper")
     else:
         ids = {n["id"] for n in data["nodes"]}
+        seen = set()
+        for n in data["nodes"]:
+            if n["id"] in seen:
+                out.append(f"two works share the id {n['id']}")
+            seen.add(n["id"])
+            if not n["lib"] and not (n.get("why") and all(c in data["reasons"] for c in n["why"])):
+                out.append(f"{n['id']} is not in the library and needs at least one reason, each from the list of reasons")
+            if n["lane"] not in dict(data["lanes"]):
+                out.append(f"{n['id']} is in a lane that is not on the map")
         out += [f"link {a} to {b} names a paper that is not on the map" for a, b in data["links"] if a not in ids or b not in ids]
     return out
 
@@ -53,6 +106,8 @@ def page(name):
     if bad:
         sys.exit(f"tools/maps/{name}.json:\n  " + "\n  ".join(bad))
     body = (SRC / f"{name}.html").read_text(encoding="utf-8").strip()
+    if "{{LIST}}" in body:
+        body = body.replace("{{LIST}}", list_view(data))
     body = body.replace("{{DATA}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
     css = (SRC / f"{name}.css").read_text(encoding="utf-8").strip()
     text = sp.plain_shell(f"{title} | OWHS", desc, "{{BODY}}", "\n" + css, f'<script src="/assets/map-{name}.js"></script>\n')
@@ -67,10 +122,15 @@ def write():
         out.write_text(page(name), encoding="utf-8", newline="\n")
         (sp.SITE_ROOT / "assets" / f"map-{name}.js").write_text((SRC / f"{name}.js").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
         print("wrote", rel)
+    data = json.loads((SRC / "work-ability.json").read_text(encoding="utf-8"))
+    left = json.loads((SRC / "work-ability-left-out.json").read_text(encoding="utf-8"))
+    for rel, text in csv_files(data, left).items():
+        (sp.SITE_ROOT / rel).write_text(text, encoding="utf-8", newline="\n")
+        print("wrote", rel)
 
 
 def check():
-    sp.check_built(Path(__file__).resolve(), [r for rel, _, _ in PAGES.values() for r in (rel,)] + [f"assets/map-{n}.js" for n in PAGES], "the maps")
+    sp.check_built(Path(__file__).resolve(), [r for rel, _, _ in PAGES.values() for r in (rel,)] + [f"assets/map-{n}.js" for n in PAGES] + list(CSVS), "the maps")
 
 
 def self_test():
@@ -90,9 +150,25 @@ def self_test():
     t("the committed outcomes data passes", not problems("outcomes", good))
     good["before"][0]["it"] = "nothing"
     t("a link to something that is not on the map is refused", bool(problems("outcomes", good)))
+    def work():
+        return json.loads((SRC / "work-ability.json").read_text(encoding="utf-8"))
+    t("the committed work ability data passes", not problems("work-ability", work()))
+    for what, change in (("no reason", []), ("a reason that is not on the list", ["Z"])):
+        d = work()
+        next(n for n in d["nodes"] if n.get("src") == "search")["why"] = change
+        t(f"a work found by the wider search with {what} is refused", bool(problems("work-ability", d)))
+        d = work()
+        next(n for n in d["nodes"] if not n["lib"] and n.get("src") != "search")["why"] = change
+        t(f"a work cited by library studies with {what} is refused", bool(problems("work-ability", d)))
+    t("the works taken off the work ability map stay off", not REMOVED & {n["id"] for n in work()["nodes"]})
+    t("the reasons are A to G and M", set(work()["reasons"]) == set("ABCDEFGM"))
+    t("the work ability map has its eight rows", [i for i, _ in work()["lanes"]] == ["root", "idea", "rival", "predict", "one", "fit", "steady", "change"])
+    d = work()
+    d["nodes"].append(dict(d["nodes"][0]))
+    t("two works with the same id are refused", bool(problems("work-ability", d)))
     if fails:
         print("self-test FAILED:\n  " + "\n  ".join(fails)); sys.exit(1)
-    print("self-test ok: both maps have one main landmark and heading, filled data and the not-yet-checked notice, and a link to nothing is refused")
+    print("self-test ok: both maps have one main landmark and heading, filled data and the not-yet-checked notice, and a link to nothing, a repeated work and a work outside the library without a reason are refused; the removed works stay off and the eight rows are in place")
 
 
 if __name__ == "__main__":
