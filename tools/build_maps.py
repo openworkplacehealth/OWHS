@@ -71,6 +71,24 @@ def list_view(data):
     return out
 
 
+def plain_view(data):
+    """Shown when the script is off, blocked or fails: every outcome with what comes before it and what has been tried, in the map's own words."""
+    e = html.escape
+    out = '<div class="plainlist" id="plainlist"><p><a href="/maps/work-ability.html">See how research on work ability grew</a></p>'
+    for o in data["out"]:
+        out += f'<h2>{e(o["name"])}</h2><p>{e(o["text"])}</p>'
+        for rows, items, marks, label in (("before", "signs", "marks", "What comes before"), ("tests", "tried", "results", "What\'s been tried")):
+            names = {i["id"]: i["name"] for i in data[items]}
+            out += f'<h3>{e(label)}</h3><ul>'
+            for r in (r for r in data[rows] if r["o"] == o["id"]):
+                papers = "".join(f'<li><a href="https://doi.org/{e(p["doi"])}">{e(p["l"])}</a>. {e(p["w"])}. '
+                                 f'{"We read the full paper" if p["r"] == "full" else "We read the summary only"}.</li>' for p in (data["P"][k] for k in r["p"]))
+                when = f', {e(r["t"])}' if r.get("t") else ""
+                out += f'<li><strong>{e(names[r["it"]])}</strong> ({e(data[marks][r["m"]][0])}{when}). {e(r["f"])}<ul>{papers}</ul></li>'
+            out += "</ul>"
+    return out + "</div>"
+
+
 def problems(name, data):
     """Every link must join two things that exist, and every paper an outcome link names must be listed with a DOI."""
     out = []
@@ -108,6 +126,8 @@ def page(name):
     body = (SRC / f"{name}.html").read_text(encoding="utf-8").strip()
     if "{{LIST}}" in body:
         body = body.replace("{{LIST}}", list_view(data))
+    if "{{PLAIN}}" in body:
+        body = body.replace("{{PLAIN}}", plain_view(data))
     body = body.replace("{{DATA}}", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c"))
     css = (SRC / f"{name}.css").read_text(encoding="utf-8").strip()
     text = sp.plain_shell(f"{title} | OWHS", desc, "{{BODY}}", "\n" + css, f'<script src="/assets/map-{name}.js"></script>\n')
