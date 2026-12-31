@@ -7,6 +7,14 @@
   <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Open Workplace Health Standard</name></author>
   <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-31-site-outcomes-map-phone</id>
+    <title>Site: A new layout for the outcomes map on phones.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;31 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;A new layout for the outcomes map on phones.&lt;/strong&gt; On a phone the &lt;a href=&quot;https://openworkplacehealth.org/maps/&quot;&gt;outcomes map&lt;/a&gt; now asks you to pick an outcome, then draws a small map of what comes before it and what has been tried. Tap a dot to see the studies. The words and grades are the same as before. Wider screens look as they did.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-31-site-work-ability-map-phone</id>
     <title>Site: The work ability map is easier to find on a phone.</title>
     <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>

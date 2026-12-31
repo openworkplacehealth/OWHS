@@ -108,5 +108,52 @@ function fit(){if(mq.matches&&mode=='map')setMode('list');renderList()}
 if(mq.addEventListener)mq.addEventListener('change',function(){fit();if(!mq.matches)setMode('map')});
 if(window.ResizeObserver)new ResizeObserver(function(){var w=box.clientWidth;if(mode=='map'&&w&&w!=lastW){lastW=w;layout()}}).observe(box);
 renderKey();renderList();renderSide();setMode(mq.matches?'list':'map');
+
+/* ---------- phones: pick an outcome, then a small map of that outcome ---------- */
+var ph=document.getElementById('phone'),more=document.getElementById('phonemore'),root=listEl.parentNode,first=root.querySelector('.first'),about=root.querySelector('.about'),home=first.nextSibling,open=null,picked=null;
+function stroke(m){var s=STY[view][m],x=view=='tried'&&m=='none';
+ return '<svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M1 11H22" fill="none" stroke="'+s[1]+'" stroke-width="'+s[0]+'"'+(s[2]?' stroke-dasharray="'+s[2]+'"':'')+'/>'+(x?'<path d="M5 6L15 16M15 6L5 16" fill="none" stroke="#8a679c" stroke-width="1.8"/>':'')+'<circle cx="22" cy="11" r="7" fill="'+s[1]+'"/></svg>'}
+function classes(n){root.classList.toggle('ph1',n==1);root.classList.toggle('ph2',n==2)}
+function step1(){
+ var h='<h2 class="ph-h">Pick an outcome</h2>';
+ D.groups.forEach(function(g){var os=D.out.filter(function(o){return o.g==g[0]}),long=os.slice().sort(function(a,b){return b.name.length-a.name.length})[0];
+  h+='<h3 class="ph-g">'+esc(g[1])+'</h3><div class="ph-picks">'+os.map(function(o){return '<button type="button" class="b'+(os.length%2&&o==(long==os[0]?long:os[os.length-1])?' wide':'')+'" data-pick="'+esc(o.id)+'">'+esc(o.name)+'</button>'}).join('')+'</div>'});
+ ph.innerHTML=h+'<p class="ph-link"><a href="/maps/work-ability.html">See how research on work ability grew</a></p>';
+ var e='<details class="ph-else"><summary>Start from something else</summary><p>These are the same links, seen from the other end.</p>';
+ D.sgroups.forEach(function(g){e+='<h3 class="ph-g">'+esc(g[1])+'</h3>';D.signs.filter(function(i){return i.g==g[0]}).forEach(function(i){e+='<details><summary>'+esc(i.name)+'</summary><div class="det">'+detail('item',i.id,false,3)+'</div></details>'})});
+ more.innerHTML=e+'</details>';classes(1)}
+function step2(id){
+ var o=OUT[id],h='<button type="button" class="b ph-back">Choose another outcome</button><div class="ph-sw" role="group" aria-label="View">';
+ ['before','tried'].forEach(function(v){h+='<button type="button" class="b'+(v==view?' on':'')+'" data-v="'+v+'" aria-pressed="'+(v==view)+'">'+(v=='before'?'What comes before':'What&#x27;s been tried')+'</button>'});
+ h+='</div><h2 class="nd sel ph-root" tabindex="-1">'+esc(o.name)+'</h2><p class="ph-about">'+esc(o.text)+'</p><ul class="ph-list">';
+ linksFor('out',id).forEach(function(r,n){var s=itemById(r.it);
+  h+='<li><button type="button" class="ph-row" data-n="'+n+'" aria-expanded="false" aria-controls="phc'+n+'">'+stroke(r.m)+'<span><span class="ph-n">'+esc(s.name)+'</span><span class="ph-m"><b>'+esc(marks()[r.m][0])+'</b>'+(r.t?esc(r.t):'')+'</span></span></button><div class="det ph-card" id="phc'+n+'" hidden></div></li>'});
+ ph.innerHTML=h+'</ul>';open=null;more.innerHTML='<div class="key ph-key">'+keyEl.innerHTML+'</div>';classes(2)}
+function card(id,n){var r=linksFor('out',id)[n],s=itemById(r.it),h='<p>'+esc(r.f)+'</p>'+papersHTML(r.p);
+ if(s.text)h+='<p>'+esc(s.text)+'</p>';
+ if(s.map)h+='<p><a class="b maplink" href="/maps/'+esc(s.map[0])+'">'+esc(s.map[1])+'</a></p>';
+ if(s.lib&&s.lib.length)h+='<h4>Measures in the evidence library</h4><ul class="pl">'+s.lib.map(function(l){return '<li><a href="/instrument-registry/'+esc(l[0])+'.html">'+esc(l[1])+'</a></li>'}).join('')+'</ul>';
+ return h+'<button type="button" class="b ph-close">Close</button>'}
+function toggle(btn,on){var c=document.getElementById(btn.getAttribute('aria-controls'));btn.setAttribute('aria-expanded',on?'true':'false');c.hidden=!on;if(on)c.innerHTML=card(picked,+btn.dataset.n);open=on?btn:null}
+function close(){var b=open;if(!b)return;toggle(b,false);b.focus({preventScroll:true});if(b.getBoundingClientRect().top<80)b.scrollIntoView({block:'center'})}
+function hash(){var a=location.hash.slice(1).split('/');return OUT[a[0]]&&Object.prototype.hasOwnProperty.call(OUT,a[0])?{id:a[0],v:a[1]=='tried'?'tried':'before'}:null}
+function at(el){window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-84))}
+function route(moved){if(!root.classList.contains('ph'))return;var q=hash(),was=picked;
+ if(q){picked=q.id;setView(q.v);step2(q.id);if(moved){at(ph);ph.querySelector('.ph-root').focus({preventScroll:true})}}
+ else{picked=null;setView('before');step1();if(moved&&was){var b=ph.querySelector('[data-pick="'+was+'"]');if(b){at(b.closest('.ph-picks'));b.focus({preventScroll:true})}}}}
+function phone(on){
+ if(on){root.classList.add('ph');ph.hidden=more.hidden=false;root.insertBefore(first,about);if('scrollRestoration' in history)history.scrollRestoration='manual';route(false)}
+ else{root.classList.remove('ph','ph1','ph2');ph.hidden=more.hidden=true;ph.innerHTML=more.innerHTML='';root.insertBefore(first,home);picked=null;if(!mq.matches){setMode('map');lastW=box.clientWidth}if('scrollRestoration' in history)history.scrollRestoration='auto'}}
+ph.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pick){history.pushState({ph:1},'','#'+b.dataset.pick);route(true)}
+ else if(b.classList.contains('ph-back')){if(history.state&&history.state.ph)history.back();else{history.replaceState(null,'',location.pathname+location.search);route(true)}}
+ else if(b.dataset.v){history.replaceState(history.state,'','#'+picked+(b.dataset.v=='tried'?'/tried':''));setView(b.dataset.v);step2(picked);ph.querySelector('[data-v="'+view+'"]').focus({preventScroll:true})}
+ else if(b.classList.contains('ph-close'))close();
+ else if(b.classList.contains('ph-row')){var was=b.getAttribute('aria-expanded')=='true';if(open&&open!=b)toggle(open,false);toggle(b,!was)}});
+document.addEventListener('keydown',function(e){if(e.key=='Escape')close()});
+window.addEventListener('popstate',function(){route(true)});
+function start(){try{phone(mq.matches)}catch(e){phone(false);if(mq.matches)setMode('list');throw e}}
+if(mq.addEventListener)mq.addEventListener('change',start);else if(mq.addListener)mq.addListener(start);
+if(mq.matches)start();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){if(mode=='map')layout()});
 })();
