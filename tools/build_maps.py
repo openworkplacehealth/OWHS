@@ -28,6 +28,9 @@ PAGES = {
                      "A map of studies of the Work Ability Index and the Work Ability Score, from their roots in Finland to 2026."),
 }
 CSVS = ("maps/work-ability-works.csv", "maps/work-ability-left-out.csv")
+# taken off the work ability map in December 2026 after a second check; each is in the left-out list with its reason
+REMOVED = {"10.1186/s12889-020-08843-x", "10.1093/joccuh/uiaf051", "https://openalex.org/W2471913145", "https://openalex.org/W1899188292",
+           "https://openalex.org/W2185035581", "https://openalex.org/W2396722144"}
 
 
 def csv_text(header, rows):
@@ -46,9 +49,9 @@ def csv_files(data, left):
     for n in sorted(data["nodes"], key=lambda n: (order.index(n["lane"]), n["y"])):
         how = "In our library" if n["lib"] else "Wider search, December 2026" if n.get("src") == "search" else "Cited by library studies"
         works.append([n["id"], n["y"], n["au"], n["title"], n["url"] or "", lanes[n["lane"]], "yes" if n["lib"] else "no", how,
-                      "; ".join(data["reasons"][c] for c in n.get("why", [])), n.get("note", "")])
+                      "; ".join(data["reasons"][c] for c in n.get("why", [])), n.get("note", ""), "corrected" if n.get("corrected") else ""])
     return {
-        CSVS[0]: csv_text(["id", "year", "first author", "title", "link", "lane", "in our library", "how it got on the map", "reasons", "note"], works),
+        CSVS[0]: csv_text(["id", "year", "first author", "title", "link", "lane", "in our library", "how it got on the map", "reasons", "note", "status"], works),
         CSVS[1]: csv_text(["year", "authors", "title", "journal", "DOI", "reason", "checked"],
                           [[r[k] or "" for k in ("y", "authors", "title", "journal", "doi", "reason", "checked")] for r in left]),
     }
@@ -87,8 +90,8 @@ def problems(name, data):
             if n["id"] in seen:
                 out.append(f"two works share the id {n['id']}")
             seen.add(n["id"])
-            if n.get("src") == "search" and not (n.get("why") and all(c in data["reasons"] for c in n["why"])):
-                out.append(f"{n['id']} was found by the wider search and needs at least one reason, each from the list of reasons")
+            if not n["lib"] and not (n.get("why") and all(c in data["reasons"] for c in n["why"])):
+                out.append(f"{n['id']} is not in the library and needs at least one reason, each from the list of reasons")
             if n["lane"] not in dict(data["lanes"]):
                 out.append(f"{n['id']} is in a lane that is not on the map")
         out += [f"link {a} to {b} names a paper that is not on the map" for a, b in data["links"] if a not in ids or b not in ids]
@@ -153,12 +156,17 @@ def self_test():
         d = work()
         next(n for n in d["nodes"] if n.get("src") == "search")["why"] = change
         t(f"a work found by the wider search with {what} is refused", bool(problems("work-ability", d)))
+        d = work()
+        next(n for n in d["nodes"] if not n["lib"] and n.get("src") != "search")["why"] = change
+        t(f"a work cited by library studies with {what} is refused", bool(problems("work-ability", d)))
+    t("the works taken off the work ability map stay off", not REMOVED & {n["id"] for n in work()["nodes"]})
+    t("the work ability map has its eight rows", [i for i, _ in work()["lanes"]] == ["root", "idea", "rival", "predict", "one", "fit", "steady", "change"])
     d = work()
     d["nodes"].append(dict(d["nodes"][0]))
     t("two works with the same id are refused", bool(problems("work-ability", d)))
     if fails:
         print("self-test FAILED:\n  " + "\n  ".join(fails)); sys.exit(1)
-    print("self-test ok: both maps have one main landmark and heading, filled data and the not-yet-checked notice, and a link to nothing, a repeated work and a searched-for work without a reason are refused")
+    print("self-test ok: both maps have one main landmark and heading, filled data and the not-yet-checked notice, and a link to nothing, a repeated work and a work outside the library without a reason are refused; the removed works stay off and the eight rows are in place")
 
 
 if __name__ == "__main__":

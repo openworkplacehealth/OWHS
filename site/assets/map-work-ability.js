@@ -29,8 +29,8 @@ function draw(){
  if(!W())return;
  svg.textContent='';var w=W(),top=10,one=active(),tight=fitting();
  range();var vis=shown(),alone=one&&phone.matches,whole=tight&&focus.length>40;
- // spread is the row laid out one dot to a line: the chosen question, or a short row on a small-screen walk-through step
- var spread=one||(tight&&vis.length==1&&N.filter(function(n){return n.lane==vis[0][0]}).length<=12?vis[0][0]:null);
+ // spread rows are laid out one dot to a line: the chosen question, or the rows of a small-screen walk-through step when they are short
+ var short=tight&&N.filter(function(n){return vis.some(function(l){return l[0]==n.lane})}).length<=12,spread=function(id){return one==id||short&&vis.some(function(l){return l[0]==id})};
  qbar.hidden=tight;rowsel.value=row||'';$('allq').hidden=!row;
  // place dots. In the full map, dots close in time take the next line. The chosen question gets more lines, so more labels fit.
  var rows=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7];
@@ -39,27 +39,27 @@ function draw(){
  vis.forEach(function(l){var mine=N.filter(function(n){return n.lane==l[0]}).sort(function(a,b){return a.y-b.y||(b.n||0)-(a.n||0)}),used=[];l.words=wrap(l[1],tight?(w-28)*1.15:w-52);
   // one question alone: each dot takes the first line where its label fits to one side, adding lines as needed, so every label shows
   // one question alone: each dot takes the first line where its label fits to one side (or else on the lines under it), adding lines as needed
-  if(spread==l[0]){var taken=[],free=function(q,a,z){return!(taken[q]||[]).some(function(u){return a<u[1]&&z>u[0]})},take=function(q,a,z){(taken[q]=taken[q]||[]).push([a,z])};
+  if(spread(l[0])){var taken=[],free=function(q,a,z){return!(taken[q]||[]).some(function(u){return a<u[1]&&z>u[0]})},take=function(q,a,z){(taken[q]=taken[q]||[]).push([a,z])};
    mine.forEach(function(n){var x=X(n.y),text=width(n.t)+8>w-16?wrap(n.t,w-16):[n.t],lw=Math.max.apply(null,text.map(function(s){return width(s)}))+8,sides=text.length>1?[]:[['start',x-12,x+lw+16],['end',x-lw-16,x+12]].filter(function(s){return s[0]=='start'?s[2]<=w:s[1]>=0}),cx=Math.max(8,Math.min(x-lw/2,w-8-lw)),q=0,got=null;
    for(;!got;q++){if(sides.length){sides.some(function(s){if(!free(q,s[1],s[2]))return false;take(q,s[1],s[2]);got=s[0];return true})}
     else if(free(q,x-12,x+12)&&text.every(function(s,j){return free(q+j+1,cx-4,cx+lw)})){take(q,x-12,x+12);text.forEach(function(s,j){take(q+j+1,cx-4,cx+lw)});got='under'}}
    n.px=x;n.q=q-1;n.way=got;n.text=text;n.cx=cx;used.push({q:q-1,n:n});if(got=='under')used.push({q:q-1+text.length,n:n})});used.sort(function(a,b){return a.n.y-b.n.y})}
   else mine.forEach(function(n){var x=X(n.y),q=0;for(;q<rows.length;q++){if(!used.some(function(u){return u.q==rows[q]&&Math.abs(u.x-x)<(whole?9:r(u.n)+r(n)+4)}))break}if(q==rows.length)q=0;used.push({x:x,q:rows[q],n:n});n.px=x;n.q=rows[q]});
   var qs=used.map(function(u){return u.q});l.lo=Math.min.apply(null,qs);l.hi=Math.max.apply(null,qs);l.a=used[0].n;l.z=used[used.length-1].n;
-  l.lh=tight?16:19;l.head=(tight?8:22)+l.words.length*l.lh;l.pad=tight?22:32;l.gap=spread==l[0]?(phone.matches?27:30):23});
+  l.lh=tight?16:19;l.head=(tight?8:22)+l.words.length*l.lh;l.pad=tight?22:32;l.gap=spread(l[0])?(phone.matches?27:30):23});
  var fixed=top+34+vis.reduce(function(s,l){return s+l.head+l.pad},0),avail=0,base=alone?0:innerWidth<=940?540:640;
  if(tight){avail=Math.max(240,innerHeight-$('stepbar').offsetHeight-102);
-  var spans=vis.reduce(function(s,l){return s+l.hi-l.lo},0),g2=spans?Math.max(7,Math.min(34,(avail-fixed)/spans)):23;vis.forEach(function(l){if(spread!=l[0])l.gap=g2});base=Math.min(avail,420)}
+  var spans=vis.reduce(function(s,l){return s+l.hi-l.lo},0),g2=spans?Math.max(7,Math.min(34,(avail-fixed)/spans)):23;vis.forEach(function(l){if(!spread(l[0]))l.gap=g2});base=Math.min(avail,420)}
  vis.forEach(function(l){l.h=l.head+(l.hi-l.lo)*l.gap+l.pad});
  var need=top+34+vis.reduce(function(s,l){return s+l.h},0),h=Math.max(base,need),spare=(h-need)/vis.length;
- // a walk-through step that is still too tall for a small screen is scaled down to fit, so its text and dots stay together
- box.style.height=(tight?Math.min(h,avail):h)+5+'px';side.style.maxHeight=innerWidth<=940||step>=0?'':h+5+'px';svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ // a walk-through step too tall for the window is scaled down to fit, so its text and dots stay together
+ box.style.height=(tight?Math.min(h,avail):step>=0?Math.min(h,Math.max(600,innerHeight-96)):h)+5+'px';side.style.maxHeight=innerWidth<=940||step>=0?'':h+5+'px';svg.setAttribute('viewBox','0 0 '+w+' '+h);
  var pxy=X(2001)-X(2000),st=pxy>44?1:pxy>18?2:pxy>8?5:10;
  for(var y=Math.ceil(Y0);y<=Y1;y++)if(y%st==0){var x=X(y);if(x<-30||x>w+30)continue;el('line',{x1:x,x2:x,y1:top,y2:h-30,class:'gl'},svg);el('text',{x:x,y:h-11,class:'yr','text-anchor':'middle'},svg,y)}
  var at=top;vis.forEach(function(l){l.top=at;var first=at+l.head+11+spare/2;N.forEach(function(n){if(n.lane==l[0])n.py=first+(n.q-l.lo)*l.gap});l.cy=first-l.lo*l.gap;at+=l.h+spare});
  // the pale branches. A lane that starts before the guide still branches off to the right of it.
 // (the question shown alone has its dots spread over many lines, so it gets no branch)
- vis.forEach(function(l){if(spread==l[0])return;var x1=X(l.a.y),x2=X(l.z.y);if(vis.length<L.length||l==L[0]){el('path',{d:'M'+x1+' '+l.cy+'L'+x2+' '+l.cy,class:'br'},svg);return}var gx=by.guide.px,gy=L[0].cy,xj=Math.max(x1,X(2002));el('path',{d:'M'+gx+' '+gy+'C'+(gx+(xj-gx)*.15)+' '+l.cy+' '+(gx+(xj-gx)*.35)+' '+l.cy+' '+xj+' '+l.cy+'L'+x2+' '+l.cy,class:'br'},svg);if(x1<xj)el('path',{d:'M'+x1+' '+l.cy+'L'+xj+' '+l.cy,class:'br'},svg)});
+ vis.forEach(function(l){if(spread(l[0]))return;var x1=X(l.a.y),x2=X(l.z.y);if(vis.length<L.length||l==L[0]){el('path',{d:'M'+x1+' '+l.cy+'L'+x2+' '+l.cy,class:'br'},svg);return}var gx=by.guide.px,gy=L[0].cy,xj=Math.max(x1,X(2002));el('path',{d:'M'+gx+' '+gy+'C'+(gx+(xj-gx)*.15)+' '+l.cy+' '+(gx+(xj-gx)*.35)+' '+l.cy+' '+xj+' '+l.cy+'L'+x2+' '+l.cy,class:'br'},svg);if(x1<xj)el('path',{d:'M'+x1+' '+l.cy+'L'+xj+' '+l.cy,class:'br'},svg)});
  var lit=null;if(focus){lit={};focus.forEach(function(i){lit[i]=1})}else if(sel){lit={};lit[sel.id]=1;sel.up.concat(sel.dn).forEach(function(n){lit[n.id]=1})}
  if(sel){sel.up.forEach(function(n){edge(n,sel,'up')});sel.dn.forEach(function(n){edge(sel,n,'dn')})}
  if(route)for(var q=0;q<route.length-1;q++)edge(route[q+1],route[q],'up');
@@ -70,12 +70,12 @@ function draw(){
  drawn.forEach(function(n){var R=r(n)+(sel==n?7:n.full?5:0);if(!faint(n))placed.push([n.px-R,n.py-R,n.px+R,n.py+R,n.id])});
  var pr=function(n){return(sel==n?1e4:0)+(lit&&lit[n.id]?1e3:0)+(n.full?20:0)+(n.n||0)};
  // the chosen dot's label is placed first and takes its space, so no other label can sit over it
- drawn.slice().sort(function(a,b){return pr(b)-pr(a)}).forEach(function(n){if(faint(n)||whole)return;var chosen=sel==n,lines=chosen&&width(n.t,true)+12>w-20?wrap(n.t,w-24):spread==n.lane?n.text:[n.t],tw=Math.max.apply(null,lines.map(function(s){return width(s,chosen)}))+(chosen?10:4),down=(lines.length-1)*17,R=r(n)+(chosen?10:n.full?10:5);
+ drawn.slice().sort(function(a,b){return pr(b)-pr(a)}).forEach(function(n){if(faint(n)||whole)return;var chosen=sel==n,lines=chosen&&width(n.t,true)+12>w-20?wrap(n.t,w-24):spread(n.lane)?n.text:[n.t],tw=Math.max.apply(null,lines.map(function(s){return width(s,chosen)}))+(chosen?10:4),down=(lines.length-1)*17,R=r(n)+(chosen?10:n.full?10:5);
   var tries=[[n.px+R,n.py+5-down/2,'start'],[n.px-R,n.py+5-down/2,'end'],[n.px,n.py-R-2-down,'middle'],[n.px,n.py+R+11,'middle']],cx=Math.max(8,Math.min(n.px-tw/2,w-8-tw));
   // the chosen dot, and dots of a question shown alone, can also use places that are kept inside the map
-  if(chosen||spread==n.lane)[-R-2-down,R+11,34,-28-down,54,-48-down].slice(0,chosen?6:2).forEach(function(dy){tries.push([cx,n.py+dy,'start'])});
-  if(spread==n.lane&&n.way=='end')tries.unshift(tries.splice(1,1)[0]);
-  if(spread==n.lane&&n.way=='under')tries.unshift([n.cx,n.py+(phone.matches?27:30)+5,'start']);
+  if(chosen||spread(n.lane))[-R-2-down,R+11,34,-28-down,54,-48-down].slice(0,chosen?6:2).forEach(function(dy){tries.push([cx,n.py+dy,'start'])});
+  if(spread(n.lane)&&n.way=='end')tries.unshift(tries.splice(1,1)[0]);
+  if(spread(n.lane)&&n.way=='under')tries.unshift([n.cx,n.py+(phone.matches?27:30)+5,'start']);
   var boxOf=function(o){var x0=o[2]=='start'?o[0]:o[2]=='end'?o[0]-tw:o[0]-tw/2;return[x0,o[1]-14,x0+tw,o[1]+5+down]};
   tries.some(function(o){var b=boxOf(o);if(b[0]<4||b[2]>w-4||b[1]<2||b[3]>h-30)return false;if(placed.some(function(p){return p[4]!=n.id&&b[0]<p[2]+3&&b[2]>p[0]-3&&b[1]<p[3]&&b[3]>p[1]}))return false;placed.push(b);n.lab=o;n.lines=lines;return true});
   if(!n.lab&&chosen){n.lab=[cx,n.py+R+14,'start'];n.lines=lines;placed.push(boxOf(n.lab))}});
@@ -99,9 +99,11 @@ function list(a,cap){var more=cap&&a.length>6;return '<ul>'+a.map(function(n,i){
 function top_(meta,title){return '<div class="ph"><div>'+(meta?'<p class="m">'+meta+'</p>':'')+'<h2>'+title+'</h2></div><button type="button" class="b" id="clr">Clear</button></div>'}
 function panel(){var n=sel;if(!n){side.innerHTML='<h2>Start anywhere</h2><p>Time runs left to right. The oldest work is on the left.</p><p>Drag to move. Use + and &minus; to zoom. To zoom with your mouse wheel, click the map first.</p><p>Or press <b>Walk me through it</b> for the story in eleven short steps.</p>';return}
  var h=top_(n.y+' · '+esc(n.au),esc(n.t));
+  var because=function(){var w=n.why.map(function(c){return D.reasons[c]});return esc(w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0])},note=n.note?'<p>'+esc(n.note)+'</p>':'';
  if(n.lib)h+='<span class="tag">'+n.m.map(esc).join(' and ')+'</span><p>'+esc(n.f)+'</p><p class="m">'+esc(n.who)+'</p>'+(n.full?'<p><a href="/maps/'+n.full+'.html">Read our full summary</a></p>':'');
- else if(search(n)){var w=n.why.map(function(c){return D.reasons[c]});h+='<p>It isn\u2019t in our library, so we don\u2019t say what it found. A wider search in December 2026 found it. It\u2019s here because '+esc(w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0])+'.</p>'+(n.note?'<p>'+esc(n.note)+'</p>':'')}
- else h+='<p>We don\u2019t have this in our library, so we don\u2019t say what it found. It\u2019s here because '+n.n+(n.n==1?' of the studies in our library cites it':' of the studies in our library cite it')+'.</p>';
+ else if(search(n))h+='<p>It isn\u2019t in our library, so we don\u2019t say what it found. A wider search in December 2026 found it. It\u2019s here because '+because()+'.</p>'+note;
+ else h+='<p>It isn\u2019t in our library, so we don\u2019t say what it found. It\u2019s here because '+because()+'. '+n.n+(n.n==1?' of the studies in our library cites it':' of the studies in our library cite it')+'.</p>'+note;
+ if(n.corrected)h+='<p>A <a href="'+esc(n.corrected)+'">correction</a> to this paper has been published.</p>';
  h+='<p class="m">'+(n.url?'<a href="'+esc(n.url)+'">'+esc(n.title)+'</a>':esc(n.title))+'</p>';
  if(n.up.length)h+='<h3><i class="ln-up"></i>Earlier work it cites</h3>'+list(n.up,true);
  if(n.dn.length)h+='<h3><i class="ln-dn"></i>Later studies that cite it</h3>'+list(n.dn,true);
@@ -124,7 +126,7 @@ function trace(){var n=sel,path=[n],c=n,met={};while(c.up.length){var o=c.up.fil
 function ids(q){return N.filter(q).map(function(n){return n.id})}
 var S=[['It starts in Finland','From 1981 a Finnish project followed council workers as they got older. It asked what helps people stay able to work.',ids(function(n){return n.lane=='root'&&n.y<1998})],
 ['It becomes a questionnaire','The Work Ability Index has seven parts and gives a score from 7 to 49. This guide, from 1998, is the version many later studies cite.',['guide']],
-['What is work ability?','Researchers have also argued about what work ability means, and built other ways to measure it. These works aren\u2019t in our library, so we don\u2019t say what they found.',ids(function(n){return n.lane=='idea'})],
+['What is work ability?','Researchers have also argued about what work ability means, and built other ways to measure it. These works aren\u2019t in our library, so we don\u2019t say what they found.',ids(function(n){return n.lane=='idea'||n.lane=='rival'})],
 ['Can it spot trouble ahead?','Study after study linked lower scores with more sick leave or a disability pension later. This is the strongest evidence for the index.',ids(function(n){return n.lane=='predict'&&n.lib})],
 ['But it misses people','In one Dutch study, the cut-off for poor work ability found only 7.5% of the office workers who had 15 or more sick days.',['10.1371/journal.pone.0126969']],
 ['The argument goes on','A wider search found more studies that followed people over time, and a letter and a reply arguing over what the index really predicts. They aren\u2019t in our library, so we don\u2019t say what they found.',ids(function(n){return n.lane=='predict'&&search(n)})],
@@ -132,7 +134,7 @@ var S=[['It starts in Finland','From 1981 a Finnish project followed council wor
 ['One score or two?','As the index was translated, several studies found two or three groups of questions, not one. Researchers still disagree about this.',ids(function(n){return n.lane=='fit'&&!search(n)})],
 ['Does it hold steady?','When people were asked again a few weeks later, scores held fairly steady. In rehabilitation, the single question picked up change.',ids(function(n){return n.lane=='steady'&&n.lib})],
 ['Can it be improved?','The wider search found trials and reviews of programmes meant to improve work ability. They aren\u2019t in our library, so we don\u2019t say what they found.',ids(function(n){return n.lane=='change'})],
-['What is still missing','We found no study of whether the full index means the same thing to different groups, such as men and women. We also found no work on how big a change in the full score matters.',ids(function(){return true})]];
+['What is still missing','We found no study of whether the full index means the same thing to different groups, such as men and women. We also found no work on how big a change in the full score people find important. One study reports how much the score moves when nothing has changed.',ids(function(){return true})]];
 // On small screens the step sits directly above the map, which is fitted to what the step lights. On wide screens it uses the side panel.
 function story(i){unwalk();step=i;sel=null;origin=null;traced=null;route=null;focus=S[i][2];k=1;tx=0;mapview.classList.add('walk');
  var h='<p class="m">Step '+(i+1)+' of '+S.length+'</p><h2>'+S[i][0]+'</h2><p>'+S[i][1]+'</p><div class="acts">'+(i?'<button type="button" class="b" id="bk">Back</button>':'')+(i<S.length-1?'<button type="button" class="b go" id="nx">Next</button>':'')+'<button type="button" class="b" id="clr">'+(i<S.length-1?'Stop':'Explore the map')+'</button></div>';

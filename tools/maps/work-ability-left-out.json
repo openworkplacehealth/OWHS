@@ -108,15 +108,6 @@
   "checked": "record opened December 2026"
  },
  {
-  "y": 2005,
-  "authors": "Margareta Torgén",
-  "title": "Experiences of WAI in a random sample of the Swedish working population",
-  "journal": "International Congress Series",
-  "doi": "10.1016/j.ics.2005.01.016",
-  "reason": "The record exists, but we couldn't read the paper or a summary of it.",
-  "checked": "record opened December 2026"
- },
- {
   "y": 2007,
   "authors": "Marleen Thinschmidt; Reingard Seibt",
   "title": "„Work Ability-Index“ — Vergleich von Lang- und Kurzversion der Krankheitsdiagnosen anhand einer deutschen Stichprobe",
@@ -343,15 +334,6 @@
  },
  {
   "y": "2012",
-  "authors": "Bibi Gram; Andreas Holtermann; Ute Bültmann et al.",
-  "title": "Does an Exercise Intervention Improving Aerobic Capacity Among Construction Workers Also Improve Musculoskeletal Pain, Work Ability, Productivity, Perceived Physical Exertion, and Sick Leave? A Randomized Controlled Trial",
-  "journal": "Journal of Occupational and Environmental Medicine",
-  "doi": "10.1097/jom.0b013e318266484a",
-  "reason": "The search marked it as less central. We haven't checked it yet.",
-  "checked": "not checked"
- },
- {
-  "y": "2012",
   "authors": "Kimmo J. Vänni; Pekka Virtanen; Tiina Hannele Luukkaala et al.",
   "title": "Relationship Between Perceived Work Ability and Productivity Loss",
   "journal": "International Journal of Occupational Safety and Ergonomics",
@@ -388,15 +370,6 @@
  },
  {
   "y": "2013",
-  "authors": "Karen M Oude Hengel; Brigitte M Blatter; Henk F. van der Molen et al.",
-  "title": "The effectiveness of a construction worksite prevention program on work ability, health, and sick leave: results from a cluster randomized controlled trial",
-  "journal": "Scandinavian Journal of Work Environment & Health",
-  "doi": "10.5271/sjweh.3361",
-  "reason": "The search marked it as less central. We haven't checked it yet.",
-  "checked": "not checked"
- },
- {
-  "y": "2013",
   "authors": "Rafael S. Carel; Noa Weinstein",
   "title": "Work ability index questionnaire--first utilization of the Hebrew translation in Israel",
   "journal": "PubMed",
@@ -415,28 +388,10 @@
  },
  {
   "y": "2014",
-  "authors": "Emil Sundstrup; Markus Due Jakobsen; Mikkel Brandt et al.",
-  "title": "Workplace strength training prevents deterioration of work ability among workers with chronic pain and work disability: a randomized controlled trial",
-  "journal": "Scandinavian Journal of Work Environment & Health",
-  "doi": "10.5271/sjweh.3419",
-  "reason": "The search marked it as less central. We haven't checked it yet.",
-  "checked": "not checked"
- },
- {
-  "y": "2014",
   "authors": "M Bethge; Katja Spanier; Inka Mohnberg et al.",
   "title": "Der Work Ability Index: Ein geeignetes Instrument an der Schnittstelle von Arbeits- und Rehabilitationsmedizin?",
   "journal": "Physikalische Medizin Rehabilitationsmedizin Kurortmedizin",
   "doi": "10.1055/s-0034-1386580",
-  "reason": "The search marked it as less central. We haven't checked it yet.",
-  "checked": "not checked"
- },
- {
-  "y": "2014",
-  "authors": "Reetta Rutanen; Riitta M. Luoto; Jani A. Raitanen et al.",
-  "title": "Short- and Long-term Effects of a Physical Exercise Intervention on Work Ability and Work Strain in Symptomatic Menopausal Women",
-  "journal": "Safety and Health at Work",
-  "doi": "10.1016/j.shaw.2014.08.003",
   "reason": "The search marked it as less central. We haven't checked it yet.",
   "checked": "not checked"
  },
@@ -446,15 +401,6 @@
   "title": "Matching Work Capacity and Job Demands: Toward an Enhanced Measure of Work Ability",
   "journal": "Journal of Occupational and Environmental Medicine",
   "doi": "10.1097/jom.0000000000000580",
-  "reason": "The search marked it as less central. We haven't checked it yet.",
-  "checked": "not checked"
- },
- {
-  "y": "2015",
-  "authors": "Markus Due Jakobsen; Emil Sundstrup; Mikkel Brandt et al.",
-  "title": "Physical exercise at the workplace prevents deterioration of work ability among healthcare workers: cluster randomized controlled trial",
-  "journal": "BMC Public Health",
-  "doi": "10.1186/s12889-015-2448-0",
   "reason": "The search marked it as less central. We haven't checked it yet.",
   "checked": "not checked"
  },
@@ -563,15 +509,6 @@
   "title": "From Work Ability Research to Implementation",
   "journal": "International Journal of Environmental Research and Public Health",
   "doi": "10.3390/ijerph16162882",
-  "reason": "The search marked it as less central. We haven't checked it yet.",
-  "checked": "not checked"
- },
- {
-  "y": "2020",
-  "authors": "Lucía Tarro; Elisabet Llauradó; Gemma Ulldemolins et al.",
-  "title": "Effectiveness of Workplace Interventions for Improving Absenteeism, Productivity, and Work Ability of Employees: A Systematic Review and Meta-Analysis of Randomized Controlled Trials",
-  "journal": "International Journal of Environmental Research and Public Health",
-  "doi": "10.3390/ijerph17061901",
   "reason": "The search marked it as less central. We haven't checked it yet.",
   "checked": "not checked"
  },
@@ -709,5 +646,167 @@
   "doi": "10.3389/fresc.2026.1731625",
   "reason": "The search marked it as less central. We haven't checked it yet.",
   "checked": "not checked"
+ },
+ {
+  "y": 2026,
+  "authors": "Xiang et al.",
+  "title": "Psychometric properties of the Work Ability Index among patients with arthritis in Singapore",
+  "journal": "",
+  "doi": "10.1111/1756-185x.70775",
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2026,
+  "authors": "Kurnianto et al.",
+  "title": "Evaluation of the Indonesian Work Ability Index among insurance service employees",
+  "journal": "",
+  "doi": "10.20473/ijosh.v15i3.2026.257-269",
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2018,
+  "authors": "Friedli et al.",
+  "title": "Workability for persons with chronic diseases: a systematic review of assessments in German language",
+  "journal": "",
+  "doi": "10.2478/ijhp-2018-0008",
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2003,
+  "authors": "Guan",
+  "title": "Test on the reliability and validity of Work Ability Index (Chinese version)",
+  "journal": "",
+  "doi": null,
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 1991,
+  "authors": "Tuomi et al.",
+  "title": "Work load and individual factors affecting work disability among aging municipal employees (pp. 94-98)",
+  "journal": "",
+  "doi": null,
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2009,
+  "authors": "Welch",
+  "title": "Improving work ability in construction workers - let's get to work (editorial on Alavinia 2009)",
+  "journal": "",
+  "doi": "10.5271/sjweh.1345",
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2023,
+  "authors": "Gedvilaite et al.",
+  "title": "Work Ability Index: validation of the Lithuanian version (conference paper)",
+  "journal": "",
+  "doi": null,
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2019,
+  "authors": "",
+  "title": "Turkish adaptation of the Work Ability Index, validity and reliability",
+  "journal": "",
+  "doi": null,
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2018,
+  "authors": "",
+  "title": "Estudio exploratorio de validez y consistencia interna del indice de capacidad para el trabajo entre trabajadores de la salud",
+  "journal": "",
+  "doi": null,
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2014,
+  "authors": "",
+  "title": "Measuring work ability beyond health: development and construct validity of the Work Ability Survey revised German",
+  "journal": "",
+  "doi": null,
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2014,
+  "authors": "",
+  "title": "The relationship between single-item work ability score and self reported work ability in patients with cervical or low back pain",
+  "journal": "",
+  "doi": null,
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2026,
+  "authors": "",
+  "title": "Implications of a program of Australian research on return-to-work after compensable injury for vocational assessment practice",
+  "journal": "",
+  "doi": null,
+  "reason": "Found by a second check in December 2026. Not checked yet.",
+  "checked": "not checked"
+ },
+ {
+  "y": 2020,
+  "authors": "Lennart R.A. van der Burg, Sander M.J. van Kuijk, Marieke M. ter Wee et al.",
+  "title": "Long-term sickness absence in a working population: development and validation of a risk prediction model in a large Dutch prospective cohort",
+  "journal": "BMC Public Health",
+  "doi": "10.1186/s12889-020-08843-x",
+  "reason": "Work ability was one of many things in a model to predict sick leave. The paper's aim was not about a work ability questionnaire.",
+  "checked": "record opened December 2026"
+ },
+ {
+  "y": 2025,
+  "authors": "Pasi Kekkonen, Eija Savolainen, Mari Immonen et al.",
+  "title": "Effectiveness of work ability interventions on productivity: a systematic review",
+  "journal": "Journal of Occupational Health",
+  "doi": "10.1093/joccuh/uiaf051",
+  "reason": "Its studies did not have to measure work ability. Its subject is productivity.",
+  "checked": "record opened December 2026"
+ },
+ {
+  "y": 1991,
+  "authors": "Eskelinen L, Kohvakka A, Merisalo T et al.",
+  "title": "Relationship between the self-assessment and clinical assessment of health status and work ability",
+  "journal": "Scandinavian Journal of Work, Environment & Health 1991;17 Suppl 1:40-47",
+  "doi": null,
+  "reason": "By the makers of the index. It set people's own ratings against a clinical check. It passes none of our tests. It was on the first version of this map because studies in our library cite it.",
+  "checked": "record opened December 2026"
+ },
+ {
+  "y": 1991,
+  "authors": "Nygård CH, Eskelinen L, Suvanto S et al.",
+  "title": "Associations between functional capacity and work ability among elderly municipal employees",
+  "journal": "Scandinavian Journal of Work, Environment & Health 1991;17 Suppl 1:122-127",
+  "doi": null,
+  "reason": "By the makers of the index. It set work ability against tests of physical capacity. It passes none of our tests. It was on the first version of this map because studies in our library cite it.",
+  "checked": "record opened December 2026"
+ },
+ {
+  "y": 1997,
+  "authors": "Tuomi K, Ilmarinen J, Seitsamo JT et al.",
+  "title": "Summary of the Finnish research project (1981-1992) to promote the health and work ability of aging workers",
+  "journal": "Scandinavian Journal of Work, Environment & Health 1997;23 Suppl 1:66-71",
+  "doi": null,
+  "reason": "By the makers of the index. A summary of their own project. We found no link in it from work ability to a work outcome. It was on the first version of this map because studies in our library cite it.",
+  "checked": "record opened December 2026"
+ },
+ {
+  "y": 1997,
+  "authors": "Ilmarinen J, Tuomi K, Klockars M",
+  "title": "Changes in the work ability of active employees over an 11-year period",
+  "journal": "Scandinavian Journal of Work, Environment & Health 1997;23 Suppl 1:49-57",
+  "doi": null,
+  "reason": "By the makers of the index. It followed people for 11 years, but to change in work ability itself, not a work outcome. It was on the first version of this map because studies in our library cite it.",
+  "checked": "record opened December 2026"
  }
 ]
