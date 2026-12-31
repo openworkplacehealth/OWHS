@@ -1,7 +1,7 @@
 {"note": "Fingerprint and date each page's content last changed; maintained by tools/build_sitemap.py, never by hand.",
 "pages": {
   "automation.html": ["f946a026304e1a80", "2026-12-27"],
-  "changelog.html": ["48481bf5163324a7", "2026-12-31"],
+  "changelog.html": ["e98a3a7a8e12dd1c", "2026-12-31"],
   "check/index.html": ["c5e648cc7c0a0179", "2026-12-18"],
   "cite.html": ["5cef4e53574f2915", "2026-12-18"],
   "codelists/index.html": ["d00f49516c60c60b", "2026-12-18"],
@@ -11,7 +11,7 @@
   "erd.html": ["180a02ab8123eee9", "2026-12-18"],
   "governance.html": ["236751bcc06376e2", "2026-12-18"],
   "how-it-works.html": ["cc2af1da106518af", "2026-12-18"],
-  "index.html": ["9cd5206125b34e6d", "2026-12-31"],
+  "index.html": ["59d68c108aae0609", "2026-12-31"],
   "instrument-registry/admission.html": ["9d5bed55dd458c64", "2026-12-18"],
   "instrument-registry/cbi.html": ["0ca159b39896ea6c", "2026-12-18"],
   "instrument-registry/copsoq-iii.html": ["5d7e7ebef61e2072", "2026-12-18"],

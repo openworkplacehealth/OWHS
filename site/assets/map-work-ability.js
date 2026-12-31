@@ -169,7 +169,8 @@ window.addEventListener('pointerup',up);window.addEventListener('pointercancel',
 document.addEventListener('pointerdown',function(e){if(!box.contains(e.target))live=false});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&e.target!=rowsel){live=false;if(sel||step>=0||route)clear()}});
 box.addEventListener('wheel',function(e){if(!live&&!e.ctrlKey)return;e.preventDefault();var x=e.clientX-svg.getBoundingClientRect().left;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){tx-=e.deltaX;clamp();draw()}else zoom(Math.exp(-e.deltaY*.0015),x,true)},{passive:false});
 var seenW=0;new ResizeObserver(function(){if(W()==seenW)return;seenW=W();clamp();draw()}).observe(box);if(document.fonts)document.fonts.ready.then(draw);
-mid.addEventListener('change',function(){if(step>=0)story(step)});
+// Safari 13 and older have only addListener here; calling the newer name stopped the script, so the map never opened on its first row
+function midChange(){if(step>=0)story(step)}if(mid.addEventListener)mid.addEventListener('change',midChange);else mid.addListener(midChange);
 if(phone.matches)row=L[0][0];panel();k=home();draw();
 var h=location.hash.slice(1);if(h=='story')story(3);else if(h=='list')view(false);else if(h=='trace'){pick(by['10.1007/s00420-021-01740-9']);trace()}else if(by[decodeURIComponent(h)]){origin={id:decodeURIComponent(h)};pick(by[origin.id],true)}
 })();
