@@ -49,7 +49,7 @@ function panel(){var n=sel;if(!n){side.innerHTML='<h2>Start anywhere</h2><p>Time
  var h='<p class="m">'+n.y+' · '+esc(n.au)+'</p><h2>'+esc(n.t)+'</h2>';
  if(n.lib)h+='<span class="tag">'+n.m.map(esc).join(' and ')+'</span><p>'+esc(n.f)+'</p><p class="m">'+esc(n.who)+'</p>'+(n.full?'<p><a href="/maps/'+n.full+'.html">Read our full summary</a></p>':'');
  else if(search(n)){var w=n.why.map(function(c){return D.reasons[c]});h+='<p>It isn\u2019t in our library, so we don\u2019t say what it found. A wider search in December 2026 found it. It\u2019s here because '+esc(w.length>1?w.slice(0,-1).join(', ')+' and '+w[w.length-1]:w[0])+'.</p>'+(n.note?'<p>'+esc(n.note)+'</p>':'')}
- else h+='<p>We don\u2019t have this in our library, so we don\u2019t say what it found. It\u2019s here because '+n.n+' of these studies cite it.</p>';
+ else h+='<p>We don\u2019t have this in our library, so we don\u2019t say what it found. It\u2019s here because '+n.n+(n.n==1?' of the studies in our library cites it':' of the studies in our library cite it')+'.</p>';
  h+='<p class="m">'+(n.url?'<a href="'+esc(n.url)+'">'+esc(n.title)+'</a>':esc(n.title))+'</p>';
  if(n.up.length)h+='<h3><i class="ln-up"></i>Earlier work it cites</h3>'+list(n.up);
  if(n.dn.length)h+='<h3><i class="ln-dn"></i>Later studies that cite it</h3>'+list(n.dn);
