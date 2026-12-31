@@ -842,7 +842,7 @@
    "why": [
     "A"
    ],
-   "note": "Confirmed from a library catalogue. We haven't read it."
+   "note": "Confirmed from a library catalogue. We haven’t read it. The index appears earlier, in the 1991 studies."
   },
   {
    "id": "10.1016/j.ics.2005.02.060",
@@ -893,7 +893,7 @@
    "id": "10.1007/s10926-010-9269-x",
    "lane": "idea",
    "t": "What should work ability mean?",
-   "y": 2010,
+   "y": 2011,
    "au": "Tengland",
    "title": "The Concept of Work Ability",
    "url": "https://doi.org/10.1007/s10926-010-9269-x",
@@ -908,7 +908,7 @@
    "id": "10.1007/s10926-013-9459-4",
    "lane": "idea",
    "t": "How definitions differ",
-   "y": 2013,
+   "y": 2014,
    "au": "Lederer",
    "title": "Exploring the Diversity of Conceptualizations of Work (Dis)ability: A Scoping Review of Published Definitions",
    "url": "https://doi.org/10.1007/s10926-013-9459-4",
@@ -923,7 +923,7 @@
    "id": "10.1093/workar/way010",
    "lane": "idea",
    "t": "The research pulled together",
-   "y": 2018,
+   "y": 2019,
    "au": "Cadiz",
    "title": "A Review and Synthesis of the Work Ability Literature",
    "url": "https://doi.org/10.1093/workar/way010",
@@ -985,7 +985,7 @@
    "id": "10.1007/s10926-017-9720-3",
    "lane": "idea",
    "t": "The Work Ability Survey",
-   "y": 2017,
+   "y": 2018,
    "au": "Voltmer",
    "title": "Measuring Work Ability with Its Antecedents: Evaluation of the Work Ability Survey",
    "url": "https://doi.org/10.1007/s10926-017-9720-3",
@@ -1219,7 +1219,7 @@
    "id": "10.1093/eurpub/ckv198",
    "lane": "predict",
    "t": "The index without the illness list",
-   "y": 2015,
+   "y": 2016,
    "au": "Schouten",
    "title": "Shortened version of the work ability index to identify workers at risk of long-term sickness absence",
    "url": "https://doi.org/10.1093/eurpub/ckv198",
@@ -1236,7 +1236,7 @@
    "id": "10.1007/s00420-012-0807-z",
    "lane": "one",
    "t": "A Danish one-question measure",
-   "y": 2012,
+   "y": 2013,
    "au": "Thorsen",
    "title": "A one-item workability measure mediates work demands, individual resources and health in the prediction of sickness absence",
    "url": "https://doi.org/10.1007/s00420-012-0807-z",
@@ -1252,9 +1252,9 @@
    "id": "10.1080/1463922x.2022.2090026",
    "lane": "one",
    "t": "Can the single question replace the index?",
-   "y": 2022,
+   "y": 2023,
    "au": "Cazotti",
-   "title": "Manuscript title: limited suitability for single item work ability to replace work ability index: a Brazilian cross-sectional study",
+   "title": "Limited suitability for single item work ability to replace work ability index: a Brazilian cross-sectional study",
    "url": "https://doi.org/10.1080/1463922x.2022.2090026",
    "lib": false,
    "src": "search",
@@ -1262,7 +1262,7 @@
     "C",
     "D"
    ],
-   "note": ""
+   "note": "The publisher’s record puts the words ‘Manuscript title:’ before this title."
   },
   {
    "id": "10.3233/wor-210987",
@@ -1303,7 +1303,7 @@
    "y": 2014,
    "au": "Hetzel",
    "title": "Determination of work ability by a Work Ability Index short form (“WAI-r”)",
-   "url": "https://doi.org/10.17147/asui.2014-10-01-03",
+   "url": "https://www.asu-arbeitsmedizin.com/originalia/ermittlung-der-arbeitsfaehigkeit-anhand-eines-reduzierten-work-ability-index-wai-r",
    "lib": false,
    "src": "search",
    "why": [
@@ -1311,7 +1311,7 @@
     "C",
     "D"
    ],
-   "note": "In German."
+   "note": "The free text is in German. The English version’s link no longer opens."
   },
   {
    "id": "10.17058/reci.v7i1.7788",
@@ -1393,7 +1393,7 @@
    "id": "10.1007/s00420-014-0969-y",
    "lane": "change",
    "t": "Programmes for older workers, reviewed",
-   "y": 2014,
+   "y": 2015,
    "au": "Cloostermans",
    "title": "The effectiveness of interventions for ageing workers on (early) retirement, work ability and productivity: a systematic review",
    "url": "https://doi.org/10.1007/s00420-014-0969-y",
@@ -1408,7 +1408,7 @@
    "id": "10.5271/sjweh.3685",
    "lane": "change",
    "t": "Workplace programmes, reviewed",
-   "y": 2017,
+   "y": 2018,
    "au": "Oakman",
    "title": "Workplace interventions to improve work ability: A systematic review and meta-analysis of their effectiveness",
    "url": "https://doi.org/10.5271/sjweh.3685",
@@ -1432,7 +1432,7 @@
    "why": [
     "F"
    ],
-   "note": ""
+   "note": "Some of its authors work at the institute that made the index."
   },
   {
    "id": "10.1177/14034948261422934",
@@ -1447,7 +1447,7 @@
    "why": [
     "F"
    ],
-   "note": "Published online in March 2026."
+   "note": "Published online in March 2026. Some of its authors work at the institute that made the index."
   }
  ],
  "links": [
@@ -1554,6 +1554,10 @@
   [
    "10.1007/s00420-019-01400-z",
    "guide"
+  ],
+  [
+   "10.1007/s00420-019-01400-z",
+   "https://openalex.org/W1205774568"
   ],
   [
    "10.1007/s00420-020-01608-4",
@@ -1700,6 +1704,10 @@
    "guide"
   ],
   [
+   "10.1007/s10926-010-9269-x",
+   "https://openalex.org/W1548321366"
+  ],
+  [
    "10.1007/s10926-012-9355-3",
    "10.1007/s10926-010-9269-x"
   ],
@@ -1714,6 +1722,10 @@
   [
    "10.1007/s10926-012-9355-3",
    "10.1093/occmed/kqq093"
+  ],
+  [
+   "10.1007/s10926-012-9355-3",
+   "https://openalex.org/W1205774568"
   ],
   [
    "10.1007/s10926-012-9355-3",
@@ -1786,6 +1798,10 @@
   [
    "10.1007/s10926-014-9505-x",
    "10.2340/16501977-1063"
+  ],
+  [
+   "10.1007/s10926-014-9505-x",
+   "https://openalex.org/W1205774568"
   ],
   [
    "10.1007/s10926-014-9505-x",
@@ -1954,6 +1970,14 @@
   [
    "10.1007/s10926-018-9803-9",
    "guide"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "https://openalex.org/W1205774568"
+  ],
+  [
+   "10.1007/s10926-018-9803-9",
+   "https://openalex.org/W1548321366"
   ],
   [
    "10.1007/s10926-018-9803-9",
@@ -2178,6 +2202,10 @@
   [
    "10.1016/j.bjpt.2024.101060",
    "https://openalex.org/W2135422019"
+  ],
+  [
+   "10.1016/j.ics.2005.02.060",
+   "https://openalex.org/W7240177229"
   ],
   [
    "10.1016/j.ijnurstu.2008.03.002",
@@ -2521,6 +2549,10 @@
   ],
   [
    "10.1093/occmed/kqy010",
+   "https://openalex.org/W1205774568"
+  ],
+  [
+   "10.1093/occmed/kqy010",
    "https://openalex.org/W2396722144"
   ],
   [
@@ -2621,6 +2653,10 @@
   ],
   [
    "10.1093/workar/way010",
+   "https://openalex.org/W1205774568"
+  ],
+  [
+   "10.1093/workar/way010",
    "https://openalex.org/W2008564028"
   ],
   [
@@ -2646,6 +2682,10 @@
   [
    "10.1093/workar/way010",
    "https://openalex.org/W2471913145"
+  ],
+  [
+   "10.1093/workar/way010",
+   "https://openalex.org/W7240177229"
   ],
   [
    "10.1097/jom.0000000000003032",
@@ -2889,6 +2929,10 @@
   ],
   [
    "10.1186/1471-2458-13-305",
+   "https://openalex.org/W1205774568"
+  ],
+  [
+   "10.1186/1471-2458-13-305",
    "https://openalex.org/W2008564028"
   ],
   [
@@ -3006,6 +3050,10 @@
   [
    "10.1590/1413-81232025309.07832024",
    "10.3390/ijerph182412988"
+  ],
+  [
+   "10.1590/1413-81232025309.07832024",
+   "https://openalex.org/W1205774568"
   ],
   [
    "10.1590/1413-81232025309.07832024",
@@ -3170,6 +3218,10 @@
   [
    "10.2478/sjph-2020-0008",
    "guide"
+  ],
+  [
+   "10.2478/sjph-2020-0008",
+   "https://openalex.org/W1205774568"
   ],
   [
    "10.2478/sjph-2020-0008",
@@ -3362,6 +3414,10 @@
   [
    "10.3390/ijerph16183386",
    "guide"
+  ],
+  [
+   "10.3390/ijerph16183386",
+   "https://openalex.org/W1205774568"
   ],
   [
    "10.3390/ijerph16183386",
