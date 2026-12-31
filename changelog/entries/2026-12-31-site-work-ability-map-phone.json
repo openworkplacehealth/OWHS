@@ -2,5 +2,5 @@
  "tab": "site",
  "date": "2026-12-31",
  "shown": "31 December 2026",
- "html": "<strong>The work ability map is easier to find on a phone.</strong> On a phone the <a href=\"/maps/work-ability.html\">work ability map</a> now sits near the top of the page, with the longer text under it. We also fixed a fault on some older iPhones, where the map did not open on its first question."
+ "html": "<strong>The work ability map is easier to find on a phone.</strong> On a phone the <a href=\"/maps/work-ability.html\">work ability map</a> now sits near the top of the page, with the longer text under it. We also fixed faults that could leave the map empty or unfinished in some browsers. If the map cannot be drawn, the page now says so and shows the list. We removed the notice that said AI wrote the summaries and no person had checked them."
 }

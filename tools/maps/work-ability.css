@@ -37,3 +37,4 @@
 .mp .first{max-width:none;margin:0 0 16px;padding:10px 16px;background:var(--wash);border-radius:12px}
 /* phones: the map was starting more than a screen down, so the longer text goes under it. Legend and question chooser stay above. */
 @media(max-width:640px),(max-width:940px) and (max-height:500px){.mp{display:flex;flex-direction:column}.mp .lede,.mp .first,.mp .intro,.mp .note{order:1}.mp .about,.mp .dl{order:2}.mp .lede{margin-top:18px}.mp .crumb{margin:14px 0 8px}.key{font-size:.9rem;gap:2px 16px;line-height:1.35;margin-bottom:10px}.qbar{flex-wrap:nowrap}.qbar select{flex:1 1 0}.qbar .b{display:none}}
+.mapfail{background:var(--wash);border:2.5px solid var(--ink);border-radius:12px;padding:12px 16px;margin:0 0 16px}.mp .mapfail p{margin:0;max-width:none}.mp .mapfail .d{font-size:.85rem;margin-top:6px;overflow-wrap:anywhere}

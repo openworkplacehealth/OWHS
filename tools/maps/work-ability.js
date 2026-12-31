@@ -1,9 +1,11 @@
-(function(){
+// any error while starting is shown on the page, by the fallback script in work-ability.html
+try{(function(){
 var D=JSON.parse(document.getElementById('data').textContent),N=D.nodes,L=D.lanes,by={},svg=document.getElementById('svg'),box=document.getElementById('box'),side=document.getElementById('side'),NS='http://www.w3.org/2000/svg';
 N.forEach(function(n){by[n.id]=n;n.up=[];n.dn=[]});D.links.forEach(function(e){by[e[0]].up.push(by[e[1]]);by[e[1]].dn.push(by[e[0]])});
 N.forEach(function(n){[n.up,n.dn].forEach(function(a){a.sort(function(p,q){return p.y-q.y})})});
 var search=function(n){return n.src=='search'};
-var Y0=1990,Y1=2026,row=null,origin=null,traced=null,restoring=false,phone=matchMedia('(max-width:640px)'),mid=matchMedia('(max-width:940px)'),k=1,tx=0,sel=null,focus=null,route=null,step=-1,moved=false,PL=26,PR=40,calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function media(q,w){return window.matchMedia?window.matchMedia(q):{matches:!!w&&window.innerWidth<=w}}
+var Y0=1990,Y1=2026,row=null,origin=null,traced=null,restoring=false,phone=media('(max-width:640px)',640),mid=media('(max-width:940px)',940),k=1,tx=0,sel=null,focus=null,route=null,step=-1,moved=false,PL=26,PR=40,calm=media('(prefers-reduced-motion: reduce)').matches;
 function $(i){return document.getElementById(i)}
 var mapview=$('mapview'),stepbar=$('stepbar'),rowsel=$('rowsel'),qbar=$('qbar');
 function W(){return box.clientWidth}function Hh(){return box.clientHeight}
@@ -14,7 +16,8 @@ function el(t,a,p,s){var e=document.createElementNS(NS,t);for(var q in a)e.setAt
 function esc(s){var d=document.createElement('i');d.textContent=s;return d.innerHTML.replace(/"/g,'&quot;')}
 // the 1991 paper that describes the index
 var origin_='https://openalex.org/W207821580';
-var meas=document.createElement('canvas').getContext('2d'),fam='sans-serif';
+// where a browser gives no canvas, label widths are estimated
+var meas=document.createElement('canvas').getContext('2d')||{measureText:function(s){return{width:s.length*7.5}}},fam='sans-serif';
 function font(bold){meas.font=(bold?'700':'400')+' 14.5px '+fam}
 function wrap(s,max){var out=[''];s.split(' ').forEach(function(word){var i=out.length-1,next=out[i]?out[i]+' '+word:word;if(out[i]&&meas.measureText(next).width*1.16+18>max)out.push(word);else out[i]=next});return out}
 // one question at a time: the chosen row, unless the walk-through or a traced route is running
@@ -27,7 +30,8 @@ function range(){var a=active(),ys=fitting()?focus.map(function(i){return by[i].
  var lo=Math.min.apply(null,ys)-1,hi=Math.min(2026,Math.max.apply(null,ys)+1);while(hi-lo<8){lo--;if(hi<2026)hi++}Y0=lo;Y1=hi}
 function width(s,bold){font(bold);var v=meas.measureText(s).width;font();return v}
 function status(n){return n.lib?'in our library':search(n)?'not in our library, found by the wider search':'not in our library, cited by studies in our library'}
-function draw(){
+function draw(){try{paint()}catch(e){if(window.mapFailed)window.mapFailed(e);else throw e}}
+function paint(){
  var held=document.activeElement,keepN=held&&held.getAttribute&&held.getAttribute('data-n'),keepL=held&&held.getAttribute&&held.getAttribute('data-l');
  if(!W())return;
  svg.textContent='';var w=W(),top=10,one=active(),tight=fitting();
@@ -97,8 +101,9 @@ function draw(){
  $('zo').disabled=k<=1;$('zi').disabled=k>=8;
  var back=keepN?dot(keepN):keepL?svg.querySelector('[data-l="'+keepL+'"]'):null;if(back){restoring=true;back.focus({preventScroll:true});restoring=false}
 }
-function dot(i){return svg.querySelector('[data-n="'+CSS.escape(i)+'"]')}
-var raf;function anim(k2,tx2){cancelAnimationFrame(raf);if(calm){k=k2;tx=tx2;clamp();draw();return}var k0=k,t0=tx,s=performance.now();(function go(t){var p=Math.min(1,Math.max(0,(t-s)/260)),e=p*(2-p);k=k0+(k2-k0)*e;tx=t0+(tx2-t0)*e;clamp();draw();if(p<1)raf=requestAnimationFrame(go)})(s)}
+function attr(i){return window.CSS&&CSS.escape?CSS.escape(i):i.replace(/["\\]/g,'\\$&')}
+function dot(i){return svg.querySelector('[data-n="'+attr(i)+'"]')}
+var raf;function anim(k2,tx2){cancelAnimationFrame(raf);if(calm||!window.requestAnimationFrame){k=k2;tx=tx2;clamp();draw();return}var k0=k,t0=tx,s=performance.now();(function go(t){var p=Math.min(1,Math.max(0,(t-s)/260)),e=p*(2-p);k=k0+(k2-k0)*e;tx=t0+(tx2-t0)*e;clamp();draw();if(p<1)raf=requestAnimationFrame(go)})(s)}
 function zoom(f,cx,now){var k2=Math.min(8,Math.max(1,k*f)),t2=(cx-PL)-((cx-PL-tx)/k)*k2;if(now){k=k2;tx=t2;clamp();draw()}else anim(k2,t2)}
 // on phones and tablets the panel sits below the map, so bring it on screen. The short wait lets a tap finish first; focus is left where it is.
 function reveal(){if(innerWidth>940)return;setTimeout(function(){var b=side.getBoundingClientRect();if(b.top>=70&&b.bottom<=innerHeight)return;side.scrollIntoView({block:b.height>innerHeight-90?'start':'nearest',behavior:calm?'instant':'smooth'})},60)}
@@ -124,7 +129,7 @@ function setRow(id){settle();row=id;if(sel&&id&&sel.lane!=id)sel=null;panel();k=
 function seen(e){var b=e.getBoundingClientRect();if(b.top<80||b.bottom>innerHeight-8)e.scrollIntoView({block:'center',behavior:'instant'})}
 function clear(){var was=sel||traced,from=origin,walked=step>=0,back=null;origin=null;settle();sel=null;if(!walked&&was&&row)row=was.lane;panel();
  if(walked){draw();back=$('story')}
- else if(from&&from.list){view(false);back=$('listview').querySelector('[data-id="'+CSS.escape(from.id)+'"]')}
+ else if(from&&from.list){view(false);back=$('listview').querySelector('[data-id="'+attr(from.id)+'"]')}
  else{draw();if(was){if(was.px<12||was.px>W()-12){tx+=W()/2-was.px;clamp();draw()}back=dot(was.id)}}
  if(back){back.focus({preventScroll:true});seen(back)}}
 function trace(){var n=sel,path=[n],c=n,met={};while(c.up.length){var o=c.up.filter(function(u){return u.y<c.y&&!met[u.id]});if(!o.length)break;var lib=o.filter(function(u){return u.lib&&u.up.length});c=lib.length?lib.sort(function(a,b){return b.n-a.n})[0]:o[0];met[c.id]=1;path.push(c)}
@@ -168,9 +173,10 @@ function up(e){if(!(e.pointerId in P))return;delete P[e.pointerId];svg.classList
 window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
 document.addEventListener('pointerdown',function(e){if(!box.contains(e.target))live=false});document.addEventListener('keydown',function(e){if(e.key=='Escape'&&e.target!=rowsel){live=false;if(sel||step>=0||route)clear()}});
 box.addEventListener('wheel',function(e){if(!live&&!e.ctrlKey)return;e.preventDefault();var x=e.clientX-svg.getBoundingClientRect().left;if(Math.abs(e.deltaX)>Math.abs(e.deltaY)){tx-=e.deltaX;clamp();draw()}else zoom(Math.exp(-e.deltaY*.0015),x,true)},{passive:false});
-var seenW=0;new ResizeObserver(function(){if(W()==seenW)return;seenW=W();clamp();draw()}).observe(box);if(document.fonts)document.fonts.ready.then(draw);
+var seenW=0;function sized(){if(W()==seenW)return;seenW=W();clamp();draw()}if(window.ResizeObserver)new ResizeObserver(sized).observe(box);else window.addEventListener('resize',sized);if(document.fonts)document.fonts.ready.then(draw);
 // Safari 13 and older have only addListener here; calling the newer name stopped the script, so the map never opened on its first row
-function midChange(){if(step>=0)story(step)}if(mid.addEventListener)mid.addEventListener('change',midChange);else mid.addListener(midChange);
+function midChange(){if(step>=0)story(step)}if(mid.addEventListener)mid.addEventListener('change',midChange);else if(mid.addListener)mid.addListener(midChange);
 if(phone.matches)row=L[0][0];panel();k=home();draw();
 var h=location.hash.slice(1);if(h=='story')story(3);else if(h=='list')view(false);else if(h=='trace'){pick(by['10.1007/s00420-021-01740-9']);trace()}else if(by[decodeURIComponent(h)]){origin={id:decodeURIComponent(h)};pick(by[origin.id],true)}
 })();
+window.mapStarted=true}catch(e){if(window.mapFailed)window.mapFailed(e);else throw e}
