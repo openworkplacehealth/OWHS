@@ -7,6 +7,14 @@
   <updated>2026-12-31T00:00:00Z</updated>
   <author><name>Open Workplace Health Standard</name></author>
   <entry>
+    <id>tag:openworkplacehealth.org,2026:changelog/2026-12-31-site-work-ability-map-phone</id>
+    <title>Site: The work ability map is easier to find on a phone.</title>
+    <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>
+    <published>2026-12-31T00:00:00Z</published>
+    <updated>2026-12-31T00:00:00Z</updated>
+    <content type="html">&lt;p&gt;31 December 2026.&lt;/p&gt;&lt;p&gt;&lt;strong&gt;The work ability map is easier to find on a phone.&lt;/strong&gt; On a phone the &lt;a href=&quot;https://openworkplacehealth.org/maps/work-ability.html&quot;&gt;work ability map&lt;/a&gt; now sits near the top of the page, with the longer text under it. We also fixed faults we found in testing that could leave the map empty or unfinished in some browsers. If the map cannot start, the page now says so and shows the list. We removed the notice on the work ability map that said AI wrote the summaries and no person had checked them, and the notice on the outcomes map that said AI did the search and wrote the page and no person had checked it. In llms.txt we took out the same statement about the outcomes map, and the words first version for both maps. On a phone the &lt;a href=&quot;https://openworkplacehealth.org/maps/&quot;&gt;outcomes map&lt;/a&gt; page now says it shows a list, and links to the work ability map near the top.&lt;/p&gt;</content>
+  </entry>
+  <entry>
     <id>tag:openworkplacehealth.org,2026:changelog/2026-12-31-site-work-ability-map-wider-search</id>
     <title>Site: More works on the work ability map, and five taken off.</title>
     <link rel="alternate" type="text/html" href="https://openworkplacehealth.org/changelog.html"/>

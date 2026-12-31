@@ -42,3 +42,5 @@
 .mp a.maplink{display:inline-block;text-decoration:none;margin:12px 0 4px}
 
 .mp .first{max-width:none;margin:0 0 16px;padding:10px 16px;background:var(--wash);border-radius:12px}
+/* phones show the list, not the map: say so, and keep the way to the other map in view */
+.narrow{display:none}@media(max-width:819px){.narrow{display:block}.mp p.narrow{margin:0 0 14px;max-width:none}.mp .narrow a.maplink{margin:0}}

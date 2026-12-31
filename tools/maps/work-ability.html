@@ -2,20 +2,46 @@
 <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/instrument-registry/">Evidence library</a> / <a href="/maps/">Outcomes map</a> / Work ability map</nav>
 <h1>How research on work ability grew</h1>
 <p class="lede">Follow how research on work ability grew. Each row is a question the research asked. Each dot is a study, a book or a letter. Start anywhere, or let us walk you through it.</p>
-<p class="first"><strong>This is a first version.</strong> AI wrote the summaries, and no person has checked them yet. A wider search added 47 works that aren’t in our library. For those, the map says why each is here, not what it found. If you spot a mistake, <a href="mailto:hello@openworkplacehealth.org">tell us</a>.</p>
+<p class="first">A wider search added 47 works that aren’t in our library. For those, the map says why each is here, not what it found. If you spot a mistake, <a href="mailto:hello@openworkplacehealth.org">tell us</a>.</p>
 <div class="bar"><button type="button" class="b go" id="story">Walk me through it</button><div class="seg" role="group" aria-label="View"><button type="button" class="b on" id="vmap" aria-pressed="true">Map</button><button type="button" class="b" id="vlist" aria-pressed="false">List</button></div>
 <div class="seg" id="zooms" role="group" aria-label="Zoom"><button type="button" class="b" id="zo" aria-label="Zoom out">&minus;</button><button type="button" class="b" id="zi" aria-label="Zoom in">+</button><button type="button" class="b" id="reset">Show everything</button></div></div>
 <p class="intro" id="intro">The pale branches group publications by the question they asked. Pick a publication to see which papers cite which.</p>
 <p class="key" id="key"><span><i class="d"></i>In our library</span><span><i class="d o"></i>Not in our library, but these studies cite it</span><span><i class="d n"></i>Not in our library. A wider search found it</span></p>
 <p class="note"><strong>A line means one paper cites another. It doesn't mean they agree, or that either is right.</strong> For how strong the evidence is, see the <a href="/instrument-registry/">evidence library</a>.</p>
+<noscript><p class="note">The map needs JavaScript. The list below has the same works. You can also download <a href="/maps/work-ability-works.csv">the works on the map (CSV)</a> and <a href="/maps/work-ability-left-out.csv">the works we left out or haven’t checked yet (CSV)</a>.</p></noscript>
 <div id="listview" hidden>{{LIST}}</div>
 <div class="qbar" id="qbar"><label for="rowsel">Question</label><select id="rowsel"><option value="">All questions</option></select><button type="button" class="b" id="allq" hidden>All questions</button></div>
 <div class="stepbar" id="stepbar" aria-live="polite" hidden></div>
 <div class="grid" id="mapview"><div class="box" id="box"><svg id="svg" role="group" aria-label="Map of studies by year"></svg></div>
 <aside class="side" id="side" aria-live="polite" tabindex="-1"></aside></div>
 <details class="about"><summary>What this map shows, and what it leaves out</summary>
-<p>The map has 31 studies from our evidence library, 9 works they cite and 47 more found by a wider search. It isn't every study of work ability. The wider search turned up 121 works to consider. It marked 57 as central, and we looked for the record of each of those. A second check by another AI then tested our choices, mostly against the papers’ summaries, and we went back to 6 more works because of it. 47 works from the search are on the map. The rest are <a href="/maps/work-ability-left-out.csv">in the download</a>, each with a reason or marked as not checked yet. The first version of this map had 14 works that were there only because our studies cite them. We have now gone back to each one. Nine stay, each with its reason, and five came off. Years are the year of the journal issue. Some papers appeared online a year earlier. Paper titles are shown as published. Some state a result in the authors’ own words. The curved branches group studies by the question they asked. The lines you see when you pick a study are real: one paper lists the other in its references. Those lists come from OpenAlex and Crossref, and a few may be missing.</p>
-<p>"Trace it back" follows one route through the citations. Where a paper cites several earlier ones, it takes the one most cited on this map. AI wrote the summaries from our evidence records, which were largely made from abstracts. No person has checked this map yet.</p></details>
+<p>The map has 31 studies from our evidence library, 9 works they cite and 47 more found by a wider search. It isn't every study of work ability. The wider search turned up 121 works to consider. It marked 57 as central, and we looked for the record of each of those. A second automated check then tested our choices, mostly against the papers’ summaries, and we went back to 6 more works because of it. 47 works from the search are on the map. The rest are <a href="/maps/work-ability-left-out.csv">in the download</a>, each with a reason or marked as not checked yet. We went back to 14 works that were on the map only because our studies cite them. Nine stay, each with its reason, and five came off. Years are the year of the journal issue. Some papers appeared online a year earlier. Paper titles are shown as published. Some state a result in the authors’ own words. The curved branches group studies by the question they asked. The lines you see when you pick a study are real: one paper lists the other in its references. Those lists come from OpenAlex and Crossref, and a few may be missing.</p>
+<p>"Trace it back" follows one route through the citations. Where a paper cites several earlier ones, it takes the one most cited on this map. The summaries come from our evidence records, which were largely made from abstracts.</p></details>
 <p class="dl"><a href="/maps/work-ability-works.csv" download>Download the works on this map (CSV)</a> <a href="/maps/work-ability-left-out.csv" download>Download the works we left out or haven’t checked yet (CSV)</a></p>
 </div>
 <script type="application/json" id="data">{{DATA}}</script>
+<noscript><style>#mapview,#qbar,#key,#intro,.mp .bar{display:none}#listview{display:block!important}.mp .ml .lk{text-decoration:none;cursor:text}</style></noscript>
+<script>
+// Runs before the map script, in old syntax on purpose: if the map never starts, say so and show the list.
+(function(){
+var failed=false;
+function $(i){return document.getElementById(i)}
+window.mapFailed=function(why){
+ if(failed||window.mapStarted)return;failed=true;
+ var list=$('listview'),box=document.createElement('div'),a=document.createElement('p'),b=document.createElement('p'),i,btn,t;
+ box.className='mapfail';box.setAttribute('role','alert');
+ a.textContent='The map could not be drawn on this device. The list below still works.';
+ b.className='d';b.textContent=String(why&&why.message||why)+' | '+navigator.userAgent;
+ box.appendChild(a);box.appendChild(b);list.parentNode.insertBefore(box,list);list.hidden=false;
+ ['mapview','qbar','stepbar','key','intro'].forEach(function(id){$(id).style.display='none'});
+ document.querySelector('.mp .bar').style.display='none';
+ // without the map the titles are not buttons any more
+ btn=list.querySelectorAll('button');
+ for(i=0;i<btn.length;i++){t=document.createElement('strong');t.textContent=btn[i].textContent;btn[i].parentNode.replaceChild(t,btn[i])}
+};
+function ours(s){return String(s||'').indexOf('map-work-ability.js')>-1}
+window.addEventListener('error',function(e){if(ours(e.filename))window.mapFailed(e.message)});
+window.addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&ours(r.stack))window.mapFailed(r)});
+window.addEventListener('load',function(){if(!window.mapRan)window.mapFailed('The map script did not load or run')});
+})();
+</script>
