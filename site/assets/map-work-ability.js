@@ -30,7 +30,9 @@ function range(){var a=active(),ys=fitting()?focus.map(function(i){return by[i].
  var lo=Math.min.apply(null,ys)-1,hi=Math.min(2026,Math.max.apply(null,ys)+1);while(hi-lo<8){lo--;if(hi<2026)hi++}Y0=lo;Y1=hi}
 function width(s,bold){font(bold);var v=meas.measureText(s).width;font();return v}
 function status(n){return n.lib?'in our library':search(n)?'not in our library, found by the wider search':'not in our library, cited by studies in our library'}
-function draw(){try{paint()}catch(e){if(window.mapFailed)window.mapFailed(e);else throw e}}
+// Once a map has been drawn it stays on the page: the fallback is only for a map that never started.
+// The class lets phones put the longer text under the map while the map is showing.
+function draw(){var kept=[].slice.call(svg.childNodes);try{paint();if(!window.mapStarted&&W()){window.mapStarted=true;mapview.parentNode.classList.add('mapmode')}}catch(e){if(window.mapStarted&&kept.length){svg.textContent='';kept.forEach(function(c){svg.appendChild(c)})}if(window.mapStarted||!window.mapFailed)throw e;window.mapFailed(e)}}
 function paint(){
  var held=document.activeElement,keepN=held&&held.getAttribute&&held.getAttribute('data-n'),keepL=held&&held.getAttribute&&held.getAttribute('data-l');
  if(!W())return;
@@ -153,7 +155,7 @@ function story(i){unwalk();step=i;sel=null;origin=null;traced=null;route=null;fo
  if(mid.matches){side.innerHTML='';side.hidden=true;stepbar.innerHTML=h;stepbar.hidden=false;draw();stepbar.scrollIntoView({block:'start',behavior:'instant'})}
  else{side.innerHTML=h;draw();var ys=focus.map(function(i){return by[i].py}),m=box.getBoundingClientRect(),a=m.top+Math.min.apply(null,ys)-70,b=m.top+Math.max.apply(null,ys)+40;
   if(a<80||b>innerHeight)window.scrollBy({top:b-a<innerHeight-80&&b>innerHeight?b-innerHeight:a-80,behavior:'instant'})}}
-function view(m){if(!m)settle();mapview.hidden=!m;['intro','key'].forEach(function(i){$(i).style.display=m?'':'none'});$('zooms').style.display=m?'':'none';qbar.style.display=m?'':'none';$('listview').hidden=m;[['vmap',m],['vlist',!m]].forEach(function(v){var b=$(v[0]);b.classList.toggle('on',v[1]);b.setAttribute('aria-pressed',v[1])});if(m)draw()}
+function view(m){if(!m)settle();mapview.hidden=!m;mapview.parentNode.classList.toggle('mapmode',!!(m&&window.mapStarted));['intro','key'].forEach(function(i){$(i).style.display=m?'':'none'});$('zooms').style.display=m?'':'none';qbar.style.display=m?'':'none';$('listview').hidden=m;[['vmap',m],['vlist',!m]].forEach(function(v){var b=$(v[0]);b.classList.toggle('on',v[1]);b.setAttribute('aria-pressed',v[1])});if(m)draw()}
 document.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=b.id;
  if(b.dataset.id){var listed=!!b.closest('.ml');if(listed)origin={list:true,id:b.dataset.id};else if(!origin||!origin.list)origin={id:b.dataset.id};view(true);pick(by[b.dataset.id],true);side.focus({preventScroll:true});if(listed&&innerWidth>940)mapview.scrollIntoView({block:'start'})}
  else if(b.classList.contains('all')){var hid=b.previousElementSibling.querySelectorAll('li[hidden]');hid.forEach(function(li){li.hidden=false});hid[0].firstChild.focus();b.remove()}
@@ -179,4 +181,4 @@ function midChange(){if(step>=0)story(step)}if(mid.addEventListener)mid.addEvent
 if(phone.matches)row=L[0][0];panel();k=home();draw();
 var h=location.hash.slice(1);if(h=='story')story(3);else if(h=='list')view(false);else if(h=='trace'){pick(by['10.1007/s00420-021-01740-9']);trace()}else if(by[decodeURIComponent(h)]){origin={id:decodeURIComponent(h)};pick(by[origin.id],true)}
 })();
-window.mapStarted=true}catch(e){if(window.mapFailed)window.mapFailed(e);else throw e}
+window.mapRan=true}catch(e){if(window.mapStarted||!window.mapFailed)throw e;window.mapFailed(e)}
