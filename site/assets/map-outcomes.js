@@ -162,7 +162,7 @@ ph.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)r
  else if(b.classList.contains('ph-back')){if(history.state&&history.state.ph)history.back();else{history.replaceState(null,'',location.pathname+location.search);route(true)}}
  else if(b.dataset.v){setView(b.dataset.v);history.replaceState(history.state,'',address(picked));step2(picked);ph.querySelector('[data-v="'+view+'"]').focus({preventScroll:true})}
  else if(b.classList.contains('ph-close'))close();
- else if(b.classList.contains('ph-row')){var was=b.getAttribute('aria-expanded')=='true';if(open&&open!=b)toggle(open,false);toggle(b,!was)}});
+ else if(b.classList.contains('ph-row')){var was=b.getAttribute('aria-expanded')=='true';if(open&&open!=b)toggle(open,false);toggle(b,!was);b.focus({preventScroll:true})}});
 document.addEventListener('keydown',function(e){if(e.key=='Escape'&&open&&open.parentNode.contains(document.activeElement))close()});
 window.addEventListener('popstate',function(){route(true);wide()});
 function start(){try{phone(mq.matches)}catch(e){phone(false);if(mq.matches)setMode('list');throw e}}
