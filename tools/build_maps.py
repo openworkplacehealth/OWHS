@@ -72,9 +72,9 @@ def list_view(data):
 
 
 def plain_view(data):
-    """For phones and others with JavaScript off: every outcome with what comes before it and what has been tried, in the map's own words."""
+    """Shown when the script is off, blocked or fails: every outcome with what comes before it and what has been tried, in the map's own words."""
     e = html.escape
-    out = '<div class="plainlist"><p><a href="/maps/work-ability.html">See how research on work ability grew</a></p>'
+    out = '<div class="plainlist" id="plainlist"><p><a href="/maps/work-ability.html">See how research on work ability grew</a></p>'
     for o in data["out"]:
         out += f'<h2>{e(o["name"])}</h2><p>{e(o["text"])}</p>'
         for rows, items, marks, label in (("before", "signs", "marks", "What comes before"), ("tests", "tried", "results", "What\'s been tried")):

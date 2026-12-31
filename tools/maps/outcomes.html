@@ -10,7 +10,11 @@
 <aside class="side" id="side" aria-live="polite" tabindex="-1"></aside></div>
 <div id="listview" hidden></div>
 <div id="phone" hidden></div>
-<noscript><style>.bar,#mapview,#key{display:none}</style>{{PLAIN}}</noscript>
+<script>
+// hides the plain list while the map script loads, and shows it again if that script never starts
+(function(){var d=document.documentElement;d.classList.add('om-wait');function show(){if(!d.classList.contains('om-on'))d.classList.remove('om-wait')}window.addEventListener('load',show);setTimeout(show,4000)})();
+</script>
+{{PLAIN}}
 <div class="key" id="key"></div>
 <p class="note" data-v="before"><strong>A line means one thing was seen before the other.</strong> It doesn&#x27;t prove that one caused the other. These marks are for links between topics, and they&#x27;re separate from the grades in the <a href="/instrument-registry/">evidence library</a>.</p>
 <p class="note" data-v="tried" hidden><strong>A line joins a change to the outcome it was meant to help.</strong> Many of these were tested only once, in one country or one company, so the same change may not work everywhere.</p>

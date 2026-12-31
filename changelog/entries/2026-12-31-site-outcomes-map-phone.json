@@ -2,5 +2,5 @@
  "tab": "site",
  "date": "2026-12-31",
  "shown": "31 December 2026",
- "html": "<strong>A new layout for the outcomes map on phones.</strong> On a phone the <a href=\"/maps/\">outcomes map</a> now asks you to pick an outcome, then draws a small map of what comes before it and what has been tried. Tap a dot to see the studies. The words and grades are the same as before. Wider screens look as they did."
+ "html": "<strong>A new layout for the outcomes map on phones.</strong> On a phone the <a href=\"/maps/\">outcomes map</a> now asks you to pick an outcome, then draws a small map of what comes before it and what has been tried. Tap a dot to see the studies. The studies and marks are the same as before. If the map cannot load, the page shows a plain list. Wider screens look as they did, and an address that names an outcome now opens it there too."
 }
