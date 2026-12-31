@@ -119,9 +119,10 @@ function step1(){
  D.groups.forEach(function(g){var os=D.out.filter(function(o){return o.g==g[0]}),long=os.slice().sort(function(a,b){return b.name.length-a.name.length})[0];
   h+='<h3 class="ph-g">'+esc(g[1])+'</h3><div class="ph-picks">'+os.map(function(o){return '<button type="button" class="b'+(os.length%2&&o==(long==os[0]?long:os[os.length-1])?' wide':'')+'" data-pick="'+esc(o.id)+'">'+esc(o.name)+'</button>'}).join('')+'</div>'});
  ph.innerHTML=h+'<p class="ph-link"><a href="/maps/work-ability.html">See how research on work ability grew</a></p>';
+ var kept=view;view='before';
  var e='<details class="ph-else"><summary>Start from something else</summary><p>These are the same links, seen from the other end.</p>';
  D.sgroups.forEach(function(g){e+='<h3 class="ph-g">'+esc(g[1])+'</h3>';D.signs.filter(function(i){return i.g==g[0]}).forEach(function(i){e+='<details><summary>'+esc(i.name)+'</summary><div class="det">'+detail('item',i.id,false,3)+'</div></details>'})});
- more.innerHTML=e+'</details>';classes(1)}
+ more.innerHTML=e+'</details>';view=kept;classes(1)}
 function step2(id){
  var o=OUT[id],h='<button type="button" class="b ph-back">Choose another outcome</button><div class="ph-sw" role="group" aria-label="View">';
  ['before','tried'].forEach(function(v){h+='<button type="button" class="b'+(v==view?' on':'')+'" data-v="'+v+'" aria-pressed="'+(v==view)+'">'+(v=='before'?'What comes before':'What&#x27;s been tried')+'</button>'});
@@ -140,7 +141,7 @@ function hash(){var a=location.hash.slice(1).split('/');return OUT[a[0]]&&Object
 function at(el){window.scrollTo(0,Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-84))}
 function route(moved){if(!root.classList.contains('ph'))return;var q=hash(),was=picked;
  if(q){picked=q.id;setView(q.v);step2(q.id);if(moved){at(ph);ph.querySelector('.ph-root').focus({preventScroll:true})}}
- else{picked=null;setView('before');step1();if(moved&&was){var b=ph.querySelector('[data-pick="'+was+'"]');if(b){at(b.closest('.ph-picks'));b.focus({preventScroll:true})}}}}
+ else{picked=null;if(moved)setView('before');step1();if(moved&&was){var b=ph.querySelector('[data-pick="'+was+'"]');if(b){at(b.closest('.ph-picks'));b.focus({preventScroll:true})}}}}
 function phone(on){
  if(on){root.classList.add('ph');ph.hidden=more.hidden=false;root.insertBefore(first,about);if('scrollRestoration' in history)history.scrollRestoration='manual';route(false)}
  else{root.classList.remove('ph','ph1','ph2');ph.hidden=more.hidden=true;ph.innerHTML=more.innerHTML='';root.insertBefore(first,home);picked=null;if(!mq.matches){setMode('map');lastW=box.clientWidth}if('scrollRestoration' in history)history.scrollRestoration='auto'}}
