@@ -645,7 +645,7 @@
    "why": [
     "A"
    ],
-   "note": "Part of the Finnish study of council workers that began in 1981. Two other papers from that study point to this one for how the index was built. For its cut-offs it points to a 1985 Finnish report we could not find."
+   "note": "Part of the Finnish study of council workers that began in 1981. Other papers from that study point to this one for how the index was built. For its cut-offs it points to a 1985 Finnish report we could not find."
   },
   {
    "id": "guide",
@@ -659,7 +659,7 @@
    "n": 14,
    "full": null,
    "why": [
-    "A"
+    "M"
    ],
    "note": "The English manual. We haven’t read it."
   },
@@ -673,22 +673,6 @@
    "url": "https://doi.org/10.1093/occmed/kqm008",
    "lib": false,
    "n": 7,
-   "full": null,
-   "why": [
-    "F"
-   ],
-   "note": "A short overview by one of the index’s makers, not a systematic review."
-  },
-  {
-   "id": "https://openalex.org/W2117268873",
-   "lane": "root",
-   "t": "The idea of work ability",
-   "y": 2009,
-   "au": "Ilmarinen",
-   "title": "Work ability—a comprehensive concept for occupational health research and prevention",
-   "url": "https://doi.org/10.5271/sjweh.1304",
-   "lib": false,
-   "n": 14,
    "full": null,
    "why": [
     "F"
@@ -828,7 +812,7 @@
    "lib": false,
    "src": "search",
    "why": [
-    "A"
+    "M"
    ],
    "note": "Confirmed from a library catalogue. We haven’t read it. The index appears earlier, in the 1991 studies."
   },
@@ -1471,14 +1455,14 @@
    "t": "Exercise for construction workers",
    "y": 2012,
    "au": "Gram",
-   "title": "Does an Exercise Intervention Improving Aerobic Capacity Among Construction Workers Also Improve Musculoskeletal Pain, Work Ability, Productivity, Perceived Physical Exertion, and Sick Leave?",
+   "title": "Does an Exercise Intervention Improving Aerobic Capacity Among Construction Workers Also Improve Musculoskeletal Pain, Work Ability, Productivity, Perceived Physical Exertion, and Sick Leave?: A Randomized Controlled Trial",
    "url": "https://doi.org/10.1097/jom.0b013e318266484a",
    "lib": false,
    "src": "search",
    "why": [
     "G"
    ],
-   "note": "It used the single question."
+   "note": "It used the single question and one other part of the index."
   },
   {
    "id": "10.5271/sjweh.3361",
@@ -1546,10 +1530,6 @@
   ],
   [
    "10.1002/1348-9585.12028",
-   "https://openalex.org/W2117268873"
-  ],
-  [
-   "10.1002/1348-9585.12028",
    "https://openalex.org/W4231820250"
   ],
   [
@@ -1567,10 +1547,6 @@
   [
    "10.1007/s00420-012-0807-z",
    "https://openalex.org/W2060997588"
-  ],
-  [
-   "10.1007/s00420-012-0807-z",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.1007/s00420-012-0807-z",
@@ -1678,10 +1654,6 @@
   ],
   [
    "10.1007/s00420-020-01608-4",
-   "https://openalex.org/W2117268873"
-  ],
-  [
-   "10.1007/s00420-020-01608-4",
    "https://openalex.org/W2135422019"
   ],
   [
@@ -1731,10 +1703,6 @@
   [
    "10.1007/s00420-021-01740-9",
    "guide"
-  ],
-  [
-   "10.1007/s00420-021-01740-9",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.1007/s00420-021-01740-9",
@@ -1797,10 +1765,6 @@
    "https://openalex.org/W2008564028"
   ],
   [
-   "10.1007/s10926-012-9355-3",
-   "https://openalex.org/W2117268873"
-  ],
-  [
    "10.1007/s10926-013-9459-4",
    "10.1007/s10926-010-9269-x"
   ],
@@ -1823,10 +1787,6 @@
   [
    "10.1007/s10926-013-9459-4",
    "https://openalex.org/W207821580"
-  ],
-  [
-   "10.1007/s10926-013-9459-4",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.1007/s10926-013-9459-4",
@@ -1926,10 +1886,6 @@
   ],
   [
    "10.1007/s10926-017-9720-3",
-   "https://openalex.org/W2117268873"
-  ],
-  [
-   "10.1007/s10926-017-9720-3",
    "https://openalex.org/W2159512906"
   ],
   [
@@ -1986,10 +1942,6 @@
   ],
   [
    "10.1007/s10926-017-9733-y",
-   "https://openalex.org/W2117268873"
-  ],
-  [
-   "10.1007/s10926-017-9733-y",
    "https://openalex.org/W2135422019"
   ],
   [
@@ -2034,10 +1986,6 @@
   ],
   [
    "10.1007/s10926-018-9803-9",
-   "https://openalex.org/W2117268873"
-  ],
-  [
-   "10.1007/s10926-018-9803-9",
    "https://openalex.org/W4231820250"
   ],
   [
@@ -2067,10 +2015,6 @@
   [
    "10.1007/s10926-019-09871-0",
    "https://openalex.org/W2079756427"
-  ],
-  [
-   "10.1007/s10926-019-09871-0",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.1007/s10926-019-09871-0",
@@ -2151,10 +2095,6 @@
   [
    "10.1016/j.apmr.2013.05.003",
    "https://openalex.org/W2060997588"
-  ],
-  [
-   "10.1016/j.apmr.2013.05.003",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.1016/j.apmr.2013.05.003",
@@ -2662,10 +2602,6 @@
   ],
   [
    "10.1093/workar/way010",
-   "https://openalex.org/W2117268873"
-  ],
-  [
-   "10.1093/workar/way010",
    "https://openalex.org/W2467590120"
   ],
   [
@@ -2719,10 +2655,6 @@
   [
    "10.1097/jom.0000000000003032",
    "10.5271/sjweh.979"
-  ],
-  [
-   "10.1097/jom.0000000000003032",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.1097/jom.0b013e318266484a",
@@ -2838,10 +2770,6 @@
   ],
   [
    "10.1177/1403494817702759",
-   "https://openalex.org/W2117268873"
-  ],
-  [
-   "10.1177/1403494817702759",
    "https://openalex.org/W2159512906"
   ],
   [
@@ -2891,10 +2819,6 @@
   [
    "10.1177/1403494817745190",
    "https://openalex.org/W2008564028"
-  ],
-  [
-   "10.1177/1403494817745190",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.1177/1403494817745190",
@@ -3145,10 +3069,6 @@
    "https://openalex.org/W2060997588"
   ],
   [
-   "10.2340/16501977-1063",
-   "https://openalex.org/W2117268873"
-  ],
-  [
    "10.2340/jrm.v55.7146",
    "10.1007/s10926-012-9355-3"
   ],
@@ -3318,10 +3238,6 @@
   ],
   [
    "10.3233/wor-210987",
-   "https://openalex.org/W2117268873"
-  ],
-  [
-   "10.3233/wor-210987",
    "https://openalex.org/W2135422019"
   ],
   [
@@ -3335,10 +3251,6 @@
   [
    "10.3390/ijerph110505333",
    "https://openalex.org/W2060997588"
-  ],
-  [
-   "10.3390/ijerph110505333",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.3390/ijerph110505333",
@@ -3451,10 +3363,6 @@
   [
    "10.3390/ijerph16183386",
    "https://openalex.org/W2079756427"
-  ],
-  [
-   "10.3390/ijerph16183386",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.3390/ijerph16183386",
@@ -3666,10 +3574,6 @@
   ],
   [
    "10.5271/sjweh.2917",
-   "https://openalex.org/W2117268873"
-  ],
-  [
-   "10.5271/sjweh.2917",
    "https://openalex.org/W2135422019"
   ],
   [
@@ -3713,10 +3617,6 @@
    "https://openalex.org/W2060997588"
   ],
   [
-   "10.5271/sjweh.3361",
-   "https://openalex.org/W2117268873"
-  ],
-  [
    "10.5271/sjweh.3419",
    "10.1093/occmed/kqn148"
   ],
@@ -3731,10 +3631,6 @@
   [
    "10.5271/sjweh.3419",
    "https://openalex.org/W207821580"
-  ],
-  [
-   "10.5271/sjweh.3419",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.5271/sjweh.3419",
@@ -3763,10 +3659,6 @@
   [
    "10.5271/sjweh.3428",
    "10.5271/sjweh.2917"
-  ],
-  [
-   "10.5271/sjweh.3428",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.5271/sjweh.3465",
@@ -3807,10 +3699,6 @@
   [
    "10.5271/sjweh.3465",
    "https://openalex.org/W2008564028"
-  ],
-  [
-   "10.5271/sjweh.3465",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.5271/sjweh.3481",
@@ -3877,10 +3765,6 @@
    "https://openalex.org/W2060997588"
   ],
   [
-   "10.5271/sjweh.3598",
-   "https://openalex.org/W2117268873"
-  ],
-  [
    "10.5271/sjweh.3685",
    "10.1093/occmed/52.4.177"
   ],
@@ -3907,10 +3791,6 @@
   [
    "10.5271/sjweh.3685",
    "https://openalex.org/W207821580"
-  ],
-  [
-   "10.5271/sjweh.3685",
-   "https://openalex.org/W2117268873"
   ],
   [
    "10.5271/sjweh.3685",
@@ -3947,10 +3827,6 @@
   [
    "https://openalex.org/W207821580",
    "https://openalex.org/W1747297594"
-  ],
-  [
-   "https://openalex.org/W2117268873",
-   "https://openalex.org/W1205774568"
   ],
   [
    "https://openalex.org/W2135422019",
@@ -4014,6 +3890,7 @@
   "D": "it found a questionnaire falling short, argued against it, or answered such an argument",
   "E": "it followed people over time to a work outcome",
   "F": "it reviewed studies on these questions",
-  "G": "it tested whether a programme changes a work ability score"
+  "G": "it tested whether a programme changes a work ability score",
+  "M": "it is a manual for the index"
  }
 }

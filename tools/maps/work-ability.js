@@ -12,7 +12,10 @@ function clamp(){if(!W())return;var w=(W()-PL-PR)*k;tx=Math.min(0,Math.max(W()-P
 function r(n){return 9}
 function el(t,a,p,s){var e=document.createElementNS(NS,t);for(var q in a)e.setAttribute(q,a[q]);if(s!=null)e.textContent=s;if(p)p.appendChild(e);return e}
 function esc(s){var d=document.createElement('i');d.textContent=s;return d.innerHTML.replace(/"/g,'&quot;')}
-var meas=document.createElement('canvas').getContext('2d');meas.font='14.5px "Atkinson Hyperlegible Next",sans-serif';
+// the 1991 paper that describes the index
+var origin_='https://openalex.org/W207821580';
+var meas=document.createElement('canvas').getContext('2d'),fam='sans-serif';
+function font(bold){meas.font=(bold?'700':'400')+' 14.5px '+fam}
 function wrap(s,max){var out=[''];s.split(' ').forEach(function(word){var i=out.length-1,next=out[i]?out[i]+' '+word:word;if(out[i]&&meas.measureText(next).width*1.16+18>max)out.push(word);else out[i]=next});return out}
 // one question at a time: the chosen row, unless the walk-through or a traced route is running
 function active(){return step>=0||route?null:row}
@@ -22,12 +25,13 @@ function fitting(){return step>=0&&mid.matches}
 function shown(){if(fitting())return L.filter(function(l){return N.some(function(n){return n.lane==l[0]&&focus.indexOf(n.id)>-1})});var a=active();return a&&phone.matches?L.filter(function(l){return l[0]==a}):L}
 function range(){var a=active(),ys=fitting()?focus.map(function(i){return by[i].y}):a?N.filter(function(n){return n.lane==a}).map(function(n){return n.y}):null;Y0=1990;Y1=2026;if(!ys||!ys.length)return;
  var lo=Math.min.apply(null,ys)-1,hi=Math.min(2026,Math.max.apply(null,ys)+1);while(hi-lo<8){lo--;if(hi<2026)hi++}Y0=lo;Y1=hi}
-function width(s,bold){meas.font=(bold?'700':'400')+' 14.5px "Atkinson Hyperlegible Next",sans-serif';var v=meas.measureText(s).width;meas.font='14.5px "Atkinson Hyperlegible Next",sans-serif';return v}
+function width(s,bold){font(bold);var v=meas.measureText(s).width;font();return v}
 function status(n){return n.lib?'in our library':search(n)?'not in our library, found by the wider search':'not in our library, cited by studies in our library'}
 function draw(){
  var held=document.activeElement,keepN=held&&held.getAttribute&&held.getAttribute('data-n'),keepL=held&&held.getAttribute&&held.getAttribute('data-l');
  if(!W())return;
  svg.textContent='';var w=W(),top=10,one=active(),tight=fitting();
+ var probe=el('text',{},el('g',{class:'nd'},svg));fam=getComputedStyle(probe).fontFamily;font();svg.textContent='';
  range();var vis=shown(),alone=one&&phone.matches,whole=tight&&focus.length>40;
  // spread rows are laid out one dot to a line: the chosen question, or the rows of a small-screen walk-through step when they are short
  var short=tight&&N.filter(function(n){return vis.some(function(l){return l[0]==n.lane})}).length<=12,spread=function(id){return one==id||short&&vis.some(function(l){return l[0]==id})};
@@ -45,10 +49,12 @@ function draw(){
     else if(free(q,x-12,x+12)&&text.every(function(s,j){return free(q+j+1,cx-4,cx+lw)})){take(q,x-12,x+12);text.forEach(function(s,j){take(q+j+1,cx-4,cx+lw)});got='under'}}
    n.px=x;n.q=q-1;n.way=got;n.text=text;n.cx=cx;used.push({q:q-1,n:n});if(got=='under')used.push({q:q-1+text.length,n:n})});used.sort(function(a,b){return a.n.y-b.n.y})}
   else mine.forEach(function(n){var x=X(n.y),q=0;for(;q<rows.length;q++){if(!used.some(function(u){return u.q==rows[q]&&Math.abs(u.x-x)<(whole?9:r(u.n)+r(n)+4)}))break}if(q==rows.length)q=0;used.push({x:x,q:rows[q],n:n});n.px=x;n.q=rows[q]});
+  // among the dots of its year, the paper that describes the index takes the lowest line, where there is room for its name
+  var o=by[origin_];if(o.lane==l[0]&&!spread(l[0])){var low=used.filter(function(u){return u.n.y==o.y&&Math.abs(u.n.px-o.px)<1}).sort(function(a,b){return b.q-a.q})[0],mine_=used.filter(function(u){return u.n==o})[0];if(low&&mine_){var q_=low.q;low.q=low.n.q=mine_.q;mine_.q=o.q=q_}}
   var qs=used.map(function(u){return u.q});l.lo=Math.min.apply(null,qs);l.hi=Math.max.apply(null,qs);l.a=used[0].n;l.z=used[used.length-1].n;
   l.lh=tight?16:19;l.head=(tight?8:22)+l.words.length*l.lh;l.pad=tight?22:32;l.gap=spread(l[0])?(phone.matches?27:30):23});
  var fixed=top+34+vis.reduce(function(s,l){return s+l.head+l.pad},0),avail=0,base=alone?0:innerWidth<=940?540:640;
- if(tight){avail=Math.max(240,innerHeight-$('stepbar').offsetHeight-102);
+ if(tight){avail=Math.max(170,innerHeight-$('stepbar').offsetHeight-102);
   var spans=vis.reduce(function(s,l){return s+l.hi-l.lo},0),g2=spans?Math.max(7,Math.min(34,(avail-fixed)/spans)):23;vis.forEach(function(l){if(!spread(l[0]))l.gap=g2});base=Math.min(avail,420)}
  vis.forEach(function(l){l.h=l.head+(l.hi-l.lo)*l.gap+l.pad});
  var need=top+34+vis.reduce(function(s,l){return s+l.h},0),h=Math.max(base,need),spare=(h-need)/vis.length;
@@ -68,12 +74,13 @@ function draw(){
  var placed=[];vis.forEach(function(l){l.tw=Math.max.apply(null,l.words.map(function(s){return width(s,true)}))*(tight?1:1.2)+18;placed.push([0,l.top+2,l.tw+12,l.top+l.head-4])});
  var drawn=N.filter(function(n){return n.on});
  drawn.forEach(function(n){var R=r(n)+(sel==n?7:n.full?5:0);if(!faint(n))placed.push([n.px-R,n.py-R,n.px+R,n.py+R,n.id])});
- var pr=function(n){return(sel==n?1e4:0)+(lit&&lit[n.id]?1e3:0)+(n.full?20:0)+(n.n||0)};
+ var roomy=function(n){return n.id==origin_||step>=0&&lit[n.id]};
+ var pr=function(n){return(sel==n?1e4:0)+(n.id==origin_?500:0)+(lit&&lit[n.id]?1e3:0)+(n.full?20:0)+(n.n||0)};
  // the chosen dot's label is placed first and takes its space, so no other label can sit over it
  drawn.slice().sort(function(a,b){return pr(b)-pr(a)}).forEach(function(n){if(faint(n)||whole)return;var chosen=sel==n,lines=chosen&&width(n.t,true)+12>w-20?wrap(n.t,w-24):spread(n.lane)?n.text:[n.t],tw=Math.max.apply(null,lines.map(function(s){return width(s,chosen)}))+(chosen?10:4),down=(lines.length-1)*17,R=r(n)+(chosen?10:n.full?10:5);
   var tries=[[n.px+R,n.py+5-down/2,'start'],[n.px-R,n.py+5-down/2,'end'],[n.px,n.py-R-2-down,'middle'],[n.px,n.py+R+11,'middle']],cx=Math.max(8,Math.min(n.px-tw/2,w-8-tw));
   // the chosen dot, and dots of a question shown alone, can also use places that are kept inside the map
-  if(chosen||spread(n.lane))[-R-2-down,R+11,34,-28-down,54,-48-down].slice(0,chosen?6:2).forEach(function(dy){tries.push([cx,n.py+dy,'start'])});
+  if(chosen||spread(n.lane)||roomy(n))[-R-2-down,R+11,34,-28-down,54,-48-down].slice(0,chosen||roomy(n)?6:2).forEach(function(dy){tries.push([cx,n.py+dy,'start'])});
   if(spread(n.lane)&&n.way=='end')tries.unshift(tries.splice(1,1)[0]);
   if(spread(n.lane)&&n.way=='under')tries.unshift([n.cx,n.py+(phone.matches?27:30)+5,'start']);
   var boxOf=function(o){var x0=o[2]=='start'?o[0]:o[2]=='end'?o[0]-tw:o[0]-tw/2;return[x0,o[1]-14,x0+tw,o[1]+5+down]};
@@ -107,7 +114,7 @@ function panel(){var n=sel;if(!n){side.innerHTML='<h2>Start anywhere</h2><p>Time
  h+='<p class="m">'+(n.url?'<a href="'+esc(n.url)+'">'+esc(n.title)+'</a>':esc(n.title))+'</p>';
  if(n.up.length)h+='<h3><i class="ln-up"></i>Earlier work it cites</h3>'+list(n.up,true);
  if(n.dn.length)h+='<h3><i class="ln-dn"></i>Later studies that cite it</h3>'+list(n.dn,true);
- if(n.up.length)h+='<div class="acts"><button type="button" class="b" id="trace">Trace it back</button></div>';side.innerHTML=h;side.scrollTop=0}
+ if(n.up.some(function(u){return u.y<n.y}))h+='<div class="acts"><button type="button" class="b" id="trace">Trace it back</button></div>';side.innerHTML=h;side.scrollTop=0}
 function unwalk(){step=-1;focus=null;stepbar.hidden=true;stepbar.innerHTML='';side.hidden=false;mapview.classList.remove('walk')}
 // leave the walk-through or a traced route, so the chosen question (if any) applies again
 function settle(){if(step>=0||route){unwalk();route=null;traced=null;k=home();tx=0}focus=null}
@@ -131,7 +138,7 @@ var S=[['It starts in Finland','From 1981 a Finnish project followed council wor
 ['But it misses people','In one Dutch study, the cut-off for poor work ability found only 7.5% of the office workers who had 15 or more sick days.',['10.1371/journal.pone.0126969']],
 ['The argument goes on','A wider search found more studies that followed people over time, and a letter and a reply arguing over what the index really predicts. They aren\u2019t in our library, so we don\u2019t say what they found.',ids(function(n){return n.lane=='predict'&&search(n)})],
 ['Can one question do the job?','The first question is often used alone, as the Work Ability Score. It predicts the same things, though mostly not as well as the full index.',ids(function(n){return n.lane=='one'&&!search(n)})],
-['One score or two?','As the index was translated, several studies found two or three groups of questions, not one. Researchers still disagree about this.',ids(function(n){return n.lane=='fit'&&!search(n)})],
+['One score or two?','As the index was translated, several studies found two or three groups of questions, not one. Researchers still disagree about this.',ids(function(n){return n.lane=='fit'&&n.lib})],
 ['Does it hold steady?','When people were asked again a few weeks later, scores held fairly steady. In rehabilitation, the single question picked up change.',ids(function(n){return n.lane=='steady'&&n.lib})],
 ['Can it be improved?','The wider search found trials and reviews of programmes meant to improve work ability. They aren\u2019t in our library, so we don\u2019t say what they found.',ids(function(n){return n.lane=='change'})],
 ['What is still missing','We found no study of whether the full index means the same thing to different groups, such as men and women. We also found no work on how big a change in the full score people find important. One study reports how much the score moves when nothing has changed.',ids(function(){return true})]];

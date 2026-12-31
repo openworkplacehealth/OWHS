@@ -679,7 +679,7 @@
   "authors": "Guan",
   "title": "Test on the reliability and validity of Work Ability Index (Chinese version)",
   "journal": "",
-  "doi": null,
+  "doi": "https://openalex.org/W2383486581",
   "reason": "Found by a second check in December 2026. Not checked yet.",
   "checked": "not checked"
  },
@@ -688,7 +688,7 @@
   "authors": "Tuomi et al.",
   "title": "Work load and individual factors affecting work disability among aging municipal employees (pp. 94-98)",
   "journal": "",
-  "doi": null,
+  "doi": "PMID 1792537",
   "reason": "Found by a second check in December 2026. Not checked yet.",
   "checked": "not checked"
  },
@@ -706,7 +706,7 @@
   "authors": "Gedvilaite et al.",
   "title": "Work Ability Index: validation of the Lithuanian version (conference paper)",
   "journal": "",
-  "doi": null,
+  "doi": "https://openalex.org/W7132135483",
   "reason": "Found by a second check in December 2026. Not checked yet.",
   "checked": "not checked"
  },
@@ -715,7 +715,7 @@
   "authors": "",
   "title": "Turkish adaptation of the Work Ability Index, validity and reliability",
   "journal": "",
-  "doi": null,
+  "doi": "https://openalex.org/W7162270770",
   "reason": "Found by a second check in December 2026. Not checked yet.",
   "checked": "not checked"
  },
@@ -724,7 +724,7 @@
   "authors": "",
   "title": "Estudio exploratorio de validez y consistencia interna del indice de capacidad para el trabajo entre trabajadores de la salud",
   "journal": "",
-  "doi": null,
+  "doi": "https://openalex.org/W2903765969",
   "reason": "Found by a second check in December 2026. Not checked yet.",
   "checked": "not checked"
  },
@@ -733,7 +733,7 @@
   "authors": "",
   "title": "Measuring work ability beyond health: development and construct validity of the Work Ability Survey revised German",
   "journal": "",
-  "doi": null,
+  "doi": "https://openalex.org/W7224705418",
   "reason": "Found by a second check in December 2026. Not checked yet.",
   "checked": "not checked"
  },
@@ -742,7 +742,7 @@
   "authors": "",
   "title": "The relationship between single-item work ability score and self reported work ability in patients with cervical or low back pain",
   "journal": "",
-  "doi": null,
+  "doi": "https://openalex.org/W1887167278",
   "reason": "Found by a second check in December 2026. Not checked yet.",
   "checked": "not checked"
  },
@@ -751,7 +751,7 @@
   "authors": "",
   "title": "Implications of a program of Australian research on return-to-work after compensable injury for vocational assessment practice",
   "journal": "",
-  "doi": null,
+  "doi": "https://openalex.org/W7155494230",
   "reason": "Found by a second check in December 2026. Not checked yet.",
   "checked": "not checked"
  },
@@ -807,6 +807,15 @@
   "journal": "Scandinavian Journal of Work, Environment & Health 1997;23 Suppl 1:49-57",
   "doi": null,
   "reason": "By the makers of the index. It followed people for 11 years, but to change in work ability itself, not a work outcome. It was on the first version of this map because studies in our library cite it.",
+  "checked": "record opened December 2026"
+ },
+ {
+  "y": 2009,
+  "authors": "Ilmarinen J",
+  "title": "Work ability—a comprehensive concept for occupational health research and prevention",
+  "journal": "Scandinavian Journal of Work, Environment & Health 2009;35(1):1-5",
+  "doi": "10.5271/sjweh.1304",
+  "reason": "By one of the makers of the index. An editorial, not a review, and it passes none of our tests. It was on the first version of this map because studies in our library cite it.",
   "checked": "record opened December 2026"
  }
 ]

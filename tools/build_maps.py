@@ -30,7 +30,8 @@ PAGES = {
 CSVS = ("maps/work-ability-works.csv", "maps/work-ability-left-out.csv")
 # taken off the work ability map in December 2026 after a second check; each is in the left-out list with its reason
 REMOVED = {"10.1186/s12889-020-08843-x", "10.1093/joccuh/uiaf051", "https://openalex.org/W2471913145", "https://openalex.org/W1899188292",
-           "https://openalex.org/W2185035581", "https://openalex.org/W2396722144"}
+           "https://openalex.org/W2185035581", "https://openalex.org/W2396722144",
+           "https://openalex.org/W2117268873"}
 
 
 def csv_text(header, rows):
@@ -160,6 +161,7 @@ def self_test():
         next(n for n in d["nodes"] if not n["lib"] and n.get("src") != "search")["why"] = change
         t(f"a work cited by library studies with {what} is refused", bool(problems("work-ability", d)))
     t("the works taken off the work ability map stay off", not REMOVED & {n["id"] for n in work()["nodes"]})
+    t("the reasons are A to G and M", set(work()["reasons"]) == set("ABCDEFGM"))
     t("the work ability map has its eight rows", [i for i, _ in work()["lanes"]] == ["root", "idea", "rival", "predict", "one", "fit", "steady", "change"])
     d = work()
     d["nodes"].append(dict(d["nodes"][0]))
