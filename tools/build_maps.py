@@ -53,7 +53,7 @@ def csv_files(data, left):
                       "; ".join(data["reasons"][c] for c in n.get("why", [])), n.get("note", ""), "corrected" if n.get("corrected") else ""])
     return {
         CSVS[0]: csv_text(["id", "year", "first author", "title", "link", "lane", "in our library", "how it got on the map", "reasons", "note", "status"], works),
-        CSVS[1]: csv_text(["year", "authors", "title", "journal", "DOI", "reason", "checked"],
+        CSVS[1]: csv_text(["year", "authors", "title", "journal", "DOI or identifier", "reason", "checked"],
                           [[r[k] or "" for k in ("y", "authors", "title", "journal", "doi", "reason", "checked")] for r in left]),
     }
 
