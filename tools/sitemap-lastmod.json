@@ -1,7 +1,7 @@
 {"note": "Fingerprint and date each page's content last changed; maintained by tools/build_sitemap.py, never by hand.",
 "pages": {
   "automation.html": ["f946a026304e1a80", "2026-12-27"],
-  "changelog.html": ["62bf9884177e9348", "2026-12-31"],
+  "changelog.html": ["6621a379fd4c5578", "2026-12-31"],
   "check/index.html": ["c5e648cc7c0a0179", "2026-12-18"],
   "cite.html": ["5cef4e53574f2915", "2026-12-18"],
   "codelists/index.html": ["d00f49516c60c60b", "2026-12-18"],
@@ -51,7 +51,7 @@
   "instrument-registry/who-5.html": ["2e5ecb931af94918", "2026-12-18"],
   "instrument-registry/wpai.html": ["c494e6526b68cb47", "2026-12-18"],
   "legal.html": ["82b1f9603c03847a", "2026-12-18"],
-  "maps/index.html": ["8c4037a23ae978e3", "2026-12-18"],
+  "maps/index.html": ["f4dcc238cf8c53c1", "2026-12-31"],
   "maps/work-ability.html": ["1fd0408fbfc8c64c", "2026-12-31"],
   "methods.html": ["f47b4cf993265e08", "2026-12-27"],
   "privacy.html": ["7e74bf9ff2ddf2c0", "2026-11-19"],

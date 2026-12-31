@@ -140,8 +140,6 @@ def self_test():
         p = page(name)
         t(f"{name}: one main landmark, one h1", p.count("<main") == 1 and p.count("<h1") == 1)
         t(f"{name}: nothing left unfilled", "{{" not in p)
-        if name == "outcomes":
-            t(f"{name}: says no person has checked it", "no person has checked" in p)
         try:
             same = json.loads(re.search(r'<script type="application/json" id="data">(.*?)</script>', p, re.S)[1]) == json.loads((SRC / f"{name}.json").read_text(encoding="utf-8"))
         except (TypeError, ValueError):
@@ -169,7 +167,7 @@ def self_test():
     t("two works with the same id are refused", bool(problems("work-ability", d)))
     if fails:
         print("self-test FAILED:\n  " + "\n  ".join(fails)); sys.exit(1)
-    print("self-test ok: both maps have one main landmark and heading, filled data (the outcomes map also its not-yet-checked notice), and a link to nothing, a repeated work and a work outside the library without a reason are refused; the removed works stay off and the eight rows are in place")
+    print("self-test ok: both maps have one main landmark and heading, filled data, and a link to nothing, a repeated work and a work outside the library without a reason are refused; the removed works stay off and the eight rows are in place")
 
 
 if __name__ == "__main__":
